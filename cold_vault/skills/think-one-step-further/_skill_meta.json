@@ -1,0 +1,56 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/think-one-step-further",
+  "slug": "think-one-step-further",
+  "local_dir": "think-one-step-further",
+  "title": "think-one-step-further",
+  "summary": "多想一步工具：在完成表面需求后检查底层原因、相邻问题、系统性影响、可复用机会和下一步价值。用于举一反三、整体优化、方案复核和避免只修局部问题。",
+  "category": "engineering",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/think-one-step-further"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 3,
+  "missing_expected": [],
+  "total_bytes": 11556,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 7228,
+      "sha256": "57c031a1442f6df86d5b7593fd6bf189f9d2b96f0eee73d644c82b6a37ae5a54",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 284,
+      "sha256": "577a7ebd2612f7102c0d195a0596ce613542e8f251c4ee87767e43a1434600a9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/cross-domain-transfer.md",
+      "size": 4044,
+      "sha256": "01d5a2806a60c4f39fd4e2cf468e54126535769658fefa59a0db7924524b241c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:57Z"
+}

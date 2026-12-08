@@ -1,0 +1,80 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/film-breakdown-distiller",
+  "slug": "film-breakdown-distiller",
+  "local_dir": "film-breakdown-distiller",
+  "title": "film-breakdown-distiller",
+  "summary": "影视拆解蒸馏工具：发现并分析影片、片段或案例，把镜头、表演、调度、节奏、声音、美术和叙事规律提炼为可执行方法。用于拉片、参考研究和创作方法沉淀。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/film-breakdown-distiller"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "95966b5d32932b1cc63e76fd257507979ab3a0d3a8eb3e975868330024f882e9",
+  "zip_ok": true,
+  "expected_file_count": 6,
+  "saved_file_count": 6,
+  "missing_expected": [],
+  "total_bytes": 92218,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 4106,
+      "sha256": "871162909897d445e332911f027d630577d72c046ab1b1aef4acdc4f29893c0f",
+      "expected_sha256": "871162909897d445e332911f027d630577d72c046ab1b1aef4acdc4f29893c0f",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 350,
+      "sha256": "0b094f1987dd84c662e0d68fdf60ffc6db5bc2eae4c9631c8bee6e3ec0fe8e06",
+      "expected_sha256": "0b094f1987dd84c662e0d68fdf60ffc6db5bc2eae4c9631c8bee6e3ec0fe8e06",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/loop-playbook.md",
+      "size": 2447,
+      "sha256": "82193061d598e3abc0631a5a90e94fb832efcea82a9f3a11e6757ae35882dba4",
+      "expected_sha256": "82193061d598e3abc0631a5a90e94fb832efcea82a9f3a11e6757ae35882dba4",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/mechanism-bank.md",
+      "size": 78027,
+      "sha256": "70cae58fb866506bc42f0e9bcffee0f39d3ee3c81f05ed125b3bd47034b00933",
+      "expected_sha256": "70cae58fb866506bc42f0e9bcffee0f39d3ee3c81f05ed125b3bd47034b00933",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/mechanism-index.md",
+      "size": 4624,
+      "sha256": "971cecfdc5e5e1ac8015d7c45d816f9336648b86e0a4455f80f94f035fa2756d",
+      "expected_sha256": "971cecfdc5e5e1ac8015d7c45d816f9336648b86e0a4455f80f94f035fa2756d",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/reference-video-original-remake.md",
+      "size": 2664,
+      "sha256": "eafbd6b561edd0e37f43d36297653628675fe5783e530abdefa8e4de6d86c2b7",
+      "expected_sha256": "eafbd6b561edd0e37f43d36297653628675fe5783e530abdefa8e4de6d86c2b7",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:01:46Z"
+}

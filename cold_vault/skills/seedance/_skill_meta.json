@@ -1,0 +1,88 @@
+{
+  "id": "skill/moke-admin/global/seedance",
+  "slug": "seedance",
+  "local_dir": "seedance",
+  "title": "seedance",
+  "summary": "此技能用于生成视频提示词、创建Seedance提示词、撰写视频描述，或涉及Seedance、即梦平台、视频提示词、视频生成、AI视频、短剧、广告视频、视频延长等场景，以及视频提示词工程、AI视频生成或Seedance 2.0工作流。",
+  "category": "text",
+  "language": "zh",
+  "version": "20260809.100404",
+  "author": {
+    "id": "moke-admin",
+    "name": "MOKE Administrator"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/moke-admin/global/seedance"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 7,
+  "missing_expected": [],
+  "total_bytes": 49004,
+  "saved_files": [
+    {
+      "path": "LICENSE",
+      "size": 1069,
+      "sha256": "520e373a53914afab983306c5ed0f4e5740e543df5df6eb647a163ad953ee0f0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "README-zh.md",
+      "size": 3487,
+      "sha256": "4f50ab3387253cba87006d2a98f959a03ccf6257847b0cd02fb83f84faa8b9e9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "README.md",
+      "size": 3718,
+      "sha256": "4cc23d769720c7b222e91d5bbc571f596f0e8454c0c10e99d9bdf471911f9225",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 5746,
+      "sha256": "b2b7653604844ef735bab2bee1becb0a157d473af02e37a17a526db21f1c5d2e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/compliance.md",
+      "size": 3875,
+      "sha256": "d2866a1e220b598909347ad7a0284ea64c27711dac7cea77002b86822dbeefcb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/prompt-templates.md",
+      "size": 28635,
+      "sha256": "ab8d5ad519a233d46723b5a2e31448e740dca4c13440a515a0a912b3fe777ed3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/vocab.md",
+      "size": 2474,
+      "sha256": "ee0f1cf620fc77e50cf45d03301d53cf16b1a55d363a228e345efdcc788c8410",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:58Z"
+}

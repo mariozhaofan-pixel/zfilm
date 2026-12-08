@@ -1,0 +1,72 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/seale-cinematography",
+  "slug": "seale-cinematography",
+  "local_dir": "seale-cinematography",
+  "title": "seale-cinematography",
+  "summary": "为明确请求 seale 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/seale-cinematography"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 122634,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5296,
+      "sha256": "bd05e001ff827ada51712c78e3cc3cb88c3ecc91bba5c8605fa3476b840d736c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 46690,
+      "sha256": "37090158e4ee3ce649d09db6d788cbecc17e64679f45e7bcf3dd585e163457eb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filmography-analysis.md",
+      "size": 18233,
+      "sha256": "c615cc3d780c89fe9003ec7d419b154a3b4b7301e414990236d7d5930ab938a0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-prompts.md",
+      "size": 30721,
+      "sha256": "ed4a3525766984bf08a4133b0c5bb4262e6662dbead287fa44a6864312e4c1ae",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-notes.md",
+      "size": 21694,
+      "sha256": "08714c2973a252645b99ad13f49e825507e0b5c5b5a15daf3bee218cab574704",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:55Z"
+}

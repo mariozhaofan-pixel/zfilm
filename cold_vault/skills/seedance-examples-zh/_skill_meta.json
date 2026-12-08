@@ -1,0 +1,40 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/seedance-examples-zh",
+  "slug": "seedance-examples-zh",
+  "local_dir": "seedance-examples-zh",
+  "title": "seedance-examples-zh",
+  "summary": "Seedance中文示例库：提供中文提示词结构、镜头、动作、角色、声音和常见场景示例。用于需要中文Seedance提示词范例与快速套用参考时。",
+  "category": "text",
+  "language": "zh",
+  "version": "6.1.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/seedance-examples-zh"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 1,
+  "missing_expected": [],
+  "total_bytes": 4217,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 4217,
+      "sha256": "d14ac360a4a174896bdfbd68a517f9e4aa8185e385fbb8f739771f7b999c87df",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:56Z"
+}

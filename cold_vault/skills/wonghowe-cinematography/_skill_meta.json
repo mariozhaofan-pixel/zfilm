@@ -1,0 +1,72 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/wonghowe-cinematography",
+  "slug": "wonghowe-cinematography",
+  "local_dir": "wonghowe-cinematography",
+  "title": "wonghowe-cinematography",
+  "summary": "为明确请求 wonghowe 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/wonghowe-cinematography"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 123277,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5346,
+      "sha256": "35394eee85f8165cd8a937acb61810cde15047e0aa52c32d562ea200c468ac22",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 43110,
+      "sha256": "13047461439666b73955c20fef18ae903090050961af459061a9037e7dc9e567",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filmography-analysis.md",
+      "size": 18412,
+      "sha256": "160548d98cda344c6689fa8d774ecb3d74f1c207ed436737c38f1541b8b61577",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-prompts.md",
+      "size": 30531,
+      "sha256": "5fdefe06684ff3abb70f1dda0460701e02460155f6a91e0f67dd099579b391ca",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-notes.md",
+      "size": 25878,
+      "sha256": "cd3fa64a9776b9da7b5d2696c7bb16ac44246f8f8902212fee5e2aa28b920012",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:59Z"
+}

@@ -1,0 +1,136 @@
+{
+  "id": "skill/honghouzi/honghouzi--utilty/local-asset-workbench",
+  "slug": "local-asset-workbench",
+  "local_dir": "local-asset-workbench",
+  "title": "local-asset-workbench",
+  "summary": "本地资产工作台工具：在Windows上安装、配置和操作图片、视频、音频资产浏览与整理工作台，支持项目分类、案例管理、拖拽排序、预览和故障排查。用于本地创作资产管理。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--utilty",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--utilty/local-asset-workbench"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "9cbd83fdda5b0d472038114d39bfc0fc0bcd4b75ee99d134c09a56827df1d8a6",
+  "zip_ok": true,
+  "expected_file_count": 13,
+  "saved_file_count": 13,
+  "missing_expected": [],
+  "total_bytes": 236685,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5492,
+      "sha256": "e54c2be7dc7a528071ece6c780a00fd0041b1db555fc7345e0c7de913d1c9adf",
+      "expected_sha256": "e54c2be7dc7a528071ece6c780a00fd0041b1db555fc7345e0c7de913d1c9adf",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 274,
+      "sha256": "7b41de63b80a0bf6307abea4cb07a7aa7a237ae2d8e6e4ca3334a64482fd5863",
+      "expected_sha256": "7b41de63b80a0bf6307abea4cb07a7aa7a237ae2d8e6e4ca3334a64482fd5863",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/app/download-automation.js",
+      "size": 26418,
+      "sha256": "7708edd706616bbf46d820a0a8bfa57a10fc3e8c63bb81e6454a395a291445bd",
+      "expected_sha256": "7708edd706616bbf46d820a0a8bfa57a10fc3e8c63bb81e6454a395a291445bd",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/app/duplicate-cleaner.js",
+      "size": 12623,
+      "sha256": "7b249bcacf04225c65cf6d973e6955501c9f8c769dced984cd16b7863e938f1a",
+      "expected_sha256": "7b249bcacf04225c65cf6d973e6955501c9f8c769dced984cd16b7863e938f1a",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/app/generation-cli.js",
+      "size": 3097,
+      "sha256": "9f18943bbf900eee6dbb83471f950733c65d151269f19d169a1f045f0b3f9e0c",
+      "expected_sha256": "9f18943bbf900eee6dbb83471f950733c65d151269f19d169a1f045f0b3f9e0c",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/app/generation-pipeline.js",
+      "size": 21024,
+      "sha256": "de0f625461056b7b496b06d9696b5d6a62d97f939177dcb0ccbe81d11d3f6bd9",
+      "expected_sha256": "de0f625461056b7b496b06d9696b5d6a62d97f939177dcb0ccbe81d11d3f6bd9",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/app/package.json",
+      "size": 154,
+      "sha256": "91f19cb303eba8afc77248a6e00f0e7d644e20921d929231ea17656b4b8d67fa",
+      "expected_sha256": "91f19cb303eba8afc77248a6e00f0e7d644e20921d929231ea17656b4b8d67fa",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/app/public/app.js",
+      "size": 74349,
+      "sha256": "5b204da3e68ccafb0cf22c29fb1129384321696840982a17d4744e010f00ef77",
+      "expected_sha256": "5b204da3e68ccafb0cf22c29fb1129384321696840982a17d4744e010f00ef77",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/app/public/index.html",
+      "size": 16871,
+      "sha256": "4fc303089a56f54da16893380d7f8c8cbcc83de80662f96e2a3e32a248bce6b1",
+      "expected_sha256": "4fc303089a56f54da16893380d7f8c8cbcc83de80662f96e2a3e32a248bce6b1",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/app/public/styles.css",
+      "size": 22934,
+      "sha256": "2fb00539dd6c64873be7a03dde178abb415be1ea90c3c95454fa12e82067c728",
+      "expected_sha256": "2fb00539dd6c64873be7a03dde178abb415be1ea90c3c95454fa12e82067c728",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/app/server.js",
+      "size": 41721,
+      "sha256": "5f0b4bb1608c060cf0099b7886335e18cf035b909f47efe81bec3c83d66df2d9",
+      "expected_sha256": "5f0b4bb1608c060cf0099b7886335e18cf035b909f47efe81bec3c83d66df2d9",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/configuration.md",
+      "size": 4337,
+      "sha256": "f975a467c2c16a7833f882c4556c86cd0ce0966effe2531a62f1abc5d52f0b03",
+      "expected_sha256": "f975a467c2c16a7833f882c4556c86cd0ce0966effe2531a62f1abc5d52f0b03",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/install_asset_workbench.ps1",
+      "size": 7391,
+      "sha256": "4311167974bb838b8a1cb65b7b4e7556ff63de582e23798d30b1a9c11f99b91f",
+      "expected_sha256": "4311167974bb838b8a1cb65b7b4e7556ff63de582e23798d30b1a9c11f99b91f",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:59:47Z"
+}

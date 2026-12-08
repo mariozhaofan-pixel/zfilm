@@ -1,0 +1,40 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/seedance-prompt",
+  "slug": "seedance-prompt",
+  "local_dir": "seedance-prompt",
+  "title": "seedance-prompt",
+  "summary": "Seedance完整提示词工具：把创意整理为包含主体、场景、动作、镜头、光线、声音、节奏、连续性和限制条件的生成级提示词。用于复杂或高质量Seedance视频生成。",
+  "category": "text",
+  "language": "zh",
+  "version": "6.1.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/seedance-prompt"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 1,
+  "missing_expected": [],
+  "total_bytes": 10166,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 10166,
+      "sha256": "05fabeccd2dce1f01125fb0c0787b1b462efc14347f77f310d669deba44ed22c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:56Z"
+}

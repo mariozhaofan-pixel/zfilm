@@ -1,0 +1,88 @@
+{
+  "id": "skill/honghouzi/honghouzi--personal/guided-skill-publisher-%E5%BC%95%E5%AF%BC%E5%BC%8F%E5%8F%91%E5%B8%83%E4%B8%8E%E8%87%AA%E6%A3%80%E5%8A%A9%E6%89%8B",
+  "slug": "guided-skill-publisher-引导式发布与自检助手",
+  "local_dir": "guided-skill-publisher-引导式发布与自检助手",
+  "title": "Guided-Skill-Publisher｜引导式发布与自检助手",
+  "summary": "基础型 Skill 发布与自检助手，引导用户检查、诊断、修复、打包、上传、远程分析、提交审核和发布新版本；适用于准备 Skill 文件夹或 ZIP、排查平台校验错误、评估 Skill 质量及安全性，并通过平台适配器接入不同市场。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "1.1.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--personal",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--personal/guided-skill-publisher-%E5%BC%95%E5%AF%BC%E5%BC%8F%E5%8F%91%E5%B8%83%E4%B8%8E%E8%87%AA%E6%A3%80%E5%8A%A9%E6%89%8B"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "79c5c0141fe7cfd8c5ae95e861f3b8494b9fa84ce399b7d05e4f1b5f80b9a322",
+  "zip_ok": true,
+  "expected_file_count": 7,
+  "saved_file_count": 7,
+  "missing_expected": [],
+  "total_bytes": 38596,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 8023,
+      "sha256": "162e49c5adedb0ab73a8247df7dd00c46aab02a424ac101253764a439c769555",
+      "expected_sha256": "162e49c5adedb0ab73a8247df7dd00c46aab02a424ac101253764a439c769555",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 317,
+      "sha256": "515559c6d3278f573f3e6f757c65b6b555c84624fed655b8a0aaf8e6c79964dd",
+      "expected_sha256": "515559c6d3278f573f3e6f757c65b6b555c84624fed655b8a0aaf8e6c79964dd",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/moke-aigc.md",
+      "size": 3381,
+      "sha256": "0bb88c0ae63d8451b9a6e212da4c7ae3d24933f9ac660d39e636079705bbd3cf",
+      "expected_sha256": "0bb88c0ae63d8451b9a6e212da4c7ae3d24933f9ac660d39e636079705bbd3cf",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/platform-adapter-contract.md",
+      "size": 2061,
+      "sha256": "858bf75a34dd01aaa9b89df712ef5619af653412dc6a000a972e5f438f298438",
+      "expected_sha256": "858bf75a34dd01aaa9b89df712ef5619af653412dc6a000a972e5f438f298438",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/self-check-checklist.md",
+      "size": 1856,
+      "sha256": "eb30886051495a799a4446336ee01343cfa8bca8aa58cea89a3d6049be0036b1",
+      "expected_sha256": "eb30886051495a799a4446336ee01343cfa8bca8aa58cea89a3d6049be0036b1",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/package_skill.py",
+      "size": 7815,
+      "sha256": "8c5c13c3de4a03fc9c3f62147fda66c7ce988e12ab5f7bcd1943d94f16d2b4a3",
+      "expected_sha256": "8c5c13c3de4a03fc9c3f62147fda66c7ce988e12ab5f7bcd1943d94f16d2b4a3",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/validate_skill_package.py",
+      "size": 15143,
+      "sha256": "5b1f692fe0ee52c51c97136dd6da5b99b375d0300305becdf14bd5db027d7ea4",
+      "expected_sha256": "5b1f692fe0ee52c51c97136dd6da5b99b375d0300305becdf14bd5db027d7ea4",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:58:55Z"
+}

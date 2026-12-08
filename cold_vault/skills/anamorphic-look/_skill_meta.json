@@ -1,0 +1,48 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/anamorphic-look",
+  "slug": "anamorphic-look",
+  "local_dir": "anamorphic-look",
+  "title": "anamorphic-look",
+  "summary": "使用焦距选择、椭圆散景、有动机的光斑、模糊锚定、胶片质感和机位来编写 lens-look 提示块。",
+  "category": "text",
+  "language": "zh",
+  "version": "20261103.024822",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/anamorphic-look"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 2,
+  "missing_expected": [],
+  "total_bytes": 6699,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 6137,
+      "sha256": "ae747d6972c6974ffaaf582da94093932e947c92873e41d137a8edfbc8c9407b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "SOURCE.md",
+      "size": 562,
+      "sha256": "548d038836473c180024707e09055c3322f7959365660ed230f713a81df6c831",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:58Z"
+}

@@ -1,0 +1,80 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/shot-information-progression",
+  "slug": "shot-information-progression",
+  "local_dir": "shot-information-progression",
+  "title": "shot-information-progression",
+  "summary": "镜头信息递进工具：规划每个镜头新增、保留或揭示的信息，避免重复表达和信息跳跃，并控制悬念、升级、转折与回报。用于镜头序列、预告片和短视频结构优化。",
+  "category": "video",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/shot-information-progression"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 6,
+  "missing_expected": [],
+  "total_bytes": 18023,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 8547,
+      "sha256": "8b4a361783651f883ad8e64a99ccefeaa6ad712bff1bbf333d68b7f4134c2291",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 299,
+      "sha256": "ab3ea38aee82864dbbec33fc46f460c68bd923f381f45dbc105c041d72ea6d95",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/information-delta-grammar.md",
+      "size": 4008,
+      "sha256": "57a2763fa9b9ddbe1831b9afc4ec3ec81c06d4ba88bdf1acbe673b4a2cd92ef9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/source-case.md",
+      "size": 2604,
+      "sha256": "b7f887e9f74bea70a8724f0be03945768af70404c7b2e5fbff83c5bc2752436c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "test-prompts.json",
+      "size": 2128,
+      "sha256": "9f3d990ebc94c05ea7c403035b3697124d7f48484dd215b6af524b5a348668ea",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "test-results.md",
+      "size": 437,
+      "sha256": "c684300240e79ade653c2713fd32e778d58f53fc252dd23466a9d91e1a580f2d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:57Z"
+}

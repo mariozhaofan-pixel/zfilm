@@ -1,0 +1,64 @@
+{
+  "id": "skill/xiaoyuebanzi/xiaoyuebanzi--personal/storyboard-analysis",
+  "slug": "storyboard-analysis",
+  "local_dir": "storyboard-analysis",
+  "title": "storyboard-analysis",
+  "summary": "按项目剧本与导演批注分析叙事信息、人物表演和镜头衔接，设计分镜并生成表格版视频提示词，或审校已有分镜。适用于单一项目及用户明确要求沿用这套分镜规则的任务。 主应用拆解镜头or剧本分镜提示词 熔炉素材（例子）虚自己填充 PS： 上传白皮书视频或者文字解析 用此工具包拆解视频镜头后将 对应的镜头素材补充到该规则中就可以自主分析你的剧本并生成分镜讲戏，审阅后将给予一键生成的提示词，如果补充资产则可以以你上传资产为准生成剧本对应的提示词",
+  "category": "text",
+  "language": "zh",
+  "version": "20261124.051248",
+  "author": {
+    "id": "xiaoyuebanzi",
+    "name": "Sensei斯基"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/xiaoyuebanzi/xiaoyuebanzi--personal/storyboard-analysis"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 4,
+  "missing_expected": [],
+  "total_bytes": 12264,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 4040,
+      "sha256": "b91858f2cb328912906529af9f2ed7ec9b68e9f498997bbaa9e40134c7333579",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 331,
+      "sha256": "9a9757ad3311fac6d5d7f166bb393a44caf8e7394f2efc1c5769ddb8c9868117",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/output-templates.md",
+      "size": 2539,
+      "sha256": "97698d377d254b1235b12d0bb2af5d6dae31aba820bc27688fe8375a8d728fc1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/project-rules.md",
+      "size": 5354,
+      "sha256": "d703cf6af207e8b34ea31655c44aa94f3dd6834463a3853f0e5070a08fc865f6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:07:02Z"
+}

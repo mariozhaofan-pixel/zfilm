@@ -1,0 +1,128 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-zhang-yimou",
+  "slug": "cinematic-zhang-yimou",
+  "local_dir": "cinematic-zhang-yimou",
+  "title": "cinematic-zhang-yimou",
+  "summary": "使用张艺谋（Zhang Yimou）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+  "category": "text",
+  "language": "zh",
+  "version": "20261004.023552",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-zhang-yimou"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 12,
+  "missing_expected": [],
+  "total_bytes": 2511722,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 1835,
+      "sha256": "b8654b921603c75869df0b689bd8d29e3f9275569f2300a41ad4467300f12d7e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 303,
+      "sha256": "9055b69cecb758412f754ff698541f3ee43024e4e1f3a3a928cb867821660a0b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 39708,
+      "sha256": "1582bb3d9c0f1bc0f6bab82905a39a6fc103bae29f53b56db21c9485d4984f8d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/reference-frame.png",
+      "size": 2441396,
+      "sha256": "d761211e3faca6efaa146d5477f9dee7e4c85dc2aa9ca0f9ecb8f4e21d418d74",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/amplification.md",
+      "size": 1522,
+      "sha256": "f594d8e54eaaef5686fe00ebe41bd3634cc93a2157add58c5848f758f33863d1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/composition.md",
+      "size": 8172,
+      "sha256": "09268fcef864bc31191d6afdd2e20d8ba3f2ab0f1200187a10cb77a4da740d86",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/director-profile.md",
+      "size": 3373,
+      "sha256": "e2a0ab75969ebe225c835bc9617e612adbd0fb77cb6ade42562a1a647ac5a9ab",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/frame-controls.md",
+      "size": 3500,
+      "sha256": "cce7d6940f9abf3e2d46e55ba889b2069e27a03c1dd2e0fbbcf8cb029c208191",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/materials.md",
+      "size": 2363,
+      "sha256": "c8bcda37b8112dac64e96d2ecca8be4453a1acfd5451cf1726ab8231fde7f707",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/optics.md",
+      "size": 2044,
+      "sha256": "123a4156d2ad99d45839d2ee866aa1266bd14f0f3bd12955690765c5cfd4f504",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/workflow.md",
+      "size": 5258,
+      "sha256": "a294b915dc0b6f85b3e6af71296298e8c8b21c260a6a93c0bf6be12090dae41f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/crop_to_scope.py",
+      "size": 2248,
+      "sha256": "3447875b3ad427a029f9c00f07652327cb8537f7ed185b9c345c3bc8d2753ada",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:07:21Z"
+}

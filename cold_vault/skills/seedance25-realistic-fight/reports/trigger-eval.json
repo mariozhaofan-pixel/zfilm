@@ -1,0 +1,122 @@
+{
+  "ok": true,
+  "threshold": 0.34,
+  "description_concepts": [
+    "authoring_action",
+    "skill",
+    "source_material"
+  ],
+  "missing_description_concepts": [],
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "false_positive": 0,
+    "false_negative": 0,
+    "pass_rate": 1.0
+  },
+  "failures": [],
+  "results": {
+    "should_trigger": [
+      {
+        "prompt": "帮我优化一段 Seedance 2.5 的写实徒手打斗提示词，要有真实受力和打击感",
+        "family": "write",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 0.667,
+        "matched_concepts": [
+          "authoring_action",
+          "source_material"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "优化一条 Seedance 2.5 多参考 MMA 打斗提示词，按2.5结构整理成CLIP",
+        "family": "structure",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 0.667,
+        "matched_concepts": [
+          "authoring_action",
+          "source_material"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "把这段打斗戏整理成 Seedance 2.5 带时间码的分段提示词",
+        "family": "timing",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 0.667,
+        "matched_concepts": [
+          "authoring_action",
+          "source_material"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "用户提供参考图，整理并优化一条 Seedance 2.5 写实打斗提示词，分配@素材职责",
+        "family": "reference",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 0.667,
+        "matched_concepts": [
+          "authoring_action",
+          "source_material"
+        ],
+        "negative_pattern": null
+      }
+    ],
+    "should_not_trigger": [
+      {
+        "prompt": "我的 Seedance 账号为什么报错 500，怎么充会员",
+        "family": "support",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.0,
+        "matched_concepts": [],
+        "negative_pattern": "报错"
+      },
+      {
+        "prompt": "写一个仙侠御剑大招的水墨特效提示词",
+        "family": "fantasy",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.333,
+        "matched_concepts": [
+          "source_material"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "这条机甲科幻打斗片子哪里拍得不好，纯评价不用改",
+        "family": "critique",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.0,
+        "matched_concepts": [],
+        "negative_pattern": null
+      }
+    ],
+    "near_neighbor": [
+      {
+        "prompt": "有一个武侠冷兵器刀客的打斗提示词，想看看怎么写",
+        "family": "weapon",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.333,
+        "matched_concepts": [
+          "source_material"
+        ],
+        "negative_pattern": "冷兵器"
+      }
+    ]
+  }
+}

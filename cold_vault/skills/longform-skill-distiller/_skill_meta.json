@@ -1,0 +1,224 @@
+{
+  "id": "skill/honghouzi/honghouzi--utilty/longform-skill-distiller",
+  "slug": "longform-skill-distiller",
+  "local_dir": "longform-skill-distiller",
+  "title": "longform-skill-distiller",
+  "summary": "长内容Skill蒸馏工具：把书籍、长视频字幕、播客、课程或访谈提炼为连贯、可执行的Skill集合，并把有效方法接入现有技能生态。用于长内容知识提炼和能力模块化。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--utilty",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--utilty/longform-skill-distiller"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "016009f14827621491d9f58422216bbb897de734aaff653f77d7256f63606b5e",
+  "zip_ok": true,
+  "expected_file_count": 24,
+  "saved_file_count": 24,
+  "missing_expected": [],
+  "total_bytes": 73635,
+  "saved_files": [
+    {
+      "path": "LICENSE",
+      "size": 1077,
+      "sha256": "5ca2920d4f56954100c8f365461aba7b6c6154da49734f7b2703d9275ad49d11",
+      "expected_sha256": "5ca2920d4f56954100c8f365461aba7b6c6154da49734f7b2703d9275ad49d11",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 11650,
+      "sha256": "21b8f62a375e431208e4da6f568e609a1eade23c9297a198cccb19c2f267e5e1",
+      "expected_sha256": "21b8f62a375e431208e4da6f568e609a1eade23c9297a198cccb19c2f267e5e1",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 306,
+      "sha256": "74ebe3fa9f1a6d3fb81ef9d8830052a9426cf2b6860433c78d4c3368fd0c5c14",
+      "expected_sha256": "74ebe3fa9f1a6d3fb81ef9d8830052a9426cf2b6860433c78d4c3368fd0c5c14",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "extractors/case-extractor.md",
+      "size": 2255,
+      "sha256": "bc02684bd1e16bd116c5b1e1318f2da7d08d34a939c13f737bded72091ff8588",
+      "expected_sha256": "bc02684bd1e16bd116c5b1e1318f2da7d08d34a939c13f737bded72091ff8588",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "extractors/counter-example-extractor.md",
+      "size": 2291,
+      "sha256": "16985726309dc815c6c392fd48a3095eb78ed1974faf8d27a94e9a22f284dbde",
+      "expected_sha256": "16985726309dc815c6c392fd48a3095eb78ed1974faf8d27a94e9a22f284dbde",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "extractors/framework-extractor.md",
+      "size": 2500,
+      "sha256": "30d42532fdd73ccf984d2fd4ad8a03f74d0c00520aae05bb5bcaa66eeaa31d80",
+      "expected_sha256": "30d42532fdd73ccf984d2fd4ad8a03f74d0c00520aae05bb5bcaa66eeaa31d80",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "extractors/glossary-extractor.md",
+      "size": 2013,
+      "sha256": "ebd57190e30146a7b4bf789d38fef40f7647d17dc0beeade679640082b1710d3",
+      "expected_sha256": "ebd57190e30146a7b4bf789d38fef40f7647d17dc0beeade679640082b1710d3",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "extractors/principle-extractor.md",
+      "size": 2295,
+      "sha256": "0994885c5e1e74cc10b4f34cd7729f32f759c91d8fb6eb0dc47f127861043477",
+      "expected_sha256": "0994885c5e1e74cc10b4f34cd7729f32f759c91d8fb6eb0dc47f127861043477",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "methodology/00-overview.md",
+      "size": 4853,
+      "sha256": "b4d4e4d715d34061ed3dc92de3021b6e041c69a4eaa7c3b7a87dc02f4462b485",
+      "expected_sha256": "b4d4e4d715d34061ed3dc92de3021b6e041c69a4eaa7c3b7a87dc02f4462b485",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "methodology/01-stage0-adler.md",
+      "size": 2942,
+      "sha256": "f8a4d90e3ed6b2bb73fecb823db6b6744f9a0ab4f1f1e71d372015de4cf4830d",
+      "expected_sha256": "f8a4d90e3ed6b2bb73fecb823db6b6744f9a0ab4f1f1e71d372015de4cf4830d",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "methodology/02-stage1-parallel-extract.md",
+      "size": 3647,
+      "sha256": "ae84d54f75a8fb6298c5e4f72f00a2a00bd184d0510dbae9c57245790c5f0183",
+      "expected_sha256": "ae84d54f75a8fb6298c5e4f72f00a2a00bd184d0510dbae9c57245790c5f0183",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "methodology/03-stage1.5-triple-verify.md",
+      "size": 4254,
+      "sha256": "4c90ea7625f2eb3b26560b9a1148747159977e901f5ef601a39a96aedff77871",
+      "expected_sha256": "4c90ea7625f2eb3b26560b9a1148747159977e901f5ef601a39a96aedff77871",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "methodology/04-stage2-ria-plus.md",
+      "size": 3869,
+      "sha256": "f4c747e752b23fac391240af84ed94637f5c54828afdd89ccfa713e26ef8b6ca",
+      "expected_sha256": "f4c747e752b23fac391240af84ed94637f5c54828afdd89ccfa713e26ef8b6ca",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "methodology/05-stage3-zettelkasten.md",
+      "size": 2069,
+      "sha256": "3ef7cc14ba789a821fa2dd3b038bec910dec618e35ddbba1a31a6b472450b837",
+      "expected_sha256": "3ef7cc14ba789a821fa2dd3b038bec910dec618e35ddbba1a31a6b472450b837",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "methodology/06-stage4-pressure-test.md",
+      "size": 4878,
+      "sha256": "4591ce9daac1567e87e4757afc771bd5818c9227654ce20482ff9b17f8a91ed7",
+      "expected_sha256": "4591ce9daac1567e87e4757afc771bd5818c9227654ce20482ff9b17f8a91ed7",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "methodology/07-stage5-deliver.md",
+      "size": 3705,
+      "sha256": "96c5b7429d04584e822c0caa9d3adcdb42e6335c1886962d484581991a1e2d19",
+      "expected_sha256": "96c5b7429d04584e822c0caa9d3adcdb42e6335c1886962d484581991a1e2d19",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "methodology/08-stage6-ecosystem-integration.md",
+      "size": 4703,
+      "sha256": "fe1e7658baac0dc5dd9504f92da3d2120fc7fc45b59a16a8b252728a37e18bac",
+      "expected_sha256": "fe1e7658baac0dc5dd9504f92da3d2120fc7fc45b59a16a8b252728a37e18bac",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "templates/BOOK_OVERVIEW.md.template",
+      "size": 2411,
+      "sha256": "4c9316cac5f17dff90d7a180c0d8c90bc773878a45f38b37fad1b6c01c5f6481",
+      "expected_sha256": "4c9316cac5f17dff90d7a180c0d8c90bc773878a45f38b37fad1b6c01c5f6481",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "templates/DIGEST.md.template",
+      "size": 2168,
+      "sha256": "a6f8b13b89375ad115bc48bbbf41a2a1a29756cc648ce70a11b11828b46800c0",
+      "expected_sha256": "a6f8b13b89375ad115bc48bbbf41a2a1a29756cc648ce70a11b11828b46800c0",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "templates/ECOSYSTEM_INTEGRATION.md.template",
+      "size": 1118,
+      "sha256": "7f44a5fa78f88c157950983a453c5d2977215dea52c6d11a984086296589d239",
+      "expected_sha256": "7f44a5fa78f88c157950983a453c5d2977215dea52c6d11a984086296589d239",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "templates/INDEX.md.template",
+      "size": 2164,
+      "sha256": "b28a26f4d21046252675b4799d47466a8d287449b9dcd7807cd6d2971a029675",
+      "expected_sha256": "b28a26f4d21046252675b4799d47466a8d287449b9dcd7807cd6d2971a029675",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "templates/SKILL.md.template",
+      "size": 3115,
+      "sha256": "a0214108cdbcc06d6c00e8b5372663ba5b2fd97a1edf47ca88cc42845bf18011",
+      "expected_sha256": "a0214108cdbcc06d6c00e8b5372663ba5b2fd97a1edf47ca88cc42845bf18011",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "templates/ecosystem-routing-tests.json.template",
+      "size": 1339,
+      "sha256": "e9b8684dd19193c164cb5862787242ad97f3e4563a129f8b6c8a683abc4ff6c9",
+      "expected_sha256": "e9b8684dd19193c164cb5862787242ad97f3e4563a129f8b6c8a683abc4ff6c9",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "templates/test-prompts.json.template",
+      "size": 2013,
+      "sha256": "c69567638132f138698d3bc6e78f6b596292354fc64aa768e9fc15e9f936f5a0",
+      "expected_sha256": "c69567638132f138698d3bc6e78f6b596292354fc64aa768e9fc15e9f936f5a0",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:59:48Z"
+}

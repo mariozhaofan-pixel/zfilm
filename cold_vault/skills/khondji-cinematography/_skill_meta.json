@@ -1,0 +1,72 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/khondji-cinematography",
+  "slug": "khondji-cinematography",
+  "local_dir": "khondji-cinematography",
+  "title": "khondji-cinematography",
+  "summary": "为明确请求 khondji 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/khondji-cinematography"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 109576,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5246,
+      "sha256": "3f69ac657b20af6e97e7f78c88bd719198a5abfa33da604d1ac0e2b82f97917e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 42150,
+      "sha256": "7e8673e369b5e1e81f82329e86c367a3e96bd2e62892e151b7b8f77a582daf17",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filmography-analysis.md",
+      "size": 15669,
+      "sha256": "01f2e8ea6685bbebe8f14794e0f2afcc8e5cfdaa5a4eed615f1736b9b5c3c485",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-prompts.md",
+      "size": 23561,
+      "sha256": "fcdf42011fa2d6b4c23dc59fa8875e529fbb6f094cfa42115756d703dd1349ac",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-notes.md",
+      "size": 22950,
+      "sha256": "30e47fcf4031217f1795ec1cf6f7fcea24287aa863d2b1b30693110957f32e81",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:49Z"
+}

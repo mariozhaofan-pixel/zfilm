@@ -1,0 +1,152 @@
+{
+  "id": "skill/erdong/erdong--personal/seedance25-realistic-fight",
+  "slug": "seedance25-realistic-fight",
+  "local_dir": "seedance25-realistic-fight",
+  "title": "seedance25-realistic-fight",
+  "summary": "该技能用于撰写或优化 Seedance 2.5 写实打斗视频提示词，按主体、场景、动作、镜头、光照、音频、约束的 2.5 结构组织，支持 @Image/@Video/@Audio 素材绑定、时间码分段与标点语法，并强调受力传导、顿帧打击感和状态连续。适用于写实徒手或 MMA 格斗、强打击感动作、多参考打斗场景及带时间码分镜。面向使用 Seedance 2.5 制作写实动作视频的创作者与提示词编写者。",
+  "category": "creative-media",
+  "language": "zh",
+  "version": "20261121.102305",
+  "author": {
+    "id": "erdong",
+    "name": "erdong"
+  },
+  "namespace": "erdong--personal",
+  "source": {
+    "page": "/skills/erdong/erdong--personal/seedance25-realistic-fight"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "2c8a8da52d157b7f28d585afe8ef232033b247c2f80c86e19f1608cdb0be5bde",
+  "zip_ok": true,
+  "expected_file_count": 15,
+  "saved_file_count": 15,
+  "missing_expected": [],
+  "total_bytes": 53951,
+  "saved_files": [
+    {
+      "path": "README.md",
+      "size": 1208,
+      "sha256": "b24c7ec984e060b8a1528d482d845875db0261abef05dd8659ec78e943a5d80d",
+      "expected_sha256": "b24c7ec984e060b8a1528d482d845875db0261abef05dd8659ec78e943a5d80d",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 7503,
+      "sha256": "6084b687995335b908bc60d744e6b362856bce166f70d3dd5699d9acf62c0b40",
+      "expected_sha256": "6084b687995335b908bc60d744e6b362856bce166f70d3dd5699d9acf62c0b40",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/interface.yaml",
+      "size": 1399,
+      "sha256": "b8a01263aaa80231717082ff5c38ba947e3e41813ede2887296465695cc64d2a",
+      "expected_sha256": "b8a01263aaa80231717082ff5c38ba947e3e41813ede2887296465695cc64d2a",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "evals/trigger_cases.json",
+      "size": 1460,
+      "sha256": "58992154e6a07b7059fd53e1518f665411d8046c43145a3e3d161710dde5fb5e",
+      "expected_sha256": "58992154e6a07b7059fd53e1518f665411d8046c43145a3e3d161710dde5fb5e",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "manifest.json",
+      "size": 1146,
+      "sha256": "94afe335aa0879169cfbcee217574efedf2aa3a2f6de5ad5c57558c3c2165d43",
+      "expected_sha256": "94afe335aa0879169cfbcee217574efedf2aa3a2f6de5ad5c57558c3c2165d43",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/impact-rhythm.md",
+      "size": 5683,
+      "sha256": "06a04db4faa8f410e7923521ea35dd8f47ab0d4aeb8c38173de0f982f12fe140",
+      "expected_sha256": "06a04db4faa8f410e7923521ea35dd8f47ab0d4aeb8c38173de0f982f12fe140",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/physics-force.md",
+      "size": 5224,
+      "sha256": "e16999f8a87886ded32c1408a577a78f4215a9650837a7edc49cc911c9507e2e",
+      "expected_sha256": "e16999f8a87886ded32c1408a577a78f4215a9650837a7edc49cc911c9507e2e",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/punctuation.md",
+      "size": 3063,
+      "sha256": "4dd0b04e332e65212c7f300841218ea0a75fecd03f2ff397e0b5fc9627be049c",
+      "expected_sha256": "4dd0b04e332e65212c7f300841218ea0a75fecd03f2ff397e0b5fc9627be049c",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/realistic-action.md",
+      "size": 5535,
+      "sha256": "fdadf9896061d66a8526a66a30535d4417b867f6e4683d9abc7d222f15a6539b",
+      "expected_sha256": "fdadf9896061d66a8526a66a30535d4417b867f6e4683d9abc7d222f15a6539b",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/reference-binding.md",
+      "size": 2736,
+      "sha256": "640d3918d5b170ce31208618338cd28a30819ab74fd9a871d1d025b5a8863561",
+      "expected_sha256": "640d3918d5b170ce31208618338cd28a30819ab74fd9a871d1d025b5a8863561",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/structure-core.md",
+      "size": 3962,
+      "sha256": "49ff391e9e87766ce43d8d484f54a49f4408def17792654fbbe17a37e0600eac",
+      "expected_sha256": "49ff391e9e87766ce43d8d484f54a49f4408def17792654fbbe17a37e0600eac",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/timing-segmentation.md",
+      "size": 2552,
+      "sha256": "d02ef48c3f4648c2de5dad4316084ed85c322c7d76c0fda3b83ce14f9b5e83c7",
+      "expected_sha256": "d02ef48c3f4648c2de5dad4316084ed85c322c7d76c0fda3b83ce14f9b5e83c7",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "reports/skill-ir.json",
+      "size": 5477,
+      "sha256": "50fa4ce698437ac196611fcbacd3fbade673e4aac0721d6563023b5273361fe8",
+      "expected_sha256": "50fa4ce698437ac196611fcbacd3fbade673e4aac0721d6563023b5273361fe8",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "reports/source-notes.md",
+      "size": 3502,
+      "sha256": "5e8ec6d6c47e50b54d5bbda6b07bbb784d7604f807e6ecf3bc9e06dee000a75c",
+      "expected_sha256": "5e8ec6d6c47e50b54d5bbda6b07bbb784d7604f807e6ecf3bc9e06dee000a75c",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "reports/trigger-eval.json",
+      "size": 3501,
+      "sha256": "5d77571737c1ad3fe938796d8347c7624ade980e7458a888c93aa059f66d44a2",
+      "expected_sha256": "5d77571737c1ad3fe938796d8347c7624ade980e7458a888c93aa059f66d44a2",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:58:48Z"
+}

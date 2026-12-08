@@ -1,0 +1,104 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/vfx-effect-construction-engine",
+  "slug": "vfx-effect-construction-engine",
+  "local_dir": "vfx-effect-construction-engine",
+  "title": "vfx-effect-construction-engine",
+  "summary": "视觉特效构建引擎：把粒子、流体、烟火、破坏、能量、光线、碎片和环境交互拆成可控制的结构、阶段、材质与运动参数。用于构建和审查复杂特效镜头。",
+  "category": "image",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/vfx-effect-construction-engine"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 9,
+  "missing_expected": [],
+  "total_bytes": 150664,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 10898,
+      "sha256": "197c2fc8e730deb152711d41a8a94c84ae267943b7c114ad58d20faa6d47d073",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 308,
+      "sha256": "b156ddccc508593464a2f989412c8c629861dc83b8a4e42e39a5b388ebf33246",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/effect-construction-grammar.md",
+      "size": 8724,
+      "sha256": "bdc02a9f8d5c38a155a96110e1a2acbdb1552879df101fc4c43054f3b9655d52",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/effect-family-atlas.md",
+      "size": 5470,
+      "sha256": "052bbd476f184042576124f3a885d255235c2dcfe7ed69f26c2e198f143824f6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/medium-integration.md",
+      "size": 5368,
+      "sha256": "52de57eae272470f7a11a303d37179fb92d6a305edf3ae7eb076b366414614ee",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/source-provenance.md",
+      "size": 2733,
+      "sha256": "2b420d3e4b580ac7bb159395dd84aca555d184ddafe79f9c2c17d87d75b68dc9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/vfx-atom-index.md",
+      "size": 2860,
+      "sha256": "210aa5e356647c000db3e8b9a026ad9329fbee57500a7c5c5e9822c7927e4f8d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/vfx-atoms.json",
+      "size": 109866,
+      "sha256": "c44ef620d8174e4d2c52aacb9404033db0b176203b3affc80b3b63491a6a1457",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/search_vfx_atoms.py",
+      "size": 4437,
+      "sha256": "3c256f357fde2d1337a8b52ffc41d4d93660e13d492693e096a6dd677ee6a700",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:58Z"
+}

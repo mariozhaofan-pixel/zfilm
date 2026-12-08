@@ -1,0 +1,72 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/ai-video-prompt-director",
+  "slug": "ai-video-prompt-director",
+  "local_dir": "ai-video-prompt-director",
+  "title": "ai-video-prompt-director",
+  "summary": "AI视频提示词导演工具：以研究、结构、剧作、镜头、表演、动作、声音和生成约束为一体，组织完整的电影化视频提示词工作流。用于导演模式、片场模式或复杂AI视频提示词制作。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/ai-video-prompt-director"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 116274,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 74150,
+      "sha256": "adfaef5842d4080ca794b7bcca7823ae49925bee94577346850edb66f0f9ea93",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 342,
+      "sha256": "4b76a0e5aadb5b83ab318f528d5456cde18b83268849fffd566a7c2bc019a023",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/orchestration-playbook.md",
+      "size": 25461,
+      "sha256": "9a31efbc078c0ddcf87e658a6b4089012877ff5c1d7a4dce0ce7202bb20f25db",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/project-prompt-inheritance.md",
+      "size": 2939,
+      "sha256": "ea627fcf175cc28da9263165ebe8c70dda8ccca040634e65192280b9b7310fc0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/user-calibrated-ai-video-lessons.md",
+      "size": 13382,
+      "sha256": "748f8affaa7f1cf1634c1dc06fa60f27dfe3b8b3e502feeafbcb4dcf19d6db6a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:55Z"
+}

@@ -1,0 +1,64 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/invariant-exploration-director",
+  "slug": "invariant-exploration-director",
+  "local_dir": "invariant-exploration-director",
+  "title": "invariant-exploration-director",
+  "summary": "不变量探索导演工具：在角色、品牌、叙事事实或视觉身份保持稳定的前提下，系统探索构图、镜头、光影、材质、场景和风格变化。用于既要一致性又要多样化的创作任务。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/invariant-exploration-director"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "d4bdbc437f780973365d0cdf9eaf99aa428b0d72552619afda8e01770377539c",
+  "zip_ok": true,
+  "expected_file_count": 4,
+  "saved_file_count": 4,
+  "missing_expected": [],
+  "total_bytes": 19834,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 13670,
+      "sha256": "107c9f54f46be0ada16df8aa64263000c1b8bae8156daab27571384b527f8f3b",
+      "expected_sha256": "107c9f54f46be0ada16df8aa64263000c1b8bae8156daab27571384b527f8f3b",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 290,
+      "sha256": "fde387b041bcfebf9f0292b351e9a4dddabac4f08aeecf48a929c1a42f36490e",
+      "expected_sha256": "fde387b041bcfebf9f0292b351e9a4dddabac4f08aeecf48a929c1a42f36490e",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "test-prompts.json",
+      "size": 4365,
+      "sha256": "d5f64e43a024dd892d719cb7efc83fe7dbe9ecabfc7ebd629e184a64e4f51fbf",
+      "expected_sha256": "d5f64e43a024dd892d719cb7efc83fe7dbe9ecabfc7ebd629e184a64e4f51fbf",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "test-results.md",
+      "size": 1509,
+      "sha256": "5232cc7a002b713df8a8de900eb34e9389af39884a5317f224770da49d8587c1",
+      "expected_sha256": "5232cc7a002b713df8a8de900eb34e9389af39884a5317f224770da49d8587c1",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:01:46Z"
+}

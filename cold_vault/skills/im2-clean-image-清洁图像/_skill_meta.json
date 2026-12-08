@@ -1,0 +1,88 @@
+{
+  "id": "skill/honghouzi/honghouzi--personal/im2-clean-image-%E6%B8%85%E6%B4%81%E5%9B%BE%E5%83%8F",
+  "slug": "im2-clean-image-清洁图像",
+  "local_dir": "im2-clean-image-清洁图像",
+  "title": "IM2 Clean Image｜清洁图像",
+  "summary": "为 IM2 / GPT Image 2 图像生成、重绘与照片修复提供材质真实感、信息密度、干净渲染、负面提示和证据保真控制；适用于画面清理、物理光路、空气透视、结构重量与保守修复。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--personal/im2-clean-image-%E6%B8%85%E6%B4%81%E5%9B%BE%E5%83%8F"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 7,
+  "missing_expected": [],
+  "total_bytes": 51857,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 22844,
+      "sha256": "ab14b322657698803b1d7e31e39d1f5d27aacda376e6e4714b3ab82768c90fb3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 384,
+      "sha256": "ceddf49fdd3bf71ef1d6cd37a35f6c3d75542b6f9984fa44400363e1955af844",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/clean-prompt-recipes.md",
+      "size": 7745,
+      "sha256": "0aba895d17f0fb765a221543dc945206966214f9d58f7e754d64b26de03e5a6a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/evidence-preserving-photo-restoration.md",
+      "size": 2794,
+      "sha256": "fdc50baed8f51380e6765c272e7362ffb999181b0c23aa161b3b1c41908c2895",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/heavy-scene-structure-and-mass.md",
+      "size": 5265,
+      "sha256": "8a1efbb298d89c7c7dadda13949fe6975acb4e6355f649bb707c83d7a33d83d2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/negative-prompt-hygiene.md",
+      "size": 4735,
+      "sha256": "8721c9e803621d8d180f649c78aaaef68e93b8c0517abe96e73f896cf01d8d40",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/real-scene-light-atmosphere.md",
+      "size": 8090,
+      "sha256": "240e0c2b924315300ad38619d2c57bed363118db7c6bdb291ac2c143ff566727",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:53Z"
+}

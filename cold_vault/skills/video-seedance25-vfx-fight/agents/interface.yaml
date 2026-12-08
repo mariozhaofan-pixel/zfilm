@@ -1,0 +1,57 @@
+interface:
+  display_name: Seedance 2.5 特效打斗导演
+  short_description: 写或优化 Seedance 2.5 特效打斗提示词，遵循2.5专属结构，覆盖小技能/大招/终结技与粒子/二次元/赛博等特效，画风可插拔；先判断并给反馈。
+  default_prompt: 帮我写一段 Seedance 2.5 的高燃大招特效提示词，赛博朋克风格
+  inputs:
+    - 用户的想法、草稿提示词、故事片段
+    - 可选的风格词、技能层级、参考图/视频/音频
+  outputs:
+    - 简短判断与反馈意见
+    - 一条结构正确、可直接提交的 Seedance 2.5 特效打斗提示词正文
+  mode:
+    core_structure: 参考素材职责/外观锁定+画面锁定+场景与光+物理与特效体系(核心栏)+分镜(对白内置)+声音+正向稳定约束+补充建议(可选)  # 固定八栏正文结构（2.0 起，与情绪表演包统一）
+    reference_syntax: "@Image N / @Video N / @Audio N"
+    punctuation: "( )配乐 / { }对白 / 【 】画面文字"
+    duration: 单段最长30秒，30秒内整段生成，超30秒才分段
+    tiers: 小技能(小特效)/大招(中特效)/终结技(大特效)
+    style_slots: 可插拔，每镜一风格块、逐镜重述
+  reference_loading: on-demand
+  references:
+    - references/action-contact-grammar.md
+    - references/camera-combo-system.md
+    - references/camera-motion.md
+    - references/character-codex.md
+    - references/character-movesets.md
+    - references/combat-ironlaws.md
+    - references/combat-midgame-defense.md
+    - references/combat-order-template.md
+    - references/combat-state-progression.md
+    - references/effect-direction.md
+    - references/effect-lexicon.md
+    - references/effect-trajectory.md
+    - references/element-lexicon.md
+    - references/martial-arts-library.md
+    - references/mech-transformation.md
+    - references/weapons-catalog.md
+    - references/punctuation.md
+    - references/quality-gates.md
+    - references/reference-binding.md
+    - references/rhythm-pacing.md
+    - references/shot-spec.md
+    - references/speed-sensation.md
+    - references/structure-core.md
+    - references/style-slots.md
+    - references/tier-design.md
+    - references/timeline-structure.md
+    - references/timing-segmentation.md
+    - references/vfx-physics-detail.md
+    - references/visual-quality.md
+compatibility:
+  adapter_targets:
+    - generic
+    - agent-skills-compatible
+exclusions:
+  - 写实徒手/MMA打斗
+  - 无特效的日常镜头
+  - 纯成片评价（无重写请求）
+  - 其他视频模型

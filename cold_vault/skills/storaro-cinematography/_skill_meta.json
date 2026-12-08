@@ -1,0 +1,72 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/storaro-cinematography",
+  "slug": "storaro-cinematography",
+  "local_dir": "storaro-cinematography",
+  "title": "storaro-cinematography",
+  "summary": "为明确请求 storaro 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/storaro-cinematography"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 107068,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5383,
+      "sha256": "3780c1f35a8df2ad7201bef14173ad2f4c3dd3f6d82c1943cb5a70d4c395fd9a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 36836,
+      "sha256": "37bfc004d669a7a0a997fd906b084a49232daadafd06a3625eabc7d718b94891",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filmography-analysis.md",
+      "size": 19691,
+      "sha256": "7f227b953673497ea9f2c134b3f4ab1870792fec45c2d2fa6b39a5abc0554a22",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-prompts.md",
+      "size": 23702,
+      "sha256": "980db24c7956e57e91f65d245c9e64ff25a9c6c88f95bdc39a5409a83a26286b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-notes.md",
+      "size": 21456,
+      "sha256": "38af719c662547c850c2d27cb7c574fc3205347ef3992fd3805b51813394b0c4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:56Z"
+}

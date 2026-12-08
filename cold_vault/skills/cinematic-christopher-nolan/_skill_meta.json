@@ -1,0 +1,128 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-christopher-nolan",
+  "slug": "cinematic-christopher-nolan",
+  "local_dir": "cinematic-christopher-nolan",
+  "title": "cinematic-christopher-nolan",
+  "summary": "使用克里斯托弗·诺兰（Christopher Nolan）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+  "category": "text",
+  "language": "zh",
+  "version": "20261004.023324",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-christopher-nolan"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 12,
+  "missing_expected": [],
+  "total_bytes": 1924439,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 1866,
+      "sha256": "a18a83718cc2f56949fa315959e81df713a3eeff8bbbb66cf99ddf93c4a051bc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 337,
+      "sha256": "bd6d1443ebf03a19628e1c88d5ed9413c558ab98c253d1142fe15affbab1d404",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 38258,
+      "sha256": "126440f65c9bf0f314839bab7435aa2e36fc4dcd0fcb7c965c619ce91b204d4b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/reference-frame.png",
+      "size": 1855508,
+      "sha256": "aecd9806d3caa34af4fa8bbfdec898b56accc7f49258743b021790a41752b521",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/amplification.md",
+      "size": 1522,
+      "sha256": "f594d8e54eaaef5686fe00ebe41bd3634cc93a2157add58c5848f758f33863d1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/composition.md",
+      "size": 8151,
+      "sha256": "7ce4f8a43416c2b83c66ee42aab5bb8cc188479c194409ca32b8cc46ecdc8279",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/director-profile.md",
+      "size": 3378,
+      "sha256": "c55ae9fae8d06590c8283d086649d06522cc95607a12b357fad6ef4f38b0ad81",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/frame-controls.md",
+      "size": 3500,
+      "sha256": "cce7d6940f9abf3e2d46e55ba889b2069e27a03c1dd2e0fbbcf8cb029c208191",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/materials.md",
+      "size": 2363,
+      "sha256": "c8bcda37b8112dac64e96d2ecca8be4453a1acfd5451cf1726ab8231fde7f707",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/optics.md",
+      "size": 2044,
+      "sha256": "123a4156d2ad99d45839d2ee866aa1266bd14f0f3bd12955690765c5cfd4f504",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/workflow.md",
+      "size": 5264,
+      "sha256": "64954f28ecaa2a1d24762d035250dbf0ee269a7c351679d11ed627104937322a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/crop_to_scope.py",
+      "size": 2248,
+      "sha256": "3447875b3ad427a029f9c00f07652327cb8537f7ed185b9c345c3bc8d2753ada",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:05:12Z"
+}

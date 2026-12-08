@@ -1,0 +1,4 @@
+interface:
+  display_name: "分镜分析与提示词"
+  short_description: "分析剧本节拍、人物表演与镜头衔接，生成符合项目规则的表格版分镜提示词"
+  default_prompt: "使用 $storyboard-analysis 分析我提供的剧本和导演批注，并按项目规则输出分镜与表格版视频提示词。"

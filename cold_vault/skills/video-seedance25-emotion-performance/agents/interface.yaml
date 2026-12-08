@@ -1,0 +1,40 @@
+interface:
+  display_name: Seedance 2.5 情绪表演导演
+  short_description: 为 Seedance 2.5 写或精修人物情绪表演提示词：任务驱动的可拍情绪递进，含眼神呼吸声音镜头与边界；支持从零生成与精修改造两条路径。
+  default_prompt: 帮我为 Seedance 2.5 写一段 30 秒的情绪表演镜头，人物强忍泪水到终于落泪，给出可提交的提示词
+  inputs:
+    - 用户给的角色/情境/情绪任务，或已有的 Seedance 2.5 提示词
+    - 可选的时长、镜头、台词、参考图/视频/音频、风格偏好
+  outputs:
+    - 路径 A：一条结构正确、可直接提交的情绪表演提示词正文
+    - 路径 B：完整精修版提示词 + 2-4 条简短升级说明
+  mode:
+    architecture: 一主多辅，双主干（生成/精修）共用内核与情绪字典
+    core_kernel: 任务驱动定为什么演 + 可拍身体信号定怎么演
+    reference_syntax: "@Image N / @Video N / @Audio N"
+    punctuation: "(配乐)配乐 / { }对白 / 【】画面文字"
+    duration: 单段最长30秒；短镜≤3s / 中镜>3-10s / 长镜>10-30s 弹性伸缩
+    intensity: 全包统一 0-10 强度刻度，压住比释放更高级
+    progression: 默认小步分段递进（抗拒→泄露→释放），高风险（大幅动作/多人交互）退回状态描写
+  reference_loading: on-demand
+  references:
+    - references/01-core-philosophy.md
+    - references/02-emotion-dictionary.md
+    - references/03-body-signal-library.md
+    - references/04-voice-and-breath.md
+    - references/05-timing-and-arcs.md
+    - references/06-camera-and-lighting.md
+    - references/07-acting-profile-template.md
+    - references/08-polish-and-audit.md
+    - references/09-quality-scale.md
+    - references/10-output-templates.md
+    - references/11-dialogue-and-scene.md
+compatibility:
+  adapter_targets:
+    - generic
+    - agent-skills-compatible
+exclusions:
+  - 特效打斗/写实打斗专精（另有 video-seedance25-vfx-fight / realistic-fight 包）
+  - 纯成片评价且无重写请求
+  - 其他视频模型的专属语法
+  - 从零创作剧本或分镜（本包只处理表演层）

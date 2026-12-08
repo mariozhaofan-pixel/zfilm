@@ -1,0 +1,72 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/master-shot-camera-planning",
+  "slug": "master-shot-camera-planning",
+  "local_dir": "master-shot-camera-planning",
+  "title": "master-shot-camera-planning",
+  "summary": "主镜头与机位规划工具：围绕场景空间、人物调度、轴线、视线、动作路径和叙事重点规划主镜头、覆盖镜头与机位关系。用于复杂场面的镜头覆盖和空间连续性设计。",
+  "category": "productivity-workflow",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/master-shot-camera-planning"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "3b2d82f70ec72c73d9f42f9dba73650c57cec9ef7caf05d1768aec75a36b6ecb",
+  "zip_ok": true,
+  "expected_file_count": 5,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 15289,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 7046,
+      "sha256": "f7a0ff3acde2e66d3b394d59ae0957d1229fa8103882368d32cfbe1b380ce371",
+      "expected_sha256": "f7a0ff3acde2e66d3b394d59ae0957d1229fa8103882368d32cfbe1b380ce371",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 316,
+      "sha256": "2af8e34b2fcb11698b934f63bff307009db770398fcc9f0b34717cb1811182a9",
+      "expected_sha256": "2af8e34b2fcb11698b934f63bff307009db770398fcc9f0b34717cb1811182a9",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/master-shot-decision-system.md",
+      "size": 4520,
+      "sha256": "b732a734d8ccbf022bcceb1b56fbf31fef6e3591a794f6d39a0695bb35dc532b",
+      "expected_sha256": "b732a734d8ccbf022bcceb1b56fbf31fef6e3591a794f6d39a0695bb35dc532b",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "test-prompts.json",
+      "size": 2798,
+      "sha256": "5adebb8922c687cede118fc97b97e964f4af390d83e6ea08138e07809636ab75",
+      "expected_sha256": "5adebb8922c687cede118fc97b97e964f4af390d83e6ea08138e07809636ab75",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "test-results.md",
+      "size": 609,
+      "sha256": "db5827b6bcec3a93df3401b52a58cc1cb5374a8d7dd1c4ae69274b18f8bc8e21",
+      "expected_sha256": "db5827b6bcec3a93df3401b52a58cc1cb5374a8d7dd1c4ae69274b18f8bc8e21",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:01:47Z"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/higgsfield-acting-director",
+  "slug": "higgsfield-acting-director",
+  "local_dir": "higgsfield-acting-director",
+  "title": "higgsfield-acting-director",
+  "summary": "根据场景调度、动机、目标、障碍、策略和有目的的视线运用来构建表演任务。",
+  "category": "engineering",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/higgsfield-acting-director"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 3,
+  "missing_expected": [],
+  "total_bytes": 17501,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 8409,
+      "sha256": "173523f47f5d9bdafdf1934d7a4e76f7244614a5184bd6b4c27c1b8371e8b369",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "SOURCE.md",
+      "size": 698,
+      "sha256": "87d670b2e2473bab15424dca64ba44b9434bcec573d33246736bbc2fd86067da",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/original-SKILL.md",
+      "size": 8394,
+      "sha256": "42acf13095125a24c09d1d5623778d24288d6ee0e06cd99dc871814ea6f7144d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:46Z"
+}

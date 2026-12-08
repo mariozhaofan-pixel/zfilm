@@ -1,0 +1,152 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/professional-storyboard-director",
+  "slug": "professional-storyboard-director",
+  "local_dir": "professional-storyboard-director",
+  "title": "professional-storyboard-director",
+  "summary": "专业分镜导演工具：把剧本或创意转化为具有镜头功能、景别、机位、构图、调度、运动、节奏、转场和声音提示的专业分镜方案。用于广告、短片、动作片和AI视频分镜。",
+  "category": "video",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/professional-storyboard-director"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 15,
+  "missing_expected": [],
+  "total_bytes": 111253,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 12962,
+      "sha256": "e001265cda130293c2b20199712381fc18e1c86dfceee81c33da770f25c7809b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 430,
+      "sha256": "e605ba588657ac2aafbc0d4ddd59573eaeafacfc5943c574546c3b87234a2c81",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/commercial-trace-and-claims.md",
+      "size": 2028,
+      "sha256": "d354509b83b7773517b9972bb806b9460154eaaba2eb5eafd55887696a41b530",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/complex-shot-causal-budget.md",
+      "size": 3769,
+      "sha256": "717da1e51a4e4b6e6371711e86c4e5389fff5c7396dde66dcfbd91bc03b72b9e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/high-tension-storyboard-patterns.md",
+      "size": 5128,
+      "sha256": "3241369d86ddb79b0c157a784cc20ac84cf05c35d1aa688de905e243a86522bb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/imported-fight-storyboard-line-system.md",
+      "size": 12482,
+      "sha256": "5bc2ec0cbe7c381576605e93c3c6ab3e8f1dfe2e7547ea72d46af33e3ba7cfd8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/imported-qianchuan-ad-storyboard.md",
+      "size": 7907,
+      "sha256": "0a56e2c727c50b0b95d3a355d0f0135820a0dd9ae35ecfe2c231ed37eb27d1fe",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/imported-script-to-ai-video-storyboard.md",
+      "size": 8624,
+      "sha256": "3f1a26897cd36a3ef53cbb4d1c4b7619d66dad9940eb0e713d2dc9cf6a9cd3c0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/imported-seedance-storyboard-packaging.md",
+      "size": 10159,
+      "sha256": "4a59a688c6e46b419c4c6f40defeee118fa75e37c21da58ca883d6d8436252dc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/imported-suspense-storyboard-control.md",
+      "size": 8118,
+      "sha256": "1edbb638e02be5e6c0f4af17b6b7c5f0f9b6d36cc07847bcdf5675f4882b2a9a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/maintenance-protocol.md",
+      "size": 4723,
+      "sha256": "89908ff55c21d84586bd68f220bb7d78b1299ddaa92b7979adc28e66f0fc3999",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/normal-storyboard-patterns.md",
+      "size": 2679,
+      "sha256": "9a8916b8eb1a8efb0dfac3a693be2f9d8e05375a439e15efb41a36fa6fe83830",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/output-templates.md",
+      "size": 8702,
+      "sha256": "2adc20523d417982e34adb1ca586c0a76b1d8e6204cb3e074f293aefb25d4f23",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/source-map.md",
+      "size": 19552,
+      "sha256": "27e3185a82d3ffc8745b99d038e0ae24c1a8b72d63d52819051a46888a5f037f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/storyboard-quality-system.md",
+      "size": 3990,
+      "sha256": "e8ef2ede09f60b5527ee7dc6e91c769fb5b444be7295f1a9bc25864f49b14d5b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:56Z"
+}

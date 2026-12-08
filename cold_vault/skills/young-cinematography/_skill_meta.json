@@ -1,0 +1,72 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/young-cinematography",
+  "slug": "young-cinematography",
+  "local_dir": "young-cinematography",
+  "title": "young-cinematography",
+  "summary": "为明确请求 young 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/young-cinematography"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 115549,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5364,
+      "sha256": "6807ffdf7adb50db0513786e4f62213e05456995004f0948b9011633294cb51f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 38638,
+      "sha256": "096ca4f744c471dc19aec31fb29e75c3a017aff479ae2a27fbc8b905a5ebe5ad",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filmography-analysis.md",
+      "size": 18992,
+      "sha256": "118f07cf8c4ca4a12f1849f8ba48a152d90adac8c55aa0a18c2202902e68a9a6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-prompts.md",
+      "size": 29440,
+      "sha256": "e9dd90703ed7963c1ed96e3d4bbc7256fa9dcbcc25e02379aac951355c5d4899",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-notes.md",
+      "size": 23115,
+      "sha256": "151f57ab10c0801b6faac5da9fa99844db91c84a1e4a5806e78559d8be360d48",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:07:02Z"
+}

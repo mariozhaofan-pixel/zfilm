@@ -1,0 +1,56 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/kinetic-action-visual-master",
+  "slug": "kinetic-action-visual-master",
+  "local_dir": "kinetic-action-visual-master",
+  "title": "kinetic-action-visual-master",
+  "summary": "动势动作视觉总纲工具：为高能动作视频建立统一的真实感、动画动势、分镜表达、速度感、材质、色彩和镜头风格。用于动作短片的整体视觉基准与跨镜头统一。",
+  "category": "creative-media",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/kinetic-action-visual-master"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "b216f01745a6f5ea9063307d78afacdaa840000eddd8227534aedac84f1da35c",
+  "zip_ok": true,
+  "expected_file_count": 3,
+  "saved_file_count": 3,
+  "missing_expected": [],
+  "total_bytes": 26590,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 11716,
+      "sha256": "de9124ced450d9cf67d239d64659973f3d734fe86199f9ac9fc7a829bc4bcc4d",
+      "expected_sha256": "de9124ced450d9cf67d239d64659973f3d734fe86199f9ac9fc7a829bc4bcc4d",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 319,
+      "sha256": "dbc55c5c906ebcf8cb635e42c217b3a0862872cfddecfa2e50c2811993f471e5",
+      "expected_sha256": "dbc55c5c906ebcf8cb635e42c217b3a0862872cfddecfa2e50c2811993f471e5",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/kinetic-action-master-language.md",
+      "size": 14555,
+      "sha256": "2522fc2737ccd7138b1afa28c3c067dc482b4700c5f801e085320c031d2b8ff8",
+      "expected_sha256": "2522fc2737ccd7138b1afa28c3c067dc482b4700c5f801e085320c031d2b8ff8",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:01:46Z"
+}

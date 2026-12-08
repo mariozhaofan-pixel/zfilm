@@ -1,0 +1,72 @@
+{
+  "id": "skill/anisn/anisn--personal/cinematic-scene-prompts",
+  "slug": "cinematic-scene-prompts",
+  "local_dir": "cinematic-scene-prompts",
+  "title": "cinematic-scene-prompts",
+  "summary": "将剧情编写或改写为跨风格AI视频分镜提示词，支持实拍与动画媒介、混合风格及首尾帧和分镜图提示词。重点处理动作证据、情绪、空间、声光与连续性，不直接生成视频。适用于编剧、导演、AI视频创作者等需要将叙事转化为具体分镜脚本的场景。",
+  "category": "creative-media",
+  "language": "zh",
+  "version": "0.9.1",
+  "author": {
+    "id": "anisn",
+    "name": "ANISN"
+  },
+  "namespace": "anisn--personal",
+  "source": {
+    "page": "/skills/anisn/anisn--personal/cinematic-scene-prompts"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "69e177641e652711cb461dd7b39b1fcd59363a90eb83e7e6dd82e834de6f862a",
+  "zip_ok": true,
+  "expected_file_count": 5,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 24300,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 12012,
+      "sha256": "c4e0d06f93fa65189098036117074380b9435ec99f6250198b14aa0f6d3357fc",
+      "expected_sha256": "c4e0d06f93fa65189098036117074380b9435ec99f6250198b14aa0f6d3357fc",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/continuity.md",
+      "size": 3165,
+      "sha256": "609ec27fdad4f19b039fb51745bc735044c998ba44c5c71615ef642b6d56ab9b",
+      "expected_sha256": "609ec27fdad4f19b039fb51745bc735044c998ba44c5c71615ef642b6d56ab9b",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/origins.md",
+      "size": 1330,
+      "sha256": "622d4da5cb84e7b46eb580a5d59c4ba4febf09f11bc12403b4149ff061f67a41",
+      "expected_sha256": "622d4da5cb84e7b46eb580a5d59c4ba4febf09f11bc12403b4149ff061f67a41",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/styles-formats.md",
+      "size": 3568,
+      "sha256": "c3c78acb9b9b0cd85a518cea72a211042d00fcaf7a1a55465ab243cf331e11fb",
+      "expected_sha256": "c3c78acb9b9b0cd85a518cea72a211042d00fcaf7a1a55465ab243cf331e11fb",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/tests.md",
+      "size": 4225,
+      "sha256": "376b5b6e862c0cc148fb8aea29739272179b6ee98aa70da68e3c2cf8c8a89772",
+      "expected_sha256": "376b5b6e862c0cc148fb8aea29739272179b6ee98aa70da68e3c2cf8c8a89772",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:58:43Z"
+}

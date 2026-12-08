@@ -1,0 +1,128 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/high-tension-shot-design",
+  "slug": "high-tension-shot-design",
+  "local_dir": "high-tension-shot-design",
+  "title": "high-tension-shot-design",
+  "summary": "高张力镜头设计工具：通过景别、机位、构图、透视、镜头运动、速度感、剪辑节拍和视觉重心增强画面张力。用于动作、悬念、冲突、海报和强视觉冲击镜头。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/high-tension-shot-design"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "9ef0c5d28b0303e9940a5b692a2a505e8539e02fdbf0a53de2800afde58cb391",
+  "zip_ok": true,
+  "expected_file_count": 12,
+  "saved_file_count": 12,
+  "missing_expected": [],
+  "total_bytes": 42193,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 10084,
+      "sha256": "154b7f6cf5d6418d08c7af6c1c18ffdb6d7c26d7f48839b5fcefe747490373c8",
+      "expected_sha256": "154b7f6cf5d6418d08c7af6c1c18ffdb6d7c26d7f48839b5fcefe747490373c8",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 342,
+      "sha256": "eab1800d31e0a7ef2fc69fe5f061ddb772fec0d780fe0b1f15a1c1ef345ffc85",
+      "expected_sha256": "eab1800d31e0a7ef2fc69fe5f061ddb772fec0d780fe0b1f15a1c1ef345ffc85",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/ai-prompt-packaging.md",
+      "size": 3205,
+      "sha256": "023abf1bec0de798bba9b521248148dea272eafe323cb8d07268992ed1dc1fbb",
+      "expected_sha256": "023abf1bec0de798bba9b521248148dea272eafe323cb8d07268992ed1dc1fbb",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/camera-motion.md",
+      "size": 3588,
+      "sha256": "f93a1545458ec6e3f48de32935babd8fcedfdd74d35640848db2847bb8c913a2",
+      "expected_sha256": "f93a1545458ec6e3f48de32935babd8fcedfdd74d35640848db2847bb8c913a2",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/composition-tension.md",
+      "size": 2894,
+      "sha256": "e313860970ad5255f83cd0e2f6df18b058ed08253e4b7b86571965efd86a3068",
+      "expected_sha256": "e313860970ad5255f83cd0e2f6df18b058ed08253e4b7b86571965efd86a3068",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/editing-rhythm-cuts.md",
+      "size": 3437,
+      "sha256": "03021b61e1bc2e4afcb1019a4381e1eba538a858168573b10713e24e64312659",
+      "expected_sha256": "03021b61e1bc2e4afcb1019a4381e1eba538a858168573b10713e24e64312659",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/effect-vocabulary.md",
+      "size": 2497,
+      "sha256": "9ba6533269715fe34596ed424aaabd631c0759b821b6d073c848e3e35c143c57",
+      "expected_sha256": "9ba6533269715fe34596ed424aaabd631c0759b821b6d073c848e3e35c143c57",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/shot-size-angle.md",
+      "size": 4025,
+      "sha256": "cd8d288fcf1eff515068b5c38f2eaab9e291ca85c3c80daa99f186c6796b639f",
+      "expected_sha256": "cd8d288fcf1eff515068b5c38f2eaab9e291ca85c3c80daa99f186c6796b639f",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/source-map.md",
+      "size": 4474,
+      "sha256": "20021a370bfb94c0ce01c0c14c7a4efd96c7ea30f87c31e5bf38e91e7b6dd3b4",
+      "expected_sha256": "20021a370bfb94c0ce01c0c14c7a4efd96c7ea30f87c31e5bf38e91e7b6dd3b4",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/speed-sensation.md",
+      "size": 3113,
+      "sha256": "80da2d8cd7acbb57d1e63b90e537b74da42d333df048f2eb2a02261474824eb7",
+      "expected_sha256": "80da2d8cd7acbb57d1e63b90e537b74da42d333df048f2eb2a02261474824eb7",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/storyboard-rhythm.md",
+      "size": 1885,
+      "sha256": "ec2b882e555de0a8e7a43243c641c5210d04cf3d6b2bbe9a9b2e7d53bbaf6a95",
+      "expected_sha256": "ec2b882e555de0a8e7a43243c641c5210d04cf3d6b2bbe9a9b2e7d53bbaf6a95",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/storyboard-shotlist-library.md",
+      "size": 2649,
+      "sha256": "355a5712fd3ac926a6c0a0f3b0aecf225d3d6d59916e266b67a588e0e2be05db",
+      "expected_sha256": "355a5712fd3ac926a6c0a0f3b0aecf225d3d6d59916e266b67a588e0e2be05db",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:01:47Z"
+}

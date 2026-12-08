@@ -1,0 +1,56 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/higgsfield-acting-skill",
+  "slug": "higgsfield-acting-skill",
+  "local_dir": "higgsfield-acting-skill",
+  "title": "higgsfield-acting-skill",
+  "summary": "通过场景目标、动机、障碍、策略、眼神运用和逐拍对话节奏来指导角色表演。",
+  "category": "engineering",
+  "language": "zh",
+  "version": "1.0.1",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/higgsfield-acting-skill"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 3,
+  "missing_expected": [],
+  "total_bytes": 24210,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 11728,
+      "sha256": "2b8c5eda6d504cec51b67df1095970235f96b6fed0ec163ae2343d07654efdd8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "SOURCE.md",
+      "size": 769,
+      "sha256": "c17186e3ebc253894236d767fced1cc5541dd6d9c365276b341d3997b4ec73eb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/original-SKILL.md",
+      "size": 11713,
+      "sha256": "982a77beee3d0662172b54d213a68b46aa4ba59226a3651336c3caa45daebda0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:46Z"
+}

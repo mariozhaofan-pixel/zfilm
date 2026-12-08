@@ -1,0 +1,64 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/aesthetic-style-intelligence",
+  "slug": "aesthetic-style-intelligence",
+  "local_dir": "aesthetic-style-intelligence",
+  "title": "aesthetic-style-intelligence",
+  "summary": "审美风格智能工具：持续跟踪、评估和发展视觉偏好，把有效的色彩、构图、材质、光影和风格规律沉淀为可复用审美判断。用于建立审美标准、比较方案和统一创作方向时。",
+  "category": "image",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/aesthetic-style-intelligence"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 4,
+  "missing_expected": [],
+  "total_bytes": 57481,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5521,
+      "sha256": "a4d13ce12f52b8c9ed73ab28bcb43ac532e13b3a34c2da214d9d4dd45b51d451",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 289,
+      "sha256": "3ace1a40770fe15562fc9e650e16b6950436e462ebcb30edee2b9d7ff69ea8fc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/current-style-controls.md",
+      "size": 10956,
+      "sha256": "706d7266a05f875d10f493c8f536bcfab9c8d6e12d5f0f0b6233a15950659b0a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-intelligence-ledger.md",
+      "size": 40715,
+      "sha256": "03e65ba34e82239a00a5a13dc90a537c54bf9e52dde2be8958c6a91dfd5fc549",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:54Z"
+}

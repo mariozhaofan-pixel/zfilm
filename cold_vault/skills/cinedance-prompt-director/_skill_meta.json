@@ -1,0 +1,40 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinedance-prompt-director",
+  "slug": "cinedance-prompt-director",
+  "local_dir": "cinedance-prompt-director",
+  "title": "cinedance-prompt-director",
+  "summary": "为 Seedance 2.0 和 Higgsfield Seedance 生成、审查与修复电影级视频提示词，强化镜头、空间、动作、连续性和参考控制。",
+  "category": "text",
+  "language": "zh",
+  "version": "20260827.145951",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinedance-prompt-director"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 1,
+  "missing_expected": [],
+  "total_bytes": 50418,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 50418,
+      "sha256": "1126298f0079148b5f507cf99105ddf6734c321620229ea4cce678c3d68b1230",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:04:01Z"
+}

@@ -1,0 +1,24 @@
+{
+  "total_cards": 68,
+  "by_domain": {
+    "director": 30,
+    "screenwriter": 14,
+    "asset": 15,
+    "general": 9
+  },
+  "char_len_min": 368,
+  "char_len_max": 593,
+  "char_len_avg": 440.0,
+  "structural_errors": [],
+  "audit": {
+    "total_cards": 68,
+    "violation_count": 0,
+    "clean": true,
+    "violations": []
+  },
+  "preserved_mentions": {
+    "Seedance": 4,
+    "角色板": 4
+  },
+  "pass": true
+}

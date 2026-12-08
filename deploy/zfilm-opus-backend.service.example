@@ -1,0 +1,15 @@
+[Unit]
+Description=ZFilm Standalone Cloud Backend (:8000)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/zfilm/app
+EnvironmentFile=/etc/zfilm/zfilm.env
+ExecStart=/opt/zfilm/venv/bin/python -u /opt/zfilm/app/zfilm_opus_backend.py --host 127.0.0.1 --port 8000 --db-path /opt/zfilm/data/zfilm_admin.db
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,48 @@
+{
+  "id": "skill/honghouzi/honghouzi--personal/entrocamp-behaviors-%E8%A1%8C%E4%B8%BA%E5%87%86%E5%88%99",
+  "slug": "entrocamp-behaviors-行为准则",
+  "local_dir": "entrocamp-behaviors-行为准则",
+  "title": "EntroCamp Behaviors｜行为准则",
+  "summary": "将 EntroCamp 的记忆、意图、安全、推理、执行和沟通方法转化为可复用的 Agent 行为检查清单。一个可复用的 Agent 行为框架，涵盖分层记忆、意图解读、安全边界、结构化推理、任务执行、质量检查和面向受众的沟通。",
+  "category": "development-automation",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--personal",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--personal/entrocamp-behaviors-%E8%A1%8C%E4%B8%BA%E5%87%86%E5%88%99"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "7f0cf89d9203021dbb88d834b39c51f53d62f00fa2e24934e3d13de89fd699d3",
+  "zip_ok": true,
+  "expected_file_count": 2,
+  "saved_file_count": 2,
+  "missing_expected": [],
+  "total_bytes": 13074,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 3805,
+      "sha256": "bf12be56050cbfa609231ff92676dbb902e7ead78a6fd79bc0054877335e3804",
+      "expected_sha256": "bf12be56050cbfa609231ff92676dbb902e7ead78a6fd79bc0054877335e3804",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/ENTROCAMP_BEHAVIORS_FULL.md",
+      "size": 9269,
+      "sha256": "857ef9ee9ce0bba13b0b865248e3f60f332b9eb2118837852a955f9c8d984b88",
+      "expected_sha256": "857ef9ee9ce0bba13b0b865248e3f60f332b9eb2118837852a955f9c8d984b88",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:58:46Z"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/higgsfield-seedance-prompt-writer",
+  "slug": "higgsfield-seedance-prompt-writer",
+  "local_dir": "higgsfield-seedance-prompt-writer",
+  "title": "higgsfield-seedance-prompt-writer",
+  "summary": "编写带参考绑定、镜头几何、动作连续性和结束状态的定时视频提示词。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/higgsfield-seedance-prompt-writer"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 3,
+  "missing_expected": [],
+  "total_bytes": 51148,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 25229,
+      "sha256": "d29449487146a1c23bb4f03ca9c4dae20cede4e2d39e957731745ede39686a09",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "SOURCE.md",
+      "size": 705,
+      "sha256": "d35f7fc0d161e9f5973eb400754bda25a136132e9183027bc3ae5b2411dc071a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/original-SKILL.md",
+      "size": 25214,
+      "sha256": "bced57a261d05e112927adc5f726558dd7ced8b85756ba3f313208eede046f1d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:48Z"
+}

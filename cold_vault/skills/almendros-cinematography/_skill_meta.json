@@ -1,0 +1,72 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/almendros-cinematography",
+  "slug": "almendros-cinematography",
+  "local_dir": "almendros-cinematography",
+  "title": "almendros-cinematography",
+  "summary": "为明确请求 almendros 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/almendros-cinematography"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 115445,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5524,
+      "sha256": "f1637e80fedb655129617f68466798842a22cf82b6e8baa8e30fe68cbf1fcd16",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 42246,
+      "sha256": "aac79eab4cd8aba0bfd2bc9cec3f053305a6c68ba3e43a513dfeaf72c4b649c9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filmography-analysis.md",
+      "size": 16909,
+      "sha256": "680e9f59abfafdccc6fc12cc0e941891a228dde13ba6260d036df096f4e878d4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-prompts.md",
+      "size": 27563,
+      "sha256": "48cb5f6abf8adeeaf770377abd31767f3bab0d94e65fa5399e93fba899314ade",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-notes.md",
+      "size": 23203,
+      "sha256": "3266a1a8ad59d8de4e650911760e29f6f335ad285be115d567b499f25aa62389",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:59Z"
+}

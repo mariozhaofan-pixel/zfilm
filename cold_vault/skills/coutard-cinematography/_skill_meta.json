@@ -1,0 +1,72 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/coutard-cinematography",
+  "slug": "coutard-cinematography",
+  "local_dir": "coutard-cinematography",
+  "title": "coutard-cinematography",
+  "summary": "为明确请求 coutard 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/coutard-cinematography"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 118690,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5652,
+      "sha256": "a6647d801e5b0d3763dffec98019d8e935d35b01540687057ff61d504cbbd7de",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 38704,
+      "sha256": "4cdad90463d83c1875243122100a2b87caf7370bcf7d015c763472f193b29d9d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filmography-analysis.md",
+      "size": 18819,
+      "sha256": "0f8d9e8228e956e2a47df39a30414deb0baa5f724e315e3efe317b2066261799",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-prompts.md",
+      "size": 32930,
+      "sha256": "e233bbb982feaefdbe32664d8c42ccbe36d2e10ca9a194d48ef751e5e8aef052",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-notes.md",
+      "size": 22585,
+      "sha256": "f3940def98d5181bf3464c5e04b1389134847ff80c9a301e8fd530b1a1b1f01d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:39Z"
+}

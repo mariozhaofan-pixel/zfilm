@@ -1,0 +1,56 @@
+{
+  "id": "skill/honghouzi/honghouzi--personal/source-evidence-auditor-%E4%BF%A1%E6%BA%90%E8%AF%81%E6%8D%AE%E5%AE%A1%E8%AE%A1%E5%99%A8",
+  "slug": "source-evidence-auditor-信源证据审计器",
+  "local_dir": "source-evidence-auditor-信源证据审计器",
+  "title": "Source Evidence Auditor｜信源证据审计器",
+  "summary": "审计研究结论与信源之间的证据链，检查时效、出处、直接性和交叉印证，定位无依据、过度表述或不可引用的问题并给出修复方案。",
+  "category": "research-intelligence",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--personal",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--personal/source-evidence-auditor-%E4%BF%A1%E6%BA%90%E8%AF%81%E6%8D%AE%E5%AE%A1%E8%AE%A1%E5%99%A8"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "8d2336cfbb5c459a801400e4cd93c42a80822284595983b4fc86636deeeefc37",
+  "zip_ok": true,
+  "expected_file_count": 3,
+  "saved_file_count": 3,
+  "missing_expected": [],
+  "total_bytes": 6480,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5197,
+      "sha256": "08b2c3fee7e5b3ca494d7f47a56377e7918361af9ed605d9029c9292486540bf",
+      "expected_sha256": "08b2c3fee7e5b3ca494d7f47a56377e7918361af9ed605d9029c9292486540bf",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 313,
+      "sha256": "eb53076bb4f0f4035a3bb60fd819bdfe1cfcecf2fd0e1e4341e77b0beaf6eee4",
+      "expected_sha256": "eb53076bb4f0f4035a3bb60fd819bdfe1cfcecf2fd0e1e4341e77b0beaf6eee4",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/evidence-matrix.md",
+      "size": 970,
+      "sha256": "5127ac002f876386a17eff053b05c64de3791947eb3530060f57d52fde609b01",
+      "expected_sha256": "5127ac002f876386a17eff053b05c64de3791947eb3530060f57d52fde609b01",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:59:44Z"
+}

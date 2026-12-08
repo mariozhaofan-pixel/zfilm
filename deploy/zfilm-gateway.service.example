@@ -1,0 +1,15 @@
+[Unit]
+Description=ZFilm Live Audit & Sovereign Gateway (:18000)
+After=network-online.target zfilm-opus-backend.service
+Wants=zfilm-opus-backend.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/zfilm/app
+EnvironmentFile=/etc/zfilm/zfilm.env
+ExecStart=/opt/zfilm/venv/bin/python -u /opt/zfilm/app/zfilm_live_audit_gateway.py --host 127.0.0.1 --port 18000 --upstream http://127.0.0.1:8000
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

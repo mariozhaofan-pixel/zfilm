@@ -1,0 +1,19 @@
+services:
+  zfilm:
+    build: .
+    container_name: zfilm-studio
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - ZFILM_DATA_DIR=/app/data
+      - ZFILM_UPSTREAM_URL=http://127.0.0.1:8000
+    ports:
+      - "18000:18000"
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:18000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

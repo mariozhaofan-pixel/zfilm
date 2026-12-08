@@ -1,0 +1,72 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/constraint-input-router",
+  "slug": "constraint-input-router",
+  "local_dir": "constraint-input-router",
+  "title": "constraint-input-router",
+  "summary": "约束输入路由工具：当纯文字无法稳定控制构图、空间、景深、姿态、运动或连续性时，判断应增加参考图、草图、遮罩、深度图、姿态或其他结构化输入。用于选择更可靠的生成控制方式。",
+  "category": "engineering",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/constraint-input-router"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 26025,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 14107,
+      "sha256": "94d16ad9d7185d3f77d68c59f293d8a3ee1bd71880aa5b29890ffa9a736f23cb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 283,
+      "sha256": "a05f9ca4c8c974ee6e16c6b4bc7db2bc373605df6f3f1b40fdbeb82e3fb02394",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/reference-sovereignty-and-fidelity.md",
+      "size": 5905,
+      "sha256": "35dd62084af941e3e7f3992b09958939fefe0298715dae5dca2f5ac7d8339c4c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "test-prompts.json",
+      "size": 4278,
+      "sha256": "e003c22ca7eef4ae34c2ea8d92d69ff07841e03c2c3d7e0722b32e3e151b7e95",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "test-results.md",
+      "size": 1452,
+      "sha256": "55c8100b9a13e1c76f371390841a161196ffea5d19091945cfdcd2ce8557e867",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:54Z"
+}

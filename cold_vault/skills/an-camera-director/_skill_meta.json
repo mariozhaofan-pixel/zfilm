@@ -1,0 +1,3480 @@
+{
+  "id": "skill/anisn/anisn--personal/an-camera-director",
+  "slug": "an-camera-director",
+  "local_dir": "an-camera-director",
+  "title": "an-camera-director",
+  "summary": "An镜头设计：将构图分镜与运镜设计合为一个入口，设计或修复景别、角度、纵深、切镜、摄影机路径、跟随速度与落幅；适用于镜头设计、分镜与摄影局部返工，继承已定剧情、动作和输出格式。",
+  "category": "video",
+  "language": "zh",
+  "version": "20261026.132140",
+  "author": {
+    "id": "anisn",
+    "name": "ANISN"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/anisn/anisn--personal/an-camera-director"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 431,
+  "missing_expected": [],
+  "total_bytes": 6049375,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 24814,
+      "sha256": "4ccd9aceab485d71b86d8cbd98140be37a2a0ba4943bb282a31f20ad0e48397d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 278,
+      "sha256": "3286ad96986714ed3b6a104411ebf6c7d630c19cb5248dee24c9955150b11999",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/camera-execution-rules.md",
+      "size": 12561,
+      "sha256": "608766b1375711c2a068c389d843edf35482b4abfa5844da43075dacf4713336",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/camera-source-index.md",
+      "size": 10697,
+      "sha256": "089638c37a903221575b2af6be1e69bf1828f83dafd24d880eca3451cc6d2d49",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/composition-execution-rules.md",
+      "size": 13076,
+      "sha256": "b9a0cb5e31e4ebeb82afbaa06383bf1460c7cc9806f38305d3dfefeb39f9e180",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/composition-source-index.md",
+      "size": 10732,
+      "sha256": "8cbe20e5defd4f4f1d915754b08b12a9638440112d5e4b4084ee78459e23fcf7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/action-camera-direction/entry-guide.md",
+      "size": 21009,
+      "sha256": "ba11007105d323c0991fceca80a3a3b731635fdf3b2f3eb512986daea79792d5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/action-camera-direction/references/acrobatic-coverage-and-phase-cuts.md",
+      "size": 2862,
+      "sha256": "8c70f8b94e858c9315545b11febaaee283c009d6aa06643a9235e3a05c26a2cf",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/action-camera-direction/references/continuous-fight-handoffs.md",
+      "size": 6237,
+      "sha256": "b3e162f1d9f3abdbfa4c7b7382f63cb7415551f027a223ed16bf4ca17077e950",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/action-camera-direction/references/coverage-patterns.md",
+      "size": 8128,
+      "sha256": "65ca90ee943e151d45f8f9cba8ed772d0afed09325e1c6d2d934ef88096368d7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/action-camera-direction/references/detail-coverage-clean-cuts.md",
+      "size": 7222,
+      "sha256": "2219b1d08ac5ab35bd90ee15a9375de598ac6dd8c300c8fdd71cc6fc8d1d3836",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/action-camera-direction/references/information-led-coverage.md",
+      "size": 4243,
+      "sha256": "bac2590342b7ac016dfb864ab519d4e17603bb4e0f609f4be37f2a4e3b9edf8b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/action-camera-direction/references/multi-character-coverage.md",
+      "size": 9809,
+      "sha256": "e6b488d7ece47f47f927126f013c6a2908d537466d41b5dae1e452cbd6ca4dfa",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/action-camera-direction/references/narrative-battle-coverage.md",
+      "size": 4336,
+      "sha256": "18b033e418c7db3cc273ad223d037b9dfbe4a3287a479ec3a214b868003da827",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/action-camera-direction/references/transition-direction.md",
+      "size": 7235,
+      "sha256": "32e09631b0b91b3fa50fde3ecf505fee9d6d26c8151420da49a6fdb2afbd1c59",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/cases/action-module-combinations-20261014.md",
+      "size": 6600,
+      "sha256": "f8164d9b5404694c23d726354f624e40ab6c6c0009a3cca9603851afd7724678",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/cases/autonomous-spell-follow-through-10s.txt",
+      "size": 2982,
+      "sha256": "b48fb443f918802ad7a18c4a28b3694435914ecbcd3e010f30f13cc4382f026d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/cases/camera-progression-20261015.md",
+      "size": 5143,
+      "sha256": "e7b62fe7591f6efad737d9924f8c1050f3e61abd965d9401a15d72f67ade90fb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/cases/celestial-summon-12s.txt",
+      "size": 3103,
+      "sha256": "971f7c02c8f5ecfa45c254628e2859698325f731273110ba44661819f4923ed8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/cases/charged-stillness-6s.txt",
+      "size": 1757,
+      "sha256": "01b6d8a757a28d2fd551592ebbcb20d1b9fb79725aae686ab20e004ba3280343",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/cases/continuous-close-combat-8s.txt",
+      "size": 3255,
+      "sha256": "0508a8a136398e5bf9b10a865d5654054739723bc5d8451095782088237bf197",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/cases/cultivator-storyboard-60s.txt",
+      "size": 28045,
+      "sha256": "563e13585985ddaf423a1596b7a7151e0a6e7207dffed4619e32b1c39bbe86fd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/cases/fantasy-fast-combat-30s.txt",
+      "size": 13075,
+      "sha256": "7fcd304cde4ae75e40eaf09e37bab54a4f11353e17d4544075659f80579a8dc7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/cases/fixed-silent-choice-6s.txt",
+      "size": 1278,
+      "sha256": "5a040055edf5761aa1e98525c115b2287192d3788c3a9a2d49c0f9eca2f5e202",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/cases/independent-camera-20261015.md",
+      "size": 11701,
+      "sha256": "3a09b2736f41c291e14f6709b27709dca5738099b78d5e6e4a46f41046604977",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/cases/kick-detail-impact-6s.txt",
+      "size": 3152,
+      "sha256": "4818b95247c02ff234783575849412c041d9fabe52c627ce8fb1faa8cc349df0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/cases/loaded-defense-counter-18s.txt",
+      "size": 6688,
+      "sha256": "2832ff1bdad398d5eec43bb2976bbe10721024d9929a9df66d4427f0c164cc74",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/cases/loaded-speed-exchange-12s.txt",
+      "size": 6027,
+      "sha256": "f6c7a8ce1c7886d5c8c98e6c4ce406a39843b2df1e68a4249d078b6c1cb449c0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/cases/narrative-battle-payoff-24s.txt",
+      "size": 9320,
+      "sha256": "a33214b9ba92f46a14a1b17e6d2c69b5138f4815230e3ccf1020a80319acc6c8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/cases/silent-myth-15shot-20261019.md",
+      "size": 3756,
+      "sha256": "dfcf1e70b0b1c829126fe776dc98409ec714ab5b0febc65ac491dc3b940458e0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/cases/spell-detail-material-8s.txt",
+      "size": 3720,
+      "sha256": "48eccc29ba6b20de73df518af7f40b15040ffe40e0d82860575a0b8d22fc5414",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/cases/subsecond-close-exchange-3s.txt",
+      "size": 3906,
+      "sha256": "0b4ab63392a1329c08db3437971bb9f02e0af0f788b2d4a91716d396953f616f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/cases/team-shared-action-20261016.md",
+      "size": 6331,
+      "sha256": "663e832ff3141313f05dcad473cdcf1781b2b8d4ce5536f6c51ebe2c6a39c340",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/ability-variation-20261013/24个原型与8项迁移练习.md",
+      "size": 19164,
+      "sha256": "de11957232bb3ce88d622c5c58de80734c4199f6849ebb444e3516101f79b9bc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/combat-skill-20261013/source-manifest.json",
+      "size": 1106,
+      "sha256": "42303d4717625c7f7815bfd53c91fc1b36412bf3ba49c49ba8e6fcf64e3607e4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/combat-skill-20261013/supplied-skill.txt",
+      "size": 60501,
+      "sha256": "b56399cef8364aaab80ad9b7e07d8e78e0c67b2c7a92399992852b9fc91f7618",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/combat-transitions-20261012/source-manifest.json",
+      "size": 858,
+      "sha256": "e298401e643553f117796a4646899553eb31f67c2234d431ce8ebadc71c7074e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/combat-transitions-20261012/supplied-sword-techniques.md",
+      "size": 18500,
+      "sha256": "2d5649f74c5b1621dca03b3d8ea16a2d1b0e4142486746d27709e06de14727af",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/combat-transitions-20261012/supplied-transitions.txt",
+      "size": 25702,
+      "sha256": "1c02a1f1f6de88b4a31278d73a6df25d0b2e86f61b5c1ffe70462eca35cc8041",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/director-learning-20261012/25式剑招_交锋应用练习.md",
+      "size": 7104,
+      "sha256": "1cd78376e24e59e90d223e3046cbbfbf204cbcbe4094015263273e3489427b2f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/director-learning-20261012/30秒同事件摄影对照.md",
+      "size": 8888,
+      "sha256": "77573e8c33b69b1e8fa74d70395dbaf37e85c4d74469f5808a84a95cbc81edfb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/director-learning-20261012/evidence-manifest.json",
+      "size": 1253,
+      "sha256": "edbae5626f63ae868072558da5b6881b927db892c037b7fa38f47c5bb6d6bd43",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/director-learning-20261012/学习报告.md",
+      "size": 8018,
+      "sha256": "bfd162a1dcb7ce49f1e18ca6f7defbe94451b7499d5bfbede543ae8c8c17f70e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/director-learning-20261012/摄影分镜与动作_39组对照练习.md",
+      "size": 20444,
+      "sha256": "92990372e48bf2d01740759c60629fc976254ef6918da76cd3199465d26eddac",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/director-learning-20261012/翻滚空翻旋转_动作学习与编排.md",
+      "size": 12368,
+      "sha256": "ac3c9083911c364f2edd39cc52b02e020f973359f33029917e4265a60393075f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/fanren-full-20261010/camera.csv",
+      "size": 7503,
+      "sha256": "9a746b7876bf420bb22e913cc7c696d3384525aab1ccf90304d4e981afa47301",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/fanren-full-20261010/events.csv",
+      "size": 26320,
+      "sha256": "6b27fd1df7df15e530bd7e8179584652bcd58f4b6da80382cad8e1e46221187d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/fanren-full-20261010/performance.csv",
+      "size": 8711,
+      "sha256": "2b305cb3f3117f7468bdb542151d7a5648781a3e12f40324bd7f814a1a1f0164",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/fanren-full-20261010/skills.csv",
+      "size": 7669,
+      "sha256": "06906bdb5df0f11be4c3ebf756e0508351f3f038cc8fc2f084b52c4b50852248",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/fanren-full-20261010/source.json",
+      "size": 944,
+      "sha256": "5b2c02d1b0af00a3d1bb2cf465a7169d0fd9235c05709ae7ee092416b7e9da71",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/fast-spell-exchange-20261013/12项学习与演练.md",
+      "size": 17238,
+      "sha256": "9f869c6e94f149c5fc1a3ba613f3655dd55fbf13017ecfb0085209421e219cd5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/fast-spell-exchange-20261013/evidence-manifest.json",
+      "size": 1944,
+      "sha256": "22fea2babe8206046f53f710236e9945134a20d6c1b09c2e9ee9817cc9d80d64",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/full-body-ability-20261013.md",
+      "size": 4089,
+      "sha256": "e4434954cb993144f670dd0d97e5e115ffd114013e2d037ecbbf0de942052e58",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/latest-learning-20261010/prompt-methods.csv",
+      "size": 14772,
+      "sha256": "6e26a8f160cac9e3fbac46b9e7a8db9d9b85a43507d50784cc9f10f4b5a7650f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/latest-learning-20261010/source.json",
+      "size": 6293,
+      "sha256": "2fab2b60d0059f0c4a4c4d39ed7e495cccae4b2b872c4ecd07ac6bff9bd0cd2f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/modules-20261018/module-exercises.md",
+      "size": 8544,
+      "sha256": "7c4bad69004e8ed0ba6c29744bed72d82913e7a1bc9c41638885a46844ee2e38",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/modules-20261018/storyboard-05-20.md",
+      "size": 15520,
+      "sha256": "28b0946e91c82c97c4b99d5cf7f0c8a6fb2ca2ded48a7bdf1fedbee1e10c0e24",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/storyboard-sequence-20261013/evidence-manifest.json",
+      "size": 2043,
+      "sha256": "ce1506eedce9e2e61ccf29cf0bf2e55449478bb2b25b04f144033fc3e91af54b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/storyboard-sequence-20261013/第一轮_整段分镜对照.md",
+      "size": 8589,
+      "sha256": "8f6101d027b0c0614fc84f5091a4b6e0eacda519745d3f6abdd6d0b8e56f073b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/team-combat-continuation-20261014/三条动作链重做与反向复核.md",
+      "size": 9464,
+      "sha256": "cc94b1fce5f4fe06a2150a48ea7a26dd45b2979cdf1e78d95dc9e53118ba7530",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/team-combat-continuation-20261014/成片参考续学报告.md",
+      "size": 9959,
+      "sha256": "f552a6f6b72c81b951303b2b55f90e5a86fdbffee4994346b2f282a5729c5764",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/team-combat-study-20261014/24项动作与分镜练习.md",
+      "size": 16239,
+      "sha256": "083526e23fd454a49c8f35185b8bc56fd9db0b063237dd3ce35274eb51133774",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/team-combat-study-20261014/四项综合迁移与边界复核.md",
+      "size": 8042,
+      "sha256": "608c3a6da119c4d00ae62aa916a5181b9d3fba283bc97bfb0cd1951665ace2af",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/team-combat-study-20261014/失败样本补查.md",
+      "size": 3948,
+      "sha256": "74540f92740e111b5078a4a27b054bcac06ae79f39e1b7d3a04672e0a6cfb970",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/team-combat-study-20261014/学习执行与来源记录.md",
+      "size": 7140,
+      "sha256": "5da366493013674ecbb67d08e7f76ea8e2d58683032a1a64c1346ec2b18af087",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/reference-studies/team-combat-study-20261014/详细学习计划.md",
+      "size": 6842,
+      "sha256": "0ae20f547f2d782ec34e9c4e854dfe42df4f4758d8897a931213d104896fe100",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/cinema-20261022/baseline-output.md",
+      "size": 10649,
+      "sha256": "a825efd074c5064440a52bb02e386f6e81d169f25ca9250083c9eb19ced2dbb2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/cinema-20261022/evidence-manifest.json",
+      "size": 2782,
+      "sha256": "3f071908ba36e30f3841229cdf70eca7729fbad6725caa6291eebf499eeb51d6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/cinema-20261022/final-transfer-author-review.md",
+      "size": 1875,
+      "sha256": "67d7397730c202117ff4a31ffe057dfd9f3670c7fb9af9794d82689696b8440f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/cinema-20261022/final-transfer-output.md",
+      "size": 5546,
+      "sha256": "eca76d5a0fd5d4fc57545eaada35b9190730df65bf5eba367db88875f2f836e4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/cinema-20261022/final-transfer-task.md",
+      "size": 1014,
+      "sha256": "9f4b726e9a9da45a77868bda39cc0da12f698eb994d72da31334223244d411a7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/cinema-20261022/independent-review.md",
+      "size": 11851,
+      "sha256": "82b65aa006f259e32c5497fa34b8b8b15a5f243587f7577e714ce0b169f28a58",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/cinema-20261022/review-brief.md",
+      "size": 2462,
+      "sha256": "a61791b7ecbb58b2b52285613c67bb4c9132fbf93cec52d4242e16cd33faefd5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/cinema-20261022/transfer-output.md",
+      "size": 2989,
+      "sha256": "60c60140afd578e9fc5a886bc58557f4dc192699a238ed57adcfa4faf87213a9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/cinema-20261022/updated-output.md",
+      "size": 10409,
+      "sha256": "55520ed9346bd1c83508a4d2605e369b605a98c3cf8abba3a0e6d04cf32bb609",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/deep-20261020/summary.json",
+      "size": 2499,
+      "sha256": "42bae785ac362f5831e956b00a91b83d760f9c18fd95cfc4b103694715357c5e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/judgment-20261016/baseline.txt",
+      "size": 12839,
+      "sha256": "0e925b2197de4ced54e5b973dd36543a3602c7599d0c930dd4bf69ee261c6c06",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/judgment-20261016/boundary.txt",
+      "size": 578,
+      "sha256": "6b87f9bfe8d4272f2ea8de329568116e9f5fcf197d65ee1875ef6221d9729805",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/judgment-20261016/candidate.txt",
+      "size": 11653,
+      "sha256": "a44916e3c4764f061962bf0fc117a88c439305161070123a75d5db21ef65de9c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/judgment-20261016/evidence-manifest.json",
+      "size": 1475,
+      "sha256": "ad8a70992eb1d14ed1dede8b01fc7284349cad448f2f90bccbe628b89b4edb74",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/judgment-20261016/review.txt",
+      "size": 4100,
+      "sha256": "b0a87970799dfae3a47f60dcae99ad30dd9d559bbeb225b6a25be61bba5f2001",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/judgment-20261016/transfer-review.txt",
+      "size": 2709,
+      "sha256": "d11e5e936229b5c1ac3877e81abb6e42ff51dea2a10ca2bea133da60456e4922",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/judgment-20261016/transfer.txt",
+      "size": 9795,
+      "sha256": "bb463aec343e10e4301263a762aec7355177b4ae92e881b2f7d1691013d9ba71",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/judgment-20261016/trial-spec.md",
+      "size": 2986,
+      "sha256": "373c7f3a0aaa0aa6ed181b81275558a73233dd1494a8e571950401521cf20b3a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/judgment-20261016/version-map.json",
+      "size": 72,
+      "sha256": "101c715a52a5be156c09083b54e0bcbb6906334e3e66071de3112b6021f7d5d0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/module-recheck-20261018/T01.txt",
+      "size": 2422,
+      "sha256": "609030304407f74721c1b4623a359a1ed9b20ef097b2ef3024ceaff1418b1d86",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/module-recheck-20261018/T02.txt",
+      "size": 3027,
+      "sha256": "3ad033682e675871bd8695136ccb4cb8c598edfcac5ee93fa1ea349a2cc89db8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/module-recheck-20261018/T03.txt",
+      "size": 2221,
+      "sha256": "fb3ad315f4788b756b77c26e4fdcfceea59042e0f6a14ad9a32a567afcec8763",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/module-recheck-20261018/T04.txt",
+      "size": 1438,
+      "sha256": "38901dc07e24328aa7e37ad688ad269157dccd101f4388b48088319d0c36b57e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/module-recheck-20261018/creator-read-log.txt",
+      "size": 5088,
+      "sha256": "bbf5cde96550dd50643b88def57a249492cf5d32247cecc9c6ebea064bdec6a6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/module-recheck-20261018/evidence-manifest.json",
+      "size": 1331,
+      "sha256": "cfc11ece84ba9d8dee1e6e5a0cc5382f6d06f71167ffe5802896e9f524e1bf6a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/module-recheck-20261018/review-T01.md",
+      "size": 1954,
+      "sha256": "530b9b7a6016572c63dc965cb4d14306e4c5e1e0279d5a95394da0e924f0f172",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/module-recheck-20261018/review-T02.md",
+      "size": 2356,
+      "sha256": "e4ddb063f4fb81d96577e14e625fdb9f3ee860bc1ef6ee0e8f39e276bed89e5a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/module-recheck-20261018/review-T03.md",
+      "size": 2077,
+      "sha256": "d9eb29a91527af308690d28d2af15d2a044868feaa52e9ae2a40c67f50240792",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/module-recheck-20261018/review-T04.md",
+      "size": 2365,
+      "sha256": "c885282df71b570d948febe481276917e82a4b34e15bc29ed9fb1f9edc9915eb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/modules-20261018/creator-read-log.txt",
+      "size": 6032,
+      "sha256": "b5fea68f21b8fcfa5d738ef8858dc9e9f7180d110c91b82ffbc6ecf9f260370e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/modules-20261018/evidence-manifest.json",
+      "size": 2430,
+      "sha256": "3104b6410ba6cc01c7bd6366b2c0174b6e663a4c1c0472cb340a66c57ce71859",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/modules-20261018/review-A-revised-2.md",
+      "size": 2911,
+      "sha256": "92df297c7ce6221ffa7a5bc14088bace912da2756175ff945e25707d386be414",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/modules-20261018/review-A-revised.md",
+      "size": 3479,
+      "sha256": "74f006cdce40755ef4c078e078120b017e6d5f7ce6181d8a5745450823b3e121",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/modules-20261018/review-A.md",
+      "size": 4781,
+      "sha256": "fac751a2407bca62a02c7bc6495656a3c36cc32d6efd361210e88e5424b5588f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/modules-20261018/review-B.md",
+      "size": 6011,
+      "sha256": "7b744769cb51de58bbb8fcb99acd704cb8a696883dfdfecef01342b38b75373e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/modules-20261018/review-C.md",
+      "size": 4690,
+      "sha256": "5248bf74723d9ec9b466b7a44fcaad4bafc036be0b7635d21cc24f63636ac9d0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/modules-20261018/review-D.md",
+      "size": 5434,
+      "sha256": "1479d46032f854f9d7aeca75c74ff3944b4a7568cef60f13c4cb5b039c2c5b5e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/modules-20261018/review-spec.md",
+      "size": 1247,
+      "sha256": "e292706c383c7182aacf78019a4eb3eea41b49e2f121f4ab1ee9e3554f54d159",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/modules-20261018/tested-sources.json",
+      "size": 38673,
+      "sha256": "eb88547e8e5eb323ad9b3f2b3689aeb52ebb9d97b24355bfe0ce60463c693a97",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/modules-20261018/trial-21-revised-2.txt",
+      "size": 6055,
+      "sha256": "b1ebafcfbf5db03459aac6eaa9f0f3e1ed8043f45fef5e775154b6e8b661ed67",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/modules-20261018/trial-21-revised.txt",
+      "size": 5884,
+      "sha256": "3a034ad5ac1d0d8ca0a03e09b3cb4ba11bfe103b3de3d14dbe3831945ffc8542",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/modules-20261018/trial-21.txt",
+      "size": 5840,
+      "sha256": "ec26d51dbef2eb0f225e26f3477d020a24513306225c762ddc8bca92c567a50a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/modules-20261018/trial-22.txt",
+      "size": 9708,
+      "sha256": "31062da4237280c6925785f84a0ef9113181976b422731dcb6887ab161fda19e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/modules-20261018/trial-23.txt",
+      "size": 6438,
+      "sha256": "76216289bf57251b26068f1e181a005df391574c7bea4d2c64055d3b2178322b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/modules-20261018/trial-24.txt",
+      "size": 6699,
+      "sha256": "3dca9edceecd92d937bab73870d14d0512ae46405a519f23130e1d8407dd0c28",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/modules-20261018/trial-spec.json",
+      "size": 2151,
+      "sha256": "f948b8985a28a44064e87759c4b36e0d2209957293e6d8d3838aa2e035421bc6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/narrative-20261024/author-review.md",
+      "size": 2310,
+      "sha256": "daf4055ec9defdd3c30cf8f91c83cff7e931f3020b6e71fbfb473f7b3d43a02b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/narrative-20261024/blind-review.md",
+      "size": 16386,
+      "sha256": "6f4ed6d49835f42ecb9f50f3645c8c6c76a46d03e7d692900cc7152d2e75bff7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/narrative-20261024/candidate-v1-sha256.json",
+      "size": 1227,
+      "sha256": "16693108984e32bbe7a2fb5c665289b861fcec6ecf5811872e778a6d4fb6d810",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/narrative-20261024/evaluation-task.md",
+      "size": 4432,
+      "sha256": "c9cbaf127a310765f3d776b9d38688d79e43bae23c6a5e0e3b1fceb407d549b2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/narrative-20261024/isolated-verification.json",
+      "size": 2326,
+      "sha256": "a6032cae07825458c9a48b6ff7c801e58600b6b6bfe1bb02cac49a28b4c64367",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/narrative-20261024/text-validation.json",
+      "size": 1998,
+      "sha256": "f655a2e8542bc87785ab644aa96a8cc76eab3b28596541f90168b859e5cdba2b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/natural-action-skills-20261025/P.md",
+      "size": 17719,
+      "sha256": "656543024737f66cfd276cb34e84908aefc15a7fac8975955c67eadbead34722",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/natural-action-skills-20261025/Q.md",
+      "size": 17744,
+      "sha256": "567d37ea5949c583c212a2f86d124e091ec7c374f2d4960630f64e485ff60722",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/natural-action-skills-20261025/anonymization-map.json",
+      "size": 54,
+      "sha256": "9ba60f3d972a1d4590bf882b4afa79daa55929aaede1447c6f714798e5015162",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/natural-action-skills-20261025/attachment-audit.json",
+      "size": 368,
+      "sha256": "39fd973decf8d1db19e0506bb896d9493c9579e88f9844f469a92698cf3ea0ca",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/natural-action-skills-20261025/baseline.md",
+      "size": 17719,
+      "sha256": "656543024737f66cfd276cb34e84908aefc15a7fac8975955c67eadbead34722",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/natural-action-skills-20261025/boundary.md",
+      "size": 836,
+      "sha256": "e05d1799c3124099313534b920d29bac161ccae1a50aceea2ffa4d00e36af46b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/natural-action-skills-20261025/evaluation-plan.md",
+      "size": 2745,
+      "sha256": "017dbf80684aa6040839e8a76556aa3a6e275686472d851e41b50d86fcc486e1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/natural-action-skills-20261025/pair-review.md",
+      "size": 10554,
+      "sha256": "4a05a98e1f575a32c5fc40f49fd853d4dd6715b35d725e5cf19d1fa5067139a2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/natural-action-skills-20261025/revised.md",
+      "size": 17744,
+      "sha256": "567d37ea5949c583c212a2f86d124e091ec7c374f2d4960630f64e485ff60722",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/natural-action-skills-20261025/source-review.md",
+      "size": 862,
+      "sha256": "17b716e4c622272dd8d6649215a18fd7591484834b6fcbf3721ffa85b696bb31",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/natural-action-skills-20261025/transfer-review.md",
+      "size": 5733,
+      "sha256": "e81584e3ebfef6f0b4c17501e126a1aa52695dd67b75c1db376a0c056360f279",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/natural-action-skills-20261025/transfer.md",
+      "size": 9589,
+      "sha256": "fd1f56f5e450226ddc6ce3ce85505197fb5e98e90c943e57996570106163a4c3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/natural-action-skills-20261025/trial-original-hashes.json",
+      "size": 346,
+      "sha256": "e354f2f7d92ec196e1675c0e24cbd97b7068ed9f503161080ab8518d0ca54ccf",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/role-intent-20261016/boundary.txt",
+      "size": 1932,
+      "sha256": "b51388894e430b859209639d801e5b210b954dc048a926d3de9826f509b29b71",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/role-intent-20261016/candidate-read.txt",
+      "size": 1737,
+      "sha256": "c38a4b9fc7859320b7ffc7e699645fc69241905265cda68a6665770a5a24d076",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/role-intent-20261016/candidate.txt",
+      "size": 27303,
+      "sha256": "d9ec99f983cab0c2afd358c9bffe62b1df9d4f4bb32ab1295620aff4c5a43741",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/role-intent-20261016/evidence-manifest.json",
+      "size": 698,
+      "sha256": "3d06854ea7a526f2376f6862c75e080acabd87edccf5e2d0e057e66b35576fb5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/role-intent-20261016/review.txt",
+      "size": 8094,
+      "sha256": "98254dbd3b085ecb20ffb4709484055cd81bf29468c14b001369e06c04209bce",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/role-intent-20261016/tested-sources.json",
+      "size": 515,
+      "sha256": "5a0a9fecd85a17fd83accd2f1c59eba7b6b8a8ce7383308e977365337167d75e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/role-intent-20261016/trial-spec.md",
+      "size": 1695,
+      "sha256": "c3eccf67cc7f65c2ba3712bba3b52c40b13cdaea3c318a123448ed56d48882bd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/rule-unification-20261019/candidate-package-validation.json",
+      "size": 374,
+      "sha256": "b67232fcf7fc48fc89b45b359e8eb4167f8140e46d4dc04a50fd721ec4610f98",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/rule-unification-20261019/evidence-sha256.json",
+      "size": 2006,
+      "sha256": "64e839637a68cf8fe459643ae4d12080da1f534d47c535bbaa8d5e33ed5f057c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/rule-unification-20261019/independent-review-D.md",
+      "size": 4999,
+      "sha256": "61a17795c296cc62e2c080da896f3b6cf3be2eb68779268f1c521eae76c4033f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/rule-unification-20261019/independent-review.md",
+      "size": 8864,
+      "sha256": "083bc7812bd02b766e369042821922be34c1faac95b2e0d61a0b01fff28bf55d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/rule-unification-20261019/prompt-checks.json",
+      "size": 1438,
+      "sha256": "059f0d9967bcd97378f54b76ee71b1acebcc01df630c63939d89a0d7bd43ccb8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/rule-unification-20261019/skill-validation.json",
+      "size": 2647,
+      "sha256": "f4862c8bf85c8fa6b0598353c348f30234b5293322644a9595c637065fc47f47",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/rule-unification-20261019/tested-version-v2.json",
+      "size": 49712,
+      "sha256": "e75a1cc3d260022c2950f3eaaddef890ff746a4b8e204f46dbc15cc59a57cdc7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/rule-unification-20261019/tested-version.json",
+      "size": 49649,
+      "sha256": "b4a690e3e5fba368496108bc9cd57ebc022bde24f9e475954b301a0ef30e7527",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/speedster-20261025/H.md",
+      "size": 12616,
+      "sha256": "dfbce68a4a798d74394d0c81db3d6977f8eb02ccc6bbb5cc8b97b4cc5f7ae094",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/speedster-20261025/J.md",
+      "size": 13086,
+      "sha256": "17f0d05197568abb119732efb072ea4b3206789599c9b268b4c7bca529c4b8ac",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/speedster-20261025/anonymization-map.json",
+      "size": 54,
+      "sha256": "fe881ba581dac851bca6220bde4ae6488e737a75e241c30af98c3d2b484f35b8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/speedster-20261025/baseline.md",
+      "size": 13086,
+      "sha256": "17f0d05197568abb119732efb072ea4b3206789599c9b268b4c7bca529c4b8ac",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/speedster-20261025/boundary.md",
+      "size": 679,
+      "sha256": "46343820e9eb34a86fee997538e1cd103ea30b77844925db261f9506b996505c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/speedster-20261025/evaluation-plan.md",
+      "size": 2921,
+      "sha256": "983968f642c6f25586f1efdb293d3d24ed67c0032cda5ab20ed69713bb947c34",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/speedster-20261025/followon-review.md",
+      "size": 7239,
+      "sha256": "25010a4ca66a18c80c2e83afef1b9810be3a7811c56d9bf5d130df0efae7de48",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/speedster-20261025/followon.md",
+      "size": 9627,
+      "sha256": "642fca061cf53af83048a3c5939489ce5d17e36e28b875b5542e42a481b4c5b5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/speedster-20261025/pair-review.md",
+      "size": 7668,
+      "sha256": "4c95b49f0e9fa77d7e3b26cc8654f0432c7ab4d81a26709b8c763183765e273a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/speedster-20261025/research-primary.md",
+      "size": 11919,
+      "sha256": "0fd8a31068901912f6141529eebe325117ba37a8213583b82ffe40fc51d66aaf",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/speedster-20261025/review-J.md",
+      "size": 6370,
+      "sha256": "ec472b43472b2124769f2223e63451e144e36e196eb9920ad82d13fcfccd0d5d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/speedster-20261025/revised.md",
+      "size": 12616,
+      "sha256": "dfbce68a4a798d74394d0c81db3d6977f8eb02ccc6bbb5cc8b97b4cc5f7ae094",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/speedster-20261025/source-review.md",
+      "size": 6623,
+      "sha256": "ee28f38614c12ed905ffc4d140aa1e93d6fe040906e1c74766456da1fcc357f1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/speedster-20261025/transfer-review.md",
+      "size": 6829,
+      "sha256": "fb4066b3c3e020b79b7a4c3571af48c5e5d6379158c0038feb8191b5ff6526c4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/speedster-20261025/transfer.md",
+      "size": 8014,
+      "sha256": "95e872f11a6d0c9d5ddaff3f7938d932431f5b10ef880d1d24c30cfde38ad464",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/speedster-20261025/trial-original-hashes.json",
+      "size": 432,
+      "sha256": "2a70c41b2b1fdcebb953a7f53014f63022ad4900b28d50049c9c24f0b1151eb7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/video-5865bfb7-20261020/effect-change-01.jpg",
+      "size": 333050,
+      "sha256": "f334089c9170a3f8a6acdcb4444c830f53ea3697ccac801d799aca9ef8863ca0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/video-5865bfb7-20261020/evidence.json",
+      "size": 45418,
+      "sha256": "7c2ee400584e162af0007b07ae25cb631ff9e2f69e5dcceb103dd2bb35fc1197",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/video-5865bfb7-20261020/graphic-entry-01.jpg",
+      "size": 267755,
+      "sha256": "63b963afcf91c30ff48d703c8f0abf666d16c2e8ee3bf15a8985cf300553c7bd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/video-5865bfb7-20261020/graphic-exit-01.jpg",
+      "size": 291503,
+      "sha256": "20bbc2419db054ea66e3a3dca9ee8f4089dc2e63ae3b0ec474623ba98a88157d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/video-5865bfb7-20261020/key-board.jpg",
+      "size": 406303,
+      "sha256": "8ffb16052595d3885f535f09b3cbc3c691a639e0030f17cd59548650a453892c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/video-5865bfb7-20261020/opponent-response-01.jpg",
+      "size": 461035,
+      "sha256": "0193b705ed5f27f6fe41feb41de6981f672bc53aed353dcd0236446bb64fc258",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/video-5865bfb7-20261020/opponent-response-02.jpg",
+      "size": 471740,
+      "sha256": "bc39f3c053f8d6369e12cb139f322033619aa6e3070c6c551678efd50b30c902",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/video-5865bfb7-20261020/opponent-response-03.jpg",
+      "size": 183654,
+      "sha256": "4257888f5d8c89047ec12180c2f144fc75207a873555cdbf9d3a5b00b2fa3f7c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/assets/validation/video-5865bfb7-20261020/学习蒸馏.md",
+      "size": 6577,
+      "sha256": "6af7b7b92a26c36734a2e54430aa25a47bee5a43fd1406f77114da6630860ff8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/entry-guide.md",
+      "size": 62342,
+      "sha256": "0a7554731ef741ce6ed21b11d88cfd61274f265101c6fcb190fbfb746bf1721d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/2d-fight-grammar.md",
+      "size": 5720,
+      "sha256": "08d9e75e697f7eacfef2b45d0dad1e280a0107054bb054950af27ddbdf33e878",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/ability-authoring-research.md",
+      "size": 3882,
+      "sha256": "4e2bbce886070709993262a18a83394087a9a2140100185a4994119fd1849a7a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/ability-design-cases.md",
+      "size": 8126,
+      "sha256": "ff1ea35b5124172cd3d7a0d5ecbd54f508cee6760062896ef0b10b18b702bbc4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/ability-diversity-lab.md",
+      "size": 13339,
+      "sha256": "3bd9aadcb9c2410beb0676c90875b69935a68db3f23b320c82784aa93d326dd8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/ability-effect-authoring.md",
+      "size": 16715,
+      "sha256": "abc523c382a2758d17cf9a2d0b27eeab8fec979bbb84ceb5a0245f6d60466640",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/ability-forms-summon-domain-vfx.md",
+      "size": 4474,
+      "sha256": "5bf32899a22bc62294f0c8b2267e3a8a1f2aa9fcc86c1a9eec00a10e04596c05",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/ability-keyframe-exercises.md",
+      "size": 2039,
+      "sha256": "7563a740f7d38a5caab1e62c42725348a9c6a7823618e2f305535a7bcace3a9b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/ability-led-combat-direction.md",
+      "size": 7680,
+      "sha256": "64f2f5da63275a7c08ea7594be027b88615b03c9d34e0bc154cb99eabe4f5cb7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/ability-research-20261008.md",
+      "size": 4951,
+      "sha256": "410afe1b5c8d530353c9300d668dd700147f74d0a154fccaa2341bdecd97633e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/ability-scene-exercises.txt",
+      "size": 4247,
+      "sha256": "85b4ccff0e0c762ebcfb33840ab6131bf7053586494ae08b9f450484516ba204",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/ability-screen-direction.md",
+      "size": 16456,
+      "sha256": "22c4ceec5b9d18facad1317e4fad1ca419450f14439651aeb7ee1791bbfc2afb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/ability-system-design.md",
+      "size": 12934,
+      "sha256": "260431817a65f0b0046894581e9164b1d8fdba50ffac4f68d3a1e3e635904a58",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/ability-variation-learning-plan-20261013.md",
+      "size": 2956,
+      "sha256": "9e5c6229d8e1ed4b8f975f4d6a47c72941cbc0314a3d0624e7b9abf7fd13251b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/ability-variation-selection.md",
+      "size": 8213,
+      "sha256": "f216092a610bc72109de56ac7c4bb1dfa70263be9248907ce7bc200c0ab73473",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/action-animation-and-frame-logic.md",
+      "size": 4148,
+      "sha256": "17d05d08cbf1dcbdc362b6201cffd3cfb20d844c90bd28da7e1541ac10d904e2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/action-density-and-shot-budget.md",
+      "size": 7086,
+      "sha256": "9d57fa7f5331bb85c2ba0d58c67b11ebdb945fa75b57c6c58735ddb5eaded375",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/action-diversity-lab.md",
+      "size": 8885,
+      "sha256": "36a50803162b31a276c6afc4873ef5b08361e53dde1ad6823d7badd89cf639cf",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/action-follow-camera-study-20261016.md",
+      "size": 5059,
+      "sha256": "4fa1d69f8db5476ab59ae49baf6a54d4ee0ea8db3948ef667ac1b9436b164373",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/action-linkage-and-release.md",
+      "size": 6640,
+      "sha256": "2cd1e82efa43d49b6baadee88a078baed505f2152d11d4e8f59bd364ca6a1447",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/action-reference-study-20261008.md",
+      "size": 5830,
+      "sha256": "6c033f9aa1baab5605191e1b46cea9403801e769768b60e5b8f1d07479b91f8b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/action-staging-lab.md",
+      "size": 12236,
+      "sha256": "15d741d78ed72d9683754ac50283a7e6ef96ca5db1cb6b8935d5bb96a7ac5759",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/action.md",
+      "size": 30014,
+      "sha256": "e6a15031f654d8aa23201e93efe565340b7069c058fb530555ae3379c3a818bd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/adult-combat-detail-direction.md",
+      "size": 17048,
+      "sha256": "8bf1a843266530f809943a33a5d2f75df96e38a9bda14137a6174e51baa81940",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/adversarial-fight-logic.md",
+      "size": 3602,
+      "sha256": "9f97c8d8864feb505c7972916b8a16feee7e072fc0a2e774eb918ef5fc65e278",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/aerial-pursuit-scale.md",
+      "size": 7353,
+      "sha256": "61734ceed208180d5e84b2b4865dda947411c7a0c2f9a7f72b15d5b7b58d7804",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/aerial-transfer-exercises.txt",
+      "size": 3717,
+      "sha256": "c646138efb6b681e5d9f30d71ee8284b948b17b78e508d02003ccf5ea7601b97",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/allure-body-language.md",
+      "size": 11409,
+      "sha256": "5e3dc7bf1838460bc7ffaafb0b70758d63e36d77157e53141b1fb36694330e6a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/assets-delivery.md",
+      "size": 10539,
+      "sha256": "a4bd9b71aa14953500121348e82d13a8b5299c81ba924aa1ef9ffbfa5c69d019",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/battle-excitement-direction.md",
+      "size": 8624,
+      "sha256": "6bab0c39158bbd3991bdaa2add1bb604d985a1ca129636df59510a8c56b150a6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/battle-prose-example-28s.txt",
+      "size": 6402,
+      "sha256": "526014950570e0e1c5ebafc0f068077e24c3860d249e6cd8ba312a393ae2ae01",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/battle-visual-direction.md",
+      "size": 11137,
+      "sha256": "170372f3df0b7f194d396b682d0d449387f8bf630de2c0712a453372108ed416",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/bundle-maintenance.md",
+      "size": 20002,
+      "sha256": "7f59d9e9fac4704f093eb8853d0769aa34671585f74cc73f0def68a7f72e13f1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/camera-progression-study-20261015.md",
+      "size": 4086,
+      "sha256": "ac443c862f694642a48ccdcbf597f6d377ba7a814d6e5318e5e6fa1dc432c585",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/character-led-spell-combat.md",
+      "size": 13959,
+      "sha256": "2999c0ab753b719c3ae69ae587d285481dbbafef08646c7cf3ff085c8f7bfeb9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/character-spell-study-20261009.md",
+      "size": 3143,
+      "sha256": "36bb9cf63d57bf3cff63a5e46f71108f8d1ce01625a6595ab1d9c7481a0206a0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/charm-reference-study-20261008.md",
+      "size": 5719,
+      "sha256": "8e6dc28bf71bad76abea2ed16a57a2f5da60b8b578e7016563bb1be200165098",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/cinema-practice-20261022.md",
+      "size": 8110,
+      "sha256": "8caa70c0009dd8a515a9f1f593fdf4ff361596edec7d8b2d07d8953f3a5f7093",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/cinema-study-20261022.md",
+      "size": 5155,
+      "sha256": "12450aa0c9bbe5d1687e014803138591f5190ed8fe8eb11424533f74c5153f73",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/cinematic-composition-case-20261021.md",
+      "size": 8856,
+      "sha256": "2726435493e1cec09bade6fd7fe1d677578842f757e1b65bc4483c3d757c36b6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/cinematic-composition-gate.md",
+      "size": 3351,
+      "sha256": "8d614a484d28d6d112e75e348ea5a8bc3e877ce78201996114182a8cbf110fe6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/combat-adoption-routing.md",
+      "size": 12766,
+      "sha256": "e13a68f9162a0b7f161c29fc402e45cbd2d858c4bc9085f82c5ee7f308d4a83e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/combat-default-execution-20261016.md",
+      "size": 3995,
+      "sha256": "230c3ed01c007cafff112c36c10ad4c7412f733f705ebf9af9485ae32181f312",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/combat-execution.md",
+      "size": 16469,
+      "sha256": "dda924bbccb540f43a45809f407948a40e3405862b820a62f5d3bd1813c46262",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/combat-experience-design.md",
+      "size": 15698,
+      "sha256": "22fd4e7b14e38659f8069a45068f1c0222cbe4d7f9b76afd70b3ac9617479c39",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/combat-intent-performance-coverage.md",
+      "size": 4364,
+      "sha256": "04627ea3861b91ace57c6865e7e4f8dc9cf890be1c08a35537ceac20efefe32d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/combat-logic-and-flow.md",
+      "size": 6306,
+      "sha256": "515b8bcfdf9eb995d5f2f83abaf46bbfe5b40511306d67b94bec4df656861671",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/combat-logic-equipment-repair-20261016.md",
+      "size": 3545,
+      "sha256": "4682896773c91dfbf021e2161a8a0a024366e6b66e3f3db6a7102ef4c7c4f4ed",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/combat-reference-transfer.md",
+      "size": 14858,
+      "sha256": "8f6ee1d85783ea6be918b816efa383e63bfbd00623070141af4bfc52bdff5212",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/combat-skill-transfer-20261013.md",
+      "size": 12490,
+      "sha256": "fd7fad6e58264c32ff749d9862f67c39675e1d0963c9c00a2f35ac58f889448e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/combat-style-calibration.md",
+      "size": 2334,
+      "sha256": "276cad0816ca5568c205fcdeab5265d850ff5a4893aec4e34489268e13197976",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/combat-transition-study-20261012.md",
+      "size": 3472,
+      "sha256": "45733da2e84e0224496f14b0b96b52fbc09a789a4c5c7a0a50e443ba3444798e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/combat-writing-patterns.md",
+      "size": 31448,
+      "sha256": "a6e07de84ad1f79480a9375c8ffe938a15ec90969768701a3f2867e741824141",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/continuous-close-exchange.md",
+      "size": 5559,
+      "sha256": "99dcf68ad987b3a07588522151695e1139c3069a16e21102c607dc6ed2c33b8f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/continuous-fight-gate.md",
+      "size": 7579,
+      "sha256": "d5071fc581045e999e195c19cb01b20dad41607684c2d35d22eb7b306d2261ae",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/control-dialect.md",
+      "size": 6106,
+      "sha256": "9649169debfab186db0738fd52ea3a63bc74158697ef9caf434bb28c4b6aabdf",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/cultivator-tactical-combat.md",
+      "size": 3880,
+      "sha256": "a32d93334d313c53aafc113ef1930a75d3b373972cb2a8f3f1f5655843687993",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/dance-transfer-direction.md",
+      "size": 10895,
+      "sha256": "77825df18cb64f2bae078330a9babbe474f0cf9b40a8024a663610c7d9dd955e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/detail-impact-study-20261009.md",
+      "size": 3713,
+      "sha256": "c8f6f3f275e023e6aac61f6a9f76a39f6a165fccb0af9cb2e0b5d6c2642e3345",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/director-deliberation.md",
+      "size": 13742,
+      "sha256": "3b5e00e897387334d4c4bc41dcb4224914bf09e21a4487d3653bfe8cf260bfe9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/director-handbook.md",
+      "size": 52191,
+      "sha256": "f93e4e1c4050ecfb45f5952810da8b0f86200352cf504fcfe42fa3485436ebcd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/director-language.md",
+      "size": 14884,
+      "sha256": "11fc3ca5c572c0b0a89f8ec29e53bc83832d840298ac9deb5e54d90bb1a10596",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/director-learning-execution-20261012.md",
+      "size": 3087,
+      "sha256": "04ef33d06a1754c5fe8f7de11c5479fd8df2aa1a54a1cecac9b5de769e11e273",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/director-shooting-practice.md",
+      "size": 8528,
+      "sha256": "75e024635285798d1569f2fd77c9d3ba1943491c641f48eec69ebf5d7203ea19",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/directorial-foundations.md",
+      "size": 10261,
+      "sha256": "ec9bfafcf06bc71191dfd8fd4fce2454ef65a6020e82a340ab78f2ce859204e1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/directorial-study-notes.md",
+      "size": 4707,
+      "sha256": "77ca7613271dca48fcee6d170a807220b93255ac41a05ecba5669f68dee6441d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/drama.md",
+      "size": 19184,
+      "sha256": "82c53fce93bded3ec9f35b3bf1a086d8502b6b9163ae8e863cdcd7b3307df709",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/effect-shape-release.md",
+      "size": 9633,
+      "sha256": "189e8fa28f553d83d711b7484ffda75628d7303bf57e3f2ebfafee1bd4987e94",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/emotion-arc-design.md",
+      "size": 9090,
+      "sha256": "bb7ac2890c267ece43fa2fa179f0fddd02579b1a7284f70cf32a1ed17fab8486",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/fanren-full-study-20261010.md",
+      "size": 16341,
+      "sha256": "c78358bf40911996e49fb4983e6a43ee9ba076020803fd20d032d030e4aff3dd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/fantasy-fast-combat.md",
+      "size": 12378,
+      "sha256": "466454bfae5f45ec97d12e8fdf814f15543ac97e3cb28cddebe6b4bde93168ea",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/fast-spell-exchange-design.md",
+      "size": 9587,
+      "sha256": "472abc73af160dff5a2b965e54db31f899ff851168191d1cbc44015507bdceb9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/fast-spell-learning-plan-20261013.md",
+      "size": 5374,
+      "sha256": "ba59e33051f0cfba134f501fa07bf4d84c5a801db92dee276fdb68899dee48ed",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/feedback-translation.md",
+      "size": 1243,
+      "sha256": "810b1ef66802b15d6a618a116e297f7169a732d1b56f8b43cda16dd45c7591e5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/fight-continuity-case-20261022.md",
+      "size": 15335,
+      "sha256": "10332ec393c9415db084cd86ab46737b9234b4b0f2ffdbd819f5bec9a8f70180",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/fight-default-contract.md",
+      "size": 15739,
+      "sha256": "d43cf71fe21a2936fea2abe5a7d09595bf088be90c00ace3813c0dba6a4e129f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/fight-design-system.md",
+      "size": 8387,
+      "sha256": "18dd61c6365476178425e798c79e9f309d19fc3c6ba6b45a1cba32e2b8798712",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/fight-feedback-gate.md",
+      "size": 3211,
+      "sha256": "2d98b07374ec2822b823f2ecdef2e62992bf0c14e1aed5f7bbbc8a30168b5b09",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/fight-motion-gate.md",
+      "size": 2358,
+      "sha256": "d72a6e24506ca7073fd5b6bd62c70d5a28aa5926eb564c879510455e79cf59a3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/fight-shot-grammar.md",
+      "size": 10380,
+      "sha256": "f309f5e0e1dbb1c28c9fdd39dcb07b66fd532df9348b75433a80b632c12c6846",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/fight-speed-and-sequencing.md",
+      "size": 6738,
+      "sha256": "99dd576ec64d6360f246ff10ccd30013e2e47d51ad7cd1537c24d7f27e85269a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/final-check.md",
+      "size": 88447,
+      "sha256": "3124270834d95f8fba561daf2234682b7d6731cc255584007eb0f65d7cfc8612",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/four-video-study-20261007.md",
+      "size": 5957,
+      "sha256": "e933f1a13e3a946da7647345c9cba7aac423c9c1b45248329915b446e9c97d8e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/full-body-ability-integration.md",
+      "size": 7157,
+      "sha256": "018c301d3803ac6d32e932ee45107dc5417d9d02b50d66a5fab48c7600f04dde",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/functional-collaboration.md",
+      "size": 4082,
+      "sha256": "1218aa684af1b3e2c4f5a471519a8973f8b6e2dabfb40b8c36747083e9aae2c8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/high-frequency-scale-writing.md",
+      "size": 5194,
+      "sha256": "b3b180ea34e7498c441aeaba88f4b64bb32375e68fa9a6fb2e5e5de50d4df086",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/judgment-validation-20261016.md",
+      "size": 4265,
+      "sha256": "261de847acc18abcfc93497da19ed01e463686a9ba13c74207effa60cd36287a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/latest-combat-study-20261010.md",
+      "size": 4773,
+      "sha256": "53ec8fb2b02660ee67d74956f7c366efbb20854cf6734d92499e05362f30e1c3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/learning-full-body-skills-20261025.md",
+      "size": 6568,
+      "sha256": "b2b57f998b52fcc212959d2e3df81f15edd1b1a94ea0fb6bb1f663663020c401",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/learning-plan-cinema-20261022.md",
+      "size": 2846,
+      "sha256": "6ec266d63cc7448e1ed97d27b1a94918435106af00c8b144cc120727a70eb64a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-ability-combat-20261017.md",
+      "size": 3069,
+      "sha256": "35e1fddd163a75fc00c56ece77a3510a62f1aedfe2ead126da331609413105cc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-ability-forms-20261018.md",
+      "size": 1602,
+      "sha256": "072851b176d7bcb58e68facb0d2c82dce46bd523545e3a83b97eb20ff9bf75d4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-adversarial-20261018.md",
+      "size": 1743,
+      "sha256": "82644e7d54823cb4e22a99e4dcd4686e481a75a81066a93f70a7815749719509",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-allure-body-20261017.md",
+      "size": 2994,
+      "sha256": "34d1b8bb1b602e11a7525fd784d06b7a6a8b213fc02cbd607f9e16d0312b6982",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-attack-diversity-20261017.md",
+      "size": 4747,
+      "sha256": "3a23a28fbb756a828431cd74d104f22382d7b80bd3fd53ad30513d1d27b38317",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-camera-composition-performance-20261017.md",
+      "size": 4102,
+      "sha256": "c212fdf5b4da1b4e4e1f6e796bfba6ef73fede0c3d29ab4b7ec3b9f254087872",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-cinematic-composition-20261021.md",
+      "size": 3552,
+      "sha256": "24803773d9935d092546ffeb818b753e08972c1285e85168b68a2bc867bf72a5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-combat-logic-20261018.md",
+      "size": 2072,
+      "sha256": "8743d7e02d99cee0bf35d313b26a2fbfad67d506136c2eced80e403b8c889654",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-comprehensive-20261020.md",
+      "size": 4529,
+      "sha256": "9b3707058b13c44e9eb9e92f1c4370d7c0cce472a6599a62a4721117b35914c5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-cut-rhythm-20261018.md",
+      "size": 1252,
+      "sha256": "2acb51dc154d0cb3cd3e15aade4846a3cd9bb5726902967de62131de7abaad14",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-deep-review-20261020.md",
+      "size": 5579,
+      "sha256": "cfa5396c988d52813e5c6d9d7f03d98ba546d878b2d76816dd8baa83326d27fd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-density-camera-20261018.md",
+      "size": 2045,
+      "sha256": "b0ddeea90a53fd87d98586d108493d95321193ca460e6d0a4ef9277b1d3318e2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-distance-ledger-20261022.md",
+      "size": 8866,
+      "sha256": "9b76feb339b125398b2802df9f4044ce620b186d07348e67c8625d20ac5d5994",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-energetic-camera-20261019.md",
+      "size": 1408,
+      "sha256": "038317346d770bc2e0cdff0201d7d5d6a5052d15f76b4487b0066aee295d4248",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-exchange-unit-20261018.md",
+      "size": 1077,
+      "sha256": "01fa1b0c36452b016d1e2065b4f146e5de0f82ae32a90e8cd81f28e1bf945616",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-expressive-cinema-20261022.md",
+      "size": 4409,
+      "sha256": "5f66234a30729c8e1e64472a7d07026df2e9d0332fea27e94fb87cdbbf43e2f0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-external-calibration-20261018.md",
+      "size": 2401,
+      "sha256": "5f4381c700e3722c61066727ce94c0810f367484ba002d7fa84079789ec3e429",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-fight-continuity-20261022.md",
+      "size": 3941,
+      "sha256": "5448c7ee3811ffc1c5d981d1e4b7bdbc751eb2119e9b07a4e6e8b24be52d5ab1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-fight-delivery-20261024.md",
+      "size": 3588,
+      "sha256": "012960e537dedc1a361a457f4024d2222b0754629f9d73a2c8d9a258e5987f52",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-fight-experience-20261025.md",
+      "size": 9587,
+      "sha256": "1375cf1100f49e7c2fc794a543678daa5b9b0b63a19d20e1189fdce0043b979c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-frame-logic-20261018.md",
+      "size": 1997,
+      "sha256": "354027a26f63d489545974839ffcecac036c15d639f0e5cdb0c933bd07934331",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-intimacy-emotion-20261017.md",
+      "size": 4763,
+      "sha256": "101468f0e9b04eed74ae2cb9eff888efc83a87e1e3e2c8a0f9412ac6ac0f5f28",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-linkage-20261018.md",
+      "size": 1537,
+      "sha256": "545fd6b1479bd61a9234553e515392958e8ac177da06006bb1dfd8862eb2f4d9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-narrative-20261024.md",
+      "size": 5897,
+      "sha256": "c2c74996ec78bceb2587c71b46d19e9415895fa4b33bf8cbbf33b2d67360224c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-natural-action-skills-20261025.md",
+      "size": 5164,
+      "sha256": "716c6969a31633878774c03a99f77f46a9381ac134d5792567823605ecfbe1c2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-nine-bans-20261019.md",
+      "size": 1172,
+      "sha256": "3edca46b063e75c2446dd4a3e2d30f2f40286956e8939e2b05e7d5ca2844a76b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-onetake-pov-20261021.md",
+      "size": 3379,
+      "sha256": "91b38aa378e475c9d2e17faa8f832cddc4367bcc66949b97f6f22dc262d0f661",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-outcome-20261017.md",
+      "size": 4096,
+      "sha256": "2d7c66b3364e25a7af21442c419fb598abf4efeebaedaa9da2d7450a684a1c1d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-rule-unification-20261019.md",
+      "size": 4984,
+      "sha256": "8ec2acfb04437629d54e0656be906a89375fdc9b3e088e631b83949b97ad7f91",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-shot-language-20261018.md",
+      "size": 1746,
+      "sha256": "dff7278cddd0261bbf356f48e7ac14cfed68b92f1703f9fc4e4c8c8a4c437ec9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-speed-skill-20261018.md",
+      "size": 1584,
+      "sha256": "6105f724ef7ebafcc22f4315f03d4b1f4b5492103d5eeaa37012727dfdb3976e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-speed-writing-20261018.md",
+      "size": 1023,
+      "sha256": "67093580d18d2e111fa8cdafeb3806f163204c593f5924c510c9641cf6008f6c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-speedster-combat-20261025.md",
+      "size": 9064,
+      "sha256": "9dbee3b4df6f148af3df5c94e33c51f16a82753782aeda35640f526151bd0704",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-strike-form-20261018.md",
+      "size": 990,
+      "sha256": "dddb4bcca00aea6c760a056519c45c4ab176e24af8425aa484c1fa0b9c4988fd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-tension-20261018.md",
+      "size": 1626,
+      "sha256": "c57c058580fc97ab8642736738ca49c1e211cf71da709dc740e01e9156fe856d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-turn-and-staging-20261018.md",
+      "size": 1239,
+      "sha256": "92d23f55768d15d2c9df2f63ca98571760f422c7c4cf556b48b8c6da85f1c8c0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/maintenance-vfx-grammar-20261019.md",
+      "size": 1301,
+      "sha256": "a1fd1baf2c61d76235162ec767dd13ffb7c7363884ac0785b24e0116c456d382",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/master-storyboard-visual-storytelling.md",
+      "size": 2245,
+      "sha256": "a0b12137aeb438a9e7d9cc8d9e41d555d8989ef2ebe53c3297c144cec2180a0f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/mcp-all-aspects-study-20261009.md",
+      "size": 6322,
+      "sha256": "0f34ab779e1e86be12325d08b0265ef8517d12fb3273433ecdf70f6cd3a0d57a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/mcp-study-20261009.md",
+      "size": 3859,
+      "sha256": "a9379a0606f042ae354c411574393c6fcc1d7e3e886d017d3a291b617ebbdd0a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/module-boundaries.md",
+      "size": 5500,
+      "sha256": "99c6ca7ef2edea90df7f6d99f32a5001f14d0d09e6bb3cb88cb434cdf55c984d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/module-learning-20261018.md",
+      "size": 9404,
+      "sha256": "b562c3f31b48e8870b0dd6ee39bd2afec667af0ad3796af4c2a2425a14cfa72b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/module-recheck-20261018.md",
+      "size": 6859,
+      "sha256": "b70adf00d4fa288cf9c78380a3e665de1b03b84b476c01b7c81ab58261df483b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/moke-mcp-routing.md",
+      "size": 3903,
+      "sha256": "6f1f872cb754f27710c53ff2ef929a4d0da8291f4cbdda872d728a493e1a1129",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/motion-language.md",
+      "size": 15891,
+      "sha256": "df3b758d7e423c84748448d61111c0e2a63b5c3eeb74d9e6ad1c987d1d4d70ae",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/multi-character-combat-review.md",
+      "size": 8699,
+      "sha256": "29932bf6354ecbc08f78d2b9499d528479fc1a772a4026cc7ec9af2e915b5eeb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/narrative-combat-transfer.md",
+      "size": 13299,
+      "sha256": "7e413cf03e6c204daafdd5d14d3af5b35cd02fe2c6ad97f9e7c35f93a2f63a79",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/narrative-learning-plan-20261024.md",
+      "size": 7382,
+      "sha256": "5a9ce6d6419ad2ccc1a4c24bdb0dba19e947e41d899ff2f24a9c8f0c0dcc40a6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/narrative-timing.md",
+      "size": 5183,
+      "sha256": "7cf4d476c4c3a709427851c378be0e9cb595096a8a08301b69e63ff0cc741cba",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/one-shot-combat-study-20261012.md",
+      "size": 9046,
+      "sha256": "67e3bbf636bb23b98b45f2bb9c58805b328cf380b39a432af10df3d3e7bee05a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/one-shot-skill-exchange.md",
+      "size": 8118,
+      "sha256": "323f22626fa3fa0ab1aafc5e8abea35b5aeca7ce1834cb087e004d8d3b68b99f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/one-take-direction.md",
+      "size": 11307,
+      "sha256": "2fd74d46eb0b0a128ff766b5fb6bad8394ac58707847021940c0fabc4dbebf75",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/particle-spell-design.md",
+      "size": 19608,
+      "sha256": "fe7ce4217c87c63e23074a5e25af35dc746e5c4a48f06ce3644a86a93ebfec24",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/perception-and-graphic-space.md",
+      "size": 5365,
+      "sha256": "db7ff9101330d0ad6e5f73b78df725d22ac89bfea0c3205dd3051326c65c4906",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/pov-spatial-composition.md",
+      "size": 5941,
+      "sha256": "13cde1545dcc3153f3812d93f66ac12c4f0569f040ca85198c30b54c988324db",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/precise-melee-8s.txt",
+      "size": 5251,
+      "sha256": "6fa98c8a16f38a1236e8699b79ae7bc2cf1fe1f00cd0137fff97c7e0c6139522",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/precise-spell-10s.txt",
+      "size": 6662,
+      "sha256": "45a5f3a81038b3fa7c41a69e4816cbd965e79ae766ac81df139aac2fb279f5f5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/production-controls.md",
+      "size": 16116,
+      "sha256": "5aab3ea477c24a3c245f4b1c3fdd70947e573c521ae0a074c4bd6fc7d59a117a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/project-control.md",
+      "size": 9085,
+      "sha256": "3f342818b2ca7e210b82992287c55b17d8872721d7460e6c9cd1e6f71e21e3b0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/pursuit-camera-tension.md",
+      "size": 7188,
+      "sha256": "3e0e45fa2cc5196c594ec7095e798983f26bfede87d50ccb41b8ed4db986257f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/quick-start.md",
+      "size": 6859,
+      "sha256": "9081487f4152a0660131cbd9aed74464302cb0eab017147e3181eb0463ca1f28",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/reference-prompt-study-20261008.md",
+      "size": 12181,
+      "sha256": "c6609576715cce050aad7872cfd84456817e6073446c3a1c6433286967f5a03c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/reference-prompt-writing.md",
+      "size": 13265,
+      "sha256": "420e5dd72439a5d68ec0504cc85e1db36c58a9444c8d7f2c05c0032e717ab534",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/reference-study-ability-combat-20261017.md",
+      "size": 3637,
+      "sha256": "7bcaf8c5c96aff9f412e4df332e1221e7c1ed36e9d8c64ca7fd90a71c65b9ffd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/role-intent-validation-20261016.md",
+      "size": 5086,
+      "sha256": "2b0b5c2bcf35e684908dcdf7af83ce96e42399aba36a451ab7f0f8f5a2f5452f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/scene-design.md",
+      "size": 16353,
+      "sha256": "71643ad8e51c7519c953ebe632797a4518dd6d25000ab283c23e80f19c838c75",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/scene-grammar-lab.md",
+      "size": 5930,
+      "sha256": "92c9f27dc710142fbbe3bd8e850181251706fa441a9af36994c7af0d6d3cbe56",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/script-to-screen.md",
+      "size": 9354,
+      "sha256": "fe23da046092f48c24e92aa8b1b7af181b7c0fbe1c93c843e24eb654613f1589",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/shooting-practice-lab.md",
+      "size": 6183,
+      "sha256": "2d89f24b8a345091c82a7304d9b3edce4cd66b12a8a7ef93fd4b6ae6beaf5800",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/shooting-practice-research.md",
+      "size": 4358,
+      "sha256": "b0f7aa28c6db9fb0cc1bb427f524e7687c49a22c61429ee48f4f1c912b30bc4a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/shot-language-and-editing.md",
+      "size": 8215,
+      "sha256": "ac557fa853655506790b03bfc933f3f6746d7566cb48e095da7342bae2b43b0e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/shot-list-gate.md",
+      "size": 2330,
+      "sha256": "59304e03282c81ada291b13ce57a97d5d315e10ef7de2fae2076034ca9179816",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/silent-myth-sequence.md",
+      "size": 2579,
+      "sha256": "3a8e22608946621fdc5f3098844a0bcdbf8febf2726b04a65966cc3733a6c98e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/six-reference-study-20261015.md",
+      "size": 7868,
+      "sha256": "7f27b07232ec46b5c2b63b0b38502c45dea867eb6321568efb0a7e5fa88d94fd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/source-decisions.md",
+      "size": 50353,
+      "sha256": "9819f0cbda378b689a3800cf0ec6307efad1a7b4217f7922e4dfee44e66727c7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/spatial-continuity.md",
+      "size": 14349,
+      "sha256": "13f4ea5dc52dcfd496cd2cd13f4548cc35e135d3d8abc19b077b5c9ae4a26519",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/speed-and-skill-design.md",
+      "size": 4812,
+      "sha256": "b34aa9ce55539f53ff6c031c79ffa5da98b32fb73e86972f6328eec785b99556",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/speedster-combat-direction.md",
+      "size": 12362,
+      "sha256": "b73d880bb8cbb04106c95e390a333a7eaa280659931751fd2650055eea37767a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/storyboard-learning-plan-20261013.md",
+      "size": 8832,
+      "sha256": "498fb74b830000bba527a18b9f74b1c8901335077c57d09516919c09261a51a3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/storyboard-sequence-design.md",
+      "size": 16015,
+      "sha256": "20daaeca1233ab94e76e78e5acd6faf1f69188705365dd0d9939387dc69fae5e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/storyboard-visual.md",
+      "size": 45467,
+      "sha256": "8f2cca9a2ac47765b2e05f4e3d5707d0298888864e34714b61365989d1cdf19c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/subsecond-action-timing.md",
+      "size": 6429,
+      "sha256": "0e022c324e9aae001288db04929e54101d67969c0d4739ea4abba8db9032e7ae",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/task-routing.md",
+      "size": 3784,
+      "sha256": "31398fd7e6bc7df7ca08c817d630b5a2f53878ccae3edce169701debd9beee94",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/team-combat-study-20261014.md",
+      "size": 3371,
+      "sha256": "fe309a9875a82f13efbfaa9288a53da0bda8e20a6bd608d2a178166e6bde1802",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/tension-scale-impact.md",
+      "size": 3836,
+      "sha256": "45f22ccaaacd59bb67789961b737b6c7f8134dbd4ece7a7930ff9621dc91a89b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/two-fight-reference-study-20261009.md",
+      "size": 15907,
+      "sha256": "9315b494af3cee0955303d362a75f559b713401c960c81e6dcc88700026f33e5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/validation.md",
+      "size": 13976,
+      "sha256": "4883a1c5171d406e373b473a103b6ab897f9d564a54f0d9ebf34e2d2d21c8aac",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/verified-methods-20261020.md",
+      "size": 2935,
+      "sha256": "78929ea936abd72d27934896f491d17efcf4742ea9f839e4dc3be58d69ffe0b3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/vfx-finishing.md",
+      "size": 23859,
+      "sha256": "bc4f34d9174d350d9cb48e90418ba72e4bf1c8d054161b756375971b1be4b37a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/vfx-grammar.md",
+      "size": 7724,
+      "sha256": "e9c09d917956403bab3cfe53106a5eddf54222c8b559c37a32c88bba4dde8024",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/video-distillation-method.md",
+      "size": 9592,
+      "sha256": "2e95081790e131422a5ea513ce15966b2e5cb27d49391977e952a21ebf7337ef",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/video-transfer-exercises.txt",
+      "size": 4888,
+      "sha256": "f23156b1e5e415b0451d00ccdadb1b4c13949de04147e9fec1b6ccc47d2659b3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/visual-compilation-28s.txt",
+      "size": 5575,
+      "sha256": "568bed3499be704dd6780c5b0859afc22a8de55b327d8271b4796100b909780c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/visual-intent-compilation.md",
+      "size": 13806,
+      "sha256": "11a1c826781e6d9abe950b05bd4bbb5f78057fc494e1d6eb9359aa7ebcf7be10",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/references/weapon-exchange-lab.md",
+      "size": 6491,
+      "sha256": "aab591695eb5113d924d9fbe987baff70f31658e1008595108e70e6d4649601d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/scripts/check_prompt.py",
+      "size": 36747,
+      "sha256": "18f7510c5b7b2ca5aaea1ec59154f1bd8489098f9e51d987a12fe5b8e2b2248a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/scripts/moke_mcp.py",
+      "size": 9690,
+      "sha256": "30d9138879416c09be257ea12af11193aa5a708e43260a62f0f2b05565be0fc6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/an-workflow/scripts/sync_bundle.py",
+      "size": 45618,
+      "sha256": "59b81d37bb958360925a43d20d30d1e00b39a34d2851640922bc6201f7398d27",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/cinematic-camera-design/assets/cases/camera-relationship-10s.txt",
+      "size": 1829,
+      "sha256": "3256b06c7b81d2595c8b1599cff9d73dfb23d010ce1d3082b2214b7c318d8a38",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/cinematic-camera-design/assets/cases/camera-suspense-10s.txt",
+      "size": 2561,
+      "sha256": "bda0092641c14ebbcf7db41fd4dfd20fa04b4ac64b1bfaa2f9d41ed031cec27b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/cinematic-camera-design/entry-guide.md",
+      "size": 19936,
+      "sha256": "a0794fe8b9c8e4c663b2d84ca575d8cc5cec87f429db19adf401a2112567f9b2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/cinematic-camera-design/references/camera-action-learning.md",
+      "size": 4407,
+      "sha256": "18d6874634a7064b6da314fe9b0bdd59cd64bc2f3dae828dc4e3e08bb7ef9799",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/cinematic-camera-design/references/camera-case-lab.md",
+      "size": 8097,
+      "sha256": "827aef244fa787d0621c89184d35f21665a87ec6d6ff962df202831d8e81d98d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/cinematic-camera-design/references/camera-execution.md",
+      "size": 30733,
+      "sha256": "614ef8731ec16a1b76be679625110928449e28f975270cc08deb284b05006592",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/cinematic-camera-design/references/camera-intensive-learning.md",
+      "size": 10912,
+      "sha256": "d95aa1a180fc070cf2b2ff8a49c9b86deddf9e1c1de20761eea8f593870a02ac",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/cinematic-camera-design/references/camera-transfer-exercises.md",
+      "size": 9742,
+      "sha256": "fee825a649c49b7110df94f53937effd137ad59c82890300e0e4014f33a0aa4a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/cinematic-camera-design/references/composite-camera-paths.md",
+      "size": 6223,
+      "sha256": "b4125cf2182771e98a4404bd5a2034496f7e8001936e0b8ad4ccd9efa0eb5e9d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/cinematic-camera-design/references/composition-staging.md",
+      "size": 10872,
+      "sha256": "9f684c676256ec7aeb45ee3e1b7f0e96ec218b1ef187c73d62723bbb08209b7d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/cinematic-camera-design/references/design-patterns.md",
+      "size": 9106,
+      "sha256": "471798bb22b94b401927c48768aae124da13c500bfdc8f1d0581bbd0684c250f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/cinematic-camera-design/references/embodied-combat-camera.md",
+      "size": 3958,
+      "sha256": "0fc53d496e8d06e3ba154cbd18721baf1902d3019ad1de490dcd9758dcb4ee8e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/cinematic-camera-design/references/expressive-camera-and-zoom.md",
+      "size": 9665,
+      "sha256": "27aaee7a10cddf2019c427966b9441d5c34c9fcd8a696a53c526ad0a1b02fdc3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/cinematic-camera-design/references/focus-light-image.md",
+      "size": 8527,
+      "sha256": "43c03729ae372c3429f68419b1cf9e0a7e79a5346b1c91976440d73838e62420",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/cinematic-camera-design/references/movement-composition-effects.md",
+      "size": 11559,
+      "sha256": "c6b415c5ec53c7e1fdcf7408f7871304acbf0762f07749b3fcc761a033fd5cd3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/cinematic-camera-design/references/research-notes.md",
+      "size": 8218,
+      "sha256": "1c094ed3f59b361cf53402e63942c6a1d8d43e4d9709a8af3df07f73a64cb339",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/cinematic-camera-design/references/shooting-grammar.md",
+      "size": 14053,
+      "sha256": "40de62bed82b4979d4e8e6254e616fd8c4cfe7b62a74c7cc4ccb00095ec48c1c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/combat-action-design/references/acrobatic-action-design.md",
+      "size": 19391,
+      "sha256": "722584f6f5da8075bbf9a61f371d066a994cb118ff2f7d7e5114085c2a0dcc98",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/combat-action-design/references/action-module-bank.md",
+      "size": 29885,
+      "sha256": "4c53317d076489b018052515516064be6d84a326a6b10b6fb41effab44913c61",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/combat-action-design/references/action-phrasing-and-aesthetics.md",
+      "size": 11946,
+      "sha256": "229556da7a6bdabe69cb89dee3c66440118a7196c3601d5261cb5179a65a9875",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/combat-action-design/references/action-selection-index.md",
+      "size": 5506,
+      "sha256": "c5423f83b2e353b29ed6980ecc18694af1d7fba23378ff46e6061de6e72e69a0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/combat-action-design/references/contact-height-combinations.md",
+      "size": 5021,
+      "sha256": "22ab26049536c5375513c57ca8600f4d73039eb2e590527806459110a9c3f18b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/combat-action-design/references/cultivator-sword-techniques.md",
+      "size": 6349,
+      "sha256": "be8eb67f96d4855deea1d21dc30bcc05fe327c14bc211ea68ce24737913b6db6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/combat-action-design/references/motion-impact.md",
+      "size": 10651,
+      "sha256": "339a0cdfdd5d27614691fdad34d5f461c190db92fa99dc92539f32663e4fbdf2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/combat-action-design/references/pressure-overlap-and-release.md",
+      "size": 5027,
+      "sha256": "48cad9181ba0d8f7177d0c42f860fa3cc1225e277dc4603a8843fd0d9f5364e7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/combat-action-design/references/pressure-release-rhythm.md",
+      "size": 3778,
+      "sha256": "26df2fc66d8ed3b3dfc176f3bba6e278e46cb8d4ea263ef29892b48649b3c985",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/combat-action-design/references/team-combat-choreography.md",
+      "size": 12900,
+      "sha256": "5e8f02359f8a5c5392fc027a33b65fbc467adcc7fa131eb4dec9fe51252050a3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/combat-vfx-design/references/skill-motif-payoff.md",
+      "size": 3477,
+      "sha256": "019817fa2792852070b61b34c6f43c6c369b6256c5f53402e80b0b740fcf36de",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/dance-video-director/entry-guide.md",
+      "size": 11240,
+      "sha256": "ab48ec806105097f1729873cd84f0e1a1720e5cf7a8aa172982b92980f5bd13c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/dance-video-director/references/adult-stage-detail-direction.md",
+      "size": 8746,
+      "sha256": "671ae155ee143b92f4707854c0b825810b7624483b089a4ea9d8b2b91deafd87",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/dance-video-director/references/amplitude-lines-and-phrasing.md",
+      "size": 8050,
+      "sha256": "71b172b0c4b00637f93452c102b05b23db0ca6ce822a219170ec79699ba52477",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/dance-video-director/references/duet-reference-study-20261012.md",
+      "size": 5345,
+      "sha256": "ea42eaaeef5ef221c32c82ddc22ba1b6879627385c33055b0c83e03fa416242c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/dance-video-director/references/evidence-and-review.md",
+      "size": 5294,
+      "sha256": "73108efdd71b9a27c89d5fbf630137d0c260ad5d0b1f556ba487d9e7d9da1289",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/dance-video-director/references/movement-performance-camera.md",
+      "size": 20267,
+      "sha256": "2b6ecede04badf2c37603487906be166652c03c35c8a781d96caf1e6e636faee",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/dance-video-director/references/music-and-motion.md",
+      "size": 7983,
+      "sha256": "5174d204a76abf7950b2d5cb0015801b9eddec77414551b47cc27c055501b828",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/dance-video-director/references/reference-study-20261012.md",
+      "size": 3342,
+      "sha256": "fa761ae0e452c84c194f4d4a65f2c098fda6c26ecb2050e40ae33e37c37241fc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/dance-video-director/references/sensual-reference-study-20261008.md",
+      "size": 7502,
+      "sha256": "0cd949e3166efad5d815b22b8b0d056629aa16a199509dcf73519bf57d1bba5d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/image-impact-frame/entry-guide.md",
+      "size": 7429,
+      "sha256": "d930a28404aa70a62e333490589e857968627d3d5e8674fc71ee3f1807506799",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/image-impact-frame/references/air-and-marks.md",
+      "size": 1127,
+      "sha256": "e3caea14f049ae1be60fa3c659048cd46e853b3f9e881c2ffb1ee54bdcd2216e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/image-impact-frame/references/case-index.md",
+      "size": 1099,
+      "sha256": "803a50ad5843ab75e4ca1c1610229596c7156c70c2c383301244e8cf06abcec6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/image-impact-frame/references/core-doctrine.md",
+      "size": 1298,
+      "sha256": "419fde4f510e3dc3813a609827afaac1bed8e823c44b50e6579b0ab55a57799d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/image-impact-frame/references/deconstruction-and-palette.md",
+      "size": 1550,
+      "sha256": "154a2f8d3dd2c94e58659ea39c4bcf50c4b5f06f4f26759bdfb156da01dda69b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/image-impact-frame/references/force-architectures.md",
+      "size": 2955,
+      "sha256": "9cbce0fd9c72ebcdb639429ba96df5bcdf8027bd03cab5cccc9de0d3a0595b6c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/image-impact-frame/references/perspective-and-scale.md",
+      "size": 1049,
+      "sha256": "41683d12110ddd56b5182a9c54cda29c257735a37f1f908ba62dc27ee0fa201b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/moke-seedance/entry-guide.md",
+      "size": 15620,
+      "sha256": "a860222895ac67b0b82ee81c063cc242cd1fa41ce70c269af6a30c3a091875e3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/moke-seedance/references/compliance.md",
+      "size": 3875,
+      "sha256": "d2866a1e220b598909347ad7a0284ea64c27711dac7cea77002b86822dbeefcb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/moke-seedance/references/prompt-templates.md",
+      "size": 28635,
+      "sha256": "ab8d5ad519a233d46723b5a2e31448e740dca4c13440a515a0a912b3fe777ed3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/moke-seedance/references/seedance-2-5-official-profile.md",
+      "size": 4174,
+      "sha256": "0af7f0497c76f82f242ca37a6ca4852b867bc802d926611531a65bb52f328160",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/moke-seedance/references/vocab.md",
+      "size": 2474,
+      "sha256": "ee0f1cf620fc77e50cf45d03301d53cf16b1a55d363a228e345efdcc788c8410",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/moke-seedance/scripts/validate_timeline.py",
+      "size": 4186,
+      "sha256": "c148ec6880163e394f7801645e13ce3b870efb210d002508667ffa09bc4053e6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/performance-scene-director/entry-guide.md",
+      "size": 9890,
+      "sha256": "161710754bb0ba2ff9132e03915acbca79999bf4751f57cfe1d9af666c0d2d71",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/performance-scene-director/references/acting-lab.md",
+      "size": 3505,
+      "sha256": "1e365a2f1a4ef1f3d5a5f4f1a6469e0e120e82014fa0524bc5a98fb4235895c2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/performance-scene-director/references/complex-emotion-profiles.md",
+      "size": 6309,
+      "sha256": "71265731edaccbbc4d85d92a8749d32960f76f8cb94ca7860152094b3e402c93",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/performance-scene-director/references/contact-task-response.md",
+      "size": 3013,
+      "sha256": "f21ccc71739b8bb17ae518f077da21f1a78829cee27a6272bdac242d7bc0ae22",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/performance-scene-director/references/embodied-states.md",
+      "size": 4937,
+      "sha256": "cdd2b43c9e41fe4175978866c75b904c0c4bd5b98dd8479014be5be0fddc937d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/performance-scene-director/references/emotion-profiles.md",
+      "size": 5666,
+      "sha256": "10c8a68cbc50809a87a1bc46160530df274594d5541f31405982cdffb43ca2ef",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/performance-scene-director/references/face-body.md",
+      "size": 4488,
+      "sha256": "6c7b75d1b96e85fa9beb8eb8956edb64a0f80fe31273be3abb8c8141864855f6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/performance-scene-director/references/research-notes.md",
+      "size": 1971,
+      "sha256": "e76c93fe3218e1e8949cd3bdc73d5e15ae275be570b5f0bd67ea2d92d6ff6e16",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/performance-scene-director/references/voice-dialogue.md",
+      "size": 5253,
+      "sha256": "f247ee4463924dc3c7df9eea1a3f3e9e08486780f197cc6e9ba303f740dabb63",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/seedance-2-5-prompting/entry-guide.md",
+      "size": 8278,
+      "sha256": "0e4f98fe2e34bb3cddd3d35fcdba61a396cb34dd120665548e3abfc68358b181",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/seedance-2-5-prompting/references/camera-and-look-lock.md",
+      "size": 1476,
+      "sha256": "25b0003ad0ef73333b5e376cf0b26a7a81dd17ddae68fb51c191378a4dd00942",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/seedance-2-5-prompting/references/editing-and-extension.md",
+      "size": 2157,
+      "sha256": "f2b0ae9936f838be222c89734e5d16715ef4c826a822832b8994a393d89187a5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/seedance-2-5-prompting/references/keyframes-storyboards-blockouts.md",
+      "size": 1726,
+      "sha256": "a0a63ce75082ccd12fb788cd087abb971fb7d7b371cd26e50cd7b1944659f104",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/seedance-2-5-prompting/references/multi-reference-system.md",
+      "size": 1320,
+      "sha256": "65d37bdba78269f50df45085c6b592f81b0cc78a7ddfe6c63fd4344df4dc12c6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/seedance-2-5-prompting/references/oneclick-and-transitions.md",
+      "size": 1220,
+      "sha256": "fed673cdf5a574cd8c24d957d394ec7cdc48b04a51fe7a44474dba8b29198662",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/seedance-2-5-prompting/references/precision-compilation.md",
+      "size": 7532,
+      "sha256": "db6925da20cb85dea1c613ba77f56a72a188227222fcc6ffe390ec8bdde0bf23",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/spectacle-impact-direction/entry-guide.md",
+      "size": 11370,
+      "sha256": "21651f0db76b537ede378340f0b781b092f4fcdc6c38de3729dd91dfe2d8824c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/spectacle-impact-direction/references/giant-pressure-manifestation.md",
+      "size": 9035,
+      "sha256": "ab27d6e1fa00878c9d9dfc84849b4ff3003aaaaf35bcc2b89f10cfbd52345f0b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/spectacle-impact-direction/references/impact-rhythm.md",
+      "size": 6765,
+      "sha256": "01dbe762943d5cddbb3fa015f522a7c41150edb7981b097f8877d8fbe013f62c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/spectacle-impact-direction/references/research-notes.md",
+      "size": 8421,
+      "sha256": "c80ed2368595e023d3c4adf21b1633a0ebde3df3eb22c8e1d6729b6329492571",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/library/spectacle-impact-direction/references/scale-staging.md",
+      "size": 7873,
+      "sha256": "2a8f9e7783f4cbd97f6606082c585587ea40b9360373347b725abe2b55a1bdfb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/check_prompt.py",
+      "size": 308,
+      "sha256": "9203a4f541f16ab4d5ef6109962924b832410b67e0c8681f8bd1defcd49c67ed",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:07Z"
+}

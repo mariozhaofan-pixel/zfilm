@@ -1,0 +1,288 @@
+{
+  "id": "skill/erdong/erdong--personal/video-seedance25-vfx-fight",
+  "slug": "video-seedance25-vfx-fight",
+  "local_dir": "video-seedance25-vfx-fight",
+  "title": "video-seedance25-vfx-fight",
+  "summary": "该技能用于为 Seedance 2.5 编写或优化特效打斗提示词，覆盖小技能、大招、终结技，支持粒子、二次元、赛博朋克、水墨、仙侠、法相等风格。它把特效表现与打斗可读性结合，提供运镜组合、速度感、战斗状态递进、动作接触约束、特效物理与画面质感等参考，并先判断需求再产出可直接提交的提示词。适合需要高燃特效对打镜头的创作者，不适用于写实徒手打斗或纯成片评价。",
+  "category": "creative-media",
+  "language": "zh",
+  "version": "2.0.0",
+  "author": {
+    "id": "erdong",
+    "name": "erdong"
+  },
+  "namespace": "erdong--personal",
+  "source": {
+    "page": "/skills/erdong/erdong--personal/video-seedance25-vfx-fight"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "c224735f589428d80a2ddb27e958541b36e3765a98f89b34cdb9347d5a0d8754",
+  "zip_ok": true,
+  "expected_file_count": 32,
+  "saved_file_count": 32,
+  "missing_expected": [],
+  "total_bytes": 494993,
+  "saved_files": [
+    {
+      "path": "README.md",
+      "size": 4545,
+      "sha256": "956d947f46c9113a76d9789a12e593554f66ea7c46522ccd31a127f3d03803ce",
+      "expected_sha256": "956d947f46c9113a76d9789a12e593554f66ea7c46522ccd31a127f3d03803ce",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 12280,
+      "sha256": "41654fa30265a4259882fd87ddf71cea6b55472f13164efaff53ad840bfff7f6",
+      "expected_sha256": "41654fa30265a4259882fd87ddf71cea6b55472f13164efaff53ad840bfff7f6",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/interface.yaml",
+      "size": 2600,
+      "sha256": "39dcbd4e44872162d4c6034602da7a7ba2acb11002890a6b5570151ec035bbde",
+      "expected_sha256": "39dcbd4e44872162d4c6034602da7a7ba2acb11002890a6b5570151ec035bbde",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/action-contact-grammar.md",
+      "size": 6040,
+      "sha256": "2a330063f375bbe67fba4f1b507738979d87729113d7c1b0b51a24cc4f7ea24c",
+      "expected_sha256": "2a330063f375bbe67fba4f1b507738979d87729113d7c1b0b51a24cc4f7ea24c",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/camera-combo-system.md",
+      "size": 6500,
+      "sha256": "56bd11c443469d98b91fa06d217b2ec810c6891972d50849f43e359dc8c82c33",
+      "expected_sha256": "56bd11c443469d98b91fa06d217b2ec810c6891972d50849f43e359dc8c82c33",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/camera-motion.md",
+      "size": 9523,
+      "sha256": "84a7196ef963657417f102d6a7dc2f5a3f0df8ae763cfb70e41e7fcc8541a4e1",
+      "expected_sha256": "84a7196ef963657417f102d6a7dc2f5a3f0df8ae763cfb70e41e7fcc8541a4e1",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/character-codex.md",
+      "size": 5538,
+      "sha256": "3130b7577cc7ae52a308f0a8de78a69a770391702af0c87c20e95ee75716d213",
+      "expected_sha256": "3130b7577cc7ae52a308f0a8de78a69a770391702af0c87c20e95ee75716d213",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/character-movesets.md",
+      "size": 54123,
+      "sha256": "ec811409fbb59bd54c10b522e40f2130e079c47e71ad6e49131b62f63fe9c524",
+      "expected_sha256": "ec811409fbb59bd54c10b522e40f2130e079c47e71ad6e49131b62f63fe9c524",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/combat-ironlaws.md",
+      "size": 13714,
+      "sha256": "16176262b6dfac6096d8c7e40ae890f633ef084df8e7d083f8ee61b85f09d47d",
+      "expected_sha256": "16176262b6dfac6096d8c7e40ae890f633ef084df8e7d083f8ee61b85f09d47d",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/combat-midgame-defense.md",
+      "size": 8450,
+      "sha256": "472af31634f1650a9af9ed6fd756c80b83e8c63bedbf5f174ab32523502fca61",
+      "expected_sha256": "472af31634f1650a9af9ed6fd756c80b83e8c63bedbf5f174ab32523502fca61",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/combat-order-template.md",
+      "size": 12335,
+      "sha256": "f09dc72dfd3a0d5ad244e26b1dda84ad439d4468b7291d954f2e7dd30c3eb7d7",
+      "expected_sha256": "f09dc72dfd3a0d5ad244e26b1dda84ad439d4468b7291d954f2e7dd30c3eb7d7",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/combat-state-progression.md",
+      "size": 5890,
+      "sha256": "1d58c769b4a1053b6b10c943b3a977a9b5b221d2f6881de4543420ad539e4595",
+      "expected_sha256": "1d58c769b4a1053b6b10c943b3a977a9b5b221d2f6881de4543420ad539e4595",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/effect-direction.md",
+      "size": 5393,
+      "sha256": "a8b8d212729f4ca2d0a61d1fff019f2cf61a078b4a6c809f18ba9b4956a7a526",
+      "expected_sha256": "a8b8d212729f4ca2d0a61d1fff019f2cf61a078b4a6c809f18ba9b4956a7a526",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/effect-lexicon.md",
+      "size": 97581,
+      "sha256": "899b971724db790d8fa687f5d42e15ec3c6c600ada8c5b4a393b087f591752a3",
+      "expected_sha256": "899b971724db790d8fa687f5d42e15ec3c6c600ada8c5b4a393b087f591752a3",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/effect-trajectory.md",
+      "size": 19164,
+      "sha256": "4b896b23d02c6b06921c83e1dac96b1bb5e89e437edd0ad8255c3ccc53e43383",
+      "expected_sha256": "4b896b23d02c6b06921c83e1dac96b1bb5e89e437edd0ad8255c3ccc53e43383",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/element-lexicon.md",
+      "size": 29681,
+      "sha256": "a0f44a72fce9ff0b7b75349cb27309feab5707ce96ccb070966dd4961a0e2ce5",
+      "expected_sha256": "a0f44a72fce9ff0b7b75349cb27309feab5707ce96ccb070966dd4961a0e2ce5",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/martial-arts-library.md",
+      "size": 117792,
+      "sha256": "07ec5de5616bd7b704327947072420ba72067a6f9a47bec517023a3637268383",
+      "expected_sha256": "07ec5de5616bd7b704327947072420ba72067a6f9a47bec517023a3637268383",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/mech-transformation.md",
+      "size": 3768,
+      "sha256": "64e1058485b02d5785c6e097d0f6e6bc33dec57b68327ce2bed13ae62c14b0aa",
+      "expected_sha256": "64e1058485b02d5785c6e097d0f6e6bc33dec57b68327ce2bed13ae62c14b0aa",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/punctuation.md",
+      "size": 2597,
+      "sha256": "fb3ff6dc80cc307662aab7108e9e82a4b2beec5a297559be344fd34130cce1a1",
+      "expected_sha256": "fb3ff6dc80cc307662aab7108e9e82a4b2beec5a297559be344fd34130cce1a1",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/quality-gates.md",
+      "size": 5375,
+      "sha256": "074761f278ff8dc929c35af17a1f4c23a26595a9a994e0ac487184f0bcf84cfd",
+      "expected_sha256": "074761f278ff8dc929c35af17a1f4c23a26595a9a994e0ac487184f0bcf84cfd",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/reference-binding.md",
+      "size": 2501,
+      "sha256": "d9f497aa108837088a56c7bff527fd78dd9391e505b4606f6a36b9e55b9c8df6",
+      "expected_sha256": "d9f497aa108837088a56c7bff527fd78dd9391e505b4606f6a36b9e55b9c8df6",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/rhythm-pacing.md",
+      "size": 8685,
+      "sha256": "c4127561777a235c52ebc117daaca1f203b22a7335296d9dc8ba085914d3c65a",
+      "expected_sha256": "c4127561777a235c52ebc117daaca1f203b22a7335296d9dc8ba085914d3c65a",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/shot-spec.md",
+      "size": 8764,
+      "sha256": "1a9efb3f64b343c2ed8e2718ae035c60f83bd2af9f0232a2d726bb0c75f5cee8",
+      "expected_sha256": "1a9efb3f64b343c2ed8e2718ae035c60f83bd2af9f0232a2d726bb0c75f5cee8",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/speed-sensation.md",
+      "size": 3454,
+      "sha256": "f8110cce9dde2c93acc8b8fea8f87a9f79e7af7a03eeabe7c059aad11bf13334",
+      "expected_sha256": "f8110cce9dde2c93acc8b8fea8f87a9f79e7af7a03eeabe7c059aad11bf13334",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/structure-core.md",
+      "size": 4099,
+      "sha256": "f5c2c5293078a65a8c78d41b53dbcd4924851919d28494c7269b347bb971e9cc",
+      "expected_sha256": "f5c2c5293078a65a8c78d41b53dbcd4924851919d28494c7269b347bb971e9cc",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-slots.md",
+      "size": 4454,
+      "sha256": "b89f52d83000fc40802f1ec16f4b2c4f7ceb00b9aa46b942fc6d2f2d19f46599",
+      "expected_sha256": "b89f52d83000fc40802f1ec16f4b2c4f7ceb00b9aa46b942fc6d2f2d19f46599",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/tier-design.md",
+      "size": 1863,
+      "sha256": "766be5cc9f7c5ff6f2ae224a7f5f6c88da4f79e2cd3fc45c387f2b5f157cb8f7",
+      "expected_sha256": "766be5cc9f7c5ff6f2ae224a7f5f6c88da4f79e2cd3fc45c387f2b5f157cb8f7",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/timeline-structure.md",
+      "size": 5351,
+      "sha256": "c7eb3ca8927f40bd48a3d0becfc62155e669fc36df288ade6dee66f1c44df0e7",
+      "expected_sha256": "c7eb3ca8927f40bd48a3d0becfc62155e669fc36df288ade6dee66f1c44df0e7",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/timing-segmentation.md",
+      "size": 2341,
+      "sha256": "4b75a1db7a69af4daf89e11c0781ff4ca1788f3a2d80f6208945f2b21f6c5445",
+      "expected_sha256": "4b75a1db7a69af4daf89e11c0781ff4ca1788f3a2d80f6208945f2b21f6c5445",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/vfx-physics-detail.md",
+      "size": 8260,
+      "sha256": "ffa15d96b01c6e12e32bab6aa7bbe9e1e077b1b25f6620419f5c0f985d6f1312",
+      "expected_sha256": "ffa15d96b01c6e12e32bab6aa7bbe9e1e077b1b25f6620419f5c0f985d6f1312",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-quality.md",
+      "size": 6169,
+      "sha256": "65ef5b11e3f3b0da33d70373a9d8959dafb6ac43290fb43c5eb3eba74da0ee8d",
+      "expected_sha256": "65ef5b11e3f3b0da33d70373a9d8959dafb6ac43290fb43c5eb3eba74da0ee8d",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/weapons-catalog.md",
+      "size": 16163,
+      "sha256": "6c2d3b3e0c7494670b59c9c89e6ee3fc5fc5c976945164aa2899005036131508",
+      "expected_sha256": "6c2d3b3e0c7494670b59c9c89e6ee3fc5fc5c976945164aa2899005036131508",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:58:48Z"
+}

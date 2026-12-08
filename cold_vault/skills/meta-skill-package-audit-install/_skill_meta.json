@@ -1,0 +1,120 @@
+{
+  "id": "skill/erdong/erdong--personal/meta-skill-package-audit-install",
+  "slug": "meta-skill-package-audit-install",
+  "local_dir": "meta-skill-package-audit-install",
+  "title": "meta-skill-package-audit-install",
+  "summary": "技能包准入流程（先审后装）。用于「审查这个安装包/链接」「先审后装」「装这个技能」「升级/覆盖/合并这个技能」等请求：先固化包身份（哈希、体积、文件数、时间），内存解析不落盘，输出固定七节审查报告（结论体积与风险／完整目录与占比／关键文件／依赖与环境／组件与资源／脚本与钩子／使用方法），读不到的一律标「未确认」；随后停闸等裁决，收到明确裁决才进入安装，执行后做三重校验、激活实测与记录留痕。不用于内容创作，不替代安全审计、删除、独立评审流程；不做法律或道德定性。",
+  "category": "operations",
+  "language": "zh",
+  "version": "1.1.1",
+  "author": {
+    "id": "erdong",
+    "name": "erdong"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/erdong/erdong--personal/meta-skill-package-audit-install"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 11,
+  "missing_expected": [],
+  "total_bytes": 47957,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5588,
+      "sha256": "13f11fb4f2cf9a3096aff7ab573ea1bef65ed92a51aac6d1e993ead35165bb92",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/audit-report-template.md",
+      "size": 1826,
+      "sha256": "b0bea917be6810cae1f5e525e1c85f955abce1aa40aa860c71832770773ebdde",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/install-record.schema.json",
+      "size": 2849,
+      "sha256": "aa750d9e17997836013f65b7e27a61c656817a6a4b70d0229639eed9b180fa12",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/trace-word-checklist.md",
+      "size": 2377,
+      "sha256": "88ab04e6a509e787ac06c936c501e78b59f591f9f7bb2fc82c8fb89fafec8e4d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "evals/trigger-cases.md",
+      "size": 2762,
+      "sha256": "ba4450a03cac7dd4b21cb5d4d187a1e42c51a61087304c0932326e04d68142a5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/audit-report-spec.md",
+      "size": 5576,
+      "sha256": "e7ad96e2793a6dc445ad017bcd3895bd4cb370bdd1d512579cbe36290e088002",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/decision-rules.md",
+      "size": 9471,
+      "sha256": "4524eeca635844b1795e97e8ecc8ab076ba7d7d1e6f8df6e3d03094e148db8f1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/install-playbook.md",
+      "size": 4484,
+      "sha256": "8c734f99ab7290df8bb1dd95e77118f131d0568e93633bdfe993201734e490a7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/package-forms.md",
+      "size": 5454,
+      "sha256": "b25aa9637e4e9b870da186eb212d4fbd97ab6ee4d26eb2645feeb7d5acc559b5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/script-risk-scan.md",
+      "size": 3987,
+      "sha256": "50cfa2e96ece3e575019f267e1dc4e1f53367abe34352d25c39cd17027f26795",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/verification.md",
+      "size": 3583,
+      "sha256": "a50677e33d88493d2028bacb1f8539a5866d3e90fe5a183779a39632759acca7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:54Z"
+}

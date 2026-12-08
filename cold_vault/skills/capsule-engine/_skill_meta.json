@@ -1,0 +1,80 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/capsule-engine",
+  "slug": "capsule-engine",
+  "local_dir": "capsule-engine",
+  "title": "capsule-engine",
+  "summary": "知识胶囊引擎：把真实证据、用户反馈、成功案例、失败原因、修复方案和架构决策整理为有范围、有状态、可追溯的复用知识。用于经验沉淀、知识治理和工作流迭代。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/capsule-engine"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "6d2b4aac012e1823938b3daaff6ca8bd764d055bf60d344d36c15f46f7b9f353",
+  "zip_ok": true,
+  "expected_file_count": 6,
+  "saved_file_count": 6,
+  "missing_expected": [],
+  "total_bytes": 37185,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 7045,
+      "sha256": "90babfdc22246e8dc00354900bc863bc2d0fd7ce6e5ae9787a170b377b0e9d13",
+      "expected_sha256": "90babfdc22246e8dc00354900bc863bc2d0fd7ce6e5ae9787a170b377b0e9d13",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 272,
+      "sha256": "60036c0cfd61cc7c6502b5f17d100b70fb7659784e4c85b2863d717def1380a6",
+      "expected_sha256": "60036c0cfd61cc7c6502b5f17d100b70fb7659784e4c85b2863d717def1380a6",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/capsule-architecture.md",
+      "size": 2738,
+      "sha256": "993778c6de03ca8b4fefb2694b9a702741983293499ce2b1544016e3feed2e96",
+      "expected_sha256": "993778c6de03ca8b4fefb2694b9a702741983293499ce2b1544016e3feed2e96",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/capsule-schema.md",
+      "size": 1625,
+      "sha256": "d82b28f021957c120d2dad9f2b1508520f44544db1948fa75ff6fdf22d9bb189",
+      "expected_sha256": "d82b28f021957c120d2dad9f2b1508520f44544db1948fa75ff6fdf22d9bb189",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/capsule_engine.py",
+      "size": 21588,
+      "sha256": "7f50f0df26668532b7dca05481b589e6e6e2881a88f325668f4911c88713cdbe",
+      "expected_sha256": "7f50f0df26668532b7dca05481b589e6e6e2881a88f325668f4911c88713cdbe",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/capsule_schema.sql",
+      "size": 3917,
+      "sha256": "3c1df3774ae61c1ab8b41ee25b7a2855683ccbb8f969963d185f56cd9ed47fc5",
+      "expected_sha256": "3c1df3774ae61c1ab8b41ee25b7a2855683ccbb8f969963d185f56cd9ed47fc5",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:00:47Z"
+}

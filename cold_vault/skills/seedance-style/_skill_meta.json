@@ -1,0 +1,40 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/seedance-style",
+  "slug": "seedance-style",
+  "local_dir": "seedance-style",
+  "title": "seedance-style",
+  "summary": "Seedance风格工具：把抽象审美转化为色彩、材质、光线、镜头、造型、渲染和运动特征，并保持跨镜头统一。用于视觉风格设定与风格一致性控制。",
+  "category": "video",
+  "language": "zh",
+  "version": "6.1.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/seedance-style"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 1,
+  "missing_expected": [],
+  "total_bytes": 4262,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 4262,
+      "sha256": "ff7bd3051112ef63c9c576e01b03168a5696c48d1d02086d8aa872a4c02fed48",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:56Z"
+}

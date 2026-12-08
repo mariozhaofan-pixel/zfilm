@@ -1,0 +1,40 @@
+{
+  "id": "skill/moke-admin/global/moke-news-reader",
+  "slug": "moke-news-reader",
+  "local_dir": "moke-news-reader",
+  "title": "MOKE News Reader",
+  "summary": "从 MOKE SkillHub 查询 MOKE-AIGC 资讯，形成可追溯的智能体研究上下文和时间线。",
+  "category": "research",
+  "language": "zh",
+  "version": "1.1.0",
+  "author": {
+    "id": "moke-admin",
+    "name": "MOKE Administrator"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/moke-admin/global/moke-news-reader"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 1,
+  "missing_expected": [],
+  "total_bytes": 838,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 838,
+      "sha256": "c485234b01dd5888c25d6822bd0ebc57ad44a20d7ba4731a3a92dc7e0501bc09",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:57Z"
+}

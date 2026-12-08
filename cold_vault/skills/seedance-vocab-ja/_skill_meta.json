@@ -1,0 +1,40 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/seedance-vocab-ja",
+  "slug": "seedance-vocab-ja",
+  "local_dir": "seedance-vocab-ja",
+  "title": "seedance-vocab-ja",
+  "summary": "Seedance日语词汇库：整理日语环境下常用的镜头、动作、表演、光线、材质、声音和风格表达。用于日语提示词编写与本地化。",
+  "category": "text",
+  "language": "zh",
+  "version": "6.1.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/seedance-vocab-ja"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 1,
+  "missing_expected": [],
+  "total_bytes": 2215,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 2215,
+      "sha256": "5f9e1931171fab0591971d2c96f86ac3c3a36b0cfb303524f12ac2fe43535aca",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:56Z"
+}

@@ -1,0 +1,96 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/screenwriting-story-craft",
+  "slug": "screenwriting-story-craft",
+  "local_dir": "screenwriting-story-craft",
+  "title": "screenwriting-story-craft",
+  "summary": "影视剧作工具：开发可拍摄的故事前提、人物弧光、日志线、节拍表、场景大纲、对白、冲突、赌注、反转与结尾。用于短片、广告、AI视频故事和剧本创作。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/screenwriting-story-craft"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 8,
+  "missing_expected": [],
+  "total_bytes": 20938,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 7722,
+      "sha256": "2ae41f59c3477d77d5fe6c7df75424088d468dbb07414c1d277ed2660c4352dc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 257,
+      "sha256": "6c60929e3a898d5ac0e71ba8a65fdc69e35471d8971bd6add2d802ff94f833a9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/character-conflict-stakes.md",
+      "size": 2485,
+      "sha256": "16d5c6645e07dfbdefea154962658e0c50329af519dcb890c67f508c873e97e0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/scene-beat-dialogue.md",
+      "size": 2190,
+      "sha256": "058db8fcd0dd1c08880217b9f92541c1060b94d3ead16160088ada4df33ab1d9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/script-format-output.md",
+      "size": 1845,
+      "sha256": "af581dc2805b24c713cca0e854a94192fa0740a651eae06f4588dfacfd787b41",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/short-form-video-story.md",
+      "size": 1932,
+      "sha256": "a8a18ddaa8ab6cd47a957f6748f7941cf6d574e65d17b3b708a840bfb45f4aed",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/source-map.md",
+      "size": 1910,
+      "sha256": "6cafcadfc796cc095a9ba8cdffbef5112dc322b1c5a83af8c8375f0a8d7ccd09",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/story-engine.md",
+      "size": 2597,
+      "sha256": "5ed65ad170113c947c66beee6e70e35f39631fdfc323d03d6e4b98ff4a3c082d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:56Z"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-megastructure",
+  "slug": "cinematic-megastructure",
+  "local_dir": "cinematic-megastructure",
+  "title": "cinematic-megastructure",
+  "summary": "为电影感实拍巨型结构构图生成紧凑的 Midjourney 8.2 提示词，具备压倒性的尺度对比、至少 40% 负空间、裁切的纪念碑式形态、用于体现尺度的小剪影、空气透视、单一柔和光源和克制的单色调色板。适用于巨构、超级建筑、巨物、大场景、电影感构图、轨道电梯、方舟、太空设施，或诸如 大:巨物 小:人物 的输入。",
+  "category": "text",
+  "language": "zh",
+  "version": "20261002.162042",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-megastructure"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 2,
+  "missing_expected": [],
+  "total_bytes": 33672,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5456,
+      "sha256": "24ff438a1da84f38b2e8ae715946ae2574284696294d673130868a11f1b00487",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 28216,
+      "sha256": "ace5569a381786d9d4f3ed1f638492a73e164acf9c767bcd7f27919f0e2662ca",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:05:43Z"
+}

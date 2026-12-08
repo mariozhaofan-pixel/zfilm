@@ -1,0 +1,64 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/minimum-visual-bible",
+  "slug": "minimum-visual-bible",
+  "local_dir": "minimum-visual-bible",
+  "title": "minimum-visual-bible",
+  "summary": "最小视觉圣经工具：在批量生成、多镜头或多人协作前，用最少但关键的规则锁定角色、世界、色彩、材质、镜头、光线和禁区。用于快速建立可执行的视觉一致性基准。",
+  "category": "creative-media",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/minimum-visual-bible"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "ec04f076b80dd2f9d8708e3d1970e84c7393d5a9ed40dbcb1e77f05c3cefc180",
+  "zip_ok": true,
+  "expected_file_count": 4,
+  "saved_file_count": 4,
+  "missing_expected": [],
+  "total_bytes": 16366,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 10318,
+      "sha256": "e3e20a2f85b12cb87610c074286a6859ef20af1e267cf749e407d3ca72dc2c78",
+      "expected_sha256": "e3e20a2f85b12cb87610c074286a6859ef20af1e267cf749e407d3ca72dc2c78",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 264,
+      "sha256": "60de78d9e48d8d81d886622ae04f0efde5b7fd2ebfffe16dd7a1939c4b9dae3b",
+      "expected_sha256": "60de78d9e48d8d81d886622ae04f0efde5b7fd2ebfffe16dd7a1939c4b9dae3b",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "test-prompts.json",
+      "size": 4377,
+      "sha256": "db851ea1138f0b579572ee1386d131d36aa8dd5b40bab671e35bd397faa99fd4",
+      "expected_sha256": "db851ea1138f0b579572ee1386d131d36aa8dd5b40bab671e35bd397faa99fd4",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "test-results.md",
+      "size": 1407,
+      "sha256": "8d20ea81972cb2458f98e85875ee246330811ac9c2f580d0deacbe5faee9daf4",
+      "expected_sha256": "8d20ea81972cb2458f98e85875ee246330811ac9c2f580d0deacbe5faee9daf4",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:01:47Z"
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "技能包安装记录",
+  "type": "object",
+  "required": [
+    "skill",
+    "action",
+    "source",
+    "sha256",
+    "sha256_source",
+    "files",
+    "bytes",
+    "license_status",
+    "backup_path",
+    "verify",
+    "installed_at"
+  ],
+  "properties": {
+    "skill": {
+      "type": "string",
+      "description": "技能名，应与入口 name 及目录名一致"
+    },
+    "action": {
+      "type": "string",
+      "enum": ["fresh-install", "rename-install", "remodel-install", "merge-install", "overwrite-upgrade", "fusion-create"],
+      "description": "执行式"
+    },
+    "version": {
+      "type": "string",
+      "description": "包自述版本；无版本字段时写 inferred:<依据>"
+    },
+    "source": {
+      "type": "string",
+      "description": "来源路径或链接"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "源包整包哈希"
+    },
+    "sha256_source": {
+      "type": "string",
+      "enum": ["L1-publisher", "L2-manifest", "L3-upstream-blob", "L4-self-computed"],
+      "description": "校验强度级别；L4 时不得在任何地方称校验通过"
+    },
+    "files": { "type": "integer", "minimum": 1 },
+    "bytes": { "type": "integer", "minimum": 1 },
+    "license_status": {
+      "type": "string",
+      "enum": ["present", "absent", "conflict", "unknown"],
+      "description": "只描述事实：有许可文件/无许可文件/与常见条款冲突/无法判断"
+    },
+    "license_note": {
+      "type": "string",
+      "description": "许可的影响面描述，不做法律定性"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "has_scripts": { "type": "boolean" },
+    "verify": {
+      "type": "object",
+      "required": ["manifest_mismatch", "missing", "name_match", "activation"],
+      "properties": {
+        "manifest_mismatch": { "type": "integer", "minimum": 0 },
+        "missing": { "type": "integer", "minimum": 0 },
+        "name_match": { "type": "boolean" },
+        "references_missing": { "type": "integer", "minimum": 0 },
+        "orphans": { "type": "integer", "minimum": 0 },
+        "activation": { "type": "string", "enum": ["passed", "structure-only", "not-run"] },
+        "selftest": { "type": "string" }
+      }
+    },
+    "backup_path": {
+      "type": ["string", "null"],
+      "description": "旧版备份目录；无旧版写 null 并在 backup_note 说明"
+    },
+    "backup_note": { "type": "string" },
+    "remodel": {
+      "type": "array",
+      "description": "改造安装时逐条列出改了什么",
+      "items": { "type": "string" }
+    },
+    "skill_count_after": { "type": "integer" },
+    "installed_at": { "type": "string" },
+    "notes": { "type": "string" }
+  }
+}

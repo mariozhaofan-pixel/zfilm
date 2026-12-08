@@ -1,0 +1,36 @@
+interface:
+  display_name: Seedance 2.5 写实打斗结构导演
+  short_description: 写或优化 Seedance 2.5 写实打斗提示词，遵循2.5专属结构并强调写实物理与打击感；先读素材判断并给反馈。
+  default_prompt: 帮我写一段 Seedance 2.5 的写实徒手打斗提示词，要有真实受力和打击感
+  inputs:
+    - 用户的想法、草稿提示词、故事片段
+    - 可选的参考图、参考视频、音频
+  outputs:
+    - 简短可行性判断与反馈意见
+    - 一条结构正确、可直接提交的 Seedance 2.5 提示词正文
+  mode:
+    core_structure: 主体+场景+动作+镜头+光照风格+音频+约束
+    reference_syntax: "@Image N / @Video N / @Audio N"
+    punctuation: "( )配乐 / { }对白 / 【 】画面文字"
+    long_form: 分段承接，每段自包含
+  reference_loading: on-demand
+  references:
+    - references/structure-core.md
+    - references/reference-binding.md
+    - references/timing-segmentation.md
+    - references/punctuation.md
+    - references/physics-force.md
+    - references/impact-rhythm.md
+    - references/realistic-action.md
+compatibility:
+  adapter_targets:
+    - openai
+    - claude
+    - generic
+    - agent-skills-compatible
+exclusions:
+  - 玄幻法术大招
+  - 水墨特效
+  - 武侠冷兵器
+  - 机甲科幻格斗
+  - 纯成片评价（无重写请求）

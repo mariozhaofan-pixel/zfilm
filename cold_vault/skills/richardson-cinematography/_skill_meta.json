@@ -1,0 +1,72 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/richardson-cinematography",
+  "slug": "richardson-cinematography",
+  "local_dir": "richardson-cinematography",
+  "title": "richardson-cinematography",
+  "summary": "为明确请求 richardson 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/richardson-cinematography"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 123314,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5718,
+      "sha256": "edc4cfc32d02b6cae029b365322b2105054d5d13e167ff5724ba86b8d18d9cfe",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 45670,
+      "sha256": "f3f98e06099521c02e0e54282049ccfb44c1bd17cf9dd8643088535515276adc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filmography-analysis.md",
+      "size": 20360,
+      "sha256": "ec0f469d7d1b7ad3bafe57446616c37710da47246fcb0b42a4b28609d41f8a4a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-prompts.md",
+      "size": 29516,
+      "sha256": "dac5df36f1273aefbcaf371acdfda6117a2640200749617052320cf3218a3141",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-notes.md",
+      "size": 22050,
+      "sha256": "37e1c90556df6106f9a9c3c5d3b142ed99a7a379c0f4a0540d7bbc5d781eb2e1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:53Z"
+}

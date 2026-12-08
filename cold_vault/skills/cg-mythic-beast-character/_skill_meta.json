@@ -1,0 +1,56 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cg-mythic-beast-character",
+  "slug": "cg-mythic-beast-character",
+  "local_dir": "cg-mythic-beast-character",
+  "title": "cg-mythic-beast-character",
+  "summary": "为风格化3D动漫CG神兽角色生成紧凑的Midjourney 8.2提示词，特征包括瓷质动漫面孔、以银白色为主的修饰毛发、发光元素能量、幽灵兽灵与电影级光照。适用于白狐、龙、朱雀、青龙、白虎、玄武、其他东方幻想神兽、男神或女神、壁纸、角色渲染，以及提及超写实CG神兽、兽耳、神兽少女、神兽男神、白虎、朱雀、龙族或白毛CG风格的请求。",
+  "category": "text",
+  "language": "zh",
+  "version": "20261002.162039",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cg-mythic-beast-character"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 3,
+  "missing_expected": [],
+  "total_bytes": 50474,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5259,
+      "sha256": "c5d7f12c3bda8e33760f694604ab7a626e7989bc759cb9f6a90502232bf3d82c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 42216,
+      "sha256": "f09cf3cc6a1fb2e7e073c48d7b9bf600ec39b15bc7f659dbaf4deddf69d2e98e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/variants.md",
+      "size": 2999,
+      "sha256": "dda813f10921785ae3b01195f9a9a7206ccc9561c525d9061e3cdd24934ed1bc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:04:00Z"
+}

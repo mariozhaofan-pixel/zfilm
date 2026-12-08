@@ -1,0 +1,256 @@
+{
+  "id": "skill/erdong/erdong--personal/image-impact-frame",
+  "slug": "image-impact-frame",
+  "local_dir": "image-impact-frame",
+  "title": "image-impact-frame",
+  "summary": "冲击帧导演 2.1：把剧本节拍、参考图或一句话需求，编译成可直接复制的冲击帧生图提示词与生视频提示词。画面层守六条硬口径（写在「那一瞬」不是状态、炸满画面但不并实、每个色值一个职责、硬边清爽不晕、参考图留形不画物、零解剖词）；三类笔分层（线层有缝／碎片层实心／剪影层实心平涂只在边缘崩解）＋崩解三档；强度层用 L1–L5 档位旋钮；结构层用五帧型 × 力学四式 × 四种灭点；另含连招多镜交接、参考图拆解、失败修复、九张参考图矩阵示例、以及本地视频后期工具 framecraft（顿帧/闪白/墨色/负片/色散/震屏/推近/插图，8 配方 9 图层）。默认只出提示词，不调用出图工具。触发词：冲击帧、冲击感、打击感、张力、爆发帧、命中那一瞬、关键一击、对轰、打爆、终结技、炸满画面、极端透视、黑红、空气有质量感、顿帧、震屏、打得没力、漫剧打斗、impact frame、hit frame、hitstop、impact shot。Not for 整段运镜与转场（走 video-camera-motion-director）、通用电影感场景搭建（走 image-cinematic-realism）、跨集连续性（走 character-continuity-bible）、海报设计（走 cinematic-poster-designer）。",
+  "category": "creative-media",
+  "language": "zh",
+  "version": "2.1.0",
+  "author": {
+    "id": "erdong",
+    "name": "erdong"
+  },
+  "namespace": "erdong--personal",
+  "source": {
+    "page": "/skills/erdong/erdong--personal/image-impact-frame"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "718ff3a0ad991ea7576883180258f62dd6906b8f86dd7f8170313d8e635622d9",
+  "zip_ok": true,
+  "expected_file_count": 28,
+  "saved_file_count": 28,
+  "missing_expected": [],
+  "total_bytes": 1777046,
+  "saved_files": [
+    {
+      "path": "README.md",
+      "size": 7955,
+      "sha256": "ffdc484ab569e83e202a0058ab959650ff6523593daa8b3c576ee5892bf92848",
+      "expected_sha256": "ffdc484ab569e83e202a0058ab959650ff6523593daa8b3c576ee5892bf92848",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 14682,
+      "sha256": "34a5e1f46fdb4bada9f421aa39bb5fb388eeb2824815ce816db3559de150a786",
+      "expected_sha256": "34a5e1f46fdb4bada9f421aa39bb5fb388eeb2824815ce816db3559de150a786",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "START-HERE.md",
+      "size": 1658,
+      "sha256": "d191fe947b2e47649bbd925bc1c9223b7518f942687c2983f0e0be0baf5b114a",
+      "expected_sha256": "d191fe947b2e47649bbd925bc1c9223b7518f942687c2983f0e0be0baf5b114a",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/interface.yaml",
+      "size": 563,
+      "sha256": "81961f6aa1f5fdf62b5589064c0116da79520b475d9d2cc272aac746ce5fe0f9",
+      "expected_sha256": "81961f6aa1f5fdf62b5589064c0116da79520b475d9d2cc272aac746ce5fe0f9",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "examples/cues-example.json",
+      "size": 719,
+      "sha256": "e81a09c38d24897b4a7d9cf038f2c79f221296a77cd072733f45c623ef270df8",
+      "expected_sha256": "e81a09c38d24897b4a7d9cf038f2c79f221296a77cd072733f45c623ef270df8",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "examples/reference-matrix/README.md",
+      "size": 3802,
+      "sha256": "2c25d6409c6dd41cc5dd0b4a8acd842bcb687d642ec9683615a7e82c11168e94",
+      "expected_sha256": "2c25d6409c6dd41cc5dd0b4a8acd842bcb687d642ec9683615a7e82c11168e94",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "examples/reference-matrix/a1-punch-black-cream.jpg",
+      "size": 147839,
+      "sha256": "54b9a2e7e7ee7d60dac2ac968e6ee221e876f03d89eec7dfbd7efd02b2c99c70",
+      "expected_sha256": "54b9a2e7e7ee7d60dac2ac968e6ee221e876f03d89eec7dfbd7efd02b2c99c70",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "examples/reference-matrix/a2-punch-brickred-black.jpg",
+      "size": 112990,
+      "sha256": "fd886941fd2b5826caf8cc057589c2efbf691eafe7846f537b33b4a6b6bdeabd",
+      "expected_sha256": "fd886941fd2b5826caf8cc057589c2efbf691eafe7846f537b33b4a6b6bdeabd",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "examples/reference-matrix/a3-punch-cream-black.jpg",
+      "size": 127582,
+      "sha256": "40bc05aaecfbcd21b8b969947c83d677d66e0a1772814cb89f298ebec625ddcc",
+      "expected_sha256": "40bc05aaecfbcd21b8b969947c83d677d66e0a1772814cb89f298ebec625ddcc",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "examples/reference-matrix/a4-punch-black-cream-alt.jpg",
+      "size": 124334,
+      "sha256": "b2c2e22cf9770e2cc1e302e41f55170a48da302faf170b899bc5cfba66a20174",
+      "expected_sha256": "b2c2e22cf9770e2cc1e302e41f55170a48da302faf170b899bc5cfba66a20174",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "examples/reference-matrix/b1-umbrella-cream-black.jpg",
+      "size": 145044,
+      "sha256": "0f9c8068030f14e1a7ed47a59caf09177cd1dac165799903aca4c9c779cd342b",
+      "expected_sha256": "0f9c8068030f14e1a7ed47a59caf09177cd1dac165799903aca4c9c779cd342b",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "examples/reference-matrix/b2-umbrella-brickred-black.jpg",
+      "size": 138116,
+      "sha256": "8e603f4090ccb364628b2866fa56f7dc182f4655063954d1d81431f5fd80e7ec",
+      "expected_sha256": "8e603f4090ccb364628b2866fa56f7dc182f4655063954d1d81431f5fd80e7ec",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "examples/reference-matrix/b3-umbrella-black-cream.jpg",
+      "size": 143892,
+      "sha256": "29ab5338f67acd7ae8a0a7961245233cec709ce82208f82ff5e83f55ed6e9b35",
+      "expected_sha256": "29ab5338f67acd7ae8a0a7961245233cec709ce82208f82ff5e83f55ed6e9b35",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "examples/reference-matrix/s1-photo-umbrella-nightstreet.jpg",
+      "size": 82476,
+      "sha256": "f2645174af5fcc8b5d9ac50302a62eb4bdf03691438332483c02519df3f7a896",
+      "expected_sha256": "f2645174af5fcc8b5d9ac50302a62eb4bdf03691438332483c02519df3f7a896",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "examples/reference-matrix/s2-photo-grapple.png",
+      "size": 612142,
+      "sha256": "cdf8860e1fa0b8b03e2bb49ba96baced75205c8c5301351703d5d12683a9a1d2",
+      "expected_sha256": "cdf8860e1fa0b8b03e2bb49ba96baced75205c8c5301351703d5d12683a9a1d2",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/air-and-marks.md",
+      "size": 5927,
+      "sha256": "fbb715ff574d06fcc4e90463f5453dd5f1cf76f3858128efc277f9da8fc214eb",
+      "expected_sha256": "fbb715ff574d06fcc4e90463f5453dd5f1cf76f3858128efc277f9da8fc214eb",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/case-index.md",
+      "size": 4180,
+      "sha256": "56eeddf730253e73b7e5aecc863db31d5580c78f2041e5f00ff80891af48b251",
+      "expected_sha256": "56eeddf730253e73b7e5aecc863db31d5580c78f2041e5f00ff80891af48b251",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/core-doctrine.md",
+      "size": 5753,
+      "sha256": "5f1ad43434403741a31a934bb95665724203c84fbbfc31587c6f9dd95c8f3eb5",
+      "expected_sha256": "5f1ad43434403741a31a934bb95665724203c84fbbfc31587c6f9dd95c8f3eb5",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/deconstruction-and-palette.md",
+      "size": 10308,
+      "sha256": "3de922e2bb2ae5760c7aeddc23f1159149436b1435e268280af24c92931fe36a",
+      "expected_sha256": "3de922e2bb2ae5760c7aeddc23f1159149436b1435e268280af24c92931fe36a",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/force-architectures.md",
+      "size": 7838,
+      "sha256": "672dd595057c102128dc413a76f33f55ebee567ef08e1bf96b6e80d61d2eab54",
+      "expected_sha256": "672dd595057c102128dc413a76f33f55ebee567ef08e1bf96b6e80d61d2eab54",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/intensity-ladder.md",
+      "size": 4444,
+      "sha256": "fb596f2022106da31d40ec6cc76642ac66a0ef342529484258bb04c4f47685dd",
+      "expected_sha256": "fb596f2022106da31d40ec6cc76642ac66a0ef342529484258bb04c4f47685dd",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/model-adapters.md",
+      "size": 5639,
+      "sha256": "4150b23aa9d56427b0ee44e50968c53069397271f07e8f179f1a9a789a09081a",
+      "expected_sha256": "4150b23aa9d56427b0ee44e50968c53069397271f07e8f179f1a9a789a09081a",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/perspective-and-scale.md",
+      "size": 3424,
+      "sha256": "007f40df67e7d5c266a2a160540b82fd45d3d610d95b7af4d70fdaf35ca9d2c4",
+      "expected_sha256": "007f40df67e7d5c266a2a160540b82fd45d3d610d95b7af4d70fdaf35ca9d2c4",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/post-production.md",
+      "size": 5943,
+      "sha256": "cc59fe65796a68148d0a5be436c87b75820f0c58bf5d57fa9abfcbd9a1d1bdd7",
+      "expected_sha256": "cc59fe65796a68148d0a5be436c87b75820f0c58bf5d57fa9abfcbd9a1d1bdd7",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/repair-guide.md",
+      "size": 4410,
+      "sha256": "6e90f27c1ce36633029b4a4f87fcb97334b326514ecd4d98ba847fb5bfb8b696",
+      "expected_sha256": "6e90f27c1ce36633029b4a4f87fcb97334b326514ecd4d98ba847fb5bfb8b696",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-packs.md",
+      "size": 6523,
+      "sha256": "4f29739db478f1e1ff4d27b9e2fa4cc817ec50a39beb575702ad4b783e075c5e",
+      "expected_sha256": "4f29739db478f1e1ff4d27b9e2fa4cc817ec50a39beb575702ad4b783e075c5e",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/video-impact.md",
+      "size": 7329,
+      "sha256": "26f37aca91f977f2afc063bfb32f40b492ea82048e653af8c09736fc65e3496f",
+      "expected_sha256": "26f37aca91f977f2afc063bfb32f40b492ea82048e653af8c09736fc65e3496f",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/framecraft.py",
+      "size": 41534,
+      "sha256": "d6f5fae955ffe49fac9a2b89513191f87c538be09dd881b9139275ca7170b99f",
+      "expected_sha256": "d6f5fae955ffe49fac9a2b89513191f87c538be09dd881b9139275ca7170b99f",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:59:14Z"
+}

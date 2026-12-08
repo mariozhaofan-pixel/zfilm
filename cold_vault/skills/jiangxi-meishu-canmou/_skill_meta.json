@@ -1,0 +1,64 @@
+{
+  "id": "skill/1ow3zjm043p1/1ow3zjm043p1--personal/jiangxi-meishu-canmou",
+  "slug": "jiangxi-meishu-canmou",
+  "local_dir": "jiangxi-meishu-canmou",
+  "title": "jiangxi-meishu-canmou",
+  "summary": "面向 AI 漫剧、动态漫、漫画短剧和影视前期制作的可追溯长剧本速读、美术策划与原文审查技能。用于用户要求快速讲清长剧本并标注集数、梳理人物关系与造型变化、建立能力和法器规则时间轴、检查跨集连续性与逻辑漏洞、提炼场景和服装、建立美术视觉方向，或生成逐集剧情推进、增量变体、高光及可拓展镜头导航时。",
+  "category": "image",
+  "language": "zh",
+  "version": "2.1.1",
+  "author": {
+    "id": "1ow3zjm043p1",
+    "name": "ikoo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/1ow3zjm043p1/1ow3zjm043p1--personal/jiangxi-meishu-canmou"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 4,
+  "missing_expected": [],
+  "total_bytes": 42541,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 26332,
+      "sha256": "6e464682ee4e7cc3061e5055b82bbac2bff5e67520bcb6b0d8aa3bbd953e6c89",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "SKILL.md.bak-20260914-pre-v2.1",
+      "size": 6633,
+      "sha256": "006b1984a9bdd9d85b023a23feefb461642a66fe7451bd5474a17dac83e2aec1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 326,
+      "sha256": "29c58a0303ea0ef112a857705f2f5e07b5a5dd0604b257bb4139c677aef875f6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/output-spec.md",
+      "size": 9250,
+      "sha256": "8d2c9ea647b9b220a73d26921d722081d017f1ecdf50835f620f313548bd31b6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:55Z"
+}

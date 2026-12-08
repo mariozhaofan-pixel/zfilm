@@ -1,0 +1,168 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/cinema-language-atlas",
+  "slug": "cinema-language-atlas",
+  "local_dir": "cinema-language-atlas",
+  "title": "cinema-language-atlas",
+  "summary": "电影语言图谱工具：研究、整理和调用镜头、构图、调度、运动、剪辑、表演、声音与叙事功能的电影语言体系。用于寻找专业影视表达、建立参考图谱或补足导演词汇时。",
+  "category": "creative-media",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/cinema-language-atlas"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "9816215e7723f87107e5c7989115f2576463da8dfe3dc3eb6c204f0669bfb3cb",
+  "zip_ok": true,
+  "expected_file_count": 17,
+  "saved_file_count": 17,
+  "missing_expected": [],
+  "total_bytes": 1103587,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5054,
+      "sha256": "13c6a2e0222aaea79431f7caacc40761d315e0dc843392f8fd3f7f5bd2b7ecd8",
+      "expected_sha256": "13c6a2e0222aaea79431f7caacc40761d315e0dc843392f8fd3f7f5bd2b7ecd8",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 297,
+      "sha256": "f3dbd97056fd92c10eee3bb3c9325d46b694aa87e3a50b80703d247a4508cbb1",
+      "expected_sha256": "f3dbd97056fd92c10eee3bb3c9325d46b694aa87e3a50b80703d247a4508cbb1",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/action-scenes.md",
+      "size": 23168,
+      "sha256": "1631aeeeed1c74b3b2709adbc90bb784b91f99ecf28697f2b03eb7cbe54bb36c",
+      "expected_sha256": "1631aeeeed1c74b3b2709adbc90bb784b91f99ecf28697f2b03eb7cbe54bb36c",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/applied-breakdowns.md",
+      "size": 61298,
+      "sha256": "de8b1b8bcb5a626c2b3752a377e579770cc8e5648081a15fd96e784c55a75016",
+      "expected_sha256": "de8b1b8bcb5a626c2b3752a377e579770cc8e5648081a15fd96e784c55a75016",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/case-cards.md",
+      "size": 225034,
+      "sha256": "92f003118b341bc8fb47ea45be84e1c6d08b70f73658e220288d4563165617cc",
+      "expected_sha256": "92f003118b341bc8fb47ea45be84e1c6d08b70f73658e220288d4563165617cc",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/cinematic-prompt-vocabulary.md",
+      "size": 9415,
+      "sha256": "b7561e9660cf296c962294b037a548674434c5a3b68f8c899033f068e4f79f00",
+      "expected_sha256": "b7561e9660cf296c962294b037a548674434c5a3b68f8c899033f068e4f79f00",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/cinematic-vocabulary-index.json",
+      "size": 98137,
+      "sha256": "ce82f6dedee0d4a403c4c25f16fc0be3e895a8c1b21fb938b5450e8b93187195",
+      "expected_sha256": "ce82f6dedee0d4a403c4c25f16fc0be3e895a8c1b21fb938b5450e8b93187195",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/dialogue-scenes.md",
+      "size": 23630,
+      "sha256": "b2d9f268bfe390e30625149903a366488958e32aab1a2d46446ea8e42bba8c98",
+      "expected_sha256": "b2d9f268bfe390e30625149903a366488958e32aab1a2d46446ea8e42bba8c98",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/iteration-synthesis.md",
+      "size": 3944,
+      "sha256": "0f86ee2f2a11601f06a6fff286fcf6fac4db5deddc55a3027cd683bb3ef3025d",
+      "expected_sha256": "0f86ee2f2a11601f06a6fff286fcf6fac4db5deddc55a3027cd683bb3ef3025d",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/lighting-color.md",
+      "size": 10682,
+      "sha256": "be860af6f70b4bfce3845fbeacb34820442229ec48e2914938f15634e5aa7336",
+      "expected_sha256": "be860af6f70b4bfce3845fbeacb34820442229ec48e2914938f15634e5aa7336",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/prompt-writing-techniques.md",
+      "size": 433646,
+      "sha256": "d2a860d277503cc08e6aea0c3b5c5f37240d3072563a6d6ef28e109cc1baf2c1",
+      "expected_sha256": "d2a860d277503cc08e6aea0c3b5c5f37240d3072563a6d6ef28e109cc1baf2c1",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/short-form-retention-editing.md",
+      "size": 10200,
+      "sha256": "f8c3a2348ee827564456c9154e8461f6d5e4a9e3395bf1f1b77c9b0f5f8017ec",
+      "expected_sha256": "f8c3a2348ee827564456c9154e8461f6d5e4a9e3395bf1f1b77c9b0f5f8017ec",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/shot-breakdown-method.md",
+      "size": 12695,
+      "sha256": "eee5aeb6b989ce73813b69aca789a24389743a4fe6c279c0972a689999f31d6b",
+      "expected_sha256": "eee5aeb6b989ce73813b69aca789a24389743a4fe6c279c0972a689999f31d6b",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/shot-language.md",
+      "size": 29431,
+      "sha256": "3b1c0ec2a3c2b125b3986bb37fe309166cdba10d0600574973e19fda851c2582",
+      "expected_sha256": "3b1c0ec2a3c2b125b3986bb37fe309166cdba10d0600574973e19fda851c2582",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/sound-editing-rhythm.md",
+      "size": 40243,
+      "sha256": "08642f78dac35cf3d47463a0c9ce48fd4b925e2fce3eb2a9d1b20cdb0877838b",
+      "expected_sha256": "08642f78dac35cf3d47463a0c9ce48fd4b925e2fce3eb2a9d1b20cdb0877838b",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/source-map.md",
+      "size": 107320,
+      "sha256": "fd778f2ac1623b2ad61d53251cd31c8463db80f0a32ca079370db8383e9672a3",
+      "expected_sha256": "fd778f2ac1623b2ad61d53251cd31c8463db80f0a32ca079370db8383e9672a3",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-anchors.md",
+      "size": 9393,
+      "sha256": "ba17da925a8fea7d9e1e21c7e205228c5efee3b27712241ca6815584be761905",
+      "expected_sha256": "ba17da925a8fea7d9e1e21c7e205228c5efee3b27712241ca6815584be761905",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:00:52Z"
+}

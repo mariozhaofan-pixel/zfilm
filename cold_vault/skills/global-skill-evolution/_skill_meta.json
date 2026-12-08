@@ -1,0 +1,144 @@
+{
+  "id": "skill/honghouzi/honghouzi--utilty/global-skill-evolution",
+  "slug": "global-skill-evolution",
+  "local_dir": "global-skill-evolution",
+  "title": "global-skill-evolution",
+  "summary": "全局Skill进化系统：通过证据发现、根因诊断、方案合成、对比评估、可回滚升级和治理记录，持续改善整个Skill体系。用于技能栈巡检、合并、修复与版本迭代。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--utilty",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--utilty/global-skill-evolution"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "ef59f74e6a3e6bcd2a6586fdca36bde371da989ee03f54381c90c0417c6e762e",
+  "zip_ok": true,
+  "expected_file_count": 14,
+  "saved_file_count": 14,
+  "missing_expected": [],
+  "total_bytes": 66485,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 7230,
+      "sha256": "9a914c25c0afc221343cd6ad05f380d8676ff36a9e12fa3ace84f1cde27646c8",
+      "expected_sha256": "9a914c25c0afc221343cd6ad05f380d8676ff36a9e12fa3ace84f1cde27646c8",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 287,
+      "sha256": "f66fedb51f91b492aec9598db69c0c7c385db4ddd86c774faecedca3a62fc9e1",
+      "expected_sha256": "f66fedb51f91b492aec9598db69c0c7c385db4ddd86c774faecedca3a62fc9e1",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/automation-prompt.txt",
+      "size": 1445,
+      "sha256": "2ffcfe7efd012f8c7646a8b99acb8409c45c0936b5a615eab6aad2bb370caf06",
+      "expected_sha256": "2ffcfe7efd012f8c7646a8b99acb8409c45c0936b5a615eab6aad2bb370caf06",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/adapted-darwin-rubric.md",
+      "size": 1476,
+      "sha256": "9fcdb933ed84b99767c065dd07b1634da7ca7709f95ce0fc9f0aab0ff216a333",
+      "expected_sha256": "9fcdb933ed84b99767c065dd07b1634da7ca7709f95ce0fc9f0aab0ff216a333",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/automation-setup.md",
+      "size": 1495,
+      "sha256": "48ba6d40d47177588102c321adbcb7dc06784a721f29788c32819f6674aa001b",
+      "expected_sha256": "48ba6d40d47177588102c321adbcb7dc06784a721f29788c32819f6674aa001b",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/capsule-architecture.md",
+      "size": 2738,
+      "sha256": "993778c6de03ca8b4fefb2694b9a702741983293499ce2b1544016e3feed2e96",
+      "expected_sha256": "993778c6de03ca8b4fefb2694b9a702741983293499ce2b1544016e3feed2e96",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/capsule-schema.md",
+      "size": 1625,
+      "sha256": "d82b28f021957c120d2dad9f2b1508520f44544db1948fa75ff6fdf22d9bb189",
+      "expected_sha256": "d82b28f021957c120d2dad9f2b1508520f44544db1948fa75ff6fdf22d9bb189",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/governance-loop.md",
+      "size": 1380,
+      "sha256": "9c5a40b043141e13bf99733d0a4cf414d5222ee5dd9cf26ae607bdbe97f9cb7a",
+      "expected_sha256": "9c5a40b043141e13bf99733d0a4cf414d5222ee5dd9cf26ae607bdbe97f9cb7a",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/nuwa-distillation-lanes.md",
+      "size": 1101,
+      "sha256": "54c31a77f6ad6bbdf1410dfd4c76ae542f0e5f10c30883979e5f0380ab383cd8",
+      "expected_sha256": "54c31a77f6ad6bbdf1410dfd4c76ae542f0e5f10c30883979e5f0380ab383cd8",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/promotion-routing.md",
+      "size": 1147,
+      "sha256": "e2c56fc781cd1d77eca251f0940fcea5c495dd55a74897b6ee1d68bff494beed",
+      "expected_sha256": "e2c56fc781cd1d77eca251f0940fcea5c495dd55a74897b6ee1d68bff494beed",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/review-protocol.md",
+      "size": 2442,
+      "sha256": "154def8b2ac32201a91eede6d94a57f812f68827fff8322f7dce005a0eb650bb",
+      "expected_sha256": "154def8b2ac32201a91eede6d94a57f812f68827fff8322f7dce005a0eb650bb",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/capsule_engine.py",
+      "size": 21834,
+      "sha256": "947506e82a11bb6c4a67b04c37b32e8624cce091bd080d5737a71dfaef8594f2",
+      "expected_sha256": "947506e82a11bb6c4a67b04c37b32e8624cce091bd080d5737a71dfaef8594f2",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/capsule_schema.sql",
+      "size": 3917,
+      "sha256": "3c1df3774ae61c1ab8b41ee25b7a2855683ccbb8f969963d185f56cd9ed47fc5",
+      "expected_sha256": "3c1df3774ae61c1ab8b41ee25b7a2855683ccbb8f969963d185f56cd9ed47fc5",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/skill_evolution_audit.py",
+      "size": 18368,
+      "sha256": "d50106cdaa4d427baac46e53f429f37ab5e6d24295e82e7cfb7443f8483af0f8",
+      "expected_sha256": "d50106cdaa4d427baac46e53f429f37ab5e6d24295e82e7cfb7443f8483af0f8",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:59:47Z"
+}

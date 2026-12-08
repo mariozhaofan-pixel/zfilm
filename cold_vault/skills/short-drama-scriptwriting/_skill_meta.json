@@ -1,0 +1,280 @@
+{
+  "id": "skill/lenxuan/lenxuan--personal/short-drama-scriptwriting",
+  "slug": "short-drama-scriptwriting",
+  "local_dir": "short-drama-scriptwriting",
+  "title": "short-drama-scriptwriting",
+  "summary": ">**付费短剧 / 漫剧编剧与终审技能包（国内 / 海外）** 面向付费短剧、竖屏短剧与漫剧的创作、改写、续写与终审全流程。帮你把不完整的故事点，一步步推进为 \"剧情有活性、台词像真人、情绪有潜台词、每集有留存拉力\" 的成品剧本。 核心能力包括： - **立项到正文**：概念锻造、故事与人物发动机、全剧留存架构、分集规划、场景正文，覆盖付费卡点链与集末钩子设计； - **感情线与 CP 推进**：双人发动机、推拉与亲密度阶梯、强势方软肋外显、藏漏明表达，强化虐恋、甜宠、追妻、病娇、强制爱、破镜重圆等多类型拉扯感； - **对白与人声**：自然口语、潜台词、人物声纹区分、高信息密度交锋，去 AI 腔但保留真实情绪； - **题材引擎**：复仇、狼人奇幻、系统流后宫、游戏 / IP 改编等男频女频多题材专项打法； - **审核与自检**：分层终审、对抗式审稿、文本质量与原创核对、连续性管理、本地化与合规边界。 遵循 \"每集解决一个局部问题、不同剧情反复触碰同一情绪内核\" 的写法，按可拍、可听、可表演的标准交付。适合编剧、短剧制作团队、内容创作者用于立项、打磨剧本或平台送审。",
+  "category": "text",
+  "language": "zh",
+  "version": "20261011.085401",
+  "author": {
+    "id": "lenxuan",
+    "name": "冷轩"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/lenxuan/lenxuan--personal/short-drama-scriptwriting"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 31,
+  "missing_expected": [],
+  "total_bytes": 240557,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 40109,
+      "sha256": "038f7658ef03fdae7e509fbd733d343aff1374aad0a08e1518afe24a0e2fa8df",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 333,
+      "sha256": "829a3881a6546dd283b216c5f9e934b1c4ec636e0052efd2840dfdaf43dc874d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/benchmark-alignment-safe.md",
+      "size": 4318,
+      "sha256": "263376a174b495c413b51220f399ef7ef35db50a9bd00461967c468ef7723bdd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/benchmark-case-dialogue.md",
+      "size": 11056,
+      "sha256": "e5b8fa702cf3fbcd0f292a817128a3f43f3a521966007eedc69f6624f54f69b2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/benchmark-emotional-pull-cases.md",
+      "size": 7689,
+      "sha256": "30c040fc23df5fae0ca96227960b70f7f611a54c84d088b385659d3c3abd5661",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/concept-design.md",
+      "size": 4970,
+      "sha256": "3db44f304bc1477f3de8cabe8a333892c66a73b77bf0c6be0c43f3f26a0e0b99",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/continuity-management.md",
+      "size": 5920,
+      "sha256": "80ea0b55eec5e937b075ab3fad704abd7c2980249d6bddfe5c2566ad04d9a376",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/core-methodology.md",
+      "size": 16381,
+      "sha256": "a562e6f067b9f31e8efaa06baba1e6c6225ad979b7e70308368461cea753e8a8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/dialogue-conflict-density.md",
+      "size": 15813,
+      "sha256": "942aabf7b7620df95899d430a0d9069f129d614d5ebdd7dbdd92ea68c5154ed2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/genre-drift-guard.md",
+      "size": 6675,
+      "sha256": "89e63fd74e25d906208e9164ae991aff67c42cfc18e4fc58c8b8544d04d4d59b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/genre-emotion-tags.md",
+      "size": 8097,
+      "sha256": "30275ca9bc89c1d5a0813fc7806fed5e00bf24e21ec793d4596445b452209bd8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/genre-fuchou.md",
+      "size": 1929,
+      "sha256": "114e58fa8a35c667ea61f7d743b9a4908bdb820a8945316579652f678c662956",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/genre-game-ip.md",
+      "size": 2224,
+      "sha256": "36fbdcb81317769fb08593a17dee4213a5efdeaa71a158df00264a5e0627eacd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/genre-langren-qihuan.md",
+      "size": 1975,
+      "sha256": "84fa77eafef164253d66f7ed6501423df75f07a6f817364d9dd657496240696c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/genre-tianchong.md",
+      "size": 2202,
+      "sha256": "fc39be7550daa3cb16a2153cd3a0b0a583c9567fb62e5a5583b4b43ab7783bda",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/genre-xilian.md",
+      "size": 2170,
+      "sha256": "cce3fe27b4b3a7aaaaeb44d8dc6915bb48ac234acbf8152d0711092381a12883",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/genre-xitong-hougong.md",
+      "size": 2915,
+      "sha256": "950ad2a02b5232e328421045edcacbb0adef62254f8f352728148e249e4c06d5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/genre-zhuiqi.md",
+      "size": 2458,
+      "sha256": "73b108e346ee7c270528710895f025a88374ce088616f11319df51d423c14ba2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/human-dialogue-emotional-rhythm.md",
+      "size": 12267,
+      "sha256": "ccb67f851f32f0fcb1119dc7f5f81ac72d8ccfb16b910a799cc118ec5b87946c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/localization-production.md",
+      "size": 3620,
+      "sha256": "7c63c57ffeeecdd984a1158b42bfaba3ae6a7eec3232a324da38e5523d47513a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/opening-episodes.md",
+      "size": 3090,
+      "sha256": "7a662b7fdbad95268fe27b5025e21bcbbe73a710276ccdbeb5783e3f5b7c1387",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/pacing-emotion.md",
+      "size": 7933,
+      "sha256": "1589df37009770d62d20eda10d6f1f917a94dce17330f5a7bc4381c85f719ccc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/payoff-mechanics.md",
+      "size": 5186,
+      "sha256": "921bc58fbbd42fa22790f0deac9dd25aa29eff23e7022c220c98859327b59780",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/pilot-30-episode-structure.md",
+      "size": 5891,
+      "sha256": "b32d5095f834ed770e443e4246a461bdccbf44ce9068551c7feb29e94a3dd75b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/pitch-document.md",
+      "size": 2751,
+      "sha256": "601bc285b808f066100fc362c5f8dda548d742fb22071b5c26dfdce16af4a112",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/red-team-review.md",
+      "size": 5483,
+      "sha256": "ac9addda10909626f1aba192056e77f2433c43fa282dcc7b980b25ef04ed47ff",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/review-checklist.md",
+      "size": 12444,
+      "sha256": "db58a6760920e4fa644ed1580a79c4f529db711284a9116711a6b2dcccdc728d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/romance-tension.md",
+      "size": 15813,
+      "sha256": "28b0b4802a2249b2f3e9344272c0dae32003cb65bf83d301bca8b26c056b6151",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/script-format.md",
+      "size": 14698,
+      "sha256": "406b84444a829375e29ecec917b22009b9f18a1a9584d023703c884fca8eaa79",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/sequence-screenwriting.md",
+      "size": 4927,
+      "sha256": "ae396b452f097d3ee18b0d552ea067cad64c1f7f85fe6d3d86c9a53c4af833cc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/text-quality-originality-check.md",
+      "size": 9220,
+      "sha256": "d4aaa8425fb8bfe1ed1efca628f98a7269eba7ee7899f2d8fc70c692d4b6cb08",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:04:01Z"
+}

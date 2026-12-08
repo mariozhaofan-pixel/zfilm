@@ -1,0 +1,40 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/seedance-troubleshoot",
+  "slug": "seedance-troubleshoot",
+  "local_dir": "seedance-troubleshoot",
+  "title": "seedance-troubleshoot",
+  "summary": "Seedance故障排查工具：诊断人物漂移、动作失真、镜头混乱、口型问题、画面污染、闪烁和生成失败，并给出最小重试方案。用于结果异常或需要定向修复时。",
+  "category": "video",
+  "language": "zh",
+  "version": "6.1.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/seedance-troubleshoot"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 1,
+  "missing_expected": [],
+  "total_bytes": 5862,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5862,
+      "sha256": "a6fdf8863570dbdc1c76a4f194aed04c6358c098c3fab6aff88b7354d578d9e3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:56Z"
+}

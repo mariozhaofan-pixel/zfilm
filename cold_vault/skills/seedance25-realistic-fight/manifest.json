@@ -1,0 +1,30 @@
+{
+  "name": "seedance25-realistic-fight",
+  "version": "1.0.0",
+  "owner": "user",
+  "updated_at": "2026-11-19",
+  "status": "draft",
+  "maturity_tier": "scaffold",
+  "agent_created": true,
+  "description": "Seedance 2.5 realistic fight prompt optimizer with 2.5-specific structure; one-main plus multiple references architecture.",
+  "entrypoint": "SKILL.md",
+  "references": [
+    "references/structure-core.md",
+    "references/reference-binding.md",
+    "references/timing-segmentation.md",
+    "references/punctuation.md",
+    "references/physics-force.md",
+    "references/impact-rhythm.md",
+    "references/realistic-action.md"
+  ],
+  "source_lineage": {
+    "structure": "打斗包2.5资产(分镜V8.2/武戏导演两版) + 联网7源公开指南",
+    "physics_impact_action": "借鉴自 seedance20-realistic-fight（2.0专精包）",
+    "sampling_only": "已装2.5 skill仅采样校准，未纳入融合主体"
+  },
+  "release_gates": {
+    "local_validation": "passed",
+    "trigger_eval": "passed (8/8, 1.0)",
+    "cold_review": "PASS (round2, 0 blocker); duration-fix 2026-11-19 pending re-review"
+  }
+}

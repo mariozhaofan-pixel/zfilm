@@ -1,0 +1,48 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/blender-whitebox-action-previs",
+  "slug": "blender-whitebox-action-previs",
+  "local_dir": "blender-whitebox-action-previs",
+  "title": "blender-whitebox-action-previs",
+  "summary": "Blender白模动作预演工具：利用动捕、绑定动画或现成动画模型快速搭建干净的白模动作预演，检查站位、距离、碰撞、节奏和镜头。用于动作场面的三维预可视化。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/blender-whitebox-action-previs"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "8542e7a82936e239ce7334a95b61066a59a53340a5aaa0d49e27cf6f7d58098d",
+  "zip_ok": true,
+  "expected_file_count": 2,
+  "saved_file_count": 2,
+  "missing_expected": [],
+  "total_bytes": 4664,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 4427,
+      "sha256": "951d8f254bf8ea6439cfba431da9196024c9d13e863681ca049f1be69c5ee36b",
+      "expected_sha256": "951d8f254bf8ea6439cfba431da9196024c9d13e863681ca049f1be69c5ee36b",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 237,
+      "sha256": "e7490bd37f2e9209fb48340cd87ee8d4e20fb29b150022f60adc6cf1286cf0ca",
+      "expected_sha256": "e7490bd37f2e9209fb48340cd87ee8d4e20fb29b150022f60adc6cf1286cf0ca",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:00:45Z"
+}

@@ -1,0 +1,80 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/ai-video-output-review",
+  "slug": "ai-video-output-review",
+  "local_dir": "ai-video-output-review",
+  "title": "ai-video-output-review",
+  "summary": "AI视频成片审查工具：读取视频信息、抽取关键帧、建立时间点证据，并对照提示词检查角色、动作、镜头、空间、节奏和质量问题。用于生成完成后的验收、诊断和复盘。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/ai-video-output-review"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 6,
+  "missing_expected": [],
+  "total_bytes": 42601,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 12083,
+      "sha256": "68ce01189938262c6eb892c0a577fa8931c866839b303f49f1a424cf7922a51f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 286,
+      "sha256": "9f0801d768f37621670c9921b844eb9ff6f48ffbf044456edb938d549ec8bd48",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/review-rubric.md",
+      "size": 4372,
+      "sha256": "f871b079e7c7fa11ccc4de814bf1d592a5412ed9907719602f78a6e9c43636cc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/source-map.md",
+      "size": 2458,
+      "sha256": "1eb25f67721fe115ba32c29c8bb5dfea0cac02a66889de823e70d170643c312e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/inspect_video.py",
+      "size": 23310,
+      "sha256": "235c2d5c8b3eba386df4b5c5c5c4c20d4e00aadb7619ee10ad5e6378a3eeb629",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/requirements.txt",
+      "size": 92,
+      "sha256": "5010ba64956d79fc12147a1d19181cc8f605df7b726f30bf53eff826aa5dfe80",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:54Z"
+}

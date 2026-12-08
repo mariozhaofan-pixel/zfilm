@@ -1,0 +1,80 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/production-design-worldbuilding",
+  "slug": "production-design-worldbuilding",
+  "local_dir": "production-design-worldbuilding",
+  "title": "production-design-worldbuilding",
+  "summary": "美术与世界观设计工具：建立连贯的世界规则、视觉方向、地点、建筑、道具、服装、载具和武器设计语言。用于AI图像与视频项目的美术统筹和场景体系建设。",
+  "category": "video",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/production-design-worldbuilding"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 6,
+  "missing_expected": [],
+  "total_bytes": 13519,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 6582,
+      "sha256": "4dde572bc54dafcdb38ca44305b4aa561c63e25b2c88ffc392a9cc19feae5167",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 280,
+      "sha256": "a70e24485b4d9d142a566af2f8bde56ad9fe2d3ad8d14177d203498333b161cb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/ai-worldbuilding-packaging.md",
+      "size": 1278,
+      "sha256": "99ae5390450857aaea06428a4266928b36fc29c3253693b4724ff0fd4ffc0bd7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/art-direction-system.md",
+      "size": 2140,
+      "sha256": "795289fcc6a4555d0a880944186f29f1c3076fdbbab5a8b8909a30f4fa56dae6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/location-prop-costume.md",
+      "size": 1609,
+      "sha256": "8415ac97b342af15f1cceee2d6cccf94cec11714a4876f19847ebe2f7d1311ec",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/world-rules.md",
+      "size": 1630,
+      "sha256": "1ffa8111326da7f85a71cc7601cab47e9a2e779342d84fdd20562e09defecf50",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:55Z"
+}

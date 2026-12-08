@@ -1,0 +1,88 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/seedance-2-5-prompting",
+  "slug": "seedance-2-5-prompting",
+  "local_dir": "seedance-2-5-prompting",
+  "title": "seedance-2-5-prompting",
+  "summary": "为 Seedance 2.5 / Dreamina 2.5 的视频生成、编辑和延长编写提示词。当目标模型为 Seedance 2.5，或任务需要任何仅 2.5 支持的能力时使用——最多 50 个参考素材，并通过 @Image N / @Video N / @Audio N 进行角色映射；视频最长 30 秒，按阶段结构并包含结束状态；视频编辑（主体替换、背景替换、音频编辑）；向前/向后视频延长；多关键帧序列；故事板网格；blockout 渲染；一键视频；无缝转场。触发词包括 Seedance 2.5、Dreamina 2.5、30-second video prompt、multi-reference video、video extension、video editing prompt、blockout reference、storyboard to video、one-click video、seamless transition、first and last frame video、keyframe sequence、locked look block、camera body and lens set choice、film stock look、film grade、camera operation。不适用于 Seedance 2.0，后者使用不同的参考语法和逐秒时间码。",
+  "category": "text",
+  "language": "zh",
+  "version": "20261003.154046",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/seedance-2-5-prompting"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 7,
+  "missing_expected": [],
+  "total_bytes": 56477,
+  "saved_files": [
+    {
+      "path": "INSTALL.md",
+      "size": 1793,
+      "sha256": "814c0c1a1098655adce61d93c00b9343a8afeeb6fc1358aceec08ca0be4c772c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 16529,
+      "sha256": "fa9441fa2e8809a0d1212746baba275514a1cdac89b76d51619d31b558b6a056",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/camera-and-look-lock.md",
+      "size": 8537,
+      "sha256": "8568869505b2c76fd3f3440ea87aaaef4aaee2e9adcd331aec5a088e8061ec6e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/editing-and-extension.md",
+      "size": 9365,
+      "sha256": "74ef61b33ffbb482c6bb3228570c7ca2c7869686c4860b344abc3e49a7fd72e4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/keyframes-storyboards-blockouts.md",
+      "size": 7451,
+      "sha256": "2a52774956191e02f709d1108294ca492128a370c6cf9484a95bf8af4106f602",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/multi-reference-system.md",
+      "size": 6121,
+      "sha256": "f9897688b3479f3a07e26d65eadae59eb5936aba63f78d204a31f92d8c7a070b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/oneclick-and-transitions.md",
+      "size": 6681,
+      "sha256": "7d7931aa6bee8b9b6e7550eb597e7c702c78b2fa54cb9e9cf079e0adb434c8d6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:55Z"
+}

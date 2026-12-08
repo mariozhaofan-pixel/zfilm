@@ -1,0 +1,2120 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/seedance-20",
+  "slug": "seedance-20",
+  "local_dir": "seedance-20",
+  "title": "seedance-20",
+  "summary": "Seedance 2.0总控工具：根据任务选择提示词、镜头、动作、角色、声音、连续性、风格、特效和故障排查模块，组织完整的Seedance视频生成流程。用于Seedance 2.0综合创作与模块路由。",
+  "category": "text",
+  "language": "zh",
+  "version": "6.1.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/seedance-20"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 261,
+  "missing_expected": [],
+  "total_bytes": 1463733,
+  "saved_files": [
+    {
+      "path": "LICENSE",
+      "size": 1085,
+      "sha256": "c84a6216f6e006b4e4a65e9d056837a61ee9c4ca79f43f386df2992bc690a7f6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 12974,
+      "sha256": "da012f139a6300f8cc05ddce18ea9ea97e3b910f18a9f51e340510c16f4efb87",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "V6_SEQUENCE_PROMPT_COMPILER_MANIFEST.md",
+      "size": 6589,
+      "sha256": "fb11fdb2178566bb39d921a320696e7035696ce469cfa03d571684b5f0dc540a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 381,
+      "sha256": "59d717802c877158bd37c820a14f8c172dacbabeb217b4b96de0aac3f254e5e8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "data/community-patterns.seedance-2026-05-30.json",
+      "size": 10856,
+      "sha256": "f65e6c9b3a71c901cd6c01ec77e7fa9edb09c84fa479e8822dd3b1fee6728695",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "data/generation-runs.example.jsonl",
+      "size": 770,
+      "sha256": "7efe83ec24ef912747c4a7dbd048ca94d6029daa1f7e42df62af26ba5174c377",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "data/sources.seedance-2026-05-30.json",
+      "size": 28702,
+      "sha256": "89210eab4dc9bf9127aa2fae2a5fd32860aec4ab1093f34b3db7f6345850a128",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "docs/README.ja.md",
+      "size": 2633,
+      "sha256": "04029fa21430747cbeb34ba8819e1887704318ded0cbdb48edc4472bfe4cadcf",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "docs/README.ko.md",
+      "size": 2697,
+      "sha256": "234a819bc62804d8aa9f28573fd0ad81325a2b140cd10104321306d097737261",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "docs/README.zh.md",
+      "size": 2243,
+      "sha256": "4c2dc097b81a8c4ad66202eeb837375949ee450be112b399e25a9ef0f35d9d52",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "docs/frontend-redesign.md",
+      "size": 3854,
+      "sha256": "e34d3380451dfd2f7f95021f54b64858ee852e4c7149429c56a4983a476aadbe",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "docs/v6-release-readiness.md",
+      "size": 1216,
+      "sha256": "478fda9652cf508fc253ac15c539acd130326ea3aa9708749b446204629dbed2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/golden-prompts/compact-i2v.md",
+      "size": 837,
+      "sha256": "628b7b5cfc00a5bdbeed66d06ea532479b5403b1e58aa2106050d35102f598a6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/golden-prompts/continuation-observed-deviation.md",
+      "size": 967,
+      "sha256": "b150b8b302325c934c0c0cec31555c8945b23ac285a69a18e66a080468299fa2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/golden-prompts/dense-2d-storyboard.md",
+      "size": 1011,
+      "sha256": "c5bdfc017f1acc97bea9c5a7302e753522959abd09a650fba4ee7e0111ed30bb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/golden-prompts/first-last-frame-transition.md",
+      "size": 903,
+      "sha256": "52c024f4bdc09e52922622a304fe330c0bc15a1b996fbbfc059f8edf848f3ea9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/golden-prompts/phased-single-take.md",
+      "size": 862,
+      "sha256": "a6dcf3714ca73ffe63d9672200f6de859b9acd29a73d8e29a490f7ea7147f6ec",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/golden-prompts/r2v-role-isolation.md",
+      "size": 992,
+      "sha256": "2eee75fbaa69bd9cff46508c9a245f17318ea419c6f68490e8bcb91b6d196b88",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/golden-prompts/sequence-continuation.md",
+      "size": 1074,
+      "sha256": "f262fca98a8cdd30f8e3aa14849df6839aeae9a9963a2623b81c846073b3c54d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/golden-prompts/video-edit-one-layer.md",
+      "size": 845,
+      "sha256": "eebf99f25eacd9b66a9cc0ed422c09562da683c08e4fd7f67309d5ca521ad8a0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/sequence-airport-arrival/clip-01-contract.json",
+      "size": 791,
+      "sha256": "295f4a2927e8e16f4559d7f5cc198f22b4444ecf1b86489e6ca844e1086331c7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/sequence-airport-arrival/clip-01-prompt.md",
+      "size": 608,
+      "sha256": "1bb3a0ac260258a5b69a910c5c324d372ff7c6a418de7a41a2b32d6f1bfb2328",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/sequence-airport-arrival/clip-01-take-review.json",
+      "size": 786,
+      "sha256": "98f8c39a1350865c49dcc6cc3c06771aa98a50a15b1028da650ffada4206892d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/sequence-airport-arrival/clip-02-continuation-contract.json",
+      "size": 870,
+      "sha256": "5da28d7df1295cdb0fcfca91e29daac2e1ed3a5f9e5ecf2a12297665074147b6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/sequence-airport-arrival/clip-02-prompt.md",
+      "size": 725,
+      "sha256": "2f254d810a527b5a77969fe123a99be619ad8a8f45270237ab15e67c63a8e596",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/sequence-airport-arrival/project-state.json",
+      "size": 15458,
+      "sha256": "ea3b4d78442e6610e1fc271795751aea3023831243f88f55e249822860a2685c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/sequence-airport-arrival/sequence-plan.md",
+      "size": 1759,
+      "sha256": "af209f69e8758d794ea545d5697b11e4671fd75b231007dd599e53b72df7133e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/sequence-observed-deviation/project-state-after.json",
+      "size": 4650,
+      "sha256": "6002a99bb0894d23801b93611438ff025e949f45175877502d93801e78a189c9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/sequence-observed-deviation/project-state-before.json",
+      "size": 6161,
+      "sha256": "93ad9f41b5f05c4784bcb33667bceb1db45c99c8138418df5ecf4a5796d9ae80",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/sequence-observed-deviation/take-review.json",
+      "size": 717,
+      "sha256": "df61ebf2ff93d205803500038c92d79413868d121b0f558cd5564f7ba9e7f1f7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/standalone-clip/project-state.json",
+      "size": 2237,
+      "sha256": "7ee1a33d4f540d70e5f28369938e00da2b494819e5f69597917fee8a143a53f0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/standalone-clip/prompt.md",
+      "size": 339,
+      "sha256": "b66319e9f8ddfb44de827d5c2c7f8ec24a00404eb213268dae3f2da96a17eb73",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/2d-anime-grammar.md",
+      "size": 3859,
+      "sha256": "b1d5c20b9322375e957bd8e6624acd818e4fc5691fd2b3d91d67a9f03da3fa84",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/agent-compatibility.md",
+      "size": 6208,
+      "sha256": "df7766dc640cb5426a646c8287953cb8d983a28b47108c5b57505d77d9d45f98",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/allocation-model.md",
+      "size": 4859,
+      "sha256": "a1c20867729cd66a271d1fc374f0f3202caa45f4dcd36188391a70f11e5f2c3e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/anti-slop-lexicon.md",
+      "size": 3816,
+      "sha256": "62716e4c640d711db832a51d98b0070d38947a172b6cbfaf13c5c88f2d3f0ad8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/api-status.md",
+      "size": 18704,
+      "sha256": "e37edd8d55ad451dcdd5d70e19db5fbddb472e7271641a2d1c37e7f326a6f242",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/api-workflow.md",
+      "size": 5986,
+      "sha256": "2100d24754cc497c1fd657108422b0805d522dfde71509d8c57f7e496626fd17",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/aspect-ratio-delivery.md",
+      "size": 2627,
+      "sha256": "546cd0a2bbff1370073237595dc73427188e0d3cda88d5b958a9a5ccda0ccd8a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/audio-guide.md",
+      "size": 4610,
+      "sha256": "f9d1fc08dc35f523dd60d66dd844bd3edfe0446ff5a21441dffd0c85ce260855",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/audio-post-delivery.md",
+      "size": 2282,
+      "sha256": "1a984c7e4aa2062b225f0ddb420bc9d2e9bb1beaf533e1eeeb33fe40af1d8554",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/capability-map.md",
+      "size": 3469,
+      "sha256": "075da776f538774878040706b98e79c374b32c5713919b1b3a16880ef8a91dce",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/cinematography-shot-language.md",
+      "size": 3328,
+      "sha256": "cb095f740b88f49cf2d2b34cb89aa37f59706e3c1b3423ebb7b4b9b939a0e837",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/color-pipeline-aces.md",
+      "size": 3087,
+      "sha256": "b2cf31d028c3f8dccecf7bc91ee7b56b590be310742dccd74093673b6ee0ee9f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/community-source-methodology.md",
+      "size": 1976,
+      "sha256": "b366c190454df59ce812e55740e479cdd7ab5e38fea1cd00b4443ceb6da01d5e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/continuation-handoff.md",
+      "size": 2287,
+      "sha256": "05fc994524b5ab4b85ad04294f2638c541827617bd65d11c39ba511c9d2d07ed",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/continuity-qc.md",
+      "size": 1068,
+      "sha256": "913ddba40d883e3ebb4f5e64d2a82e6981ea49075ffbfa8a5f039ac89ca7edcf",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/delivery-qc.md",
+      "size": 2305,
+      "sha256": "211c699810b51dabc24d3e932dca7ab602aa96c3fd30f09bede27fb503589afc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/dense-storyboard-mode.md",
+      "size": 1445,
+      "sha256": "56f5fb1ee320336d3eb09dc0792dcd4d643a048c4efd72dae19ecf92b8556d43",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/directing-engine.md",
+      "size": 51732,
+      "sha256": "31ccf59947b6496693cabbaa3860e65d4bf8dbb5391cbb9b5747b9e972ecc3e1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/eval-rubric.md",
+      "size": 1248,
+      "sha256": "ebde922cda2ac9c9a0efa6a5f73e0ca06a2493dd5644817a2845b4b5b5da06ec",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/event-density.md",
+      "size": 1047,
+      "sha256": "181d3bcf36f6f79a5c28d7b5e22d9ebe6d6c72c05c2814b3474ffbc8de49ee87",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/examples-by-mode.md",
+      "size": 6991,
+      "sha256": "3dca9c669c55930189dd6d8bdd02cb601a21cb57960716df372f20f85b4e8fde",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/failure-atlas.md",
+      "size": 1521,
+      "sha256": "9a1cf6d7fdb6be98ae744317632f461702952e36e2aeee909389306b3b86c139",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/field-observed-tips.md",
+      "size": 2592,
+      "sha256": "a27370ed8228fe6f47d84ef00c4ef443a1c54c3c214df35c4351c3747572e2f6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filter-vocab.md",
+      "size": 2119,
+      "sha256": "2a08e4eb0fec7a77e9459aab33e59351f05f7719c6bf1766b12a3e09a6a7ac32",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/first-last-frame-guide.md",
+      "size": 4823,
+      "sha256": "84e4318426c7c571867ab60d206c2246b4a6bff7b50cdbf0b34a87871ef934ab",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/frontend-design-system.md",
+      "size": 3767,
+      "sha256": "60c3afdd7adadb57b54d8a4f6bc88f0b57036186955799c87045bc18007b2590",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/genre-guides.md",
+      "size": 2604,
+      "sha256": "e796cbc3054bb5d560798cd162ddee8ad67e0e619a6eeb1b8ff5fa30d9fffaea",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/i2v-guide.md",
+      "size": 2715,
+      "sha256": "eab80cf6c15fcdaf652b34a173a51d0d5d0d28f2bfb3b2bd8965574dfce8425e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/intent-vs-precision.md",
+      "size": 632,
+      "sha256": "c9e03e58c35768950a8fb593b512416ecb972b0d91c7580adcfbc33e78d67363",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/json-schema.md",
+      "size": 3248,
+      "sha256": "a077ad8e2b98366a6767d2f2fe2926dd969a21bd2cd71a3195baf88e861d6835",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/README.md",
+      "size": 521,
+      "sha256": "1d6f35b04d4fc9ed3461e0314e90edbe605d4a4583769ba809118fb8c16e2637",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/seedance-antislop-original.md",
+      "size": 13695,
+      "sha256": "fe2c9e766ef6ae18a4fa7b240a7b33c7cadd1f6dc0d1061a348cf92a2a7fdd34",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/seedance-audio-original.md",
+      "size": 16664,
+      "sha256": "7f6a27a274a961e099d662d01a52dfe2409df8fb93b215690b9d01fbe60ba251",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/seedance-copyright-original.md",
+      "size": 13479,
+      "sha256": "9d395a363523d47e8d48dc6d24dfc3b49e30bf106a9153f99155fc838118130d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/seedance-examples-zh-original.md",
+      "size": 8532,
+      "sha256": "31441084a6f7b844c7d98ea49419ec464bea4b12f60c64bfd8df6dd2a688ac11",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/seedance-filter-original.md",
+      "size": 28770,
+      "sha256": "c687a554a526897e71caac5511812c027d9a881060e0c23cb820c0c518e02872",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/seedance-pipeline-original.md",
+      "size": 3544,
+      "sha256": "dd96c3d95479e0c3aa3effe1fdccaba5899a844eb936f27e7f34c0792dd2520f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/seedance-recipes-original.md",
+      "size": 4089,
+      "sha256": "8273d362d636d1fb4e8e736cf4b356c88e09cc5d1a7b60d07079a5dfade75a16",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/seedance-vocab-es-original.md",
+      "size": 14686,
+      "sha256": "01ffe5ab44fe518abede5a224b9d5a0b58e412443cdff9c279dd1716dc761797",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/seedance-vocab-ja-original.md",
+      "size": 20067,
+      "sha256": "1fe758f5bdbf7c569cb8bca83e28b23da9225aa2063ba1c93bff696d4fb8c46b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/seedance-vocab-ko-original.md",
+      "size": 18968,
+      "sha256": "6b8855c1d5c6a7f3d6c78d011441190c0a95713fac5cccc3c96a8e0107083d0e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/seedance-vocab-ru-original.md",
+      "size": 27850,
+      "sha256": "20a19cf7d193dbc8ff6814cd90b8d4efe912fe4444c135d191b5d971c3a9aeab",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/seedance-vocab-zh-original.md",
+      "size": 20989,
+      "sha256": "6076d032a67a3e8ca1cc2a74a46bd7a989b672e49e260c2e9a14401a5ec212fc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/v5.2-legacy-skill-bodies/seedance-antislop.md",
+      "size": 1531,
+      "sha256": "90e4ace99251d471f01349912a084a237ffaa7e67ca826927c3d530a3bd48ca6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/v5.2-legacy-skill-bodies/seedance-audio.md",
+      "size": 1595,
+      "sha256": "fc868ad4969df1a8ed37e339e7504fc709488ad2cd2ac9b061338406b8621bec",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/v5.2-legacy-skill-bodies/seedance-copyright.md",
+      "size": 2017,
+      "sha256": "1b31d30fd3f81cfaa0800a42048f1e44e31ceb7711c68264736886e8a429ca35",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/v5.2-legacy-skill-bodies/seedance-examples-zh.md",
+      "size": 1391,
+      "sha256": "7458b57a3e57de858837c3fe280df260e043e1d44ec5575cbddb9e347bcd1e52",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/v5.2-legacy-skill-bodies/seedance-filter.md",
+      "size": 1686,
+      "sha256": "e44b3ac307a7e7801f4624058d569512114c3c8066dd00f96a45d04d3ee9b074",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/v5.2-legacy-skill-bodies/seedance-vocab-es.md",
+      "size": 1392,
+      "sha256": "2069c674080ba94ddf8fdb95594097005d2b00c32c2d394670ea3094c4fb8700",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/v5.2-legacy-skill-bodies/seedance-vocab-ja.md",
+      "size": 1378,
+      "sha256": "8777e13858afda5f30ed424a4b9dba593f9cf611e8f908bb84d9729dd8addef2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/v5.2-legacy-skill-bodies/seedance-vocab-ko.md",
+      "size": 1366,
+      "sha256": "5140e58cee8b027b6036ac10d1bb15e9ec9690aef051e0c7f37f32a3fb1de13a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/v5.2-legacy-skill-bodies/seedance-vocab-ru.md",
+      "size": 1372,
+      "sha256": "72221ca5cf51187d83d68e0bf77875a9191792d58a6e05e9febfd07bf0d17586",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/migrated/v5.2-legacy-skill-bodies/seedance-vocab-zh.md",
+      "size": 1373,
+      "sha256": "d8abf1e45b8464efefd2c1496186e572aa96c5fbe9429b628ecf88a7a7a70826",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/model-mechanics.md",
+      "size": 7646,
+      "sha256": "ad31bc067a224f29006c9361430767c79288780e99b4828115dfeba1e0b88d75",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/model-name-map.md",
+      "size": 8285,
+      "sha256": "a177cc545ccc96e7151d8f0922ce45657850d0d25de9241a0a8e847c0a411879",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/multilingual-community-examples.md",
+      "size": 11313,
+      "sha256": "1c29b034db3a127cf30c90b9b05c551da492f8c98256d974ebe983210e126024",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/multishot-grammar.md",
+      "size": 4166,
+      "sha256": "9bab2f08d681f246bb60e31696714b7d9b4104cc97dfbb7eed34a78e18c19fdd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/platform-constraints.md",
+      "size": 1279,
+      "sha256": "5a1e30ef7684da8d5496c065b7d441ea0a41a7f2deef9f2419c78ef1f7397e67",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/platform-surface-matrix.md",
+      "size": 9887,
+      "sha256": "bbbb752a91e1697169e9a1ead3dc6c7fb4148c52cd21f06b7d6bec7cfe0ff690",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/pro-filmmaking-standards.md",
+      "size": 4089,
+      "sha256": "7e181a740a5e00105a67b7f7de90ba5d3dd1657335ae4cdaab4a94920ac89e54",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/progressive-disclosure.md",
+      "size": 1153,
+      "sha256": "eae35cd285762bb7a0bb88facaaa56afe8550bea81c888a978143f22c25e1f43",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/prompt-compiler.md",
+      "size": 2238,
+      "sha256": "4bda58b8f5e9fab439d40ab9d86443860abb37c26f70905808fd6da7a8915fef",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/prompt-examples.md",
+      "size": 13530,
+      "sha256": "fb89c5e43bd989f54675331be381e615d4c4c2fa9ace93d9614c05b9a294fa56",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/quick-ref.md",
+      "size": 2466,
+      "sha256": "8d69e20f399e3f1b5ca90d9791a986d5a0a232e07830b1ea57126546cd0695dc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/reference-audio-visual-control.md",
+      "size": 6845,
+      "sha256": "bd47845c1b4f7257925b849e7db37483c91c1afa335c46e99212f6b6c094b034",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/reference-transfer-contract.md",
+      "size": 1888,
+      "sha256": "3b6a91b6254eeb308762fc2072274faa2d097615a90a182ed346fa41789a484e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/reference-workflow.md",
+      "size": 5056,
+      "sha256": "7c3407f042e267ce88cb7b9300a3b767a4cd841e1d7cd9646f51b518f6fedf5f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/research-2026-05-30.md",
+      "size": 6129,
+      "sha256": "f34e6069dad9174562551f8d6839d4d9b3a8f6b5f3b91687012436719b61a12e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/retake-protocol.md",
+      "size": 4316,
+      "sha256": "c85ec247c18d27ff0ce69eaeb05504fb33d306283e377847e5ef06bf05ee7183",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/sequence-project-state.md",
+      "size": 4122,
+      "sha256": "aa0c048b7fecbe5b2ac8800a1aa73c2d505b9c3fa92c7671316eb5be60bb6f2d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/shot-list-continuity.md",
+      "size": 4119,
+      "sha256": "50f02afabeb44d0f5a40f3d56eab9750e7f0efd423b2c7652f125eaaa99f1ffd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/source-registry.md",
+      "size": 14296,
+      "sha256": "f92c039fc47fdf64e17de418b204cfe58c4d4232dac718c25b39643a4bef3d32",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/storytelling-framework.md",
+      "size": 2412,
+      "sha256": "658099155a600b755da852db13aef7bcd295f1e09f804f041f7f102f8a3398b1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/subtitles-localization.md",
+      "size": 2974,
+      "sha256": "25d63be0c09cc28841503a02c0077d4db20c8fbdd38306d32b1d4061c326e04b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/surface-prompt-profiles.md",
+      "size": 1296,
+      "sha256": "125133c4f1a00fa8a7e51aaae974e7023d1de609b76708a8d906fef66f97569f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/vocab/en.md",
+      "size": 6471,
+      "sha256": "e9e533a059007242707eb5ee1a334c3e1b2d91b2bd0a569d396e41d713b9825d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/vocab/es.md",
+      "size": 6212,
+      "sha256": "eda087269a34c71cfacd87cc9e2736ef4a967399223c138633a06ef8e8b00208",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/vocab/ja.md",
+      "size": 8348,
+      "sha256": "c3ff5891700483851fb13c26208d6723038fbb2ff4433d80837ca34bf15af1cc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/vocab/ko.md",
+      "size": 8245,
+      "sha256": "f02143fe9e1be6b40ba463f884cdb00b738d8ceaab2213619022c72912f44ce5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/vocab/ru.md",
+      "size": 9896,
+      "sha256": "81c7b3d2b8301cb34adecf31a7244602c5c3e09302edc84bf807830b79f55b05",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/vocab/zh.md",
+      "size": 7606,
+      "sha256": "a5e125e5b241dc17ae37db0eb95ecf0c24c71c6271b76348d21580a4443aa6f0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "schemas/clip-contract.schema.json",
+      "size": 1606,
+      "sha256": "d1e47d10835e45abdbe72d8f638e42e926832cbd76598023ad5f73296bd5eaa6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "schemas/generation-run.schema.json",
+      "size": 936,
+      "sha256": "b48cc7c2cd7f30406c80561a93d3a28449834ccbf2374546013edb2a0fedb92e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "schemas/project-state.schema.json",
+      "size": 4914,
+      "sha256": "aafd06723abc74f7b75263a96c373b4ff4d7908e8b3e4765c6a90ecd76eca4b9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "schemas/prompt-spec.schema.json",
+      "size": 1387,
+      "sha256": "b7fea59647e2c6b5739f8938896bfe64e6a6b344a55286b064795f678d74c102",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "schemas/take-review.schema.json",
+      "size": 1512,
+      "sha256": "965cee4c6c6893e50ed5c282b06ae949cc14aa46a8b1b7f6402a495f84efc70d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/behavior_contract_check.py",
+      "size": 2848,
+      "sha256": "7fd09732c08e0d9f53647eabf7ddacf8c14b1acb33b8fad3156c1570fcb21f94",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/content_audit.py",
+      "size": 3564,
+      "sha256": "40680952e6f876c0eeffdbb834ab77267d256f78d352cc577763efa1ac083379",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/continuity_chain_check.py",
+      "size": 4211,
+      "sha256": "18686fcca4bf984b28b1e1addc5f5f149262ec74eba80deadc51e96b6a899fb0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/design_audit.py",
+      "size": 6369,
+      "sha256": "8166f03a40920e7732288106f7a5c1046191e45465ffff8b0ec70d7f9b710ac3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/eval_schema_check.py",
+      "size": 6321,
+      "sha256": "59e70a24e20ecc73def19244b55c661269ef566b9338bea2dadbd3e4d6584191",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/generation_run_check.py",
+      "size": 2895,
+      "sha256": "b2daf106f167022c692fe9a794da9dfa345ac0c8ae67c7231b1f4ca02ae86561",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/install_codex_skill.py",
+      "size": 3091,
+      "sha256": "dc33e2f1d47d55934dba6f05a93641da90e2b76d5701a761320c52be7d009a63",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/project_state_check.py",
+      "size": 7766,
+      "sha256": "f65aaddf153dc7696289baf329ebcea098ea73c3c7c1c8e6b6cb1ee73452a3ab",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/prompt_lint.py",
+      "size": 3371,
+      "sha256": "6691c3698bc91294e4e7c645ea2000f682b764758b3cfd7b3e3c83e9f2251f5a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/sequence_eval_check.py",
+      "size": 4197,
+      "sha256": "6d9920a5a8f5664f4cf42c600c6c046949eff71e65cde7b876c29258ac1e22cf",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/source_registry_check.py",
+      "size": 4176,
+      "sha256": "76eb03de9656df27e56d81ce82e87302852eaf7d95cd4b3a1b03a8144e2ce716",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/validate_skills.py",
+      "size": 13359,
+      "sha256": "51506380554a771ffae4d228a3609662e79c61ec4e623415e41064605ae15e61",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/vocab_schema_check.py",
+      "size": 3513,
+      "sha256": "584e9b44df20903af656d41f1153ed653f14285fca4c581527689005ab1af030",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/CHANGELOG.md",
+      "size": 26188,
+      "sha256": "386294fc4593011a93b8ab82812e7237af53aa8448164a3dccf7d34044cbad95",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/README.md",
+      "size": 36486,
+      "sha256": "6f44dfd414e7b1f140f8ee2f3f14dda179280be54a1c58247866eb28edd9bda2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/V6_SEQUENCE_PROMPT_COMPILER_MANIFEST.md",
+      "size": 6565,
+      "sha256": "1ad882037837ec69ef1126c9ae0f8f124825262973311a48955247beef139181",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/ZH_REFERENCE.md",
+      "size": 14213,
+      "sha256": "4efdaedf9c1f0355d72947bd95b887c42ac012266fe1cff56a9f90b6bfb328dc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/docs/README.ja.md",
+      "size": 2459,
+      "sha256": "3c17d119791cef513b8fdebf6fa0d1ee7e7bbd34b7ec5688c2a0c035eb8da688",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/docs/README.ko.md",
+      "size": 2539,
+      "sha256": "5be357873267a3170f386628c705b4feac0c19012c66f07d6dc4e16ca9ef5844",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/docs/README.zh.md",
+      "size": 2274,
+      "sha256": "e6763fa5fe791e249f6ba1cb3ce162b8426d799351199425a90ffda38202d56f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/docs/frontend-redesign.md",
+      "size": 3640,
+      "sha256": "cc2dccab25145b69099ad2a3b6e68034a55ff77e9abb70c9195f23e713409853",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/docs/v6-release-readiness.md",
+      "size": 1097,
+      "sha256": "898300a974bf0c7f6c6877368fa8e895ba1beef3b27afb9ae37eb4158750dbf4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/examples/golden-prompts/compact-i2v.md",
+      "size": 773,
+      "sha256": "2e3430f0a3deaf1f618876dcf4cc1ed84e9473ad6c1b251379a04f648fd2dc3d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/examples/golden-prompts/continuation-observed-deviation.md",
+      "size": 861,
+      "sha256": "937546b8be2d87ee6a4ef47c2856f68a187458ba277549e604b514cfe7d5dd6d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/examples/golden-prompts/dense-2d-storyboard.md",
+      "size": 913,
+      "sha256": "6328ebbc50b132c0e61dfc843e7021b196ebcc8bb1b8b417dcbe18a6997134ed",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/examples/golden-prompts/first-last-frame-transition.md",
+      "size": 800,
+      "sha256": "6d91b77143ac1c909d3cfa15aa6c8bd4af5fd9e4226e1cee36c0616ae186478d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/examples/golden-prompts/phased-single-take.md",
+      "size": 793,
+      "sha256": "764e0585afad9acafe22f63d860c9d0c1d42bef9d66628c13916edbec71a6017",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/examples/golden-prompts/r2v-role-isolation.md",
+      "size": 880,
+      "sha256": "d7b922d51f00e44ab9aa75f789b0f74b016398bb256feee261e4d01ff04a1801",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/examples/golden-prompts/sequence-continuation.md",
+      "size": 976,
+      "sha256": "c5a70d4097568c168bd32fb88a7c444cd3c8d44bf9e546d7f3abb31e7552b887",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/examples/golden-prompts/video-edit-one-layer.md",
+      "size": 814,
+      "sha256": "71d6fe307ee117286eb13b02708c1655b0a549ac768bead14ba83b16d3dd493d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/examples/sequence-airport-arrival/clip-01-prompt.md",
+      "size": 563,
+      "sha256": "2457b32986da9d68f0c1cda339687b936d79dd14b4aa2542f19ab5f922a537cb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/examples/sequence-airport-arrival/clip-02-prompt.md",
+      "size": 608,
+      "sha256": "6e62df9a81f8a9da0825565eae67a721164b654c50607713f6a42cbd86b9c0d4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/examples/sequence-airport-arrival/sequence-plan.md",
+      "size": 1673,
+      "sha256": "0079229e3d6f1e2c426491c82296cd529c9b47058e1bde2ecaa54b71b6f2de77",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/examples/standalone-clip/prompt.md",
+      "size": 322,
+      "sha256": "88d276f0bf4964694ea43024872de754243d56512a50d01fca3e0d834220c286",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/2d-anime-grammar.md",
+      "size": 4511,
+      "sha256": "9ca9ee950f8882cbbb174ffb3a2ad0653d5531fdcd3cd82bc9723e1b16d44e20",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/agent-compatibility.md",
+      "size": 6102,
+      "sha256": "971cef73d3cb80f4f8c1125687187c481b524c36f1a7f0e434afc697b4359d11",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/allocation-model.md",
+      "size": 3426,
+      "sha256": "3d5f346abdc1b07289f142ef4cb28b1bedceae807e8dd665af76c64b364c1c4a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/anti-slop-lexicon.md",
+      "size": 3848,
+      "sha256": "df2c6d8aa8c156346830c4ac18d45381a9e66bcc470dc6ce913ed76b3eefacf6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/api-status.md",
+      "size": 18098,
+      "sha256": "0f5f5ab069b14360a8c11997dd40dd3e95330309274b218e8be7eaa422e92695",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/api-workflow.md",
+      "size": 5802,
+      "sha256": "a2e4c76657cfd279c7e0469d81c490fcf2e93ca0289b3a8f3ff2d71a6421e19f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/aspect-ratio-delivery.md",
+      "size": 2533,
+      "sha256": "dde5093fa2398bac43702eda0873d56a7aac48e5f06ac07ba01be15b6ef044c0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/audio-guide.md",
+      "size": 4579,
+      "sha256": "9d75813cd427c29d8ca629e3ecf378af3dc068174bf635ee45e206770b1aa610",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/audio-post-delivery.md",
+      "size": 2277,
+      "sha256": "0be262bab57ffeca001cab8891d813be3b209fe3774c9370f72d8c02ed966b94",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/capability-map.md",
+      "size": 3461,
+      "sha256": "4677e950ed5b2295c303ec2083d43b52aa9d9255b148640d2afbb3ca5a1619d9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/cinematography-shot-language.md",
+      "size": 3244,
+      "sha256": "23c8e739de698ceb3682d71eff361a37dc7a972361f20840bc498c1b56fc6212",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/color-pipeline-aces.md",
+      "size": 2971,
+      "sha256": "9210247795a3fcae5ad300b4e7f4108ff73f7b9527e821ea2492251ad9f51222",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/community-source-methodology.md",
+      "size": 1865,
+      "sha256": "aa21e3d850b41edbf72186e8c335a687f6ef75378a80c780b05e804e0df29065",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/continuation-handoff.md",
+      "size": 2248,
+      "sha256": "ddf8e89474a7bda5079a0ae7eddf9b1918ade91459466fecea6f62927dc4cc6c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/continuity-qc.md",
+      "size": 1059,
+      "sha256": "3587dce27756afb28e8e16a412bfea380d3537705b262de6d935fdfd4152c12c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/delivery-qc.md",
+      "size": 2550,
+      "sha256": "dd7bab62ccecf0c011fdbdafc2dd9363bcc2b138880ce3ca8b6b7cddabf23cb8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/dense-storyboard-mode.md",
+      "size": 1725,
+      "sha256": "f320ed6eb6b5d1dd7f61ac94782324898c7d0a888132f9ba9a9d59a34dd9453e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/directing-engine.md",
+      "size": 52182,
+      "sha256": "bb6346e382251e94151635bdc50caa067b20ee3fbc338ae30e718c268a47bd16",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/eval-rubric.md",
+      "size": 1245,
+      "sha256": "9d613a2d1bbcb1d75bbbdc2f21cc7a261234ab6fe80265a9c4632a974358cd8d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/event-density.md",
+      "size": 1124,
+      "sha256": "deae94c7beef451165be2a372e236a4587ec6186fcc48c1c72a292ed530cf4f7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/examples-by-mode.md",
+      "size": 6994,
+      "sha256": "071d983979d8b09e7d9f102aaa68d6871471090426ab23b45a3e536f1ecb5df8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/failure-atlas.md",
+      "size": 1488,
+      "sha256": "7e20d8df1c5d0f523668319b006af1379cf92cb50546c982cb0d54ea01b158bd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/field-observed-tips.md",
+      "size": 2625,
+      "sha256": "91612bc96b35219b84f6ae2389e0a908e3cd3f9ad1d15c70bc1e7be11a6cd6c6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/filter-vocab.md",
+      "size": 2282,
+      "sha256": "6cb40ce3e9b3dfc24cd57294ce0c420ab6155cc9e3979f614d5bc8822d10d485",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/first-last-frame-guide.md",
+      "size": 4850,
+      "sha256": "49af0ccbfc44c872b3f7e7ac7cfb2cfaaa2a68627a608477ee80825548f9f434",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/frontend-design-system.md",
+      "size": 3702,
+      "sha256": "7cbe0fedb8cf06f61a5bc46416bf793647a8ace2a0edfef42685c0ae2e0bee67",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/genre-guides.md",
+      "size": 2650,
+      "sha256": "2927172d985a0aff3a159f9d56ace6d15012e0425843bd98c8fd63cbc46b2ac2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/i2v-guide.md",
+      "size": 2807,
+      "sha256": "f58d11555aae96bcb48375497c54924cd27e3a7881a9651215e99956de9ab73a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/intent-vs-precision.md",
+      "size": 656,
+      "sha256": "c7ed34b3cc431c70740c7a5b045a0b512bbbf966926e4b1a3cb7650bbf14b71d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/json-schema.md",
+      "size": 3283,
+      "sha256": "495a6c6168be8bba81ca8fad473d3b1c08df169c2071a59767a44e633d2c0ad9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/README.md",
+      "size": 512,
+      "sha256": "9dece23901086cb5f1ab3037f1798c997bc4fbd499e6d2e6d458e9c4d8b5ef7e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/seedance-antislop-original.md",
+      "size": 13690,
+      "sha256": "eb2c39483f494ff2e1edec680e6ee41d13eadb42ace478e25905df5664de96fc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/seedance-audio-original.md",
+      "size": 15941,
+      "sha256": "9fa2dafbd2ac6ffe232fe3de918de36e30b547b767fb2b273d6dc3aa4716126c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/seedance-copyright-original.md",
+      "size": 13377,
+      "sha256": "8c9d19bac79c88b0847c1c29edf597b4a51a3dbdc733c509980a92711b89bd2d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/seedance-examples-zh-original.md",
+      "size": 8576,
+      "sha256": "0628ede4ac396b40edb0302bded1e941bd1935e6f7685c872e620a506f37f3f3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/seedance-filter-original.md",
+      "size": 28414,
+      "sha256": "d1340cb4f56a804d5e7aa6ae8d0a09e703f090504ae3b789243f042c2e5b5978",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/seedance-pipeline-original.md",
+      "size": 3619,
+      "sha256": "cec3573d41fd70afda1b18aaca7aed102f7c4b02531488e629ccf6b9e1a7ee0e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/seedance-recipes-original.md",
+      "size": 4076,
+      "sha256": "5f93d1813596378c251e9250a930ee78afb5716413cb750d0b72ba4deade1991",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/seedance-vocab-es-original.md",
+      "size": 13972,
+      "sha256": "2068d12006ed93bf1c8d546b41229ae89733eca775a0b20a922a4ecb819601ba",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/seedance-vocab-ja-original.md",
+      "size": 19413,
+      "sha256": "a2efde6db71aecf2422c2b91d3592c640d692e0e4ef7aa4ee71e9f302e8ed4dd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/seedance-vocab-ko-original.md",
+      "size": 18305,
+      "sha256": "19a2bf9c8358e14e38bb2466cf43f9d32504a861d0c5fff477b5c558f6f1bc48",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/seedance-vocab-ru-original.md",
+      "size": 25771,
+      "sha256": "965323fd0ef7ab97eeace5194ce4625a4c3b5a0d60d4f0d182ea97e03256ba96",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/seedance-vocab-zh-original.md",
+      "size": 21013,
+      "sha256": "f79e24ef024c7ffb43e6726fa3ccf86fd933d39cef5766a869d78b666a9d632c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/v5.2-legacy-skill-bodies/seedance-antislop.md",
+      "size": 1524,
+      "sha256": "e34dea805d847e713ba826e7dc000a8c9a30e358e0f095061f9f65905863fc3d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/v5.2-legacy-skill-bodies/seedance-audio.md",
+      "size": 1605,
+      "sha256": "bce558806da08de7fa1d58367c7107f1a180f55fa2478dccbf53d3f630ea65a6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/v5.2-legacy-skill-bodies/seedance-copyright.md",
+      "size": 2000,
+      "sha256": "eb769ce7e60b07dbc5ec06c0e6ae34a76e479fc7d1c6ec249294cc7134c5fe3a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/v5.2-legacy-skill-bodies/seedance-examples-zh.md",
+      "size": 1392,
+      "sha256": "12786874351847ffe8384b44e82628db1e8487ca9e3597aac9628e59379d8f0a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/v5.2-legacy-skill-bodies/seedance-filter.md",
+      "size": 1642,
+      "sha256": "abef64c444a6339f2dcfe9858e8db48129efe543076dd9429af0465f8591d8b2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/v5.2-legacy-skill-bodies/seedance-vocab-es.md",
+      "size": 1381,
+      "sha256": "4a8813b4040372b567a351c90533e98a2f7cde33dfd7de5b42c722c3c5bfa90d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/v5.2-legacy-skill-bodies/seedance-vocab-ja.md",
+      "size": 1353,
+      "sha256": "1a90f3a913d7413163dc3d18575353d1c1936799b2f9bd2f8afd32f2f5989393",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/v5.2-legacy-skill-bodies/seedance-vocab-ko.md",
+      "size": 1345,
+      "sha256": "927753e546e3dd533fbc4a45ecd1188b53be9cb0c7c3fa09ae7c930487a32498",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/v5.2-legacy-skill-bodies/seedance-vocab-ru.md",
+      "size": 1349,
+      "sha256": "cf744e4e37256b342e730fbea23cffc3c8be50c28c4daf7067f98f08cae34611",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/migrated/v5.2-legacy-skill-bodies/seedance-vocab-zh.md",
+      "size": 1350,
+      "sha256": "932c1491994db314765934fcae8a1e7a70b5e82b9fafd1c18807114654f4073e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/model-mechanics.md",
+      "size": 6531,
+      "sha256": "69ef65f5277a5989c73170d28d3c1a39a8635daeb31f8e5bc7dfd227fa91e490",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/model-name-map.md",
+      "size": 8229,
+      "sha256": "9310dcc21237ab14a8ee5c63971e6cd0880e1db900321820907a704302708f65",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/multilingual-community-examples.md",
+      "size": 11170,
+      "sha256": "8d2ebf92b89b01cfc5fe2a6168c4480b3ea9465e1e31fdcd665f2cde00418bdb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/multishot-grammar.md",
+      "size": 4059,
+      "sha256": "de1349d9a640393fb6e95c1d1f70d875b619ea75a799ddbd3282ecb013cc540b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/platform-constraints.md",
+      "size": 1263,
+      "sha256": "6c89ee5a4bd65e8c920567fed1e08e0cfc6a2de1d8d5ffa62c2311739f94446e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/platform-surface-matrix.md",
+      "size": 9548,
+      "sha256": "d7eef17d9af3559f2978377be536b780d7a98a1d76748d5a63153081b38e7327",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/pro-filmmaking-standards.md",
+      "size": 4118,
+      "sha256": "8adf49280c435d53d4838ed3e3947bf987a486d3232175ada7d13e24268a9b4f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/progressive-disclosure.md",
+      "size": 1173,
+      "sha256": "7831c170dd3f5541c4f56efb9df5c3bb2c060c75da447d6a3a2088c227260e24",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/prompt-compiler.md",
+      "size": 2277,
+      "sha256": "e8dff9871c4f9eb0b6ccf2f7da6379c74b7276b9431441e3077a3eabf3467a01",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/prompt-examples.md",
+      "size": 13413,
+      "sha256": "7fa5b37c6cc7d1a761f243b5c4c50273f0a64aaba193c75a49996794d4a39753",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/quick-ref.md",
+      "size": 2519,
+      "sha256": "cb20ee66228ae91e8704e98cd3ef9cfdaba0cf46c810d1f778307d711a7d8269",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/reference-audio-visual-control.md",
+      "size": 3872,
+      "sha256": "65e756c2ff747d53f4c5e9caf162c8110ce0346aaeb8e8735df1b220f6d89661",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/reference-transfer-contract.md",
+      "size": 1954,
+      "sha256": "530884966cf66dcece4c04596e60ed8f89b4be6875dca0ee9bde2278843b4116",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/reference-workflow.md",
+      "size": 4991,
+      "sha256": "bd34643cc3b5a7f93f77870ff12da49eb43defb7d867395124817baac035cd25",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/research-2026-05-30.md",
+      "size": 5707,
+      "sha256": "34e105385da22c0018717b1897b403d733bcff2a3d86431e1365b89ef2c40892",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/retake-protocol.md",
+      "size": 4332,
+      "sha256": "36ced7c8b5dadd9f6c0ac076e2b3fee6038c02c5c2416cc762358d55678488d8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/sequence-project-state.md",
+      "size": 4150,
+      "sha256": "158a3396a13d96e0a9f93bb21dc3ad5956f771d3c94341ef77baa9fe1c2dacff",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/shot-list-continuity.md",
+      "size": 3966,
+      "sha256": "dab83f91ec023000698aa6e91c1d069a58e39c6239a2a5e911fcf7b586d67720",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/source-registry.md",
+      "size": 13633,
+      "sha256": "ad19e1605fd89f3fc8c734a4be2ae37d9728c271b545d1b47cad0aa42af5dc94",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/storytelling-framework.md",
+      "size": 2220,
+      "sha256": "7d5eac8ee503a93b218641ca27cb587b961281495aefc78886051581f3e9df37",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/subtitles-localization.md",
+      "size": 2806,
+      "sha256": "73e630a60c408256b2e5777ab4866a86965b8efc9d932a30d00eca899250761d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/surface-prompt-profiles.md",
+      "size": 1231,
+      "sha256": "66a7e416ae73eda0c19402a936dec4c8ef33fcec8d6e207ade43842be83b0347",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/vocab/en.md",
+      "size": 6287,
+      "sha256": "958e2af4192b8830e6e94653be2415a58b52aac6b38ee7ee1c9eef8f456ed2bc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/vocab/es.md",
+      "size": 5712,
+      "sha256": "b5abbcee5cddd77647f19f17c9dadeecd96c493a5c5b988e614fc2b373e805b7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/vocab/ja.md",
+      "size": 7805,
+      "sha256": "19393c535370cb4f0f4f2d4d34830ec22115312938ec1142384a7977cd11938e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/vocab/ko.md",
+      "size": 7725,
+      "sha256": "d9073c4a93698117b2da5af9d6efda92df4be65abf53e71dbb6b496e4de8d40d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/vocab/ru.md",
+      "size": 8546,
+      "sha256": "bf12c4ab632dede0e1aadb3424e9a933d63fb1ce2af236a0004465b15867b0bd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/references/vocab/zh.md",
+      "size": 7191,
+      "sha256": "604313a1e3856d2b991d8d4ff30c5757511803b9f1f405e51e70d91f60b3889d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-antislop/ZH_REFERENCE.md",
+      "size": 4376,
+      "sha256": "4dfba1c0a375a5ae6dea14f0fc1c3b94f0d6ab381af50581bb789cca702cb4d1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-audio/ZH_REFERENCE.md",
+      "size": 3925,
+      "sha256": "c7e7daa212623f219b649003d2e0fe1b3db3087c309b43a4d5bfb3c6143eca63",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-camera/ZH_REFERENCE.md",
+      "size": 4616,
+      "sha256": "170755f536d8f90a77dac84bff48959886d4e417eb9d713b9e56279901fa751b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-characters/ZH_REFERENCE.md",
+      "size": 4386,
+      "sha256": "ad3bb0a564f92eda44debab975a919a3ea8d6aa091df92ecce3bbbf1edfeb34f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-continuation/ZH_REFERENCE.md",
+      "size": 3715,
+      "sha256": "c60d0011ceaed40ff732dcf5c6e65858722ad1589418ba873b9cec14bc3aa675",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-copyright/ZH_REFERENCE.md",
+      "size": 3106,
+      "sha256": "6ee7c5f3650d3a5bac9d8215571ee1138a44d018df2c49473e3b87e9650f7063",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-examples-ja/ZH_REFERENCE.md",
+      "size": 4149,
+      "sha256": "264269172e07dcdc0e98dbfbf62ca986055a501ff701930510469161a507ad5f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-examples-ko/ZH_REFERENCE.md",
+      "size": 4206,
+      "sha256": "01b3919fd3eac76c2d44197a1d01544c4fefb691be38a2fa5be3b1c32d6ca472",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-examples-zh/ZH_REFERENCE.md",
+      "size": 4470,
+      "sha256": "3026a9a8fdcfc19d54c954cff4760b5524be15cf814a9afaea87b948d35b39c2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-filter/ZH_REFERENCE.md",
+      "size": 3931,
+      "sha256": "ee9d44b0de48853aa5e1f733852cb612b52ca3d3796e78af1852106c1c20a3ff",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-interview-short/ZH_REFERENCE.md",
+      "size": 3436,
+      "sha256": "6f7337de4b1219705be26b1ad042dfcd9a953c9c1f425c6330586a2c51bc41b5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-interview/ZH_REFERENCE.md",
+      "size": 9839,
+      "sha256": "1f275a32b2ec211b78f70e90e268277d51adfb0772cc7e1b98b8de08413c3631",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-lighting/ZH_REFERENCE.md",
+      "size": 3928,
+      "sha256": "69391688e4806ade3b0871ca944411d7b77d1b67da54e0cf273e390bbe21207f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-motion/ZH_REFERENCE.md",
+      "size": 4726,
+      "sha256": "e4a7f6c881d816ebe75d24b0f6890bf387bf9b8886d9875d25b53d97f5911af4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-pipeline/ZH_REFERENCE.md",
+      "size": 3546,
+      "sha256": "08a98d40c2efc59a45a469180e23987c8304d376d601372834825fad7cfffbfc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-prompt-short/ZH_REFERENCE.md",
+      "size": 2857,
+      "sha256": "59da15f16241dba21deeee44eb258240019cf30436f92c85b7078e481b71dcf8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-prompt/ZH_REFERENCE.md",
+      "size": 10195,
+      "sha256": "566986093ce99b1cba258ed1072cdaa317dacfb41691ac4a19015fc033b6030b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-recipes/ZH_REFERENCE.md",
+      "size": 5345,
+      "sha256": "58e9b71f34861e3d9a503b36e0e3ceb5119bd61e6d8a9792b0dd5fe6c18eded2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-sequence/ZH_REFERENCE.md",
+      "size": 5647,
+      "sha256": "995c0f9b7281f7be004ad0e27bd7328e2ea41392b665e98f8689764b14788628",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-style/ZH_REFERENCE.md",
+      "size": 4533,
+      "sha256": "1042165d7428e908bd902cf726fe9644a05fc913632a50722285052bf211d21f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-troubleshoot/ZH_REFERENCE.md",
+      "size": 5941,
+      "sha256": "d9ba9b5e749d7fc03cd627ab13710a60b54292cc07acc55ff9ccdf7e855bdd44",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-vfx/ZH_REFERENCE.md",
+      "size": 2874,
+      "sha256": "0b8ebc138eac70a349fa20fbae8c2624c524e7ffce6f1b010c23e2e3ea4eb628",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-vocab-en/ZH_REFERENCE.md",
+      "size": 3622,
+      "sha256": "eb501d94f476ea16cdf221153efef366eb5521b5dc61043b4bbb0b73d245c65b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-vocab-es/ZH_REFERENCE.md",
+      "size": 2415,
+      "sha256": "bcff684b07692358da885fd9386fa4bd0b743e3c6f1196d94ef4140f65596413",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-vocab-ja/ZH_REFERENCE.md",
+      "size": 2461,
+      "sha256": "49c0abfe47265b20e93e32e4904e6edf54a94ac0bf22d50917e8280d46fc82db",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-vocab-ko/ZH_REFERENCE.md",
+      "size": 2507,
+      "sha256": "e99988488793e3def6f1ad34a640e8047253db0260544660a47e38d1c3a872a2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-vocab-ru/ZH_REFERENCE.md",
+      "size": 3767,
+      "sha256": "23a9ac610324953bb2a6d8a27eb44fc4cac22f916ffeec066ef385274d555b5d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "zh/skills/seedance-vocab-zh/ZH_REFERENCE.md",
+      "size": 2721,
+      "sha256": "e19223105170e444841cc84aeb226d4b22cdb82492eebccb928bc15f7ef5d0b0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:04:19Z"
+}

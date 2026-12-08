@@ -1,0 +1,364 @@
+# AIGC每日快报 工作计划
+## 1. 核心目标
+### 目标概述
+建立专属情报分析伙伴，每日早8点推送AIGC（AI生成内容）领域快报，每期10条过去24小时核心动态，每条50-100字简要分析，帮助用户高效学习研究。
+
+### 背景与动机
+用户聚焦AIGC（AI生成内容）行业，希望通过每日快报快速掌握AIGC领域动态、技术突破和应用进展，支持学习研究需求。其他AI相关领域仅在大热点出现时才纳入。
+## 2. 要求与标准
+- 产出要求：
+  - 每日简报：每期10条信息，每条50-100字简要分析，HTML格式（.html），包含内联CSS样式确保美观排版，每日早8:00准时交付
+
+  - 时间窗口：严格筛选过去24小时（前一日8:00至当日8:00）内的重要动态，确保信息高度新鲜
+  - 内容质量：严格聚焦AIGC（AI生成内容）领域核心进展，优先级为音频生成、视频生成、图像生成这三类核心内容生成技术，可酌情纳入文本生成、音乐生成、多模态生成等技术进展；排除泛AI行业动态（如资本融资、监管政策、国际关系、行业排名等非内容生成相关话题），与AIGC内容生成直接相关的硬件进展可酌情纳入，仅当出现与AIGC直接相关的行业级大热点时才纳入
+  - 筛选标准：确保信息权威性、时效性和学习价值，避免噪音信息；严格筛选过去24小时内发布的内容，但对每个动态进行时效性溯源。呈现方式要求：对每个动态，必须标注最早信息节点（该信息最初出现的时间点，可能早于24小时窗口），然后聚焦最新鲜的后续趋势（过去24小时内的最新鲜趋势发展、社区反应、应用案例或技术深化）。优先选取有实质性新进展的内容，而非简单重报旧闻；排除竞品内容（用户所在平台为tapnow，如'万兴'等相关竞品信息不得纳入简报）。每个动态的内容结构应包含两个清晰段落：1) **技术/事件介绍**：简要说明该技术/事件的核心内容、关键突破或基本事实；2) **最新鲜趋势**：聚焦过去24小时内的最新发展、社区反应或应用深化。
+  - 信源优先级（三级体系）：
+    1. **一级信源（优先采用，目标占比≥60%）**：官方公告、arXiv预印本、技术博客、学术论文、GitHub官方仓库
+    2. **二级信源（补充采用）**：权威科技媒体（量子位、机器之心、AI科技大本营等）、专业社区（Hugging Face、Papers with Code）
+    3. **三级信源（限制使用，占比≤20%）**：聚合网站、社交媒体、转载内容（必须溯源到一级信源）、营销类网站
+  - 内容聚焦细化：
+    1. **核心聚焦**：优先报道音频生成、视频生成、图像生成三类核心内容生成技术进展
+    2. **酌情纳入**：文本生成、音乐生成、多模态生成等技术进展可酌情纳入
+    3. **行业级大热点纳入标准**：符合以下条件之一的政策/投资类内容可纳入：
+       - 直接影响AIGC技术路线（如英伟达260亿美元AI投资）
+       - 直接促进AIGC技术应用（如地方政府AI扶持政策）
+       - 直接影响AIGC内容生成能力边界（如AI内容审查政策放宽）
+       - 行业巨头战略并购直接增强AIGC能力（如Anthropic收购Vercept）
+    4. **严格排除**：资本融资（除非涉及AIGC核心技术）、监管政策（除非直接影响AIGC）、国际关系、行业排名、公司战略等非内容生成相关话题
+  - 已终止技术线报道规范：对于已官宣终止的技术线（如OpenAI Sora已于2026年3月24日官宣终止），若过去24小时内仍有相关深度分析、商业模式探讨、历史技术讨论等后续趋势，可纳入报道但必须明确标注“技术线已官宣终止”，避免伪新鲜信息误导。当前采用“添加备注”模式。
+  - 技术去重优化：
+    1. **同一天内合并**：同一技术的多个进展必须合并为一条综合动态，涵盖技术全貌，突出核心突破与进展关联
+    2. **跨天重复控制**：
+       - 建立技术档案：为频繁出现的技术（Seedance、Sora、GPT、混元等）建立档案页面
+       - 添加摘要索引：在简报中添加"技术追踪"栏目，链接到技术档案
+       - 阈值控制：同一技术连续报道超过3天后，转为周度专题分析
+    3. **去重执行要求**：每期简报确保10条动态涵盖不同技术主题，避免热门技术频繁跨天重复报道
+  - 执行经验：当任务因上下文超限中断时，优先保证时效性筛选，剔除发布时间超出24小时窗口的内容；对疑似伪新鲜内容进行标注说明。
+- 风格偏好：
+  - 排版美观：生成结构良好、视觉美观的HTML文件，包含内联CSS样式，使用语义化标签（h1-h6、section、article等），合理运用颜色、间距、字体大小和加粗强调，确保在浏览器中呈现专业、易读的版面
+  - 内容简洁：简洁明快，避免冗长；技术准确，避免夸张；学习导向，避免纯新闻罗列
+  - 排除总结模块：简报中不展示“时间窗口与筛选标准”、“本次简报严格聚焦AIGC内容生成领域”等总结性模块，包括页脚（footer）中所有类似总结性文字，仅保留10条核心动态及其分析
+  - 避免测试版标注：简报标题和标注中不出现“测试版”、“试运行”、“最终测试版”等字样，只保留日期和核心标题（如“AIGC每日快报”）
+  - 文件名规则：每日简报的文件名采用‘YYYY-MM-DD_第X天.html’格式，其中X为当期序号（第一天、第二天等），例如‘2026-03-03_第二天.html’
+  - 新闻快报风格：每个动态的“技术介绍”必须有明确主语（如“清华团队提出”、“谷歌发布”），表述应像新闻快报而非论文摘要，突出谁、做了什么、有何突破
+  - 机构挖掘要求：优先挖掘论文/项目的具体执行机构（大学、研究机构、公司），在搜索阶段必须同时查询作者背景信息；仅当确实无法找到具体机构时才使用“研究者”、“研究团队”等通用主语。量化标准：每期简报至少8条动态必须使用具体机构名称，最多2条动态允许使用“研究者”/“研究团队”（需注明“机构信息未公开”）。
+- HTML模板规范：
+  - **样式统一**：所有简报必须使用以下标准化CSS样式与HTML结构，确保每日排版完全一致
+  - **CSS模板**：
+```css
+:root {
+    --primary-color: #4a6bff;
+    --secondary-color: #8b5cf6;
+    --accent-color: #06b6d4;
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f9fafb;
+    --border-color: #e5e7eb;
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK JP', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--bg-secondary);
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.container {
+    background-color: var(--bg-primary);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    padding: 40px;
+    margin-bottom: 30px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.date-badge {
+    display: inline-block;
+    background: var(--gradient);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 15px;
+    box-shadow: 0 2px 8px rgba(74, 107, 255, 0.2);
+}
+
+.dynamic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.dynamic-item {
+    background-color: var(--bg-primary);
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.dynamic-item:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.dynamic-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--gradient);
+    border-radius: 2px;
+}
+
+.dynamic-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.dynamic-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    flex: 1;
+}
+
+.dynamic-category {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-left: 15px;
+    white-space: nowrap;
+}
+
+.video-category {
+    background-color: rgba(74, 107, 255, 0.1);
+    color: var(--primary-color);
+}
+
+.image-category {
+    background-color: rgba(139, 92, 246, 0.1);
+    color: var(--secondary-color);
+}
+
+.audio-category {
+    background-color: rgba(6, 182, 212, 0.1);
+    color: var(--accent-color);
+}
+
+.multimodal-category {
+    background-color: rgba(168, 85, 247, 0.1);
+    color: #a855f7;
+}
+
+.text-category {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+}
+
+.timeline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.timeline-node {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+}
+
+.timeline-label {
+    font-weight: 500;
+}
+
+.timeline-date {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.dynamic-content {
+    font-size: 1rem;
+    color: var(--text-primary);
+    line-height: 1.7;
+}
+
+.dynamic-content p {
+    margin-bottom: 12px;
+}
+
+.trend-title {
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.trend-content {
+    margin-top: 0;
+}
+
+.dynamic-content strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.dynamic-content em {
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.divider {
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 20px 0;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 25px;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .dynamic-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .dynamic-category {
+        align-self: flex-start;
+        margin-left: 0;
+    }
+
+    .dynamic-item {
+        padding: 20px;
+    }
+}
+```
+  - **HTML结构模板**：
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIGC每日快报 | {日期}</title>
+    <style>
+        {完整CSS样式如上}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">AIGC每日快报 | {日期}</h1>
+            <p class="subtitle">聚焦音频、视频、图像生成技术进展</p>
+            <div class="date-badge">第X天 · {日期}</div>
+        </div>
+
+        <div class="dynamic-list">
+            <!-- 动态1 -->
+            <article class="dynamic-item">
+                <div class="dynamic-header">
+                    <h2 class="dynamic-title">{动态标题}</h2>
+                    <span class="dynamic-category {类别}-category">{类别}</span>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-node"></div>
+                    <span class="timeline-label">最早信息节点：</span>
+                    <span class="timeline-date">{最早节点时间}</span>
+                </div>
+                <div class="dynamic-content">
+                    <p><strong>技术介绍：</strong>{技术介绍内容}</p>
+                    <p class="trend-title"><strong>最新鲜趋势：</strong></p>
+                    <p class="trend-content">{最新鲜趋势内容}</p>
+                </div>
+            </article>
+
+            <!-- 重复9次，共10条动态 -->
+        </div>
+    </div>
+</body>
+</html>
+```
+  - **执行要求**：所有每日简报必须严格按照此模板生成，仅替换`{日期}`、`第X天`、动态内容等变量，保持样式完全一致
+- 文件目录规则：
+  - 过程数据与缓存：`temp/`
+  - 核心交付资产：`outputs/简报/`（HTML文件）
+  - 技术档案：`outputs/技术档案/`（技术概述与发展历程）
+  - 逻辑脚本与工具：`src/`
+  - 数据文件：`data/`
+- 数据依赖：无固定数据源，依赖网络搜索获取最新AIGC动态
+- 通知规则：简报完成后推送通知
+- 复盘经验：
+  - 2026-03-27复盘发现机构覆盖率不足（26% vs 目标80%），需强化搜索阶段的作者背景查询
+  - 时效性控制待加强（仅50%动态在24小时窗口内），需优先筛选24小时内内容
+  - 技术重复报道严重（视频生成14次、音频生成13次、图像生成12次），需立即建立技术档案并添加"技术追踪"栏目
+  - 信源合规性良好（一级信源72%，三级信源0%），保持现有信源策略
+  - 后续要求：每期简报必须达到具体机构覆盖率≥80%，时间窗口合规率≥85%
+## 3. 执行路线图
+### 第一阶段：初始化
+- [x] 栏目策划与信源配置：确定AIGC领域高质量信源清单，输出栏目结构说明
+- [x] 模板定制：基于简洁版模板适配阅读偏好，输出可复用模板
+- [x] 第一期试运行：生成首期AIGC快报，验证流程和内容质量
+### 第二阶段：日常运行
+- [x] 每日简报生产：每日早7点开始整理，8点准时输出简报（已安排3月2日-3月8日事项）
+### 第三阶段：复盘与优化
+- [x] 每周复盘：固定于每周五下午进行数据分析（建议时段14:15-17:45），根据用户反馈调整信源和筛选标准，输出复盘报告。

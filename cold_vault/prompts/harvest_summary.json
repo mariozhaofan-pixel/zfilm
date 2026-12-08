@@ -1,0 +1,38 @@
+{
+  "updated_at": "2026-12-02T14:57:12Z",
+  "phase1_skills": {
+    "total_skills": 201,
+    "ok_skills": 201,
+    "partial_skills": 0,
+    "failed_skills": 0,
+    "total_files": 3253,
+    "total_bytes": 104468099,
+    "restricted_files_skills": [],
+    "elapsed_sec": 222.56,
+    "manifest_path": "cold_vault/skills\\skills_manifest.json"
+  },
+  "phase2_prompts": {
+    "total_catalog_prompts": 5050,
+    "fetched_prompts": 5050,
+    "missing_prompts": 0,
+    "missing_ids": [],
+    "failed_errors_sample": {},
+    "with_nonempty_body": 5050,
+    "total_body_chars": 481415,
+    "category_count": 85,
+    "output_jsonl": "cold_vault/prompts\\all_prompts_full.jsonl",
+    "output_jsonl_bytes": 7366678,
+    "throttle_events": 0,
+    "elapsed_sec": 1007.68
+  },
+  "phase3_archive": {
+    "archive_path": "cold_vault/archives\\moke_vault_full_v98.tar.gz",
+    "sha256_file": "cold_vault/archives\\moke_vault_full_v98.tar.gz.sha256",
+    "sha256": "9539d615e4679f2a542245d09bb4fc92cff5d6ad9566b035ec104869f8818729",
+    "archive_bytes": 88002826,
+    "uncompressed_bytes": 128860635,
+    "member_count": 3545,
+    "security_audit_passed": true,
+    "elapsed_sec": 19.16
+  }
+}

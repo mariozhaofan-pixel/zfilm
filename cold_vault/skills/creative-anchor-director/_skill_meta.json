@@ -1,0 +1,56 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/creative-anchor-director",
+  "slug": "creative-anchor-director",
+  "local_dir": "creative-anchor-director",
+  "title": "creative-anchor-director",
+  "summary": "创意锚点导演工具：主动寻找、研究、筛选并组合导演、影片、摄影师、动画师、工作室、艺术流派和技术方法等高信息密度参考锚点。用于提升创意方向的明确度和可执行性。",
+  "category": "image",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/creative-anchor-director"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 3,
+  "missing_expected": [],
+  "total_bytes": 11620,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5559,
+      "sha256": "5b6c352acee348bafa59fcbbac0c5b3f28b497e1e6190a293889b2803c5a6217",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 348,
+      "sha256": "882a74f2457592f81833250c9ac85de37b5241264f185fb72993ad54f2c2806b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/creative-anchor-framework.md",
+      "size": 5713,
+      "sha256": "a9244eb8e4cc3b451446810b8733412bb6c92a6735126a43575b98ded024e6fc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:54Z"
+}

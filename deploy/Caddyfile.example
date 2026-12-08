@@ -1,0 +1,16 @@
+# Example Caddyfile for ZFilm Studio Production HTTPS Reverse Proxy
+# Replace `studio.example.com` with your own domain.
+
+studio.example.com {
+    encode zstd gzip
+
+    reverse_proxy 127.0.0.1:18000 {
+        flush_interval -1
+        transport http {
+            dial_timeout 30s
+            response_header_timeout 1800s
+            read_timeout 1800s
+            write_timeout 1800s
+        }
+    }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "skill/xiaoyuebanzi/xiaoyuebanzi--personal/animation-vfx-analysis",
+  "slug": "animation-vfx-analysis",
+  "local_dir": "animation-vfx-analysis",
+  "title": "animation-vfx-analysis",
+  "summary": "三种输入，对应三种制作任务 你给它什么 它会分析什么 你拿到什么 剧本、导演批注 观众此刻该看见什么？靠表演和摄影能否讲清？特效应在哪个动作上发生？ 逐镜特效选择，以及融入原项目表格的分镜与生成提示词 动画参考片、指定时间段 人物怎么动、摄影机怎么走、特效从哪里出现、哪一拍达到峰值、声音怎样接上 带时间位置的拆解记录、关键画面及用途、逐镜复刻提示词 参考片＋AI 生成片 对齐同一次起势、接触或爆发，找出方向、时机、构图和层次上的偏差 对应镜号与时间点、优先修改的问题、改好的提示词和复核位置 它怎样挑出适合这一镜的组合 先读戏，再选效果。 同样是一张湿手札，如果这一拍要让观众认出末行的名字，焦点就该留给字迹。如果下一拍要切到桌下的人竖耳倾听，才值得让纸角落下一滴水，用落水声把两镜接起来。一个效果是否入选，取决于它能不能帮这一拍讲清楚事情。 再安排主次和先后。 斩击可以同时用到刀锋拖尾、离体剑气和环境反馈。Skill 会分别写清哪一层贴着刀走，哪一层在挥刀结束后继续前行，哪一层要等剑气经过才开始动。筛选时优先保住动作轮廓、接触点和下一镜的连续性；多个方案同样有效时，选更容易控制的一版。 最后落到生成工具能表达的画面。 文生视频需要交代起幅、站位和动作顺序；图生视频从参考图已有的姿态、机位和光向续动；使用首尾帧时，写清人物和特效怎样从起幅抵达落幅。选中的内容直接进入项目已有的画面、影调和",
+  "category": "text",
+  "language": "zh",
+  "version": "20261126.133345",
+  "author": {
+    "id": "xiaoyuebanzi",
+    "name": "Sensei斯基"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/xiaoyuebanzi/xiaoyuebanzi--personal/animation-vfx-analysis"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 2,
+  "missing_expected": [],
+  "total_bytes": 18786,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 1888,
+      "sha256": "c571bd951a6008088765ba046b92d322dfa47413c9bc556958cd95100a5923d0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/storyboard-rules.md",
+      "size": 16898,
+      "sha256": "c33ae790d40392297329d6ef9d1de9866b62f48a3ce2c6d202f634918af02529",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:07:01Z"
+}

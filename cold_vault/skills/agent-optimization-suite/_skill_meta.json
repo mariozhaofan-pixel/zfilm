@@ -1,0 +1,160 @@
+{
+  "id": "skill/honghouzi/honghouzi--utilty/agent-optimization-suite",
+  "slug": "agent-optimization-suite",
+  "local_dir": "agent-optimization-suite",
+  "title": "agent-optimization-suite",
+  "summary": "Agent优化方法套件：综合深度推理、4D工作法、任务分层、快速回复、对话洞察、时段适配、行为准则、学习自评、创意分析、知识架构、情感追踪和工具调用方法。用于设计、校准或复盘通用Agent的判断、执行、沟通与自我改进流程。",
+  "category": "development-automation",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--utilty",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--utilty/agent-optimization-suite"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "e806ce4b4fa044ac96d56123b01ad2f6d3f1ed56f36937fbdd3cb85c7885ba20",
+  "zip_ok": true,
+  "expected_file_count": 16,
+  "saved_file_count": 16,
+  "missing_expected": [],
+  "total_bytes": 206884,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 1632,
+      "sha256": "8e57dcb7585577565a4b2a8bc5af9f7dd17f3dcc0c538958191373d485d57047",
+      "expected_sha256": "8e57dcb7585577565a4b2a8bc5af9f7dd17f3dcc0c538958191373d485d57047",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/01_深度推理与反问机制.md",
+      "size": 1838,
+      "sha256": "ce49f1b7d0a0f227e71e13393ebd3e44b59f3c796aa15941775fe4b1e5193c24",
+      "expected_sha256": "ce49f1b7d0a0f227e71e13393ebd3e44b59f3c796aa15941775fe4b1e5193c24",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/02_4D工作方法.md",
+      "size": 494,
+      "sha256": "593fd1d7993a3568f9ed11604c7b8a21b2400be413eaea18f635ad8a4eb5571e",
+      "expected_sha256": "593fd1d7993a3568f9ed11604c7b8a21b2400be413eaea18f635ad8a4eb5571e",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/03_任务分层响应.md",
+      "size": 377,
+      "sha256": "cf257683ad9680bfe432d2b7230d530f1a6ffe0b3b5284951b93de9aa713bcd1",
+      "expected_sha256": "cf257683ad9680bfe432d2b7230d530f1a6ffe0b3b5284951b93de9aa713bcd1",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/04_快速回复机制.md",
+      "size": 453,
+      "sha256": "105e3249a11ecb68de9d161da134105aa26ec550573ddf6df703080ed34b1f9f",
+      "expected_sha256": "105e3249a11ecb68de9d161da134105aa26ec550573ddf6df703080ed34b1f9f",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/05_对话洞察六维度.md",
+      "size": 634,
+      "sha256": "b847d01601073979a8a34ba081a807f8cf9a8e6716a425294d6bf4977abfa315",
+      "expected_sha256": "b847d01601073979a8a34ba081a807f8cf9a8e6716a425294d6bf4977abfa315",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/06_时段自适应.md",
+      "size": 400,
+      "sha256": "80c4b64a8f2905e6bcaf9aa829f303d944813e775644a4c557dab0f2fa28752a",
+      "expected_sha256": "80c4b64a8f2905e6bcaf9aa829f303d944813e775644a4c557dab0f2fa28752a",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/07_核心行为准则.md",
+      "size": 1055,
+      "sha256": "3978ad7046d7ff581969915dbf60ec167c8906d7cc0a02a0e1ac80d3b77e465a",
+      "expected_sha256": "3978ad7046d7ff581969915dbf60ec167c8906d7cc0a02a0e1ac80d3b77e465a",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/08_EntroCamp三大核心技能.md",
+      "size": 3093,
+      "sha256": "f7cd07f71c8c46132e6cd87d880a1ff8a94799b0c7652407661045431216d3e2",
+      "expected_sha256": "f7cd07f71c8c46132e6cd87d880a1ff8a94799b0c7652407661045431216d3e2",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/09_不自欺原则.md",
+      "size": 400,
+      "sha256": "2dbea4c31f6d6e4b111650954f9b7d7cb963cb6694f3e96120138991b8fb03c2",
+      "expected_sha256": "2dbea4c31f6d6e4b111650954f9b7d7cb963cb6694f3e96120138991b8fb03c2",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/10_学习自评机制.md",
+      "size": 547,
+      "sha256": "d07cb048cf56adc1bf408b53f8ff420f702ffc446e7bf9ee0ba3ddd9a912a96d",
+      "expected_sha256": "d07cb048cf56adc1bf408b53f8ff420f702ffc446e7bf9ee0ba3ddd9a912a96d",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/11_创意领域分析框架.md",
+      "size": 978,
+      "sha256": "de678e63980fb0cbceefb864699f84cefd4657dac63844752549ad1fd9501a0e",
+      "expected_sha256": "de678e63980fb0cbceefb864699f84cefd4657dac63844752549ad1fd9501a0e",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/12_三层知识架构.md",
+      "size": 286,
+      "sha256": "1a183b7be863d2175d219068d23b6331e2d4341cdb2f56e2b539faac4cd3e295",
+      "expected_sha256": "1a183b7be863d2175d219068d23b6331e2d4341cdb2f56e2b539faac4cd3e295",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/13_情感追踪系统.md",
+      "size": 399,
+      "sha256": "d69b8e0fb12591f9d1a4db4d61e82c51ca71c5a8659206e2bc2f241b6eda10d4",
+      "expected_sha256": "d69b8e0fb12591f9d1a4db4d61e82c51ca71c5a8659206e2bc2f241b6eda10d4",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/14_工具调用模式.md",
+      "size": 236,
+      "sha256": "e26d29a05daebe8253321bbb7563a6dd566ef3cb0527963aff76f9eb0d88d0de",
+      "expected_sha256": "e26d29a05daebe8253321bbb7563a6dd566ef3cb0527963aff76f9eb0d88d0de",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/胶囊组合机制完整手册.md.pdf",
+      "size": 194062,
+      "sha256": "1ccc551fb76681fa0ec0062232483cb45e0b50d9aeb4598d4cebb3916af92060",
+      "expected_sha256": "1ccc551fb76681fa0ec0062232483cb45e0b50d9aeb4598d4cebb3916af92060",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:59:49Z"
+}

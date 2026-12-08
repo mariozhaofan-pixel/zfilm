@@ -1,0 +1,72 @@
+{
+  "id": "skill/honghouzi/honghouzi--personal/aigc-daily-briefing-%E6%AF%8F%E6%97%A5%E5%BF%AB%E6%8A%A5",
+  "slug": "aigc-daily-briefing-每日快报",
+  "local_dir": "aigc-daily-briefing-每日快报",
+  "title": "AIGC Daily Briefing｜每日快报",
+  "summary": "引导收集、筛选、排序并生成 AIGC 每日快报，强调时间窗口、一级信源、机构覆盖和去重。",
+  "category": "productivity-workflow",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--personal",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--personal/aigc-daily-briefing-%E6%AF%8F%E6%97%A5%E5%BF%AB%E6%8A%A5"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "2fabeaacac43ffe5983496400ab1b5550758682a401c9e1a651248c51d371270",
+  "zip_ok": true,
+  "expected_file_count": 5,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 37682,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 2943,
+      "sha256": "9cda167fd7f45efdd0a2af954d99d77d05191f42c27b72283ec63dc8efed508b",
+      "expected_sha256": "9cda167fd7f45efdd0a2af954d99d77d05191f42c27b72283ec63dc8efed508b",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/spec.txt",
+      "size": 14940,
+      "sha256": "2ba78e51e198aa5df399801ea29cd53fa75abefc63cb11a63292ec9f8378b61e",
+      "expected_sha256": "2ba78e51e198aa5df399801ea29cd53fa75abefc63cb11a63292ec9f8378b61e",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/collect_news.py",
+      "size": 5400,
+      "sha256": "272290f67d87496470ee89f5c234700970b2050ed7e59857860519ea0a7e6202",
+      "expected_sha256": "272290f67d87496470ee89f5c234700970b2050ed7e59857860519ea0a7e6202",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/filter_and_rank.py",
+      "size": 9985,
+      "sha256": "8b7e60e49f666617b25d6cb36d38b457cfe6137c51f847b6a56c0970957ae43b",
+      "expected_sha256": "8b7e60e49f666617b25d6cb36d38b457cfe6137c51f847b6a56c0970957ae43b",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/generate_html.py",
+      "size": 4414,
+      "sha256": "9704c0450d4221f62ed8e350d027ce4441cc525b4c1e2f5dd0ccad504e5aee31",
+      "expected_sha256": "9704c0450d4221f62ed8e350d027ce4441cc525b4c1e2f5dd0ccad504e5aee31",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:58:46Z"
+}

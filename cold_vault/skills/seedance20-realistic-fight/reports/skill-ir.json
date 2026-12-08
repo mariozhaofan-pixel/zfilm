@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.0.0-qiaomu-lite",
+  "generated_at": "2026-11-18",
+  "package": {
+    "name": "seedance20-realistic-fight",
+    "version": "1.0.0",
+    "owner": "user",
+    "maturity_tier": "scaffold",
+    "lifecycle_stage": null,
+    "upstream_inspiration": null,
+    "upstream_sync": {}
+  },
+  "intent": {
+    "description": "Optimize or write realistic, physically-grounded fight video prompts for Seedance 2.0, emphasizing\nreal-world force transmission, impact feel, believable action logic, and state continuity. Use when\nthe user asks for realistic/MMA/hand-to-hand combat, real physics, impact feedback, or a hard-hitting\nfight prompt with a Seedance 2.0 context. Read the user's素材 first, judge feasibility, and give\nfeedback before writing. One 15-second segment is the default; longer fights use inherited-state segmentation.\nDo not use for fantasy spell ultimate moves, ink-wash effects, melee weapons with wuxia shells,\nmecha/sci-fi combat, or finished-video critique without a rewrite request.\n本技能用于为 Seedance 2.0 写或优化写实、现实物理、有打击感的徒手/MMA 打斗提示词，或需要先读\n参考材料做判断并给反馈意见时调用。默认15秒单段，长片用状态承接的分段续写。不用于玄幻法术\n大招、水墨特效、武侠冷兵器、机甲科幻格斗，以及不涉及重写的纯成片评价。",
+    "job_to_be_done": "Optimize or write realistic, physically-grounded fight video prompts for Seedance 2.0, emphasizing\nreal-world force transmission, impact feel, believable action logic, and state continuity. Use when\nthe user asks for realistic/MMA/hand-to-hand combat, real physics, impact feedback, or a hard-hitting\nfight prompt with a Seedance 2.0 context. Read the user's素材 first, judge feasibility, and give\nfeedback before writing. One 15-second segment is the default; longer fights use inherited-state segmentation.\nDo not use for fantasy spell ultimate moves, ink-wash effects, melee weapons with wuxia shells,\nmecha/sci-fi combat, or finished-video critique without a rewrite request.\n本技能用于为 Seedance 2.0 写或优化写实、现实物理、有打击感的徒手/MMA 打斗提示词，或需要先读\n参考材料做判断并给反馈意见时调用。默认15秒单段，长片用状态承接的分段续写。不用于玄幻法术\n大招、水墨特效、武侠冷兵器、机甲科幻格斗，以及不涉及重写的纯成片评价。",
+    "target_users": [
+      "Qiaomu operator"
+    ],
+    "inputs": [],
+    "outputs": [],
+    "exclusions": [],
+    "qiaomu_defaults": {}
+  },
+  "triggers": {
+    "should_trigger": [
+      "帮我优化一段 Seedance 2.0 的写实徒手打斗提示词，要有真实受力和打击感",
+      "优化这条 MMA 格斗提示词，让命中反馈更真实、更有重量",
+      "把这段现实搏击脚本整理转成 Seedance 2.0 的写实打斗提示词",
+      "用户提供一段徒手格斗参考视频，分析命中顺序再改写成提示词，请优化"
+    ],
+    "should_not_trigger": [
+      "我的 Seedance 账号为什么报错 500，怎么充会员",
+      "写一个仙侠御剑大招的水墨特效提示词",
+      "这条机甲科幻打斗片子哪里拍得不好，纯评价不用改"
+    ],
+    "near_neighbor": [
+      "有一个武侠冷兵器刀客的打斗提示词，想看看怎么写"
+    ]
+  },
+  "workflow": {
+    "router_rules": [],
+    "compact_workflow": [],
+    "gate_ladder": [],
+    "output_contract": []
+  },
+  "resources": {
+    "references": [
+      "references\\impact-rhythm.md",
+      "references\\physics-force.md",
+      "references\\realistic-action.md",
+      "references\\reverse-diagnosis.md"
+    ],
+    "scripts": [],
+    "evals": [
+      "evals\\trigger_cases.json"
+    ],
+    "reports": [
+      "reports\\skill-ir.json",
+      "reports\\trigger-eval.json"
+    ]
+  },
+  "portability": {
+    "canonical_format": null,
+    "adapter_targets": [
+      "openai",
+      "claude",
+      "generic",
+      "agent-skills-compatible"
+    ],
+    "activation": {},
+    "execution": {},
+    "trust": {},
+    "permissions": {},
+    "degradation": {}
+  },
+  "gates": {},
+  "evidence_boundary": {
+    "generated_reports_are_evidence": true,
+    "planned_work_is_evidence": false,
+    "missing_external_or_human_evidence_label": "missing evidence",
+    "public_claim_policy": "claim only what local validation, install proof, human review, or provider-backed evidence actually supports"
+  }
+}

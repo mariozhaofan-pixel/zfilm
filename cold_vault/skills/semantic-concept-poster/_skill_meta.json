@@ -1,0 +1,72 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/semantic-concept-poster",
+  "slug": "semantic-concept-poster",
+  "local_dir": "semantic-concept-poster",
+  "title": "semantic-concept-poster",
+  "summary": "语义概念海报工具：把词语、短句、字母、人物、物体或参考图的含义转化为高概念视觉隐喻、构图和海报提示词。用于封面、主视觉、概念海报和符号化创意。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/semantic-concept-poster"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 21184,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5927,
+      "sha256": "67fe567d7e9aeacb0d901b228be3762310581f9a93082e30d4415b3e54c0cab9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 311,
+      "sha256": "f0a5c31c251ffa782706c2fb2cd60a88f3909b39268d249e621390f6aa585f3c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/magazine-character-cover.md",
+      "size": 4287,
+      "sha256": "ba4b46acba472a69f0c3853eb654d55a4337e78e373e930fa49993918b290606",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/poster-principles.md",
+      "size": 6606,
+      "sha256": "61ea3d3d2b681eb1dd16cc67ab288d08fda3d5ca0245ec3215d4981b46961c0e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/reference-image-mode.md",
+      "size": 4053,
+      "sha256": "0a1de5ec39f2f6c87bc5d10c1ee71ad4132b8ad3280dc728ae33cb3052b72871",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:57Z"
+}

@@ -1,0 +1,64 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/entity-continuity-system",
+  "slug": "entity-continuity-system",
+  "local_dir": "entity-continuity-system",
+  "title": "entity-continuity-system",
+  "summary": "实体连续性系统：为跨镜头、跨集和跨媒介反复出现的角色、物体、品牌与场景建立身份字段、视觉不变量和变更记录。用于长期项目中的实体一致性维护。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/entity-continuity-system"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "1e8569ff227e1f9f4ab670bdd3493c4b803bacba9dec995eeacc6041c4bdfa1a",
+  "zip_ok": true,
+  "expected_file_count": 4,
+  "saved_file_count": 4,
+  "missing_expected": [],
+  "total_bytes": 16510,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 10681,
+      "sha256": "e41be27ee195f3308205264c70bfbd5a73247c7743517232292e508c605344fd",
+      "expected_sha256": "e41be27ee195f3308205264c70bfbd5a73247c7743517232292e508c605344fd",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 300,
+      "sha256": "f315130b15bdc0c089da1c689ba1ecd91eed3372ec32490e0115eea31801a710",
+      "expected_sha256": "f315130b15bdc0c089da1c689ba1ecd91eed3372ec32490e0115eea31801a710",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "test-prompts.json",
+      "size": 4104,
+      "sha256": "75bf3be88e96ff57b7cd6bfbc23bf4ba3b61dfd2bc15273978591b5daabb4778",
+      "expected_sha256": "75bf3be88e96ff57b7cd6bfbc23bf4ba3b61dfd2bc15273978591b5daabb4778",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "test-results.md",
+      "size": 1425,
+      "sha256": "18f54e170684a112f902fa996056a0e2e21fe9b793e08a6080841b56c2236ed0",
+      "expected_sha256": "18f54e170684a112f902fa996056a0e2e21fe9b793e08a6080841b56c2236ed0",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:01:44Z"
+}

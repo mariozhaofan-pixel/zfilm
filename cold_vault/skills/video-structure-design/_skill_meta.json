@@ -1,0 +1,104 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/video-structure-design",
+  "slug": "video-structure-design",
+  "local_dir": "video-structure-design",
+  "title": "video-structure-design",
+  "summary": "视频宏观结构工具：在写剧本和分镜前规划钩子、首帧、留存曲线、节拍顺序、信息释放、升级、转折、回报和循环结构。用于短视频、广告、MV和叙事视频结构设计。",
+  "category": "video",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/video-structure-design"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 9,
+  "missing_expected": [],
+  "total_bytes": 24198,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 8097,
+      "sha256": "7c3f403f11de6221269474aa240b40ac68c5a52fc129114b4b1ca98377fb823a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 256,
+      "sha256": "af416ccca78f35c535b1e451de6434313af22b7073d5f862b4d71fff66fefe43",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/ai-video-structure-packaging.md",
+      "size": 1950,
+      "sha256": "87fa1cfa65f8557351002e30498bd9913f05fb56e7706ea959a80fc3ba7e9dd0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/commercial-social-structures.md",
+      "size": 2050,
+      "sha256": "e19f8bd38a2cfb41a7fb36e9ecf8bf1077124f82a90c5049303c706f2f7ecaf5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/core-structure-principles.md",
+      "size": 2608,
+      "sha256": "34f53e58f8b8854e7429de19f0d3d7f3d7f777f19edc8cd99240774143d0546e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/duration-maps.md",
+      "size": 2836,
+      "sha256": "8475f3f619676e4fa3890c6ada65afeef8c9a2e4801e0ff54807036e4d83d121",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/retention-information-release.md",
+      "size": 2208,
+      "sha256": "db6e661449a5aed81bd36a50e4064f9675b6d5b01eede602cfa992dca01f6755",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/source-map.md",
+      "size": 2066,
+      "sha256": "7eee8162a949dddbf5774c2daa0e5e2041732c26b5e9d10467dca369d8f03109",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/structure-archetypes.md",
+      "size": 2127,
+      "sha256": "39ed3346bf43117c6fe3eef3f2d2c8d279113338c8697118d4cd3e0180e7d86b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:57Z"
+}

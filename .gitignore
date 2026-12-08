@@ -1,0 +1,47 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.ppk
+api_credentials.json
+*oauth_token*.json
+
+# Runtime databases, logs & flywheel data
+data/
+local_data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.log
+training_flywheel/
+backups/
+*.bak
+*.bak_*
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.tmp
+
+# Large archives (repo stores structured text under cold_vault/ directly)
+archives/
+*.tar.gz
+*.tar.xz

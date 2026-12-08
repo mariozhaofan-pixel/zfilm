@@ -1,0 +1,40 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/seedance-sequence",
+  "slug": "seedance-sequence",
+  "local_dir": "seedance-sequence",
+  "title": "seedance-sequence",
+  "summary": "Seedance镜头序列工具：规划多镜头或多段视频中的动作承接、空间方向、信息递进、节奏、转场和状态连续性。用于连续叙事、分段生成和长序列设计。",
+  "category": "video",
+  "language": "zh",
+  "version": "6.1.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/seedance-sequence"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 1,
+  "missing_expected": [],
+  "total_bytes": 5552,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5552,
+      "sha256": "7bf8807d01c8b9d56c0a4a11ee850e614b1ac84b2db183b222afcfeba330220c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:56Z"
+}

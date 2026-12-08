@@ -1,0 +1,72 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/ryan-cinematography",
+  "slug": "ryan-cinematography",
+  "local_dir": "ryan-cinematography",
+  "title": "ryan-cinematography",
+  "summary": "为明确请求 ryan 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/ryan-cinematography"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 118174,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5345,
+      "sha256": "9e50269860daf589f586711155737d4219c2822a88ea11a410fad5158bf51693",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 44178,
+      "sha256": "e0d56505ca5ee0058fc8d772820bff018d6cd2be358ac91ac73616476d711673",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filmography-analysis.md",
+      "size": 18923,
+      "sha256": "de2fd295701005c8419fbbafecf66160d3b9eb4c719da4082b77f5ad91ba7dcb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-prompts.md",
+      "size": 29855,
+      "sha256": "13314efe561010fe3575e31bf9886d8bce9d77eaed403cc8cc57dbbe23159d01",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-notes.md",
+      "size": 19873,
+      "sha256": "45ec60db112ea79b7e0748fef9381645cdfd2bed9d287d351f9d83a4d1e80886",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:55Z"
+}

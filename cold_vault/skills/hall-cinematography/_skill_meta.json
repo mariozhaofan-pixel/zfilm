@@ -1,0 +1,72 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/hall-cinematography",
+  "slug": "hall-cinematography",
+  "local_dir": "hall-cinematography",
+  "title": "hall-cinematography",
+  "summary": "为明确请求 hall 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/hall-cinematography"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 102540,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5117,
+      "sha256": "2df5e62f46fd0c119ebb396914564df154f5b86c3c625d90224070fc4e659b72",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 43476,
+      "sha256": "1252c2cd04b1cd9468385152c824f21b0faf7b54cc669b7a1ceeccc178320f11",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filmography-analysis.md",
+      "size": 14542,
+      "sha256": "1ff229f0920c5ef510afb762f2ef838d93274c915dc0c9af6be7f01dabb63261",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-prompts.md",
+      "size": 20387,
+      "sha256": "e9f559909a91d7f7d252b988f787cbb647a3dc6f8a3cb94e2d6adb15c5e3f1cf",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-notes.md",
+      "size": 19018,
+      "sha256": "1508b8be3309f3ce5672fc60880b673f1aac41434dba682cddc2309c4c7fb124",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:47Z"
+}

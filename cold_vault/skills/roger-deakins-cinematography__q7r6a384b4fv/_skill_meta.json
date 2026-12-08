@@ -1,0 +1,72 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/roger-deakins-cinematography",
+  "slug": "roger-deakins-cinematography",
+  "local_dir": "roger-deakins-cinematography__q7r6a384b4fv",
+  "title": "roger-deakins-cinematography",
+  "summary": "为明确请求 roger-deakins 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/roger-deakins-cinematography"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 87520,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5139,
+      "sha256": "c3225deec79a7e5cfab1fbeecc46bf00d89ac564fa8ba15c00c627025456a70e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 35004,
+      "sha256": "fb94199dbd5419cf9a7e62015a7c8e0aa34d85ac4e98981c59d55011e5ac7331",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filmography-analysis.md",
+      "size": 13714,
+      "sha256": "0527c4375fb5ed5bc731ca47bfa6dbf163ee0c26751d0329b5543af2023a718c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-prompts.md",
+      "size": 18108,
+      "sha256": "ce32336ee9150ede796b114d6d16123b4aafe5fe20894391ac59dc68f54d7545",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-notes.md",
+      "size": 15555,
+      "sha256": "390ce1940170f4804375ac7356ed9e34fe991b5b72b68a6ecd6ddbf171c9cfc6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:53Z"
+}

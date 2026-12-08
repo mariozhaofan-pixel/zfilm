@@ -1,0 +1,56 @@
+{
+  "id": "skill/honghouzi/honghouzi--personal/self-reflection-%E8%87%AA%E6%88%91%E5%8F%8D%E6%80%9D%E6%9C%BA%E5%88%B6",
+  "slug": "self-reflection-自我反思机制",
+  "local_dir": "self-reflection-自我反思机制",
+  "title": "Self Reflection｜自我反思机制",
+  "summary": "一个轻量级的回答前反思技能，用于检查事实依据、过度承诺、置信度标签和不确定性披露，帮助生成更诚实、透明且可校验的回答。",
+  "category": "development-automation",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--personal",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--personal/self-reflection-%E8%87%AA%E6%88%91%E5%8F%8D%E6%80%9D%E6%9C%BA%E5%88%B6"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "9efd39b0bbd8f54c532ca2d7da2dc5c56af5f83366f808fff4f4163db38eb26e",
+  "zip_ok": true,
+  "expected_file_count": 3,
+  "saved_file_count": 3,
+  "missing_expected": [],
+  "total_bytes": 5539,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 1750,
+      "sha256": "d7c6a5697fbcf546dba76117ae36249df0ba6baba21d3a7b08dd344cf88a65a3",
+      "expected_sha256": "d7c6a5697fbcf546dba76117ae36249df0ba6baba21d3a7b08dd344cf88a65a3",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/reflection_check.py",
+      "size": 3230,
+      "sha256": "6b0dcd3cedd61582149ede99a6503b74a89c9853e765738236642c3e1a5a5d02",
+      "expected_sha256": "6b0dcd3cedd61582149ede99a6503b74a89c9853e765738236642c3e1a5a5d02",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "templates/reflection_checklist.md",
+      "size": 559,
+      "sha256": "3f4a26c2bb060b6e359613fbe5dcd4886b21f3644085d4599cf0d6e45001b467",
+      "expected_sha256": "3f4a26c2bb060b6e359613fbe5dcd4886b21f3644085d4599cf0d6e45001b467",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:59:46Z"
+}

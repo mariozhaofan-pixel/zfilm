@@ -1,0 +1,96 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/industry-briefing",
+  "slug": "industry-briefing",
+  "local_dir": "industry-briefing",
+  "title": "industry-briefing",
+  "summary": "行业快报工具：追踪AI、新能源、医疗、金融、电商等行业的最新动态，筛选可信来源并生成结构清晰、可阅读的HTML或Markdown快报。用于行业信息汇总与每日简报。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/industry-briefing"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "b31e036e7f42b2bb9fa460ddf849b49ac03e161e8c4855bf115badc3ad4c9bfe",
+  "zip_ok": true,
+  "expected_file_count": 8,
+  "saved_file_count": 8,
+  "missing_expected": [],
+  "total_bytes": 38125,
+  "saved_files": [
+    {
+      "path": "README_使用说明.md",
+      "size": 3786,
+      "sha256": "c3e4b391f38ebcebc0912705d0d5c490a7e650a36efed607904e4d18520b8346",
+      "expected_sha256": "c3e4b391f38ebcebc0912705d0d5c490a7e650a36efed607904e4d18520b8346",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 6922,
+      "sha256": "860e370d3d60eb6c4431c53f6a27c9631b175800811faae4bcb39fe442554ce4",
+      "expected_sha256": "860e370d3d60eb6c4431c53f6a27c9631b175800811faae4bcb39fe442554ce4",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 287,
+      "sha256": "89fcca9bbf6ab1a36f59ffc7c6cc38f3be4e1653f2fd66f46b9e6d3f06b42972",
+      "expected_sha256": "89fcca9bbf6ab1a36f59ffc7c6cc38f3be4e1653f2fd66f46b9e6d3f06b42972",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/template.html",
+      "size": 6570,
+      "sha256": "8b12e8e4b32a50d8711773db41ea2c946d4ddca474289985b966c3bc8c351333",
+      "expected_sha256": "8b12e8e4b32a50d8711773db41ea2c946d4ddca474289985b966c3bc8c351333",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/template.md",
+      "size": 239,
+      "sha256": "57bd8d21e988b36bb54a42f4e6c8e212dbef56afde5fe15cb550d2acbd53a02f",
+      "expected_sha256": "57bd8d21e988b36bb54a42f4e6c8e212dbef56afde5fe15cb550d2acbd53a02f",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/industry_templates.md",
+      "size": 4695,
+      "sha256": "6589e7e769971bf4f33d6f1a04d7bfe89baaca22ef14b42d278331bfe7522dca",
+      "expected_sha256": "6589e7e769971bf4f33d6f1a04d7bfe89baaca22ef14b42d278331bfe7522dca",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/generate_briefing.py",
+      "size": 8236,
+      "sha256": "bf835f3450f75abc9ae2f6530a6c40d6769de40a9e96527e39be025304a02046",
+      "expected_sha256": "bf835f3450f75abc9ae2f6530a6c40d6769de40a9e96527e39be025304a02046",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/render_mobile_image.py",
+      "size": 7390,
+      "sha256": "5a871fdcce40f38e9c84480eac8ccb10f7abaad912b3405c4d86c3236064853d",
+      "expected_sha256": "5a871fdcce40f38e9c84480eac8ccb10f7abaad912b3405c4d86c3236064853d",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:01:46Z"
+}

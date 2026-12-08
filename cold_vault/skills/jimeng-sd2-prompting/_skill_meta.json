@@ -1,0 +1,56 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/jimeng-sd2-prompting",
+  "slug": "jimeng-sd2-prompting",
+  "local_dir": "jimeng-sd2-prompting",
+  "title": "jimeng-sd2-prompting",
+  "summary": "即梦SD2提示词工具：为即梦SD2、Seedance 2.0及相关视频模型创建、改写和诊断提示词，并利用时间连接词组织自然的动作、表演和镜头变化。用于文生视频和图生视频提示词。",
+  "category": "creative-media",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/jimeng-sd2-prompting"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "dcbd4e015351affdec1a11789a03d4a0ffca22b36bfa6667d3d9f4ade15b01a1",
+  "zip_ok": true,
+  "expected_file_count": 3,
+  "saved_file_count": 3,
+  "missing_expected": [],
+  "total_bytes": 60166,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 43749,
+      "sha256": "d0169ca65306d14d129df125b2a01985bf89465f66935b600e45904305b20f67",
+      "expected_sha256": "d0169ca65306d14d129df125b2a01985bf89465f66935b600e45904305b20f67",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 288,
+      "sha256": "a909b65e19c32d2d3d61f22861154f666b057b5f799483c859aadf48116b336a",
+      "expected_sha256": "a909b65e19c32d2d3d61f22861154f666b057b5f799483c859aadf48116b336a",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/prompt-architecture.md",
+      "size": 16129,
+      "sha256": "a88bed8d2c8ce1affe87a4618ed2c216a821c7dc6e8b66cdb816e68d21a0d698",
+      "expected_sha256": "a88bed8d2c8ce1affe87a4618ed2c216a821c7dc6e8b66cdb816e68d21a0d698",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:01:47Z"
+}

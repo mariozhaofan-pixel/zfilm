@@ -1,0 +1,416 @@
+{
+  "id": "skill/mrli/mrli--personal/mr-li-seedance-25",
+  "slug": "mr-li-seedance-25",
+  "local_dir": "mr-li-seedance-25",
+  "title": "mr-li-seedance-25",
+  "summary": "从剧本到分镜，编写 Seedance 视频提示词。",
+  "category": "text",
+  "language": "zh",
+  "version": "2.4.1",
+  "author": {
+    "id": "mrli",
+    "name": "热心市民李先生"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/mrli/mrli--personal/mr-li-seedance-25"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 48,
+  "missing_expected": [],
+  "total_bytes": 592198,
+  "saved_files": [
+    {
+      "path": "CHANGELOG.md",
+      "size": 42749,
+      "sha256": "f8f9aaefacbf88fa8ded862947269ce20043c28f67563103a192a2c7ce3da2dc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "CREDITS.md",
+      "size": 415,
+      "sha256": "b13afad6dac4450f903720e4a4370008dd0a304dd26ee8cbf91380fa7ab06a9c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "GETTING_STARTED.md",
+      "size": 14098,
+      "sha256": "7e20bd49ea8396e6b9fc5f96a390a1766840cf223a41603aed448234ec2fe77a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "INSTALL.md",
+      "size": 1657,
+      "sha256": "d1ff253ca9c4203f1317490ab210f1370205292de770c65bfedd199e286ceb2d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "LICENSE",
+      "size": 19347,
+      "sha256": "41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "README.md",
+      "size": 3203,
+      "sha256": "8860a695c123df5e5ab87c12b2e729cbbb376d55780e2316c8cc58cfdf311d63",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 10891,
+      "sha256": "49069fccddf8fd780340652396cb4ce0e930b165a1c78bcdf7bee84e542b1bb0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "USAGE_GUIDE.md",
+      "size": 14080,
+      "sha256": "c08e049f4219009db9fd2d987b0fa8cda98d9d8592e1ad9864ad834923bb4bfe",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/.gitkeep",
+      "size": 2,
+      "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 463,
+      "sha256": "7fb2211f705e9e586e836ea4bff8ec6cc83dbfeccb35d1e4bbfe00002a96e1b8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/asset-image-standards.md",
+      "size": 11261,
+      "sha256": "bdd56715923ff812573315d64eca05f3e33a07d713c582b2d6de6e0a6eb1949a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/asset-workflow.md",
+      "size": 14815,
+      "sha256": "0e8c3dc57947c4920d6bbfbfffb4896159244f262c81e87e0da116bcd76c2d05",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/canvas-cli-integration.md",
+      "size": 9052,
+      "sha256": "d55e70fbf59e174f854e30564f4dd86dc293814750a4a7ad792dd094aa22b57d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/cinematique-data/.gitkeep",
+      "size": 2,
+      "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/cinematique-data/README.md",
+      "size": 686,
+      "sha256": "0ced1beacd17f5d3691f8a1a7a399f38ba8fe356d3fef2155f663461d08e82b3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/cinematique-style-adapter.md",
+      "size": 9143,
+      "sha256": "73540f44b2c1a60653204a813d48e60b2fb55bc0c226b0f769922787050eb089",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/context-protocol.md",
+      "size": 7735,
+      "sha256": "2cca73e6aea2febd8c9f02ede2a40877b8e146e47799e4cd6f654f75d4b1242d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/continuity-and-duration.md",
+      "size": 5408,
+      "sha256": "dbb2b821ea09d4773f0ff69225d8e2ec53aa7cacea731779eaca4210cabe9039",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/delivery-review.md",
+      "size": 6985,
+      "sha256": "c64b9b24e135d45a588fff445e2fd88184469a2c7df669f195a156ae7648f561",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/field-lessons.md",
+      "size": 21063,
+      "sha256": "2e91e371c533f01723acbb95aee83beae100190cb4eb47af4f4a535602e4d451",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/format-samples.md",
+      "size": 4161,
+      "sha256": "54f6a4133a98640bd553b95e7a1e8a71b466e1266d0c94b0146d3924751c13ff",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/full-flow-regression.md",
+      "size": 32150,
+      "sha256": "e74b93f3ef4ee8b0bb1a4a289e0bb4154688334c49290ae355ae16c9f75801af",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/function-coverage.md",
+      "size": 10883,
+      "sha256": "b89fc95f6dba010e3c736ebde5ad2779a88dfc2adc8081f0248447f4af059583",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/guidance-samples.md",
+      "size": 11919,
+      "sha256": "9c04aae0370e472d914f821df2c2a503eea79aa41cc051cb43d04d30e6298c70",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/guided-production.md",
+      "size": 15572,
+      "sha256": "b3523d257ed6bfc8dca6812a1094a20972c00ef0b1614779da85125ab1e33204",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/image-generation-clean-pass.md",
+      "size": 11521,
+      "sha256": "5b429781584769dd808fc97682564e5b7968048fd299188b9d549d25aec4902a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/local-asset-organization.md",
+      "size": 2200,
+      "sha256": "acf254b69aa5cab7f7ef6ef840ebb7d39e3a8d5908ea4bbc128eed822e73f568",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/prompt-writing.md",
+      "size": 14546,
+      "sha256": "65eec38fa3d27ef026afd3a000e0da327cb3f77675e5169315f73117d5868dd5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/result-repair.md",
+      "size": 4303,
+      "sha256": "0c99c855abc6d2674b273c246c95cbf2d8771878dafb2ccd34742e163d164297",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/runtime-efficiency.md",
+      "size": 3663,
+      "sha256": "c73cfdf2a48370dff48ffd0ed1f266bb123858d2bf41dd44503f2f82e5bbd536",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/segment-ending.md",
+      "size": 423,
+      "sha256": "5ce377fc3a030d9cce0dd4e0a714f8f17bd7bd432d179d34c739ba58f102e4bd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/universal-runtime.md",
+      "size": 145647,
+      "sha256": "0fe60e74d4e01641c85755b58ea4f51a3878a45386201319e12e02fc38afe9c7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-baseline-and-tags.md",
+      "size": 13016,
+      "sha256": "1d76c51fb23095f7edcb175a225035816028addbcf176e471e2820461acb3e0b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "requirements-test.txt",
+      "size": 99,
+      "sha256": "65e2c45fd14d9c9ae8cfa004ea69929c744c6ebdfc366b5d0a568f5249ad261e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "review-snapshot.json",
+      "size": 20465,
+      "sha256": "e552ba85751d2096701f91449c273a15cdaf364bf048110b3b3a61700f0197ba",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/.gitkeep",
+      "size": 2,
+      "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/audit_delivery.py",
+      "size": 12768,
+      "sha256": "4426f9a5c012b2b3196a7721cc17e67a7e4f2d0bb1822c6904152106d8e44dca",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/audit_skill_consistency.py",
+      "size": 5533,
+      "sha256": "562bd25afd56d5d7de6b2f3a8e11eb079118d19848b2e808c89ac4e30dfc640c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/build_runtime.py",
+      "size": 4937,
+      "sha256": "402cd53877276fdc8aca99ec56497a52d08e56c3c16fb43eafdeb8afa3db018b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/install.py",
+      "size": 8042,
+      "sha256": "ed6eff40d1c556fbe3b079528d92726131d90e376cb06d0916f17cf84668639d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/measure_context.py",
+      "size": 9407,
+      "sha256": "9cc3c91a4e3b7a4766b77b79480366eab8cc597a443a5ee22b39feab753a426d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/query_cinematique.py",
+      "size": 24833,
+      "sha256": "8544fb19b4ef6320a257a493e0814d68be366a1edfc5a7d7fd9d561c48d12579",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "tests/.gitkeep",
+      "size": 2,
+      "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "tests/test_audits.py",
+      "size": 18681,
+      "sha256": "4d94b7df53b6bbaa6f4f3c95314352df93e5ae26acdd9b94beabe0a1d070cd65",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "tests/test_cinematique_data.py",
+      "size": 11927,
+      "sha256": "ea470646187ed53b4749d7ea291aa3d65d7eaf84c43905281e8c95c1a5adb474",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "tests/test_locked_contracts.py",
+      "size": 2515,
+      "sha256": "15384d386ccec6f1e59511050187a9125ae6da3725a1c2a2857e60b3ccd42bd1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "tests/test_measure_context.py",
+      "size": 3831,
+      "sha256": "861f54c1f9362e8a79a30d3dcbb67bcc192a6edc2ecf877c593b3d586cc37e6a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "tests/test_runtime_v210.py",
+      "size": 6097,
+      "sha256": "1fdac3e1b219727152e85f30308280f2923538346201d526acd5c851f4f77968",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:04:06Z"
+}

@@ -1,0 +1,80 @@
+{
+  "id": "skill/99job/99job--99job/chinese-aesthetic-video-director",
+  "slug": "chinese-aesthetic-video-director",
+  "local_dir": "chinese-aesthetic-video-director",
+  "title": "chinese-aesthetic-video-director",
+  "summary": "根据一句想法、参考图片、人物资产、已有镜头或生成失败结果，编写、续写和修复中式东方美学 AI 视频提示词。适用于中式园林、东方情绪短片、风光水影、含蓄人物表演、软光大光圈和短事件叙事；当用户要求“输出作者的提示词”时输出内置作者案例。只写提示词与必要诊断，不生成图片或视频。",
+  "category": "creative-media",
+  "language": "zh",
+  "version": "20260921.232907",
+  "author": {
+    "id": "99job",
+    "name": "玖爺"
+  },
+  "namespace": "99job--99job",
+  "source": {
+    "page": "/skills/99job/99job--99job/chinese-aesthetic-video-director"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "b0e04031d1ff037e51783b24160ee3c3aef38768c6231468d17374ba40fe04a5",
+  "zip_ok": true,
+  "expected_file_count": 6,
+  "saved_file_count": 6,
+  "missing_expected": [],
+  "total_bytes": 27909,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 4836,
+      "sha256": "7ec160ada6e852d7050974ed0e66c6921c55f97946495db28d65157b0343c356",
+      "expected_sha256": "7ec160ada6e852d7050974ed0e66c6921c55f97946495db28d65157b0343c356",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 326,
+      "sha256": "cae8c2a17ee3c8f51293294c244568b48e323c6bfa51ef47b90e9d9dfe9e5876",
+      "expected_sha256": "cae8c2a17ee3c8f51293294c244568b48e323c6bfa51ef47b90e9d9dfe9e5876",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/author-prompt.md",
+      "size": 11984,
+      "sha256": "68c2d1484a8fd1725de2a07b2744eb89df001b98d09b5c9a7f856a300f9efbb1",
+      "expected_sha256": "68c2d1484a8fd1725de2a07b2744eb89df001b98d09b5c9a7f856a300f9efbb1",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/chinese-aesthetic-direction.md",
+      "size": 4744,
+      "sha256": "13d2ba014bb33e021ddea84331d9d917d15c941e9fba9351bbe2c9a5f001a91f",
+      "expected_sha256": "13d2ba014bb33e021ddea84331d9d917d15c941e9fba9351bbe2c9a5f001a91f",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/failure-repair.md",
+      "size": 2555,
+      "sha256": "8202192dc2c91e8d8fab6795509e903f19bd71c89b360409d19fc5b629fa5c4d",
+      "expected_sha256": "8202192dc2c91e8d8fab6795509e903f19bd71c89b360409d19fc5b629fa5c4d",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/video-prompt-format.md",
+      "size": 3464,
+      "sha256": "2bdde6b0b5ee8e1f29b7edb65376ccc3d3cc7f1d077ac8029e1bd3784091884a",
+      "expected_sha256": "2bdde6b0b5ee8e1f29b7edb65376ccc3d3cc7f1d077ac8029e1bd3784091884a",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:58:43Z"
+}

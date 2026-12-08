@@ -1,0 +1,48 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/higgsfield-prompt-engine",
+  "slug": "higgsfield-prompt-engine",
+  "local_dir": "higgsfield-prompt-engine",
+  "title": "higgsfield-prompt-engine",
+  "summary": "依据源文档中的定义，通过目标、障碍、策略、反转和价值转变来编写和审查戏剧场景。",
+  "category": "text",
+  "language": "zh",
+  "version": "20261103.024824",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/higgsfield-prompt-engine"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 2,
+  "missing_expected": [],
+  "total_bytes": 14618,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 14045,
+      "sha256": "da8bd98ef4c8208b46b827c45ef85317c34269c47dba6126320a28dd2551bf23",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "SOURCE.md",
+      "size": 573,
+      "sha256": "ed77105ab36f730c49ef88c4b6503bf08f3f1175f250969037b2eae193e912f0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:47Z"
+}

@@ -1,0 +1,200 @@
+{
+  "id": "skill/honghouzi/honghouzi--utilty/rpg-workflow-dashboard",
+  "slug": "rpg-workflow-dashboard",
+  "local_dir": "rpg-workflow-dashboard",
+  "title": "rpg-workflow-dashboard",
+  "summary": "RPG像素风工作流看板工具：为Codex多任务或多Agent工作建立右侧浏览器进度面板，展示项目状态、任务队列、线程进展和可视化反馈。用于需要可视化工作台和任务追踪时。",
+  "category": "development-automation",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--utilty",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--utilty/rpg-workflow-dashboard"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "72ac1d20e3cfa02926e754ed9933bb2e6ae3cb997019c011273130e5d007cc33",
+  "zip_ok": true,
+  "expected_file_count": 21,
+  "saved_file_count": 21,
+  "missing_expected": [],
+  "total_bytes": 3124814,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 3520,
+      "sha256": "8e83379bb193aac971d7f6075629a79b79f29c8cdab6561123935845908d62ab",
+      "expected_sha256": "8e83379bb193aac971d7f6075629a79b79f29c8cdab6561123935845908d62ab",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 344,
+      "sha256": "ee4c38e7d05ba01dfb40b418dc1daa717e5eaa561fdb0669ae441b8006887ff2",
+      "expected_sha256": "ee4c38e7d05ba01dfb40b418dc1daa717e5eaa561fdb0669ae441b8006887ff2",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/dashboard-template/app.js",
+      "size": 18189,
+      "sha256": "bf0ce5d8657ba99dbce3b7494bdd042904e4e9a653310e77b58d6ca8f4d89304",
+      "expected_sha256": "bf0ce5d8657ba99dbce3b7494bdd042904e4e9a653310e77b58d6ca8f4d89304",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/dashboard-template/assets/characters/alchemist.png",
+      "size": 55924,
+      "sha256": "1723d5c85c7a1972999a17fb03ff746a0e50f672b4984b0e0b25c00db7e999c9",
+      "expected_sha256": "1723d5c85c7a1972999a17fb03ff746a0e50f672b4984b0e0b25c00db7e999c9",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/dashboard-template/assets/characters/knight.png",
+      "size": 60775,
+      "sha256": "2150de04a76192d0dce0784112c3cfc19e44971dc2170c9ac370b29568351c98",
+      "expected_sha256": "2150de04a76192d0dce0784112c3cfc19e44971dc2170c9ac370b29568351c98",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/dashboard-template/assets/characters/mage.png",
+      "size": 55924,
+      "sha256": "1723d5c85c7a1972999a17fb03ff746a0e50f672b4984b0e0b25c00db7e999c9",
+      "expected_sha256": "1723d5c85c7a1972999a17fb03ff746a0e50f672b4984b0e0b25c00db7e999c9",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/dashboard-template/assets/characters/preview.png",
+      "size": 62497,
+      "sha256": "b1200d31a1b27317942ef29385e3bcd046c165caaf10613754e13890f0db1d2d",
+      "expected_sha256": "b1200d31a1b27317942ef29385e3bcd046c165caaf10613754e13890f0db1d2d",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/dashboard-template/assets/characters/scout.png",
+      "size": 66134,
+      "sha256": "f72d09d5624824b3b9df65fe34d5113b912020aeb86fa833d9ac4f4f9836defc",
+      "expected_sha256": "f72d09d5624824b3b9df65fe34d5113b912020aeb86fa833d9ac4f4f9836defc",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/dashboard-template/assets/characters/smith.png",
+      "size": 56630,
+      "sha256": "db0b7c4ead792e8338a9935db83b4e5151e1799e626a1728f8289a0311a3694c",
+      "expected_sha256": "db0b7c4ead792e8338a9935db83b4e5151e1799e626a1728f8289a0311a3694c",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/dashboard-template/assets/rpg-map-bg.png",
+      "size": 2637779,
+      "sha256": "13cb4251223f74e8d66351d24487f28431b7657eb793e68b584333de7cae6a95",
+      "expected_sha256": "13cb4251223f74e8d66351d24487f28431b7657eb793e68b584333de7cae6a95",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/dashboard-template/dashboardctl.js",
+      "size": 14051,
+      "sha256": "455acdc6fb1994515fd0bf50d4c3414426a12c27d11330d00cfbf58363809d2f",
+      "expected_sha256": "455acdc6fb1994515fd0bf50d4c3414426a12c27d11330d00cfbf58363809d2f",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/dashboard-template/index.html",
+      "size": 4162,
+      "sha256": "10abe2baf5a14193d4337144ab93c51cfd183f3ae499e3e58e080e4b641a4515",
+      "expected_sha256": "10abe2baf5a14193d4337144ab93c51cfd183f3ae499e3e58e080e4b641a4515",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/dashboard-template/server.js",
+      "size": 18305,
+      "sha256": "81db3e327a38199ad5d357b8d9f207b77373bcce518d113f11d22ea795f065d6",
+      "expected_sha256": "81db3e327a38199ad5d357b8d9f207b77373bcce518d113f11d22ea795f065d6",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/dashboard-template/styles.css",
+      "size": 48981,
+      "sha256": "d45c286c03912a53e730740474b7a08c3c92b55634b7c7b0bec74923280b97cf",
+      "expected_sha256": "d45c286c03912a53e730740474b7a08c3c92b55634b7c7b0bec74923280b97cf",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/sample-configs/guild-gold.json",
+      "size": 523,
+      "sha256": "9fdbf3dd42be5745d2bbc0bfe22af998c8a02f163a9cd8e74efa780c8fc65bdc",
+      "expected_sha256": "9fdbf3dd42be5745d2bbc0bfe22af998c8a02f163a9cd8e74efa780c8fc65bdc",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/sample-configs/ops-green.json",
+      "size": 527,
+      "sha256": "4bd543d17d056c3a84df705ca71a487adbface9407440e67d8d6c27d02122d13",
+      "expected_sha256": "4bd543d17d056c3a84df705ca71a487adbface9407440e67d8d6c27d02122d13",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/customization.md",
+      "size": 3187,
+      "sha256": "b22d3237ebe04756a56690e72368b376e672efd70670fcebf2432ca773a1f6ad",
+      "expected_sha256": "b22d3237ebe04756a56690e72368b376e672efd70670fcebf2432ca773a1f6ad",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/workflow-protocol.md",
+      "size": 1530,
+      "sha256": "46cf7044ba83a7bb9924c32906af1572892e42e422e6a78d0030be8132e54ec7",
+      "expected_sha256": "46cf7044ba83a7bb9924c32906af1572892e42e422e6a78d0030be8132e54ec7",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/create_dashboard.py",
+      "size": 6374,
+      "sha256": "6a3df191903bf95f283dfc5ef148399b813c228cc27c4b5bed33a2edb98b2c60",
+      "expected_sha256": "6a3df191903bf95f283dfc5ef148399b813c228cc27c4b5bed33a2edb98b2c60",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/package_skill.py",
+      "size": 1030,
+      "sha256": "32471a4765de8cdc9fd106793533f759df0a91fd85106b577d1db082d6d86007",
+      "expected_sha256": "32471a4765de8cdc9fd106793533f759df0a91fd85106b577d1db082d6d86007",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/update_dashboard.py",
+      "size": 8428,
+      "sha256": "04cc1c95dbc75463c8ffb7063d3c0db596d038212a2f7f0ed59d89aa9b6b1b75",
+      "expected_sha256": "04cc1c95dbc75463c8ffb7063d3c0db596d038212a2f7f0ed59d89aa9b6b1b75",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:00:46Z"
+}

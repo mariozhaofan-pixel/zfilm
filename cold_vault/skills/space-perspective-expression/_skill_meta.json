@@ -1,0 +1,64 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/space-perspective-expression",
+  "slug": "space-perspective-expression",
+  "local_dir": "space-perspective-expression",
+  "title": "space-perspective-expression",
+  "summary": "用数学、物理和化学三层方法，把空间透视图、场景设定或图片生成需求写成结构清晰、具有空间深度和材质逻辑的文字提示。Use for requests emphasizing spatial perspective, layered environments, architectural depth, or consistent lighting and materials; not every image prompt.",
+  "category": "text",
+  "language": "zh",
+  "version": "20261002.162035",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/space-perspective-expression"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 4,
+  "missing_expected": [],
+  "total_bytes": 47295,
+  "saved_files": [
+    {
+      "path": "EXAMPLES.md",
+      "size": 1757,
+      "sha256": "3dd1448e58660bed9907b51acbce4472dfed798b095cd4b70273fdb77e495bd4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 4227,
+      "sha256": "4d841991856e47df9630fb89fadef430e9ba172d9457d22864fc8cadfaf55b87",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 309,
+      "sha256": "eacfcfb283abce542aee8c7d66f93c0385963a3989772881181c0c57386acfbe",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 41002,
+      "sha256": "5fc36bb818c883ba446d08dadd540681c83dfe88f0720248474c93f678efdc88",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:56Z"
+}

@@ -1,0 +1,80 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/ciwei-superi-guofeng-video",
+  "slug": "ciwei-superi-guofeng-video",
+  "local_dir": "ciwei-superi-guofeng-video",
+  "title": "ciwei-superi-guofeng-video",
+  "summary": "国风电影感视频工具：生成具有古装影视质感的中国历史题材图像提示词与图生视频提示词，强化服化道、场景、光影、表演和镜头语言。用于国风电影感、古装人物和历史场景创作。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/ciwei-superi-guofeng-video"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 6,
+  "missing_expected": [],
+  "total_bytes": 27187,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5405,
+      "sha256": "f8ce43394077b7c99153d099523b3d1fc00f30f97b72b234c7bb9ec5ba1074ea",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 322,
+      "sha256": "4a1fecc59891ca8b3976f18a6b63d008ee8d0d599e61ce8e288b94fa4a651937",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/image-workflow.md",
+      "size": 5492,
+      "sha256": "f039cd9e725257e3365e92fd74e66e17b1bebba79739acc7c3a1d8f415a82818",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/kling-o3-video.md",
+      "size": 6610,
+      "sha256": "e6e1adb08e77cfee9fdda99ff1e7644bd179d30e279e8fadd68af88e6f0edfbc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/platform-exports.md",
+      "size": 3960,
+      "sha256": "30cc402c31f286ae2a95604c8b9243bf4f558371ab037e5cbaecc2b380637b17",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-card.md",
+      "size": 5398,
+      "sha256": "f85ae422c2b85e455bfe64d374412afc8d454278d56a34b1117a335eb1879a20",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:54Z"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "skill/5efke4no6wd5/5efke4no6wd5--personal/sd25-physics-prompt",
+  "slug": "sd25-physics-prompt",
+  "local_dir": "sd25-physics-prompt",
+  "title": "sd25-physics-prompt",
+  "summary": "本技能用于优化或改写Seedance 2.5视频提示词，重点增强物理真实感与因果连续性。它帮助用户将创意或草稿转化为清晰、可执行的提示词，涵盖材质响应、受力传递、碰撞、流体、光照、人体结构及长镜头状态保持等场景。适用于需要精细控制物理表现的内容创作者，如视频生成、编辑或扩展任务，确保动作逻辑自洽且视觉可信。",
+  "category": "creative-media",
+  "language": "zh",
+  "version": "20260903.124412",
+  "author": {
+    "id": "5efke4no6wd5",
+    "name": "eric lee"
+  },
+  "namespace": "5efke4no6wd5--personal",
+  "source": {
+    "page": "/skills/5efke4no6wd5/5efke4no6wd5--personal/sd25-physics-prompt"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "a372bee33cf4e61b6bcf726db503f73c8743244c9a2a614ad4db2faad1b738b5",
+  "zip_ok": true,
+  "expected_file_count": 1,
+  "saved_file_count": 1,
+  "missing_expected": [],
+  "total_bytes": 41433,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 41433,
+      "sha256": "89875b648601b81e4f7b0f65b62ed8b86c2f554658d2819186ad726c8f6d7a10",
+      "expected_sha256": "89875b648601b81e4f7b0f65b62ed8b86c2f554658d2819186ad726c8f6d7a10",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:58:46Z"
+}

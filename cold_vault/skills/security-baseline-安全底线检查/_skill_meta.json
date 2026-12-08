@@ -1,0 +1,56 @@
+{
+  "id": "skill/honghouzi/honghouzi--personal/security-baseline-%E5%AE%89%E5%85%A8%E5%BA%95%E7%BA%BF%E6%A3%80%E6%9F%A5",
+  "slug": "security-baseline-安全底线检查",
+  "local_dir": "security-baseline-安全底线检查",
+  "title": "Security Baseline｜安全底线检查",
+  "summary": "为 Agent 输入和敏感操作提供提示注入识别、危险动作分级、路径检查和确认机制。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--personal/security-baseline-%E5%AE%89%E5%85%A8%E5%BA%95%E7%BA%BF%E6%A3%80%E6%9F%A5"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 3,
+  "missing_expected": [],
+  "total_bytes": 9515,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 1853,
+      "sha256": "f3abb7bc6c632c7433cfe49008e8b457471bdda00e49800959e07643f92d76aa",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/security_check.py",
+      "size": 6526,
+      "sha256": "b9bf4104ce84bf79849d546ae384840a3ec639ad0e98b76248d14c603c1938ad",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "templates/security_checklist.md",
+      "size": 1136,
+      "sha256": "745b52d6bb67dbafb1b73d2e14d86891ef1b4739dd34157e172c7b6cff6105af",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:54Z"
+}

@@ -1,0 +1,128 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-hou-hsiao-hsien",
+  "slug": "cinematic-hou-hsiao-hsien",
+  "local_dir": "cinematic-hou-hsiao-hsien",
+  "title": "cinematic-hou-hsiao-hsien",
+  "summary": "使用侯孝贤（Hou Hsiao-hsien）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+  "category": "text",
+  "language": "zh",
+  "version": "20261004.023416",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-hou-hsiao-hsien"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 12,
+  "missing_expected": [],
+  "total_bytes": 1909154,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 1842,
+      "sha256": "91dba5289bc2ad872bce18a0e7df7dde3a0dd3aa217c683bff471630f89dc383",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 307,
+      "sha256": "9b78c350e7de50e0b693daecc799d4bdfce9c92e91ffbf8a24cd91e0086a9700",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 38998,
+      "sha256": "d31f45c1b3703dfd9e1ee215a7ed88696ec45db651ca2321a59c38f734e3a4d0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/reference-frame.png",
+      "size": 1839669,
+      "sha256": "310ec7baa5efd248b6bceb5c8b9654072abc0dee3f49c2e1b0ac6fd83ee20e0b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/amplification.md",
+      "size": 1522,
+      "sha256": "f594d8e54eaaef5686fe00ebe41bd3634cc93a2157add58c5848f758f33863d1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/composition.md",
+      "size": 8160,
+      "sha256": "fffa535a0c269480fd6ac1ffadcaa0e7d042a89fe5b15fcc541c371360e202de",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/director-profile.md",
+      "size": 3239,
+      "sha256": "5bf41352ec5f29ad0d0927cfb42555959d27bb8e00300678a371d147a3815a98",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/frame-controls.md",
+      "size": 3500,
+      "sha256": "cce7d6940f9abf3e2d46e55ba889b2069e27a03c1dd2e0fbbcf8cb029c208191",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/materials.md",
+      "size": 2363,
+      "sha256": "c8bcda37b8112dac64e96d2ecca8be4453a1acfd5451cf1726ab8231fde7f707",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/optics.md",
+      "size": 2044,
+      "sha256": "123a4156d2ad99d45839d2ee866aa1266bd14f0f3bd12955690765c5cfd4f504",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/workflow.md",
+      "size": 5262,
+      "sha256": "a1bfafe9f4328564c6a9de7778b67e0c08abd3bc7b88ff152bac65b3812185b4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/crop_to_scope.py",
+      "size": 2248,
+      "sha256": "3447875b3ad427a029f9c00f07652327cb8537f7ed185b9c345c3bc8d2753ada",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:24Z"
+}

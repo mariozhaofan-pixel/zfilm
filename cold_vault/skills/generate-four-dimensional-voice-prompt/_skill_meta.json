@@ -1,0 +1,66 @@
+{
+  "id": "skill/doudingjueshi/doudingjueshi--personal/generate-four-dimensional-voice-prompt",
+  "slug": "generate-four-dimensional-voice-prompt",
+  "local_dir": "generate-four-dimensional-voice-prompt",
+  "title": "generate-four-dimensional-voice-prompt",
+  "summary": "将简短场景、人物处境、对白构想或 AI 视频镜头扩写为严格四维的中文表演提示词，固定使用“场景、人物状态、发声方式、台词”四个标签，并把专业运镜、构图、焦点和灯光设计按情境整合进四维内容。用于 AI 配音、角色对白、情绪表演、短剧台词、数字人口播、文生视频或图生视频说话镜头的生成、扩写、优化与结构化。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "20260922.143953",
+  "author": {
+    "id": "doudingjueshi",
+    "name": "豆丁"
+  },
+  "namespace": "doudingjueshi--personal",
+  "source": {
+    "page": "/skills/doudingjueshi/doudingjueshi--personal/generate-four-dimensional-voice-prompt"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": false,
+  "expected_file_count": 4,
+  "saved_file_count": 4,
+  "missing_expected": [],
+  "total_bytes": 7783,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 4044,
+      "sha256": "ab54cd0f9762a157a43567740f98e6e7f4bb06642fda40a80adf93c3a060b529",
+      "expected_sha256": "ab54cd0f9762a157a43567740f98e6e7f4bb06642fda40a80adf93c3a060b529",
+      "sha_match": true,
+      "source": "read_skill_file"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 454,
+      "sha256": "32bf8b63c67a71577d7e913240250f552e4f98992b6683f02262975f0d85322a",
+      "expected_sha256": "32bf8b63c67a71577d7e913240250f552e4f98992b6683f02262975f0d85322a",
+      "sha_match": true,
+      "source": "read_skill_file"
+    },
+    {
+      "path": "references/camera-and-lighting.md",
+      "size": 821,
+      "sha256": "fc1549c22b9e705cb87d0cf265f16b7bb87ef32531cff00dfeb087225018ea93",
+      "expected_sha256": "fc1549c22b9e705cb87d0cf265f16b7bb87ef32531cff00dfeb087225018ea93",
+      "sha_match": true,
+      "source": "read_skill_file"
+    },
+    {
+      "path": "references/four-dimension-specification.md",
+      "size": 2464,
+      "sha256": "1e7a5426c31b70b8d47cb0db12671a16b91f56612c80d4e57eb1fd6fe6bec7fb",
+      "expected_sha256": "1e7a5426c31b70b8d47cb0db12671a16b91f56612c80d4e57eb1fd6fe6bec7fb",
+      "sha_match": true,
+      "source": "read_skill_file"
+    }
+  ],
+  "status": "ok",
+  "errors": [
+    "get_skill_install_info: Failed get_skill_install_info after 7 attempts: MCP initialize HTTP 429: b'{\"error\":\"mcp_rate_limited\"}'"
+  ],
+  "harvested_at": "2026-12-02T13:59:47Z"
+}

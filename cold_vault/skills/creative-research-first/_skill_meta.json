@@ -1,0 +1,56 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/creative-research-first",
+  "slug": "creative-research-first",
+  "local_dir": "creative-research-first",
+  "title": "creative-research-first",
+  "summary": "创意研究优先工具：在重要的图像、视频、角色、场景、品牌、时尚、建筑、音乐或声音创作前，先完成有目标的网络研究与参考验证。用于避免凭空创作和提高参考质量。",
+  "category": "video",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/creative-research-first"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 3,
+  "missing_expected": [],
+  "total_bytes": 12282,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 10164,
+      "sha256": "6fb5618a338c018cbbe7950be48b0bd8de83636c6729cb291b0c3204fe886d1f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 317,
+      "sha256": "094a5563ee6d36b1a65bfe14c4b8f62f95182cfe1f7e35893f1bbc16f7d1146c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/research-playbook.md",
+      "size": 1801,
+      "sha256": "c45fa7b8aa463dbe30946f9114b6c1fcdbd39004d7f7c9b81b0a14573cf93ac7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:55Z"
+}

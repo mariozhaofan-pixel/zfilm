@@ -1,0 +1,29 @@
+{
+  "name": "seedance20-realistic-fight",
+  "version": "1.0.0",
+  "owner": "user",
+  "updated_at": "2026-11-18",
+  "status": "draft",
+  "maturity_tier": "scaffold",
+  "agent_created": true,
+  "description": "Seedance 2.0 realistic physically-grounded fight prompt optimizer; one-main plus multiple references architecture.",
+  "entrypoint": "SKILL.md",
+  "references": [
+    "references/realistic-action.md",
+    "references/physics-force.md",
+    "references/impact-rhythm.md",
+    "references/reverse-diagnosis.md"
+  ],
+  "source_lineage": {
+    "main": "Seedance2.0高燃打斗.skill.md",
+    "realistic_action": ["fight-king-v0-2", "专业级打斗导演/动态与徒手"],
+    "physics_force": ["sd25-physics-prompt（2.5→2.0迁移）"],
+    "impact_rhythm": ["打斗逻辑设计框架", "专业级打斗导演/机位与质检"],
+    "reverse_diagnosis": ["动作模式分析模板", "fight-king/source-video-analysis"]
+  },
+  "release_gates": {
+    "local_validation": "passed",
+    "trigger_eval": "passed (8/8, 1.0)",
+    "cold_review": "conditional pass -> 6 findings fixed"
+  }
+}

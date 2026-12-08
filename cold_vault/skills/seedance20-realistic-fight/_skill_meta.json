@@ -1,0 +1,120 @@
+{
+  "id": "skill/erdong/erdong--personal/seedance20-realistic-fight",
+  "slug": "seedance20-realistic-fight",
+  "local_dir": "seedance20-realistic-fight",
+  "title": "seedance20-realistic-fight",
+  "summary": "该技能用于为 Seedance 2.0 撰写或优化写实徒手、MMA 打斗视频提示词，强调真实受力传递、打击感、可信动作逻辑与跨镜状态连续。它会先阅读用户素材并给出可行性判断，再按因果链编排动作，默认生成 15 秒单段，更长打斗采用状态承接分段续写。适合需要写实格斗提示词的创作者，不适用于玄幻法术、水墨特效、武侠冷兵器或机甲科幻格斗。",
+  "category": "creative-media",
+  "language": "zh",
+  "version": "20261121.102301",
+  "author": {
+    "id": "erdong",
+    "name": "erdong"
+  },
+  "namespace": "erdong--personal",
+  "source": {
+    "page": "/skills/erdong/erdong--personal/seedance20-realistic-fight"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "0a527f7110f09cdda9e6589808ca2fb7c95085590027d2b74e71581c29a95d92",
+  "zip_ok": true,
+  "expected_file_count": 11,
+  "saved_file_count": 11,
+  "missing_expected": [],
+  "total_bytes": 37935,
+  "saved_files": [
+    {
+      "path": "README.md",
+      "size": 1033,
+      "sha256": "552d27ce7859c1a73fd38fd1417999ce34c7d2c13df82996fa239fd5948f348b",
+      "expected_sha256": "552d27ce7859c1a73fd38fd1417999ce34c7d2c13df82996fa239fd5948f348b",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 6861,
+      "sha256": "8a205658dff6dbb41e65a4a8551a50e6e93ac335b63c3773055bae7346a0e6dd",
+      "expected_sha256": "8a205658dff6dbb41e65a4a8551a50e6e93ac335b63c3773055bae7346a0e6dd",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/interface.yaml",
+      "size": 1120,
+      "sha256": "0f36d84a822a335abfae3c9808ea419d3e2babb7631fa541c4254b18244126e3",
+      "expected_sha256": "0f36d84a822a335abfae3c9808ea419d3e2babb7631fa541c4254b18244126e3",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "evals/trigger_cases.json",
+      "size": 1204,
+      "sha256": "b494004f96fc4ae460cf1408e97daf16357794c67a5d288bd1f71a8b8ed4f9de",
+      "expected_sha256": "b494004f96fc4ae460cf1408e97daf16357794c67a5d288bd1f71a8b8ed4f9de",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "manifest.json",
+      "size": 1092,
+      "sha256": "4e8af882a538eace5d79b5c430a5154448069b54dad22c5ef0abf5d2f63434af",
+      "expected_sha256": "4e8af882a538eace5d79b5c430a5154448069b54dad22c5ef0abf5d2f63434af",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/impact-rhythm.md",
+      "size": 5128,
+      "sha256": "5718768cbd35948fada712236534cc08702274179458971a7a0b24ee20a78bc6",
+      "expected_sha256": "5718768cbd35948fada712236534cc08702274179458971a7a0b24ee20a78bc6",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/physics-force.md",
+      "size": 4879,
+      "sha256": "62888c42d4d0dec53facd6047beb652907d6e8ec4a23f7e69e8e534913bc2401",
+      "expected_sha256": "62888c42d4d0dec53facd6047beb652907d6e8ec4a23f7e69e8e534913bc2401",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/realistic-action.md",
+      "size": 5143,
+      "sha256": "6399f11fabc8876bff165d905c5420fa4c7f8735045726238450a989ab5cb4f1",
+      "expected_sha256": "6399f11fabc8876bff165d905c5420fa4c7f8735045726238450a989ab5cb4f1",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/reverse-diagnosis.md",
+      "size": 3398,
+      "sha256": "2a1af3de96f86f087a275e74e323ab5f99cee2b320d87077361bef4ea7b9b0ce",
+      "expected_sha256": "2a1af3de96f86f087a275e74e323ab5f99cee2b320d87077361bef4ea7b9b0ce",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "reports/skill-ir.json",
+      "size": 4587,
+      "sha256": "cd9ef1fad45697cf3671dfce4c03d3fe96aa1a07ca9cec425bfba4fe6f47a9be",
+      "expected_sha256": "cd9ef1fad45697cf3671dfce4c03d3fe96aa1a07ca9cec425bfba4fe6f47a9be",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "reports/trigger-eval.json",
+      "size": 3490,
+      "sha256": "3c0f6217cd122b07a444051d9083ead9fd7ffa6cc72e9c3e7cc12b4bf50389b9",
+      "expected_sha256": "3c0f6217cd122b07a444051d9083ead9fd7ffa6cc72e9c3e7cc12b4bf50389b9",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:58:44Z"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/seedance-copyright",
+  "slug": "seedance-copyright",
+  "local_dir": "seedance-copyright",
+  "title": "seedance-copyright",
+  "summary": "Seedance版权检查工具：识别提示词中的受保护角色、品牌、艺术家风格和潜在侵权表达，并改写为保留目标特征的原创描述。用于公开发布或商业使用前的版权风险检查。",
+  "category": "text",
+  "language": "zh",
+  "version": "6.1.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/seedance-copyright"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 1,
+  "missing_expected": [],
+  "total_bytes": 3011,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 3011,
+      "sha256": "78a0c0b5b776e454810b06be54c5a937d0552e04f42a5145f3ab3b02dbd2297c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:56Z"
+}

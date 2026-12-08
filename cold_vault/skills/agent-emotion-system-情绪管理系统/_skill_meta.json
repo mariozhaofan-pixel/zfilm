@@ -1,0 +1,112 @@
+{
+  "id": "skill/honghouzi/honghouzi--personal/agent-emotion-system-%E6%83%85%E7%BB%AA%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F",
+  "slug": "agent-emotion-system-情绪管理系统",
+  "local_dir": "agent-emotion-system-情绪管理系统",
+  "title": "Agent Emotion System｜情绪管理系统",
+  "summary": "用能量、情绪状态、活动池和心跳循环辅助 Agent 做节奏与休整决策；适用于需要可解释状态管理和自主活动调度的长期 Agent。",
+  "category": "development-automation",
+  "language": "zh",
+  "version": "1.1.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--personal",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--personal/agent-emotion-system-%E6%83%85%E7%BB%AA%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "fef503dc8141a76dee4a499a284e405e7548a3485d15c702484f4ca131b79879",
+  "zip_ok": true,
+  "expected_file_count": 10,
+  "saved_file_count": 10,
+  "missing_expected": [],
+  "total_bytes": 86266,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 10622,
+      "sha256": "08ce8a9c0f8fae226ab1a4c79eca49312f974633128955b883ea491007cb361b",
+      "expected_sha256": "08ce8a9c0f8fae226ab1a4c79eca49312f974633128955b883ea491007cb361b",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/决策逻辑.md",
+      "size": 18960,
+      "sha256": "f08a8d020ffba569744fdc3d53712c07048fe06c6ef2520104acda202771245c",
+      "expected_sha256": "f08a8d020ffba569744fdc3d53712c07048fe06c6ef2520104acda202771245c",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/心跳机制.md",
+      "size": 14087,
+      "sha256": "56e3585b6565d29dd2399083f8701c5761941011c8999d5a398cc4d5c692fde1",
+      "expected_sha256": "56e3585b6565d29dd2399083f8701c5761941011c8999d5a398cc4d5c692fde1",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/情绪状态设计.md",
+      "size": 8457,
+      "sha256": "8c98538cf24d24e640c2b3f93aac0318fccb9c425c6f9f748fd51a44fb0379ea",
+      "expected_sha256": "8c98538cf24d24e640c2b3f93aac0318fccb9c425c6f9f748fd51a44fb0379ea",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/活动池设计.md",
+      "size": 10747,
+      "sha256": "68639efb8356abacec7fa2c371eda7d616cb159c4db0451ff8c69001c63f005b",
+      "expected_sha256": "68639efb8356abacec7fa2c371eda7d616cb159c4db0451ff8c69001c63f005b",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/测试案例.md",
+      "size": 10147,
+      "sha256": "421f4b51fe7036d97b64179f2717b252bb5ccc173839fee1e2d5be2d99be719e",
+      "expected_sha256": "421f4b51fe7036d97b64179f2717b252bb5ccc173839fee1e2d5be2d99be719e",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/init.sh",
+      "size": 2678,
+      "sha256": "65ad751d608cae959f125056cfe3bbf1469ed44474d7e0b4a7373479bdad9d3b",
+      "expected_sha256": "65ad751d608cae959f125056cfe3bbf1469ed44474d7e0b4a7373479bdad9d3b",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "templates/activity_pool_template.json",
+      "size": 4477,
+      "sha256": "22ab8191f942a9b85895645baea9548f89e5b1f9c0e0eedb8d65ee3948f88d7e",
+      "expected_sha256": "22ab8191f942a9b85895645baea9548f89e5b1f9c0e0eedb8d65ee3948f88d7e",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "templates/emotion_state_template.json",
+      "size": 2407,
+      "sha256": "417cd8907cf37df68665e23b3fab80495e75618849737c0d5a4df320c8adc718",
+      "expected_sha256": "417cd8907cf37df68665e23b3fab80495e75618849737c0d5a4df320c8adc718",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "templates/heartbeat_schedule_template.md",
+      "size": 3684,
+      "sha256": "58ebb393dff13d77c198667317c526c639088a809b878b1c90d8489584ff9175",
+      "expected_sha256": "58ebb393dff13d77c198667317c526c639088a809b878b1c90d8489584ff9175",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:58:47Z"
+}

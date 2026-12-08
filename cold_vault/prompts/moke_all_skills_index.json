@@ -1,0 +1,4424 @@
+[
+  {
+    "id": "skill/1ow3zjm043p1/1ow3zjm043p1--personal/jiangxi-meishu-canmou",
+    "type": "skill",
+    "title": "jiangxi-meishu-canmou",
+    "summary": "面向 AI 漫剧、动态漫、漫画短剧和影视前期制作的可追溯长剧本速读、美术策划与原文审查技能。用于用户要求快速讲清长剧本并标注集数、梳理人物关系与造型变化、建立能力和法器规则时间轴、检查跨集连续性与逻辑漏洞、提炼场景和服装、建立美术视觉方向，或生成逐集剧情推进、增量变体、高光及可拓展镜头导航时。",
+    "language": "zh",
+    "category": "image",
+    "version": "2.1.1",
+    "author": {
+      "id": "1ow3zjm043p1",
+      "name": "ikoo"
+    },
+    "namespace": "1ow3zjm043p1--personal",
+    "slug": "jiangxi-meishu-canmou",
+    "source": {
+      "page": "/skills/1ow3zjm043p1/1ow3zjm043p1--personal/jiangxi-meishu-canmou"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/5efke4no6wd5/5efke4no6wd5--personal/game-scene-631",
+    "type": "skill",
+    "title": "game-scene-631",
+    "summary": "该技能用于设计、改写、生成或评析游戏环境与影视场景图像，采用灵活的6:3:1层级结构，统筹构图、光照、色彩、空间布局、资产形态与信息密度。适合需要突出视觉焦点和主次分明的场景创作，不适用于无场景设计目标的孤立主体。目标用户为游戏美术师、场景设计师及影视概念创作者。",
+    "language": "zh",
+    "category": "image",
+    "version": "20260903.124418",
+    "author": {
+      "id": "5efke4no6wd5",
+      "name": "eric lee"
+    },
+    "namespace": "5efke4no6wd5--personal",
+    "slug": "game-scene-631",
+    "source": {
+      "page": "/skills/5efke4no6wd5/5efke4no6wd5--personal/game-scene-631"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/5efke4no6wd5/5efke4no6wd5--personal/sd25-physics-prompt",
+    "type": "skill",
+    "title": "sd25-physics-prompt",
+    "summary": "本技能用于优化或改写Seedance 2.5视频提示词，重点增强物理真实感与因果连续性。它帮助用户将创意或草稿转化为清晰、可执行的提示词，涵盖材质响应、受力传递、碰撞、流体、光照、人体结构及长镜头状态保持等场景。适用于需要精细控制物理表现的内容创作者，如视频生成、编辑或扩展任务，确保动作逻辑自洽且视觉可信。",
+    "language": "zh",
+    "category": "text",
+    "version": "20260903.124412",
+    "author": {
+      "id": "5efke4no6wd5",
+      "name": "eric lee"
+    },
+    "namespace": "5efke4no6wd5--personal",
+    "slug": "sd25-physics-prompt",
+    "source": {
+      "page": "/skills/5efke4no6wd5/5efke4no6wd5--personal/sd25-physics-prompt"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/99job/99job--99job/chinese-aesthetic-video-director",
+    "type": "skill",
+    "title": "chinese-aesthetic-video-director",
+    "summary": "根据一句想法、参考图片、人物资产、已有镜头或生成失败结果，编写、续写和修复中式东方美学 AI 视频提示词。适用于中式园林、东方情绪短片、风光水影、含蓄人物表演、软光大光圈和短事件叙事；当用户要求“输出作者的提示词”时输出内置作者案例。只写提示词与必要诊断，不生成图片或视频。",
+    "language": "zh",
+    "category": "text",
+    "version": "20260921.232907",
+    "author": {
+      "id": "99job",
+      "name": "玖爺"
+    },
+    "namespace": "99job--99job",
+    "slug": "chinese-aesthetic-video-director",
+    "source": {
+      "page": "/skills/99job/99job--99job/chinese-aesthetic-video-director"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/anisn/anisn--personal/an-camera-director",
+    "type": "skill",
+    "title": "an-camera-director",
+    "summary": "An镜头设计：将构图分镜与运镜设计合为一个入口，设计或修复景别、角度、纵深、切镜、摄影机路径、跟随速度与落幅；适用于镜头设计、分镜与摄影局部返工，继承已定剧情、动作和输出格式。",
+    "language": "zh",
+    "category": "video",
+    "version": "20261026.132140",
+    "author": {
+      "id": "anisn",
+      "name": "ANISN"
+    },
+    "namespace": "anisn--personal",
+    "slug": "an-camera-director",
+    "source": {
+      "page": "/skills/anisn/anisn--personal/an-camera-director"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/anisn/anisn--personal/cinematic-scene-prompts",
+    "type": "skill",
+    "title": "cinematic-scene-prompts",
+    "summary": "将剧情编写或改写为跨风格AI视频分镜提示词，支持实拍与动画媒介、混合风格及首尾帧和分镜图提示词。重点处理动作证据、情绪、空间、声光与连续性，不直接生成视频。适用于编剧、导演、AI视频创作者等需要将叙事转化为具体分镜脚本的场景。",
+    "language": "zh",
+    "category": "text",
+    "version": "0.9.1",
+    "author": {
+      "id": "anisn",
+      "name": "ANISN"
+    },
+    "namespace": "anisn--personal",
+    "slug": "cinematic-scene-prompts",
+    "source": {
+      "page": "/skills/anisn/anisn--personal/cinematic-scene-prompts"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/anisn/anisn--personal/emotion-prompt",
+    "type": "skill",
+    "title": "emotion-prompt",
+    "summary": "AI视频真人表情情绪控制提示词生成系统。三层架构（主体情绪+面部细节+核心姿态），20种情绪全覆盖，双层结构（肌肉动作→视觉结果），支持多阶段情绪转换和呼吸控制。当用户需要生成人物面部表情提示词、情绪表演控制、微表情描写、或AI视频工具的表情控制提示词时触发。",
+    "language": "zh",
+    "category": "text",
+    "version": "20260823.062103",
+    "author": {
+      "id": "anisn",
+      "name": "ANISN"
+    },
+    "namespace": "anisn--personal",
+    "slug": "emotion-prompt",
+    "source": {
+      "page": "/skills/anisn/anisn--personal/emotion-prompt"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/doudingjueshi/doudingjueshi--personal/generate-four-dimensional-voice-prompt",
+    "type": "skill",
+    "title": "generate-four-dimensional-voice-prompt",
+    "summary": "将简短场景、人物处境、对白构想或 AI 视频镜头扩写为严格四维的中文表演提示词，固定使用“场景、人物状态、发声方式、台词”四个标签，并把专业运镜、构图、焦点和灯光设计按情境整合进四维内容。用于 AI 配音、角色对白、情绪表演、短剧台词、数字人口播、文生视频或图生视频说话镜头的生成、扩写、优化与结构化。",
+    "language": "zh",
+    "category": "text",
+    "version": "20260922.143953",
+    "author": {
+      "id": "doudingjueshi",
+      "name": "豆丁"
+    },
+    "namespace": "doudingjueshi--personal",
+    "slug": "generate-four-dimensional-voice-prompt",
+    "source": {
+      "page": "/skills/doudingjueshi/doudingjueshi--personal/generate-four-dimensional-voice-prompt"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/erdong/erdong--personal/image-impact-frame",
+    "type": "skill",
+    "title": "image-impact-frame",
+    "summary": "冲击帧导演 2.1：把剧本节拍、参考图或一句话需求，编译成可直接复制的冲击帧生图提示词与生视频提示词。画面层守六条硬口径（写在「那一瞬」不是状态、炸满画面但不并实、每个色值一个职责、硬边清爽不晕、参考图留形不画物、零解剖词）；三类笔分层（线层有缝／碎片层实心／剪影层实心平涂只在边缘崩解）＋崩解三档；强度层用 L1–L5 档位旋钮；结构层用五帧型 × 力学四式 × 四种灭点；另含连招多镜交接、参考图拆解、失败修复、九张参考图矩阵示例、以及本地视频后期工具 framecraft（顿帧/闪白/墨色/负片/色散/震屏/推近/插图，8 配方 9 图层）。默认只出提示词，不调用出图工具。触发词：冲击帧、冲击感、打击感、张力、爆发帧、命中那一瞬、关键一击、对轰、打爆、终结技、炸满画面、极端透视、黑红、空气有质量感、顿帧、震屏、打得没力、漫剧打斗、impact frame、hit frame、hitstop、impact shot。Not for 整段运镜与转场（走 video-camera-motion-director）、通用电影感场景搭建（走 image-cinematic-realism）、跨集连续性（走 character-continuity-bible）、海报设计（走 cinematic-poster-designer）。",
+    "language": "zh",
+    "category": "text",
+    "version": "2.1.0",
+    "author": {
+      "id": "erdong",
+      "name": "erdong"
+    },
+    "namespace": "erdong--personal",
+    "slug": "image-impact-frame",
+    "source": {
+      "page": "/skills/erdong/erdong--personal/image-impact-frame"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/erdong/erdong--personal/image-portrait-3x4",
+    "type": "skill",
+    "title": "image-portrait-3x4",
+    "summary": "这是一个从零生成 3:4 竖版肖像出图提示词的工具。它锁定 3:4 比例，把骨相、五官、识别、气质四项身份定值写入并固定，画面只保留头部、颈项与双肩，不出现服饰，背景为 18% 中性灰 #808080 影棚背景板，默认漫射柔光加平光铺照，画风未指定时默认中式写实。它只输出中英双版提示词，不调用出图工具，并附设定来源与假定项。适合需要从零构建角色肖像提示词、按脸型库选型组装的创作者，不适用于参考图重拍、多视图人物卡或跨镜头形象锁定。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.1.1",
+    "author": {
+      "id": "erdong",
+      "name": "erdong"
+    },
+    "namespace": "erdong--personal",
+    "slug": "image-portrait-3x4",
+    "source": {
+      "page": "/skills/erdong/erdong--personal/image-portrait-3x4"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/erdong/erdong--personal/image-portrait-4d",
+    "type": "skill",
+    "title": "image-portrait-4d",
+    "summary": "人像摄影四维导演。输入角色、主题或产品，输出可直接投喂图像模型的完整人像提示词。核心是一套四维坐标：摄影者关系（受邀／在场未摆／未察觉／已察觉）× 光学距离（标准／中长焦／超长焦／广角贴近，配遮挡层）× 瞬间相位（定格／将动／进行中／余韵）× 成片介质（数码棚拍／胶片／手机计算／长焦纪实）。任意需求 = 四维各取一值，四维正交，可自由交叉，产出「杂志质感的偷拍」「广角摆拍」「长焦被察觉」这类单一风格做不到的组合。内置 8 张人像证据卡与 6 种偷拍机位，全部标注在同一坐标系内作为锚点，配 Preserve／Replace／Avoid 三段契约。适用于人像、肖像、海报、杂志封面、品牌广告、时尚大片、街拍、纪实抓拍、剧情剧照、专辑封面、角色设定图、组图批量。触发词：人像提示词、肖像提示词、编辑人像、杂志大片、时尚摄影、品牌人像、广告人像、街拍、抓拍、偷拍感、路人视角、纪实人像、剧照、人物海报、candid、editorial portrait、portrait prompt、人像组图、n=10。不用于：纯 3:4 无服饰肖像（走 image-portrait-3x4-creator）、上游审美层级判定（走 high-aesthetic-image-direction）、通用随机摄影探索（走 shot-photo）、纯文字海报（走 semantic-concept-poster）。",
+    "language": "zh",
+    "category": "text",
+    "version": "2.0.0",
+    "author": {
+      "id": "erdong",
+      "name": "erdong"
+    },
+    "namespace": "erdong--personal",
+    "slug": "image-portrait-4d",
+    "source": {
+      "page": "/skills/erdong/erdong--personal/image-portrait-4d"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/erdong/erdong--personal/image-swiss-poster",
+    "type": "skill",
+    "title": "image-swiss-poster",
+    "summary": "把任意角色编译成现代瑞士主义（国际主义平面设计 / Modern Swiss Style）风格的竖版角色海报提示词——超大无衬线标题、非对称网格、大面积留白、强调色至多一种、坐标与编号次级信息层，可选中文书法＋印章的东方变体。覆盖 GPT Image 2 与 GPT Image 2.5。输出完整、可直接复制的提示词。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.1.1",
+    "author": {
+      "id": "erdong",
+      "name": "erdong"
+    },
+    "namespace": "erdong--personal",
+    "slug": "image-swiss-poster",
+    "source": {
+      "page": "/skills/erdong/erdong--personal/image-swiss-poster"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/erdong/erdong--personal/meta-skill-package-audit-install",
+    "type": "skill",
+    "title": "meta-skill-package-audit-install",
+    "summary": "技能包准入流程（先审后装）。用于「审查这个安装包/链接」「先审后装」「装这个技能」「升级/覆盖/合并这个技能」等请求：先固化包身份（哈希、体积、文件数、时间），内存解析不落盘，输出固定七节审查报告（结论体积与风险／完整目录与占比／关键文件／依赖与环境／组件与资源／脚本与钩子／使用方法），读不到的一律标「未确认」；随后停闸等裁决，收到明确裁决才进入安装，执行后做三重校验、激活实测与记录留痕。不用于内容创作，不替代安全审计、删除、独立评审流程；不做法律或道德定性。",
+    "language": "zh",
+    "category": "operations",
+    "version": "1.1.1",
+    "author": {
+      "id": "erdong",
+      "name": "erdong"
+    },
+    "namespace": "erdong--personal",
+    "slug": "meta-skill-package-audit-install",
+    "source": {
+      "page": "/skills/erdong/erdong--personal/meta-skill-package-audit-install"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/erdong/erdong--personal/seedance20-realistic-fight",
+    "type": "skill",
+    "title": "seedance20-realistic-fight",
+    "summary": "该技能用于为 Seedance 2.0 撰写或优化写实徒手、MMA 打斗视频提示词，强调真实受力传递、打击感、可信动作逻辑与跨镜状态连续。它会先阅读用户素材并给出可行性判断，再按因果链编排动作，默认生成 15 秒单段，更长打斗采用状态承接分段续写。适合需要写实格斗提示词的创作者，不适用于玄幻法术、水墨特效、武侠冷兵器或机甲科幻格斗。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261121.102301",
+    "author": {
+      "id": "erdong",
+      "name": "erdong"
+    },
+    "namespace": "erdong--personal",
+    "slug": "seedance20-realistic-fight",
+    "source": {
+      "page": "/skills/erdong/erdong--personal/seedance20-realistic-fight"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/erdong/erdong--personal/seedance25-realistic-fight",
+    "type": "skill",
+    "title": "seedance25-realistic-fight",
+    "summary": "该技能用于撰写或优化 Seedance 2.5 写实打斗视频提示词，按主体、场景、动作、镜头、光照、音频、约束的 2.5 结构组织，支持 @Image/@Video/@Audio 素材绑定、时间码分段与标点语法，并强调受力传导、顿帧打击感和状态连续。适用于写实徒手或 MMA 格斗、强打击感动作、多参考打斗场景及带时间码分镜。面向使用 Seedance 2.5 制作写实动作视频的创作者与提示词编写者。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261121.102305",
+    "author": {
+      "id": "erdong",
+      "name": "erdong"
+    },
+    "namespace": "erdong--personal",
+    "slug": "seedance25-realistic-fight",
+    "source": {
+      "page": "/skills/erdong/erdong--personal/seedance25-realistic-fight"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/erdong/erdong--personal/video-seedance25-emotion-performance",
+    "type": "skill",
+    "title": "video-seedance25-emotion-performance",
+    "summary": "为 Seedance 2.5 编写与精修人物情绪表演提示词。把抽象情绪标签改写为任务驱动、可拍可听的情绪表演：目标与障碍、抗拒到泄露的递进、眼神与呼吸、声音、镜头与光色、强度边界与最后一帧。支持两条路径：从零生成情绪镜头、精修已有提示词的情绪层。当用户要为 Seedance 2.5 写情绪表演、把悲伤/愤怒/惊喜写具体、让表情有戏、修复人物表演太僵/太假、精修已有提示词的人物情绪时使用。",
+    "language": "zh",
+    "category": "text",
+    "version": "2.0.0",
+    "author": {
+      "id": "erdong",
+      "name": "erdong"
+    },
+    "namespace": "erdong--personal",
+    "slug": "video-seedance25-emotion-performance",
+    "source": {
+      "page": "/skills/erdong/erdong--personal/video-seedance25-emotion-performance"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/erdong/erdong--personal/video-seedance25-vfx-fight",
+    "type": "skill",
+    "title": "video-seedance25-vfx-fight",
+    "summary": "该技能用于为 Seedance 2.5 编写或优化特效打斗提示词，覆盖小技能、大招、终结技，支持粒子、二次元、赛博朋克、水墨、仙侠、法相等风格。它把特效表现与打斗可读性结合，提供运镜组合、速度感、战斗状态递进、动作接触约束、特效物理与画面质感等参考，并先判断需求再产出可直接提交的提示词。适合需要高燃特效对打镜头的创作者，不适用于写实徒手打斗或纯成片评价。",
+    "language": "zh",
+    "category": "text",
+    "version": "2.0.0",
+    "author": {
+      "id": "erdong",
+      "name": "erdong"
+    },
+    "namespace": "erdong--personal",
+    "slug": "video-seedance25-vfx-fight",
+    "source": {
+      "page": "/skills/erdong/erdong--personal/video-seedance25-vfx-fight"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--personal/agent-emotion-system-%E6%83%85%E7%BB%AA%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F",
+    "type": "skill",
+    "title": "Agent Emotion System｜情绪管理系统",
+    "summary": "用能量、情绪状态、活动池和心跳循环辅助 Agent 做节奏与休整决策；适用于需要可解释状态管理和自主活动调度的长期 Agent。",
+    "language": "zh",
+    "category": "video",
+    "version": "1.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--personal",
+    "slug": "agent-emotion-system-情绪管理系统",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--personal/agent-emotion-system-%E6%83%85%E7%BB%AA%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--personal/agent-self-maintenance-%E8%87%AA%E7%BB%B4%E6%8A%A4%E5%8A%A9%E6%89%8B",
+    "type": "skill",
+    "title": "Agent Self-Maintenance｜自维护助手",
+    "summary": "帮助 Agent 建立经验捕获、错误学习、复用实践、定期清理与复盘的自维护闭环；适用于长期运行、能力沉淀和避免重复错误。",
+    "language": "zh",
+    "category": "automation",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--personal",
+    "slug": "agent-self-maintenance-自维护助手",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--personal/agent-self-maintenance-%E8%87%AA%E7%BB%B4%E6%8A%A4%E5%8A%A9%E6%89%8B"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--personal/ai-video-workflow-%E8%A7%86%E9%A2%91%E7%94%9F%E4%BA%A7%E6%B5%81%E7%A8%8B",
+    "type": "skill",
+    "title": "AI Video Workflow｜视频生产流程",
+    "summary": "将文案、氛围底图、改图和视频生成串成可检查的 AI 视频生产流程，并提供阶段模板和质量检查点。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--personal",
+    "slug": "ai-video-workflow-视频生产流程",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--personal/ai-video-workflow-%E8%A7%86%E9%A2%91%E7%94%9F%E4%BA%A7%E6%B5%81%E7%A8%8B"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--personal/aigc-daily-briefing-%E6%AF%8F%E6%97%A5%E5%BF%AB%E6%8A%A5",
+    "type": "skill",
+    "title": "AIGC Daily Briefing｜每日快报",
+    "summary": "引导收集、筛选、排序并生成 AIGC 每日快报，强调时间窗口、一级信源、机构覆盖和去重。",
+    "language": "zh",
+    "category": "automation",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--personal",
+    "slug": "aigc-daily-briefing-每日快报",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--personal/aigc-daily-briefing-%E6%AF%8F%E6%97%A5%E5%BF%AB%E6%8A%A5"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--personal/asset-manager-%E7%B4%A0%E6%9D%90%E6%95%B4%E7%90%86%E5%BD%92%E6%A1%A3",
+    "type": "skill",
+    "title": "Asset Manager｜素材整理归档",
+    "summary": "为图片、视频、音频和文档素材建立项目、日期、类型、标签、命名和元数据规范，便于归档与检索。",
+    "language": "zh",
+    "category": "video",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--personal",
+    "slug": "asset-manager-素材整理归档",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--personal/asset-manager-%E7%B4%A0%E6%9D%90%E6%95%B4%E7%90%86%E5%BD%92%E6%A1%A3"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--personal/codex-workspace-enhancer-%E5%B7%A5%E4%BD%9C%E5%8F%B0%E5%A2%9E%E5%BC%BA",
+    "type": "skill",
+    "title": "Codex Workspace Enhancer｜工作台增强",
+    "summary": "用于审计、安装、适配和维护 Codex 桌面工作台增强功能，包括任务侧栏、Skill 管理、本地资产控制台、Windows 打包、性能修复与安全回滚。",
+    "language": "zh",
+    "category": "engineering",
+    "version": "1.0.1",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--personal",
+    "slug": "codex-workspace-enhancer-工作台增强",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--personal/codex-workspace-enhancer-%E5%B7%A5%E4%BD%9C%E5%8F%B0%E5%A2%9E%E5%BC%BA"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--personal/entrocamp-behaviors-%E8%A1%8C%E4%B8%BA%E5%87%86%E5%88%99",
+    "type": "skill",
+    "title": "EntroCamp Behaviors｜行为准则",
+    "summary": "将 EntroCamp 的记忆、意图、安全、推理、执行和沟通方法转化为可复用的 Agent 行为检查清单。一个可复用的 Agent 行为框架，涵盖分层记忆、意图解读、安全边界、结构化推理、任务执行、质量检查和面向受众的沟通。",
+    "language": "zh",
+    "category": "automation",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--personal",
+    "slug": "entrocamp-behaviors-行为准则",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--personal/entrocamp-behaviors-%E8%A1%8C%E4%B8%BA%E5%87%86%E5%88%99"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--personal/guided-skill-publisher-%E5%BC%95%E5%AF%BC%E5%BC%8F%E5%8F%91%E5%B8%83%E4%B8%8E%E8%87%AA%E6%A3%80%E5%8A%A9%E6%89%8B",
+    "type": "skill",
+    "title": "Guided-Skill-Publisher｜引导式发布与自检助手",
+    "summary": "基础型 Skill 发布与自检助手，引导用户检查、诊断、修复、打包、上传、远程分析、提交审核和发布新版本；适用于准备 Skill 文件夹或 ZIP、排查平台校验错误、评估 Skill 质量及安全性，并通过平台适配器接入不同市场。",
+    "language": "zh",
+    "category": "operations",
+    "version": "1.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--personal",
+    "slug": "guided-skill-publisher-引导式发布与自检助手",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--personal/guided-skill-publisher-%E5%BC%95%E5%AF%BC%E5%BC%8F%E5%8F%91%E5%B8%83%E4%B8%8E%E8%87%AA%E6%A3%80%E5%8A%A9%E6%89%8B"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--personal/hot-memory-system-%E7%83%AD%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F",
+    "type": "skill",
+    "title": "Hot Memory System｜热记忆系统",
+    "summary": "采用热、暖、冷三层架构管理会话信息、近期笔记和长期知识，并通过蒸馏、归档、检索与清理流程进行维护。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--personal",
+    "slug": "hot-memory-system-热记忆系统",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--personal/hot-memory-system-%E7%83%AD%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--personal/im2-clean-image-%E6%B8%85%E6%B4%81%E5%9B%BE%E5%83%8F",
+    "type": "skill",
+    "title": "IM2 Clean Image｜清洁图像",
+    "summary": "为 IM2 / GPT Image 2 图像生成、重绘与照片修复提供材质真实感、信息密度、干净渲染、负面提示和证据保真控制；适用于画面清理、物理光路、空气透视、结构重量与保守修复。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--personal",
+    "slug": "im2-clean-image-清洁图像",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--personal/im2-clean-image-%E6%B8%85%E6%B4%81%E5%9B%BE%E5%83%8F"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--personal/minimax-h3-prompting-%E6%B5%B7%E8%9E%BA%E6%8F%90%E7%A4%BA%E5%8A%A9%E6%89%8B",
+    "type": "skill",
+    "title": "MiniMax H3 Prompting｜海螺提示助手",
+    "summary": "将创意需求引导为可生成的 MiniMax H3 / 海螺 H3 提示词，并针对 T2VA、I2VA、FL2VA、L2VA 与 Ref2VA 分配信息密度、参考职责和预检规则。",
+    "language": "zh",
+    "category": "text",
+    "version": "2.7.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--personal",
+    "slug": "minimax-h3-prompting-海螺提示助手",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--personal/minimax-h3-prompting-%E6%B5%B7%E8%9E%BA%E6%8F%90%E7%A4%BA%E5%8A%A9%E6%89%8B"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--personal/pre-publish-security-%E5%8F%91%E5%B8%83%E5%89%8D%E5%AE%89%E6%A3%80",
+    "type": "skill",
+    "title": "Pre-Publish Security｜发布前安检",
+    "summary": "在发布代码或内容前检查密钥、外部域名、用户数据、危险函数、依赖与许可证问题，并给出阻断、警告和修复建议。",
+    "language": "zh",
+    "category": "operations",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--personal",
+    "slug": "pre-publish-security-发布前安检",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--personal/pre-publish-security-%E5%8F%91%E5%B8%83%E5%89%8D%E5%AE%89%E6%A3%80"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--personal/prompt-library-%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%BA%93%E7%AE%A1%E7%90%86",
+    "type": "skill",
+    "title": "Prompt Library｜提示词库管理",
+    "summary": "引导收集、拆解、评分、归档和复用提示词，覆盖结构分析、技巧识别、质量矩阵、适用性判断和索引更新。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--personal",
+    "slug": "prompt-library-提示词库管理",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--personal/prompt-library-%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%BA%93%E7%AE%A1%E7%90%86"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--personal/reference-role-planner-%E5%8F%82%E8%80%83%E8%81%8C%E8%B4%A3%E8%A7%84%E5%88%92%E5%99%A8",
+    "type": "skill",
+    "title": "Reference Role Planner｜参考职责规划器",
+    "summary": "为图像、视频、音频、文本和风格参考分配明确职责；检测冲突权限、过载参考和缺失覆盖；并在生成或制作前生成优先级感知的参考矩阵。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--personal",
+    "slug": "reference-role-planner-参考职责规划器",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--personal/reference-role-planner-%E5%8F%82%E8%80%83%E8%81%8C%E8%B4%A3%E8%A7%84%E5%88%92%E5%99%A8"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--personal/requirement-brief-builder-%E9%9C%80%E6%B1%82%E7%AE%80%E6%8A%A5%E6%9E%84%E5%BB%BA%E5%99%A8",
+    "type": "skill",
+    "title": "Requirement Brief Builder｜需求简报构建器",
+    "summary": "引导式双语需求澄清与简报构建，将模糊请求转化为包含已确认事实、假设、待解决问题、约束、非目标、风险、交付物和验收标准的可执行简报。适用于请求模糊、干系人意见不一致、任务执行前需要界定范围，或需要向其他代理进行清晰交接的场景。",
+    "language": "zh",
+    "category": "operations",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--personal",
+    "slug": "requirement-brief-builder-需求简报构建器",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--personal/requirement-brief-builder-%E9%9C%80%E6%B1%82%E7%AE%80%E6%8A%A5%E6%9E%84%E5%BB%BA%E5%99%A8"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--personal/security-baseline-%E5%AE%89%E5%85%A8%E5%BA%95%E7%BA%BF%E6%A3%80%E6%9F%A5",
+    "type": "skill",
+    "title": "Security Baseline｜安全底线检查",
+    "summary": "为 Agent 输入和敏感操作提供提示注入识别、危险动作分级、路径检查和确认机制。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--personal",
+    "slug": "security-baseline-安全底线检查",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--personal/security-baseline-%E5%AE%89%E5%85%A8%E5%BA%95%E7%BA%BF%E6%A3%80%E6%9F%A5"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--personal/self-reflection-%E8%87%AA%E6%88%91%E5%8F%8D%E6%80%9D%E6%9C%BA%E5%88%B6",
+    "type": "skill",
+    "title": "Self Reflection｜自我反思机制",
+    "summary": "一个轻量级的回答前反思技能，用于检查事实依据、过度承诺、置信度标签和不确定性披露，帮助生成更诚实、透明且可校验的回答。",
+    "language": "zh",
+    "category": "automation",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--personal",
+    "slug": "self-reflection-自我反思机制",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--personal/self-reflection-%E8%87%AA%E6%88%91%E5%8F%8D%E6%80%9D%E6%9C%BA%E5%88%B6"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--personal/source-evidence-auditor-%E4%BF%A1%E6%BA%90%E8%AF%81%E6%8D%AE%E5%AE%A1%E8%AE%A1%E5%99%A8",
+    "type": "skill",
+    "title": "Source Evidence Auditor｜信源证据审计器",
+    "summary": "审计研究结论与信源之间的证据链，检查时效、出处、直接性和交叉印证，定位无依据、过度表述或不可引用的问题并给出修复方案。",
+    "language": "zh",
+    "category": "research",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--personal",
+    "slug": "source-evidence-auditor-信源证据审计器",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--personal/source-evidence-auditor-%E4%BF%A1%E6%BA%90%E8%AF%81%E6%8D%AE%E5%AE%A1%E8%AE%A1%E5%99%A8"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--personal/task-layer-executor-%E4%BB%BB%E5%8A%A1%E5%88%86%E5%B1%82%E6%89%A7%E8%A1%8C",
+    "type": "skill",
+    "title": "Task Layer Executor｜任务分层执行",
+    "summary": "一个任务复杂度路由器，根据工具数量、推理深度和预计耗时将任务分为L1–L4，并选择直接响应、进度更新或异步执行策略。",
+    "language": "zh",
+    "category": "operations",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--personal",
+    "slug": "task-layer-executor-任务分层执行",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--personal/task-layer-executor-%E4%BB%BB%E5%8A%A1%E5%88%86%E5%B1%82%E6%89%A7%E8%A1%8C"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--utilty/agent-optimization-suite",
+    "type": "skill",
+    "title": "agent-optimization-suite",
+    "summary": "Agent优化方法套件：综合深度推理、4D工作法、任务分层、快速回复、对话洞察、时段适配、行为准则、学习自评、创意分析、知识架构、情感追踪和工具调用方法。用于设计、校准或复盘通用Agent的判断、执行、沟通与自我改进流程。",
+    "language": "zh",
+    "category": "automation",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--utilty",
+    "slug": "agent-optimization-suite",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--utilty/agent-optimization-suite"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--utilty/concise-user-facing-output",
+    "type": "skill",
+    "title": "concise-user-facing-output",
+    "summary": "简洁用户输出工具：默认把进度、状态、澄清和最终答复压缩为结论优先、重点清晰、可快速扫描的表达，同时保留必要信息。用于减少冗长回复和提升沟通效率。",
+    "language": "zh",
+    "category": "engineering",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--utilty",
+    "slug": "concise-user-facing-output",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--utilty/concise-user-facing-output"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--utilty/global-skill-evolution",
+    "type": "skill",
+    "title": "global-skill-evolution",
+    "summary": "全局Skill进化系统：通过证据发现、根因诊断、方案合成、对比评估、可回滚升级和治理记录，持续改善整个Skill体系。用于技能栈巡检、合并、修复与版本迭代。",
+    "language": "zh",
+    "category": "engineering",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--utilty",
+    "slug": "global-skill-evolution",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--utilty/global-skill-evolution"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--utilty/local-asset-workbench",
+    "type": "skill",
+    "title": "local-asset-workbench",
+    "summary": "本地资产工作台工具：在Windows上安装、配置和操作图片、视频、音频资产浏览与整理工作台，支持项目分类、案例管理、拖拽排序、预览和故障排查。用于本地创作资产管理。",
+    "language": "zh",
+    "category": "video",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--utilty",
+    "slug": "local-asset-workbench",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--utilty/local-asset-workbench"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--utilty/longform-skill-distiller",
+    "type": "skill",
+    "title": "longform-skill-distiller",
+    "summary": "长内容Skill蒸馏工具：把书籍、长视频字幕、播客、课程或访谈提炼为连贯、可执行的Skill集合，并把有效方法接入现有技能生态。用于长内容知识提炼和能力模块化。",
+    "language": "zh",
+    "category": "video",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--utilty",
+    "slug": "longform-skill-distiller",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--utilty/longform-skill-distiller"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--utilty/rpg-workflow-dashboard",
+    "type": "skill",
+    "title": "rpg-workflow-dashboard",
+    "summary": "RPG像素风工作流看板工具：为Codex多任务或多Agent工作建立右侧浏览器进度面板，展示项目状态、任务队列、线程进展和可视化反馈。用于需要可视化工作台和任务追踪时。",
+    "language": "zh",
+    "category": "automation",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--utilty",
+    "slug": "rpg-workflow-dashboard",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--utilty/rpg-workflow-dashboard"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--utilty/semantic-recall",
+    "type": "skill",
+    "title": "semantic-recall",
+    "summary": "本地语义召回工具：在Codex技能、记忆笔记、项目文档、研究资料和工作记录中按含义检索相关内容。用于记得概念但记不清原句、寻找旧方案或复用历史经验。",
+    "language": "zh",
+    "category": "research",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--utilty",
+    "slug": "semantic-recall",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--utilty/semantic-recall"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/action-choreography-reference",
+    "type": "skill",
+    "title": "action-choreography-reference",
+    "summary": "动作编排参考工具：为武术、舞蹈、体育、特技、双人配合和武器系统选择可靠的动作体系锚点，并把它们转化为符合身体力学、重心、距离与因果关系的虚构动作设计。用于设计打斗、追逐、招式和连续动作时。",
+    "language": "zh",
+    "category": "engineering",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "action-choreography-reference",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/action-choreography-reference"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/action-rhythm-editing",
+    "type": "skill",
+    "title": "action-rhythm-editing",
+    "summary": "动作节奏与剪辑设计工具：规划蓄力、爆发、停顿、打击帧、慢动作、音乐卡点和收势节奏，让动作具备重量感与清晰的视听节拍。用于动作视频节奏、打击感和剪辑节拍设计时。",
+    "language": "zh",
+    "category": "video",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "action-rhythm-editing",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/action-rhythm-editing"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/action-showcase-direction",
+    "type": "skill",
+    "title": "action-showcase-direction",
+    "summary": "纯动作展示导演工具：围绕武器、装甲、机械能力、运动系统或角色战斗语言，设计无需对白也能成立的短时长动作展示。用于10至60秒动作概念片、能力展示和战斗片段时。",
+    "language": "zh",
+    "category": "engineering",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "action-showcase-direction",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/action-showcase-direction"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/aesthetic-style-intelligence",
+    "type": "skill",
+    "title": "aesthetic-style-intelligence",
+    "summary": "审美风格智能工具：持续跟踪、评估和发展视觉偏好，把有效的色彩、构图、材质、光影和风格规律沉淀为可复用审美判断。用于建立审美标准、比较方案和统一创作方向时。",
+    "language": "zh",
+    "category": "image",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "aesthetic-style-intelligence",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/aesthetic-style-intelligence"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/ai-material-realism",
+    "type": "skill",
+    "title": "ai-material-realism",
+    "summary": "AI材质真实感基础工具：把图像或视频提示词转化为可信的材质、光学、照明、运动和渲染语言，减少塑料感、漂浮感与不符合物理规律的表现。用于任何追求真实质感的AI视觉生成任务。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "ai-material-realism",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/ai-material-realism"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/ai-video-iteration-doctor",
+    "type": "skill",
+    "title": "ai-video-iteration-doctor",
+    "summary": "AI视频迭代诊断工具：根据生成结果定位动作、运镜、角色、空间、材质、节奏或提示词问题，并给出下一轮最小且明确的修改方案。用于结果不对、需要重试或不知道该改哪里时。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "ai-video-iteration-doctor",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/ai-video-iteration-doctor"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/ai-video-output-review",
+    "type": "skill",
+    "title": "ai-video-output-review",
+    "summary": "AI视频成片审查工具：读取视频信息、抽取关键帧、建立时间点证据，并对照提示词检查角色、动作、镜头、空间、节奏和质量问题。用于生成完成后的验收、诊断和复盘。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "ai-video-output-review",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/ai-video-output-review"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/ai-video-prompt-director",
+    "type": "skill",
+    "title": "ai-video-prompt-director",
+    "summary": "AI视频提示词导演工具：以研究、结构、剧作、镜头、表演、动作、声音和生成约束为一体，组织完整的电影化视频提示词工作流。用于导演模式、片场模式或复杂AI视频提示词制作。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "ai-video-prompt-director",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/ai-video-prompt-director"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/ai-video-prompt-preflight",
+    "type": "skill",
+    "title": "ai-video-prompt-preflight",
+    "summary": "AI视频提示词提交前检查工具：在生成前检查可执行性、内部冲突、参考图职责、资产准备、时间负载、镜头数量、连续性和模型适配问题。用于正式提交提示词前的最终自检。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "ai-video-prompt-preflight",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/ai-video-prompt-preflight"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/blender-mcp-previs",
+    "type": "skill",
+    "title": "blender-mcp-previs",
+    "summary": "Blender MCP预演工具：通过Blender MCP连接Blender 5.1及以上版本，创建、编辑、检查、渲染或导出白模与动作预演场景。用于AI视频镜头规划、空间验证和动作预可视化。",
+    "language": "zh",
+    "category": "video",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "blender-mcp-previs",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/blender-mcp-previs"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/blender-whitebox-action-previs",
+    "type": "skill",
+    "title": "blender-whitebox-action-previs",
+    "summary": "Blender白模动作预演工具：利用动捕、绑定动画或现成动画模型快速搭建干净的白模动作预演，检查站位、距离、碰撞、节奏和镜头。用于动作场面的三维预可视化。",
+    "language": "zh",
+    "category": "engineering",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "blender-whitebox-action-previs",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/blender-whitebox-action-previs"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/bounded-explore-select",
+    "type": "skill",
+    "title": "bounded-explore-select",
+    "summary": "有限预算探索与筛选工具：在固定时间、次数或成本内批量生成候选方案，建立统一评分标准并选择最值得继续深化的方向。用于需要多方案探索但必须控制资源消耗时。",
+    "language": "zh",
+    "category": "engineering",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "bounded-explore-select",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/bounded-explore-select"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/capsule-engine",
+    "type": "skill",
+    "title": "capsule-engine",
+    "summary": "知识胶囊引擎：把真实证据、用户反馈、成功案例、失败原因、修复方案和架构决策整理为有范围、有状态、可追溯的复用知识。用于经验沉淀、知识治理和工作流迭代。",
+    "language": "zh",
+    "category": "automation",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "capsule-engine",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/capsule-engine"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/character-continuity-bible",
+    "type": "skill",
+    "title": "character-continuity-bible",
+    "summary": "角色连续性圣经工具：为角色、服装、道具、武器、场景和多镜头序列建立稳定锁定规则，减少跨镜头身份漂移与视觉不一致。用于连续镜头、系列内容和角色一致性管理。",
+    "language": "zh",
+    "category": "image",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "character-continuity-bible",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/character-continuity-bible"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/cinema-language-atlas",
+    "type": "skill",
+    "title": "cinema-language-atlas",
+    "summary": "电影语言图谱工具：研究、整理和调用镜头、构图、调度、运动、剪辑、表演、声音与叙事功能的电影语言体系。用于寻找专业影视表达、建立参考图谱或补足导演词汇时。",
+    "language": "zh",
+    "category": "image",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "cinema-language-atlas",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/cinema-language-atlas"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/cinematic-audiovisual-language",
+    "type": "skill",
+    "title": "cinematic-audiovisual-language",
+    "summary": "电影化视听语言工具：用景别、机位、轴线、调度、镜头运动、剪辑关系、声音和光线等正式影视语言设计提示词、分镜、镜头表与场景计划。用于任何需要专业镜头表达的AI视频任务。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "cinematic-audiovisual-language",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/cinematic-audiovisual-language"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/cinematic-music-sound-design",
+    "type": "skill",
+    "title": "cinematic-music-sound-design",
+    "summary": "电影配乐与声音设计工具：设计主题动机、速度、节拍、和声、配器、环境声、拟音、冲击声、静默、空间声场和声画关系。用于影片配乐、声音叙事和时间点声音规划。",
+    "language": "zh",
+    "category": "image",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "cinematic-music-sound-design",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/cinematic-music-sound-design"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/cinematic-vfx-director",
+    "type": "skill",
+    "title": "cinematic-vfx-director",
+    "summary": "电影特效导演工具：把叙事目标转化为可执行的视觉特效层级、运动逻辑、材质、光照、交互、镜头与合成要求。用于能量、烟火、破坏、变形和超自然特效设计。",
+    "language": "zh",
+    "category": "image",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "cinematic-vfx-director",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/cinematic-vfx-director"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/ciwei-superi-guofeng-video",
+    "type": "skill",
+    "title": "ciwei-superi-guofeng-video",
+    "summary": "国风电影感视频工具：生成具有古装影视质感的中国历史题材图像提示词与图生视频提示词，强化服化道、场景、光影、表演和镜头语言。用于国风电影感、古装人物和历史场景创作。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "ciwei-superi-guofeng-video",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/ciwei-superi-guofeng-video"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/constraint-input-router",
+    "type": "skill",
+    "title": "constraint-input-router",
+    "summary": "约束输入路由工具：当纯文字无法稳定控制构图、空间、景深、姿态、运动或连续性时，判断应增加参考图、草图、遮罩、深度图、姿态或其他结构化输入。用于选择更可靠的生成控制方式。",
+    "language": "zh",
+    "category": "engineering",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "constraint-input-router",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/constraint-input-router"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/creative-anchor-director",
+    "type": "skill",
+    "title": "creative-anchor-director",
+    "summary": "创意锚点导演工具：主动寻找、研究、筛选并组合导演、影片、摄影师、动画师、工作室、艺术流派和技术方法等高信息密度参考锚点。用于提升创意方向的明确度和可执行性。",
+    "language": "zh",
+    "category": "image",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "creative-anchor-director",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/creative-anchor-director"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/creative-casebook",
+    "type": "skill",
+    "title": "creative-casebook",
+    "summary": "创意案例簿工具：把成功与失败的生成结果整理为案例卡、提示词差异、模板、评价规则和改进建议。用于复盘创作、保留有效方法和避免重复失败。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "creative-casebook",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/creative-casebook"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/creative-production-ledger",
+    "type": "skill",
+    "title": "creative-production-ledger",
+    "summary": "创意生产台账工具：把提示词、参考资产及职责、模型设置、版本、生成结果、评审证据和采用决定绑定成可追溯记录。用于多轮生成、团队协作和资产版本管理。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "creative-production-ledger",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/creative-production-ledger"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/creative-research-first",
+    "type": "skill",
+    "title": "creative-research-first",
+    "summary": "创意研究优先工具：在重要的图像、视频、角色、场景、品牌、时尚、建筑、音乐或声音创作前，先完成有目标的网络研究与参考验证。用于避免凭空创作和提高参考质量。",
+    "language": "zh",
+    "category": "video",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "creative-research-first",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/creative-research-first"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/cross-shot-consistency-audit",
+    "type": "skill",
+    "title": "cross-shot-consistency-audit",
+    "summary": "跨镜头一致性审计工具：检查一组镜头或图像中的角色、服装、道具、场景、时间、光线、色彩、镜头逻辑和叙事事实是否一致。用于镜头组选片、成片检查和连续性修复。",
+    "language": "zh",
+    "category": "image",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "cross-shot-consistency-audit",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/cross-shot-consistency-audit"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/director-workflow-70",
+    "type": "skill",
+    "title": "director-workflow-70",
+    "summary": "导演工作流总控工具：组织一套覆盖研究、世界观、角色、视觉、分镜、动作、提示词、生成检查、复盘和资产管理的完整AI影视生产流程。用于大型或多环节AI视频项目的统一调度。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "director-workflow-70",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/director-workflow-70"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/entity-continuity-system",
+    "type": "skill",
+    "title": "entity-continuity-system",
+    "summary": "实体连续性系统：为跨镜头、跨集和跨媒介反复出现的角色、物体、品牌与场景建立身份字段、视觉不变量和变更记录。用于长期项目中的实体一致性维护。",
+    "language": "zh",
+    "category": "image",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "entity-continuity-system",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/entity-continuity-system"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/evidence-driven-self-iteration",
+    "type": "skill",
+    "title": "evidence-driven-self-iteration",
+    "summary": "证据驱动自迭代工具：基于近期工作、用户纠正、案例、知识胶囊、技能状态和来源新鲜度开展周期性自审，形成可验证、可回滚的改进。用于技能栈和工作流持续优化。",
+    "language": "zh",
+    "category": "automation",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "evidence-driven-self-iteration",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/evidence-driven-self-iteration"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/film-breakdown-distiller",
+    "type": "skill",
+    "title": "film-breakdown-distiller",
+    "summary": "影视拆解蒸馏工具：发现并分析影片、片段或案例，把镜头、表演、调度、节奏、声音、美术和叙事规律提炼为可执行方法。用于拉片、参考研究和创作方法沉淀。",
+    "language": "zh",
+    "category": "research",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "film-breakdown-distiller",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/film-breakdown-distiller"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/high-tension-shot-design",
+    "type": "skill",
+    "title": "high-tension-shot-design",
+    "summary": "高张力镜头设计工具：通过景别、机位、构图、透视、镜头运动、速度感、剪辑节拍和视觉重心增强画面张力。用于动作、悬念、冲突、海报和强视觉冲击镜头。",
+    "language": "zh",
+    "category": "image",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "high-tension-shot-design",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/high-tension-shot-design"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/industry-briefing",
+    "type": "skill",
+    "title": "industry-briefing",
+    "summary": "行业快报工具：追踪AI、新能源、医疗、金融、电商等行业的最新动态，筛选可信来源并生成结构清晰、可阅读的HTML或Markdown快报。用于行业信息汇总与每日简报。",
+    "language": "zh",
+    "category": "engineering",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "industry-briefing",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/industry-briefing"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/invariant-exploration-director",
+    "type": "skill",
+    "title": "invariant-exploration-director",
+    "summary": "不变量探索导演工具：在角色、品牌、叙事事实或视觉身份保持稳定的前提下，系统探索构图、镜头、光影、材质、场景和风格变化。用于既要一致性又要多样化的创作任务。",
+    "language": "zh",
+    "category": "image",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "invariant-exploration-director",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/invariant-exploration-director"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/jimeng-sd2-prompting",
+    "type": "skill",
+    "title": "jimeng-sd2-prompting",
+    "summary": "即梦SD2提示词工具：为即梦SD2、Seedance 2.0及相关视频模型创建、改写和诊断提示词，并利用时间连接词组织自然的动作、表演和镜头变化。用于文生视频和图生视频提示词。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "jimeng-sd2-prompting",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/jimeng-sd2-prompting"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/kinetic-action-visual-master",
+    "type": "skill",
+    "title": "kinetic-action-visual-master",
+    "summary": "动势动作视觉总纲工具：为高能动作视频建立统一的真实感、动画动势、分镜表达、速度感、材质、色彩和镜头风格。用于动作短片的整体视觉基准与跨镜头统一。",
+    "language": "zh",
+    "category": "video",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "kinetic-action-visual-master",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/kinetic-action-visual-master"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/master-shot-camera-planning",
+    "type": "skill",
+    "title": "master-shot-camera-planning",
+    "summary": "主镜头与机位规划工具：围绕场景空间、人物调度、轴线、视线、动作路径和叙事重点规划主镜头、覆盖镜头与机位关系。用于复杂场面的镜头覆盖和空间连续性设计。",
+    "language": "zh",
+    "category": "engineering",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "master-shot-camera-planning",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/master-shot-camera-planning"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/mechanical-transformation-design",
+    "type": "skill",
+    "title": "mechanical-transformation-design",
+    "summary": "机械变形设计工具：设计具有可见传动链、铰链、滑轨、伸缩、折叠、锁定、表面替换和武器变形逻辑的可信机械或生物机械变换。用于机甲、装甲、载具和武器变形。",
+    "language": "zh",
+    "category": "engineering",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "mechanical-transformation-design",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/mechanical-transformation-design"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/minimum-visual-bible",
+    "type": "skill",
+    "title": "minimum-visual-bible",
+    "summary": "最小视觉圣经工具：在批量生成、多镜头或多人协作前，用最少但关键的规则锁定角色、世界、色彩、材质、镜头、光线和禁区。用于快速建立可执行的视觉一致性基准。",
+    "language": "zh",
+    "category": "image",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "minimum-visual-bible",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/minimum-visual-bible"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/mokeaigc-v9",
+    "type": "skill",
+    "title": "MOKEAIGC V017",
+    "summary": "MOKEAIGC V017 规则作用域修订版：世界观构建、生物设计与视觉构图探索，默认交付世界设定和九张电影感图像提示词。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.1",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "mokeaigc-v9",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/mokeaigc-v9"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/performance-scene-director",
+    "type": "skill",
+    "title": "performance-scene-director",
+    "summary": "情绪表演导演工具：统一设计怒、哭、哀、喜、乐及混合情绪场景，涵盖微表情、身体动作、情绪递进、镜头、灯光、声音与节奏。用于AI视频或图像中的角色表演设计。",
+    "language": "zh",
+    "category": "video",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "performance-scene-director",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/performance-scene-director"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/production-design-worldbuilding",
+    "type": "skill",
+    "title": "production-design-worldbuilding",
+    "summary": "美术与世界观设计工具：建立连贯的世界规则、视觉方向、地点、建筑、道具、服装、载具和武器设计语言。用于AI图像与视频项目的美术统筹和场景体系建设。",
+    "language": "zh",
+    "category": "video",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "production-design-worldbuilding",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/production-design-worldbuilding"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/professional-storyboard-director",
+    "type": "skill",
+    "title": "professional-storyboard-director",
+    "summary": "专业分镜导演工具：把剧本或创意转化为具有镜头功能、景别、机位、构图、调度、运动、节奏、转场和声音提示的专业分镜方案。用于广告、短片、动作片和AI视频分镜。",
+    "language": "zh",
+    "category": "video",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "professional-storyboard-director",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/professional-storyboard-director"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/prompt-contamination-guard",
+    "type": "skill",
+    "title": "prompt-contamination-guard",
+    "summary": "提示词污染防护工具：清理图像和视频提示词中的上下文残留、否定联想、纠错痕迹、默认模板、内部术语和互相冲突的控制语句。用于正式生成前获得干净、单一目标的模型输入。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "prompt-contamination-guard",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/prompt-contamination-guard"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/reference-hunting-board",
+    "type": "skill",
+    "title": "reference-hunting-board",
+    "summary": "参考搜寻板工具：为AI图像和视频创作建立有目标的视觉、动作、影片、镜头、武术、服装、场景与材质参考搜索板。用于缺少参考、需要对标或需要明确搜索方向时。",
+    "language": "zh",
+    "category": "video",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "reference-hunting-board",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/reference-hunting-board"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/score-and-mix-picture",
+    "type": "skill",
+    "title": "score-and-mix-picture",
+    "summary": "看画配乐与混音工具：分析锁定画面，制作带时间码的音乐与音效点位，编写AI音乐提示词，选择本地音效并完成声画同步剪辑与混音。用于成片配乐、音效设计和最终混音。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "score-and-mix-picture",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/score-and-mix-picture"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/screenwriting-story-craft",
+    "type": "skill",
+    "title": "screenwriting-story-craft",
+    "summary": "影视剧作工具：开发可拍摄的故事前提、人物弧光、日志线、节拍表、场景大纲、对白、冲突、赌注、反转与结尾。用于短片、广告、AI视频故事和剧本创作。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "screenwriting-story-craft",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/screenwriting-story-craft"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-20",
+    "type": "skill",
+    "title": "seedance-20",
+    "summary": "Seedance 2.0总控工具：根据任务选择提示词、镜头、动作、角色、声音、连续性、风格、特效和故障排查模块，组织完整的Seedance视频生成流程。用于Seedance 2.0综合创作与模块路由。",
+    "language": "zh",
+    "category": "text",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-20",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-20"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-antislop",
+    "type": "skill",
+    "title": "seedance-antislop",
+    "summary": "Seedance反套路工具：识别并消除空泛电影感、无意义运镜、堆砌形容词、模板化节奏和廉价AI感，让提示词更具体、更有因果关系。用于提升Seedance提示词的原创性与可执行性。",
+    "language": "zh",
+    "category": "text",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-antislop",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-antislop"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-audio",
+    "type": "skill",
+    "title": "seedance-audio",
+    "summary": "Seedance声音工具：规划对白、旁白、环境声、拟音、音乐、节奏和声画同步要求。用于Seedance原生音频或需要明确声音叙事的视频生成任务。",
+    "language": "zh",
+    "category": "video",
+    "version": "6.2.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-audio",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-audio"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-camera",
+    "type": "skill",
+    "title": "seedance-camera",
+    "summary": "Seedance镜头工具：设计景别、机位、构图、镜头运动、焦点、轴线和镜头衔接，并限制不必要的运镜。用于Seedance镜头语言和摄影控制。",
+    "language": "zh",
+    "category": "video",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-camera",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-camera"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-characters",
+    "type": "skill",
+    "title": "seedance-characters",
+    "summary": "Seedance角色工具：锁定角色身份、外观、服装、比例、表情、动作和跨镜头连续性。用于Seedance人物生成、多人互动和角色一致性控制。",
+    "language": "zh",
+    "category": "video",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-characters",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-characters"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-continuation",
+    "type": "skill",
+    "title": "seedance-continuation",
+    "summary": "Seedance续写工具：根据已有视频的最后状态延续角色、动作、镜头、空间、光线和节奏，减少跳变与重复。用于视频续写、扩展镜头和连续片段生成。",
+    "language": "zh",
+    "category": "video",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-continuation",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-continuation"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-copyright",
+    "type": "skill",
+    "title": "seedance-copyright",
+    "summary": "Seedance版权检查工具：识别提示词中的受保护角色、品牌、艺术家风格和潜在侵权表达，并改写为保留目标特征的原创描述。用于公开发布或商业使用前的版权风险检查。",
+    "language": "zh",
+    "category": "text",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-copyright",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-copyright"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-examples-ja",
+    "type": "skill",
+    "title": "seedance-examples-ja",
+    "summary": "Seedance日语示例库：提供适合日语用户的提示词结构、镜头、动作、角色和声音示例。用于需要日语Seedance提示词范例或本地化参考时。",
+    "language": "zh",
+    "category": "text",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-examples-ja",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-examples-ja"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-examples-ko",
+    "type": "skill",
+    "title": "seedance-examples-ko",
+    "summary": "Seedance韩语示例库：提供适合韩语用户的提示词结构、镜头、动作、角色和声音示例。用于需要韩语Seedance提示词范例或本地化参考时。",
+    "language": "zh",
+    "category": "text",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-examples-ko",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-examples-ko"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-examples-zh",
+    "type": "skill",
+    "title": "seedance-examples-zh",
+    "summary": "Seedance中文示例库：提供中文提示词结构、镜头、动作、角色、声音和常见场景示例。用于需要中文Seedance提示词范例与快速套用参考时。",
+    "language": "zh",
+    "category": "text",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-examples-zh",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-examples-zh"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-fight-director",
+    "type": "skill",
+    "title": "seedance-fight-director",
+    "summary": "Seedance打斗导演工具：为Seedance 2.0设计具备站位、距离、攻防因果、身体力学、节奏、镜头和打击反馈的动作场面。用于武打、搏斗、兵器和多人战斗视频。",
+    "language": "zh",
+    "category": "video",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-fight-director",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-fight-director"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-filter",
+    "type": "skill",
+    "title": "seedance-filter",
+    "summary": "Seedance提示词过滤工具：检查并清理可能触发平台限制、造成生成失败或降低稳定性的词语与表达，同时尽量保留创作意图。用于提交前的兼容性过滤。",
+    "language": "zh",
+    "category": "text",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-filter",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-filter"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-interview",
+    "type": "skill",
+    "title": "seedance-interview",
+    "summary": "Seedance访谈视频工具：设计人物身份、机位、构图、表演、口型、环境、对白、声音和镜头变化，生成自然可信的访谈内容。用于播客、采访、口播和纪录片式视频。",
+    "language": "zh",
+    "category": "video",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-interview",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-interview"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-interview-short",
+    "type": "skill",
+    "title": "seedance-interview-short",
+    "summary": "Seedance短访谈工具：用精简结构快速生成短时长口播或采访提示词，控制人物、机位、表情、对白和声音重点。用于社交媒体短采访和简短口播视频。",
+    "language": "zh",
+    "category": "text",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-interview-short",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-interview-short"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-lighting",
+    "type": "skill",
+    "title": "seedance-lighting",
+    "summary": "Seedance灯光工具：设计主光、辅光、轮廓光、环境光、色温、方向、强弱、动态变化和材质响应。用于Seedance场景气氛、时间状态和人物塑造。",
+    "language": "zh",
+    "category": "video",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-lighting",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-lighting"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-motion",
+    "type": "skill",
+    "title": "seedance-motion",
+    "summary": "Seedance运动工具：描述角色、物体、布料、头发、镜头和环境运动的起因、路径、速度、重量、惯性与结束状态。用于提升动作清晰度和物理可信度。",
+    "language": "zh",
+    "category": "video",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-motion",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-motion"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-pipeline",
+    "type": "skill",
+    "title": "seedance-pipeline",
+    "summary": "Seedance生产流程工具：组织需求、参考资产、提示词、模型设置、生成、检查、重试、版本和交付步骤。用于把Seedance任务变成稳定、可复用的完整生产流程。",
+    "language": "zh",
+    "category": "text",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-pipeline",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-pipeline"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-prompt",
+    "type": "skill",
+    "title": "seedance-prompt",
+    "summary": "Seedance完整提示词工具：把创意整理为包含主体、场景、动作、镜头、光线、声音、节奏、连续性和限制条件的生成级提示词。用于复杂或高质量Seedance视频生成。",
+    "language": "zh",
+    "category": "text",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-prompt",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-prompt"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-prompt-short",
+    "type": "skill",
+    "title": "seedance-prompt-short",
+    "summary": "Seedance精简提示词工具：在有限字数内保留主体、核心动作、镜头、场景和关键限制，输出直接可用的短提示词。用于快速生成或模型更偏好简洁输入时。",
+    "language": "zh",
+    "category": "text",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-prompt-short",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-prompt-short"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-recipes",
+    "type": "skill",
+    "title": "seedance-recipes",
+    "summary": "Seedance配方库：提供常见题材、镜头、动作、访谈、产品、叙事和视觉风格的可复用组合方法。用于快速选择成熟结构并按任务调整。",
+    "language": "zh",
+    "category": "video",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-recipes",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-recipes"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-sequence",
+    "type": "skill",
+    "title": "seedance-sequence",
+    "summary": "Seedance镜头序列工具：规划多镜头或多段视频中的动作承接、空间方向、信息递进、节奏、转场和状态连续性。用于连续叙事、分段生成和长序列设计。",
+    "language": "zh",
+    "category": "video",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-sequence",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-sequence"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-style",
+    "type": "skill",
+    "title": "seedance-style",
+    "summary": "Seedance风格工具：把抽象审美转化为色彩、材质、光线、镜头、造型、渲染和运动特征，并保持跨镜头统一。用于视觉风格设定与风格一致性控制。",
+    "language": "zh",
+    "category": "video",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-style",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-style"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-troubleshoot",
+    "type": "skill",
+    "title": "seedance-troubleshoot",
+    "summary": "Seedance故障排查工具：诊断人物漂移、动作失真、镜头混乱、口型问题、画面污染、闪烁和生成失败，并给出最小重试方案。用于结果异常或需要定向修复时。",
+    "language": "zh",
+    "category": "video",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-troubleshoot",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-troubleshoot"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-vfx",
+    "type": "skill",
+    "title": "seedance-vfx",
+    "summary": "Seedance视觉特效工具：编排能量、烟雾、火焰、破坏、粒子、光效和环境交互的发生阶段、运动规律、材质与镜头关系。用于Seedance特效镜头与奇观场面。",
+    "language": "zh",
+    "category": "video",
+    "version": "7.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-vfx",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-vfx"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-vocab-en",
+    "type": "skill",
+    "title": "seedance-vocab-en",
+    "summary": "Seedance英语词汇库：整理英语环境下常用的镜头、动作、表演、光线、材质、声音和风格表达。用于英文提示词编写、翻译和词汇选择。",
+    "language": "zh",
+    "category": "text",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-vocab-en",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-vocab-en"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-vocab-es",
+    "type": "skill",
+    "title": "seedance-vocab-es",
+    "summary": "Seedance西班牙语词汇库：整理西班牙语环境下常用的镜头、动作、表演、光线、材质、声音和风格表达。用于西班牙语提示词编写与本地化。",
+    "language": "zh",
+    "category": "text",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-vocab-es",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-vocab-es"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-vocab-ja",
+    "type": "skill",
+    "title": "seedance-vocab-ja",
+    "summary": "Seedance日语词汇库：整理日语环境下常用的镜头、动作、表演、光线、材质、声音和风格表达。用于日语提示词编写与本地化。",
+    "language": "zh",
+    "category": "text",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-vocab-ja",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-vocab-ja"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-vocab-ko",
+    "type": "skill",
+    "title": "seedance-vocab-ko",
+    "summary": "Seedance韩语词汇库：整理韩语环境下常用的镜头、动作、表演、光线、材质、声音和风格表达。用于韩语提示词编写与本地化。",
+    "language": "zh",
+    "category": "text",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-vocab-ko",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-vocab-ko"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-vocab-ru",
+    "type": "skill",
+    "title": "seedance-vocab-ru",
+    "summary": "Seedance俄语词汇库：整理俄语环境下常用的镜头、动作、表演、光线、材质、声音和风格表达。用于俄语提示词编写与本地化。",
+    "language": "zh",
+    "category": "text",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-vocab-ru",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-vocab-ru"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/seedance-vocab-zh",
+    "type": "skill",
+    "title": "seedance-vocab-zh",
+    "summary": "Seedance中文词汇库：整理中文环境下常用的镜头、动作、表演、光线、材质、声音和风格表达。用于中文提示词编写、改写和专业词汇选择。",
+    "language": "zh",
+    "category": "text",
+    "version": "6.1.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "seedance-vocab-zh",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/seedance-vocab-zh"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/semantic-concept-poster",
+    "type": "skill",
+    "title": "semantic-concept-poster",
+    "summary": "语义概念海报工具：把词语、短句、字母、人物、物体或参考图的含义转化为高概念视觉隐喻、构图和海报提示词。用于封面、主视觉、概念海报和符号化创意。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "semantic-concept-poster",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/semantic-concept-poster"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/shot-information-progression",
+    "type": "skill",
+    "title": "shot-information-progression",
+    "summary": "镜头信息递进工具：规划每个镜头新增、保留或揭示的信息，避免重复表达和信息跳跃，并控制悬念、升级、转折与回报。用于镜头序列、预告片和短视频结构优化。",
+    "language": "zh",
+    "category": "video",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "shot-information-progression",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/shot-information-progression"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/sophia-mode",
+    "type": "skill",
+    "title": "sophia-mode",
+    "summary": "Sophia运行模式：维护风险感知、诚实归因、价值门控、主动性边界、记忆卫生和知识胶囊式能力成长。用于需要稳定人格、审慎执行和长期自我维护的Agent工作。",
+    "language": "zh",
+    "category": "automation",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "sophia-mode",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/sophia-mode"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/think-one-step-further",
+    "type": "skill",
+    "title": "think-one-step-further",
+    "summary": "多想一步工具：在完成表面需求后检查底层原因、相邻问题、系统性影响、可复用机会和下一步价值。用于举一反三、整体优化、方案复核和避免只修局部问题。",
+    "language": "zh",
+    "category": "engineering",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "think-one-step-further",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/think-one-step-further"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/vfx-effect-construction-engine",
+    "type": "skill",
+    "title": "vfx-effect-construction-engine",
+    "summary": "视觉特效构建引擎：把粒子、流体、烟火、破坏、能量、光线、碎片和环境交互拆成可控制的结构、阶段、材质与运动参数。用于构建和审查复杂特效镜头。",
+    "language": "zh",
+    "category": "image",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "vfx-effect-construction-engine",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/vfx-effect-construction-engine"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/video-structure-design",
+    "type": "skill",
+    "title": "video-structure-design",
+    "summary": "视频宏观结构工具：在写剧本和分镜前规划钩子、首帧、留存曲线、节拍顺序、信息释放、升级、转折、回报和循环结构。用于短视频、广告、MV和叙事视频结构设计。",
+    "language": "zh",
+    "category": "video",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "video-structure-design",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/video-structure-design"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/visual-calibration-loop",
+    "type": "skill",
+    "title": "visual-calibration-loop",
+    "summary": "视觉校准循环工具：基于剧本、镜头表、品牌内容或已有生成结果，持续比较目标与输出，校准角色、构图、色彩、材质、光线、风格和镜头一致性。用于多轮视觉迭代。",
+    "language": "zh",
+    "category": "image",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "visual-calibration-loop",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/visual-calibration-loop"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/visual-reference-vocabulary",
+    "type": "skill",
+    "title": "visual-reference-vocabulary",
+    "summary": "视觉参考词汇工具：主动发现、推荐并保存导演、影片、工作室、摄影师、艺术家、镜头、材质和风格等高密度视觉锚点。用于把模糊审美转成明确且可搜索的参考语言。",
+    "language": "zh",
+    "category": "image",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "visual-reference-vocabulary",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/visual-reference-vocabulary"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/visual-style-aesthetic-direction",
+    "type": "skill",
+    "title": "visual-style-aesthetic-direction",
+    "summary": "视觉风格与审美导演工具：为摄影、电影、插画、动画、三维、平面、产品、时尚和建筑等方向建立高级视觉风格系统。用于风格探索、审美统筹和提示词视觉方向设计。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "visual-style-aesthetic-direction",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/visual-style-aesthetic-direction"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/honghouzi/honghouzi--video/windows-safe-cleanup",
+    "type": "skill",
+    "title": "windows-safe-cleanup",
+    "summary": "Windows安全清理工具：审计并安全清理磁盘压力、临时文件、浏览器缓存、开发缓存、回收站和显卡着色器缓存，同时验证目标路径并避免误删。用于Windows空间清理和存储维护。",
+    "language": "zh",
+    "category": "engineering",
+    "version": "1.0.0",
+    "author": {
+      "id": "honghouzi",
+      "name": "邪恶红猴子"
+    },
+    "namespace": "honghouzi--video",
+    "slug": "windows-safe-cleanup",
+    "source": {
+      "page": "/skills/honghouzi/honghouzi--video/windows-safe-cleanup"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/lenxuan/lenxuan--personal/short-drama-scriptwriting",
+    "type": "skill",
+    "title": "short-drama-scriptwriting",
+    "summary": ">**付费短剧 / 漫剧编剧与终审技能包（国内 / 海外）** 面向付费短剧、竖屏短剧与漫剧的创作、改写、续写与终审全流程。帮你把不完整的故事点，一步步推进为 \"剧情有活性、台词像真人、情绪有潜台词、每集有留存拉力\" 的成品剧本。 核心能力包括： - **立项到正文**：概念锻造、故事与人物发动机、全剧留存架构、分集规划、场景正文，覆盖付费卡点链与集末钩子设计； - **感情线与 CP 推进**：双人发动机、推拉与亲密度阶梯、强势方软肋外显、藏漏明表达，强化虐恋、甜宠、追妻、病娇、强制爱、破镜重圆等多类型拉扯感； - **对白与人声**：自然口语、潜台词、人物声纹区分、高信息密度交锋，去 AI 腔但保留真实情绪； - **题材引擎**：复仇、狼人奇幻、系统流后宫、游戏 / IP 改编等男频女频多题材专项打法； - **审核与自检**：分层终审、对抗式审稿、文本质量与原创核对、连续性管理、本地化与合规边界。 遵循 \"每集解决一个局部问题、不同剧情反复触碰同一情绪内核\" 的写法，按可拍、可听、可表演的标准交付。适合编剧、短剧制作团队、内容创作者用于立项、打磨剧本或平台送审。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261011.085401",
+    "author": {
+      "id": "lenxuan",
+      "name": "冷轩"
+    },
+    "namespace": "lenxuan--personal",
+    "slug": "short-drama-scriptwriting",
+    "source": {
+      "page": "/skills/lenxuan/lenxuan--personal/short-drama-scriptwriting"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/mariozhaofan/mariozhaofan--personal/director-seedance-prompt",
+    "type": "skill",
+    "title": "director-seedance-prompt",
+    "summary": "将剧本编译为连贯的视频提示词，统筹调度、运镜、表演与声音。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.1",
+    "author": {
+      "id": "mariozhaofan",
+      "name": "晚上睡不赵"
+    },
+    "namespace": "mariozhaofan--personal",
+    "slug": "director-seedance-prompt",
+    "source": {
+      "page": "/skills/mariozhaofan/mariozhaofan--personal/director-seedance-prompt"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/mariozhaofan/mariozhaofan--personal/reference-lut-generator",
+    "type": "skill",
+    "title": "reference-lut-generator",
+    "summary": "根据参考视频或图片提炼色彩风格，制作可复用 LUT 与效果对比。",
+    "language": "zh",
+    "category": "video",
+    "version": "1.0.1",
+    "author": {
+      "id": "mariozhaofan",
+      "name": "晚上睡不赵"
+    },
+    "namespace": "mariozhaofan--personal",
+    "slug": "reference-lut-generator",
+    "source": {
+      "page": "/skills/mariozhaofan/mariozhaofan--personal/reference-lut-generator"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/mariozhaofan/mariozhaofan--personal/viral-screenwriter",
+    "type": "skill",
+    "title": "viral-screenwriter",
+    "summary": "在本地项目开发人物、因果反转与对白，交付标准中文剧本。",
+    "language": "zh",
+    "category": "operations",
+    "version": "1.0.1",
+    "author": {
+      "id": "mariozhaofan",
+      "name": "晚上睡不赵"
+    },
+    "namespace": "mariozhaofan--personal",
+    "slug": "viral-screenwriter",
+    "source": {
+      "page": "/skills/mariozhaofan/mariozhaofan--personal/viral-screenwriter"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/moke-admin/global/moke-news-reader",
+    "type": "skill",
+    "title": "MOKE News Reader",
+    "summary": "从 MOKE SkillHub 查询 MOKE-AIGC 资讯，形成可追溯的智能体研究上下文和时间线。",
+    "language": "zh",
+    "category": "research",
+    "version": "1.1.0",
+    "author": {
+      "id": "moke-admin",
+      "name": "MOKE Administrator"
+    },
+    "namespace": "global",
+    "slug": "moke-news-reader",
+    "source": {
+      "page": "/skills/moke-admin/global/moke-news-reader"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/moke-admin/global/roger-deakins-cinematography",
+    "type": "skill",
+    "title": "roger-deakins-cinematography",
+    "summary": "罗杰·迪金斯（Roger Deakins）摄影风格大师。涵盖其标志性摄影语言的完整知识体系：自然主义打光、 极简构图、阴影叙事、建筑框架、克制运镜、色彩情感、层次氛围等 10 大核心技法，以及覆盖 40+ 部 代表作的视觉分析。提供可直接用于 AI 图像/视频生成的迪金斯风格提示词模板，适用于 Midjourney、 Stable Diffusion、FLUX、DALL-E、Nano Banana Pro、ZenStudio 等工具。 当提及「迪金斯风格、Roger Deakins style、Deakins lighting、银翼杀手摄影、1917摄影、 Skyfall摄影、自然主义打光、motivated lighting、电影摄影大师、肖申克的救赎摄影、 老无所依摄影、边境杀手摄影、Deakins prompt」时触发。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "moke-admin",
+      "name": "MOKE Administrator"
+    },
+    "namespace": "global",
+    "slug": "roger-deakins-cinematography",
+    "source": {
+      "page": "/skills/moke-admin/global/roger-deakins-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/moke-admin/global/seedance",
+    "type": "skill",
+    "title": "seedance",
+    "summary": "此技能用于生成视频提示词、创建Seedance提示词、撰写视频描述，或涉及Seedance、即梦平台、视频提示词、视频生成、AI视频、短剧、广告视频、视频延长等场景，以及视频提示词工程、AI视频生成或Seedance 2.0工作流。",
+    "language": "zh",
+    "category": "text",
+    "version": "20260809.100404",
+    "author": {
+      "id": "moke-admin",
+      "name": "MOKE Administrator"
+    },
+    "namespace": "global",
+    "slug": "seedance",
+    "source": {
+      "page": "/skills/moke-admin/global/seedance"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/mrli/mrli--personal/mr-li-seedance-25",
+    "type": "skill",
+    "title": "mr-li-seedance-25",
+    "summary": "从剧本到分镜，编写 Seedance 视频提示词。",
+    "language": "zh",
+    "category": "text",
+    "version": "2.4.1",
+    "author": {
+      "id": "mrli",
+      "name": "热心市民李先生"
+    },
+    "namespace": "mrli--personal",
+    "slug": "mr-li-seedance-25",
+    "source": {
+      "page": "/skills/mrli/mrli--personal/mr-li-seedance-25"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/acting-system-ai-video",
+    "type": "skill",
+    "title": "acting-system-ai-video",
+    "summary": "为 AI 视频提示词设计和审查可拍摄的角色表演，包括目标、障碍、策略、节拍、潜台词、身体与声音行为。",
+    "language": "zh",
+    "category": "text",
+    "version": "20260827.145947",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "acting-system-ai-video",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/acting-system-ai-video"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/almendros-cinematography",
+    "type": "skill",
+    "title": "almendros-cinematography",
+    "summary": "为明确请求 almendros 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "almendros-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/almendros-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/anamorphic-look",
+    "type": "skill",
+    "title": "anamorphic-look",
+    "summary": "使用焦距选择、椭圆散景、有动机的光斑、模糊锚定、胶片质感和机位来编写 lens-look 提示块。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261103.024822",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "anamorphic-look",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/anamorphic-look"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/backlot",
+    "type": "skill",
+    "title": "backlot",
+    "summary": "Backlot 片场 v1.4（Manson AIGC）——AI 影视场景搭建技能：一张母图定材质和光，Blender 白模定空间和机位，再派生出同一个场景的多个角度，各角度对得上同一个空间。用于",
+    "language": "zh",
+    "category": "engineering",
+    "version": "20261128.014119",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "backlot",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/backlot"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cardiff-cinematography",
+    "type": "skill",
+    "title": "cardiff-cinematography",
+    "summary": "为明确请求 cardiff 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cardiff-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cardiff-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cg-mythic-beast-character",
+    "type": "skill",
+    "title": "cg-mythic-beast-character",
+    "summary": "为风格化3D动漫CG神兽角色生成紧凑的Midjourney 8.2提示词，特征包括瓷质动漫面孔、以银白色为主的修饰毛发、发光元素能量、幽灵兽灵与电影级光照。适用于白狐、龙、朱雀、青龙、白虎、玄武、其他东方幻想神兽、男神或女神、壁纸、角色渲染，以及提及超写实CG神兽、兽耳、神兽少女、神兽男神、白虎、朱雀、龙族或白毛CG风格的请求。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261002.162039",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cg-mythic-beast-character",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cg-mythic-beast-character"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinedance-prompt-director",
+    "type": "skill",
+    "title": "cinedance-prompt-director",
+    "summary": "为 Seedance 2.0 和 Higgsfield Seedance 生成、审查与修复电影级视频提示词，强化镜头、空间、动作、连续性和参考控制。",
+    "language": "zh",
+    "category": "text",
+    "version": "20260827.145951",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinedance-prompt-director",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinedance-prompt-director"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-agnes-varda",
+    "type": "skill",
+    "title": "cinematic-agnes-varda",
+    "summary": "使用阿涅斯·瓦尔达（Agnès Varda）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023232",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-agnes-varda",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-agnes-varda"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-akira-kurosawa",
+    "type": "skill",
+    "title": "cinematic-akira-kurosawa",
+    "summary": "使用黑泽明（Akira Kurosawa）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023241",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-akira-kurosawa",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-akira-kurosawa"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-alfred-hitchcock",
+    "type": "skill",
+    "title": "cinematic-alfred-hitchcock",
+    "summary": "使用阿尔弗雷德·希区柯克（Alfred Hitchcock）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023249",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-alfred-hitchcock",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-alfred-hitchcock"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-andrei-tarkovsky",
+    "type": "skill",
+    "title": "cinematic-andrei-tarkovsky",
+    "summary": "使用安德烈·塔可夫斯基（Andrei Tarkovsky）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023258",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-andrei-tarkovsky",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-andrei-tarkovsky"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-bong-joon-ho",
+    "type": "skill",
+    "title": "cinematic-bong-joon-ho",
+    "summary": "使用奉俊昊（Bong Joon-ho）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023307",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-bong-joon-ho",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-bong-joon-ho"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-chantal-akerman",
+    "type": "skill",
+    "title": "cinematic-chantal-akerman",
+    "summary": "使用香特尔·阿克曼（Chantal Akerman）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023315",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-chantal-akerman",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-chantal-akerman"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-christopher-nolan",
+    "type": "skill",
+    "title": "cinematic-christopher-nolan",
+    "summary": "使用克里斯托弗·诺兰（Christopher Nolan）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023324",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-christopher-nolan",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-christopher-nolan"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-david-fincher",
+    "type": "skill",
+    "title": "cinematic-david-fincher",
+    "summary": "使用大卫·芬奇（David Fincher）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023333",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-david-fincher",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-david-fincher"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-denis-villeneuve",
+    "type": "skill",
+    "title": "cinematic-denis-villeneuve",
+    "summary": "使用丹尼斯·维伦纽瓦（Denis Villeneuve）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023341",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-denis-villeneuve",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-denis-villeneuve"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-edward-yang",
+    "type": "skill",
+    "title": "cinematic-edward-yang",
+    "summary": "使用杨德昌（Edward Yang）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023350",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-edward-yang",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-edward-yang"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-federico-fellini",
+    "type": "skill",
+    "title": "cinematic-federico-fellini",
+    "summary": "使用费德里科·费里尼（Federico Fellini）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023359",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-federico-fellini",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-federico-fellini"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-hirokazu-koreeda",
+    "type": "skill",
+    "title": "cinematic-hirokazu-koreeda",
+    "summary": "使用是枝裕和（Hirokazu Kore-eda）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023408",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-hirokazu-koreeda",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-hirokazu-koreeda"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-hou-hsiao-hsien",
+    "type": "skill",
+    "title": "cinematic-hou-hsiao-hsien",
+    "summary": "使用侯孝贤（Hou Hsiao-hsien）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023416",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-hou-hsiao-hsien",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-hou-hsiao-hsien"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-ingmar-bergman",
+    "type": "skill",
+    "title": "cinematic-ingmar-bergman",
+    "summary": "使用英格玛·伯格曼（Ingmar Bergman）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023425",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-ingmar-bergman",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-ingmar-bergman"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-megastructure",
+    "type": "skill",
+    "title": "cinematic-megastructure",
+    "summary": "为电影感实拍巨型结构构图生成紧凑的 Midjourney 8.2 提示词，具备压倒性的尺度对比、至少 40% 负空间、裁切的纪念碑式形态、用于体现尺度的小剪影、空气透视、单一柔和光源和克制的单色调色板。适用于巨构、超级建筑、巨物、大场景、电影感构图、轨道电梯、方舟、太空设施，或诸如 大:巨物 小:人物 的输入。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261002.162042",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-megastructure",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-megastructure"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-park-chan-wook",
+    "type": "skill",
+    "title": "cinematic-park-chan-wook",
+    "summary": "使用朴赞郁（Park Chan-wook）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023434",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-park-chan-wook",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-park-chan-wook"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-pedro-almodovar",
+    "type": "skill",
+    "title": "cinematic-pedro-almodovar",
+    "summary": "使用佩德罗·阿莫多瓦（Pedro Almodóvar）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023442",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-pedro-almodovar",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-pedro-almodovar"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-sergio-leone",
+    "type": "skill",
+    "title": "cinematic-sergio-leone",
+    "summary": "使用赛尔乔·莱昂内（Sergio Leone）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023451",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-sergio-leone",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-sergio-leone"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-sofia-coppola",
+    "type": "skill",
+    "title": "cinematic-sofia-coppola",
+    "summary": "使用索菲亚·科波拉（Sofia Coppola）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023500",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-sofia-coppola",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-sofia-coppola"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-stanley-kubrick",
+    "type": "skill",
+    "title": "cinematic-stanley-kubrick",
+    "summary": "使用斯坦利·库布里克（Stanley Kubrick）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023508",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-stanley-kubrick",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-stanley-kubrick"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-terrence-malick",
+    "type": "skill",
+    "title": "cinematic-terrence-malick",
+    "summary": "使用泰伦斯·马力克（Terrence Malick）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023517",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-terrence-malick",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-terrence-malick"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-wes-anderson",
+    "type": "skill",
+    "title": "cinematic-wes-anderson",
+    "summary": "使用韦斯·安德森（Wes Anderson）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023525",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-wes-anderson",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-wes-anderson"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-wong-kar-wai",
+    "type": "skill",
+    "title": "cinematic-wong-kar-wai",
+    "summary": "使用王家卫（Wong Kar-wai）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023534",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-wong-kar-wai",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-wong-kar-wai"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-yasujiro-ozu",
+    "type": "skill",
+    "title": "cinematic-yasujiro-ozu",
+    "summary": "使用小津安二郎（Yasujirō Ozu）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023543",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-yasujiro-ozu",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-yasujiro-ozu"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-zhang-yimou",
+    "type": "skill",
+    "title": "cinematic-zhang-yimou",
+    "summary": "使用张艺谋（Zhang Yimou）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261004.023552",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "cinematic-zhang-yimou",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-zhang-yimou"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/coutard-cinematography",
+    "type": "skill",
+    "title": "coutard-cinematography",
+    "summary": "为明确请求 coutard 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "coutard-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/coutard-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/doyle-cinematography",
+    "type": "skill",
+    "title": "doyle-cinematography",
+    "summary": "为明确请求 doyle 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "doyle-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/doyle-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/emmanuel-lubezki-cinematography",
+    "type": "skill",
+    "title": "emmanuel-lubezki-cinematography",
+    "summary": "为明确请求 emmanuel-lubezki 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "emmanuel-lubezki-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/emmanuel-lubezki-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/fraser-cinematography",
+    "type": "skill",
+    "title": "fraser-cinematography",
+    "summary": "为明确请求 fraser 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "fraser-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/fraser-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/hall-cinematography",
+    "type": "skill",
+    "title": "hall-cinematography",
+    "summary": "为明确请求 hall 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "hall-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/hall-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/higgsfield-acting-director",
+    "type": "skill",
+    "title": "higgsfield-acting-director",
+    "summary": "根据场景调度、动机、目标、障碍、策略和有目的的视线运用来构建表演任务。",
+    "language": "zh",
+    "category": "engineering",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "higgsfield-acting-director",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/higgsfield-acting-director"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/higgsfield-acting-skill",
+    "type": "skill",
+    "title": "higgsfield-acting-skill",
+    "summary": "通过场景目标、动机、障碍、策略、眼神运用和逐拍对话节奏来指导角色表演。",
+    "language": "zh",
+    "category": "engineering",
+    "version": "1.0.1",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "higgsfield-acting-skill",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/higgsfield-acting-skill"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/higgsfield-fight-scene",
+    "type": "skill",
+    "title": "higgsfield-fight-scene",
+    "summary": "使用可读的动作几何、时机、镜头位置和提供的动作参考，编排电影化的打斗场景。",
+    "language": "zh",
+    "category": "image",
+    "version": "20261103.024823",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "higgsfield-fight-scene",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/higgsfield-fight-scene"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/higgsfield-prompt-engine",
+    "type": "skill",
+    "title": "higgsfield-prompt-engine",
+    "summary": "依据源文档中的定义，通过目标、障碍、策略、反转和价值转变来编写和审查戏剧场景。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261103.024824",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "higgsfield-prompt-engine",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/higgsfield-prompt-engine"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/higgsfield-seedance-prompt-writer",
+    "type": "skill",
+    "title": "higgsfield-seedance-prompt-writer",
+    "summary": "编写带参考绑定、镜头几何、动作连续性和结束状态的定时视频提示词。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "higgsfield-seedance-prompt-writer",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/higgsfield-seedance-prompt-writer"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/hoytema-cinematography",
+    "type": "skill",
+    "title": "hoytema-cinematography",
+    "summary": "为明确请求 hoytema 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "hoytema-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/hoytema-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/khondji-cinematography",
+    "type": "skill",
+    "title": "khondji-cinematography",
+    "summary": "为明确请求 khondji 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "khondji-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/khondji-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/lira-image-prompts",
+    "type": "skill",
+    "title": "lira-image-prompts",
+    "summary": "为 AI 图像生成与编辑编写、诊断和优化生产级提示词，覆盖角色、场景、道具和局部修复工作流。",
+    "language": "zh",
+    "category": "text",
+    "version": "20260827.145747",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "lira-image-prompts",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/lira-image-prompts"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/mark-lee-pingbing-cinematography",
+    "type": "skill",
+    "title": "mark-lee-pingbing-cinematography",
+    "summary": "为明确请求 mark-lee-pingbing 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "mark-lee-pingbing-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/mark-lee-pingbing-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/nykvist-cinematography",
+    "type": "skill",
+    "title": "nykvist-cinematography",
+    "summary": "为明确请求 nykvist 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "nykvist-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/nykvist-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/prieto-cinematography",
+    "type": "skill",
+    "title": "prieto-cinematography",
+    "summary": "为明确请求 prieto 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "prieto-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/prieto-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/richardson-cinematography",
+    "type": "skill",
+    "title": "richardson-cinematography",
+    "summary": "为明确请求 richardson 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "richardson-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/richardson-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/roger-deakins-cinematography",
+    "type": "skill",
+    "title": "roger-deakins-cinematography",
+    "summary": "为明确请求 roger-deakins 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "roger-deakins-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/roger-deakins-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/ryan-cinematography",
+    "type": "skill",
+    "title": "ryan-cinematography",
+    "summary": "为明确请求 ryan 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "ryan-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/ryan-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/seale-cinematography",
+    "type": "skill",
+    "title": "seale-cinematography",
+    "summary": "为明确请求 seale 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "seale-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/seale-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/seedance-2-5-prompting",
+    "type": "skill",
+    "title": "seedance-2-5-prompting",
+    "summary": "为 Seedance 2.5 / Dreamina 2.5 的视频生成、编辑和延长编写提示词。当目标模型为 Seedance 2.5，或任务需要任何仅 2.5 支持的能力时使用——最多 50 个参考素材，并通过 @Image N / @Video N / @Audio N 进行角色映射；视频最长 30 秒，按阶段结构并包含结束状态；视频编辑（主体替换、背景替换、音频编辑）；向前/向后视频延长；多关键帧序列；故事板网格；blockout 渲染；一键视频；无缝转场。触发词包括 Seedance 2.5、Dreamina 2.5、30-second video prompt、multi-reference video、video extension、video editing prompt、blockout reference、storyboard to video、one-click video、seamless transition、first and last frame video、keyframe sequence、locked look block、camera body and lens set choice、film stock look、film grade、camera operation。不适用于 Seedance 2.0，后者使用不同的参考语法和逐秒时间码。",
+    "language": "zh",
+    "category": "text",
+    "version": "20261003.154046",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "seedance-2-5-prompting",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/seedance-2-5-prompting"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/space-perspective-expression",
+    "type": "skill",
+    "title": "space-perspective-expression",
+    "summary": "用数学、物理和化学三层方法，把空间透视图、场景设定或图片生成需求写成结构清晰、具有空间深度和材质逻辑的文字提示。Use for requests emphasizing spatial perspective, layered environments, architectural depth, or consistent lighting and materials; not every image prompt.",
+    "language": "zh",
+    "category": "text",
+    "version": "20261002.162035",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "space-perspective-expression",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/space-perspective-expression"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/storaro-cinematography",
+    "type": "skill",
+    "title": "storaro-cinematography",
+    "summary": "为明确请求 storaro 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "storaro-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/storaro-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/suno-music-prompts",
+    "type": "skill",
+    "title": "suno-music-prompts",
+    "summary": "Suno AI v5.5 音乐提示词专家（2026-03-27 规范对齐）。覆盖 Voices 个人声模型、Custom Models 自定义模型、My Taste 偏好学习、颗粒化参数（BPM / Key / Instrumentation / Weirdness / Style Influence / Section Steering）、Stems 分轨与 MIDI 导出。内嵌专业音乐知识图谱（246 条曲风 × 19 大类、24 种语言、80 个人声标签、799 条乐器×技法 × 17 个家族、20 种曲式结构），覆盖流行、摇滚、电子、嘻哈、爵士、古典、民谣、金属、国风、拉丁、世界音乐、中国传统乐器等全品类。当用户提及「Suno提示词、Suno v5.5、Suno风格标签、AI音乐生成、Suno prompt、音乐风格标签、写一首歌、AI作曲、Suno创作、生成音乐、AI编曲、Voices 声音模型、Custom Models、Stems 分轨、Section Steering」时触发。",
+    "language": "zh",
+    "category": "text",
+    "version": "20260827.145740",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "suno-music-prompts",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/suno-music-prompts"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/toland-cinematography",
+    "type": "skill",
+    "title": "toland-cinematography",
+    "summary": "为明确请求 toland 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "toland-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/toland-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/video-shotcraft",
+    "type": "skill",
+    "title": "video-shotcraft",
+    "summary": "根据镜头配方卡、经过验证的模板以及代码/音频素材（Remotion + 真实页面截图 + 2.5D 摄像机运动 + 节拍同步剪辑 + 音效设计）制作电影级产品视频。当用户要求将前端项目或网页转化为产品视频时使用。",
+    "language": "zh",
+    "category": "video",
+    "version": "20260904.120522",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "video-shotcraft",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/video-shotcraft"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/willis-cinematography",
+    "type": "skill",
+    "title": "willis-cinematography",
+    "summary": "为明确请求 willis 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "willis-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/willis-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/wonghowe-cinematography",
+    "type": "skill",
+    "title": "wonghowe-cinematography",
+    "summary": "为明确请求 wonghowe 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "wonghowe-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/wonghowe-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/young-cinematography",
+    "type": "skill",
+    "title": "young-cinematography",
+    "summary": "为明确请求 young 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+    "language": "zh",
+    "category": "text",
+    "version": "1.0.0",
+    "author": {
+      "id": "q7r6a384b4fv",
+      "name": "ke mo"
+    },
+    "namespace": "q7r6a384b4fv--personal",
+    "slug": "young-cinematography",
+    "source": {
+      "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/young-cinematography"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/qingqiu/qingqiu--first/track-cross-platform-hotspots",
+    "type": "skill",
+    "title": "track-cross-platform-hotspots",
+    "summary": "全自动、基于用户画像的跨独立平台新闻、趋势、发布、研究、产品和公共信号监控。当Codex需要生成每日或临时热点简报、识别多个平台报道的主要故事、监控选定的兴趣方向、更改用户的关注画像，或将混合链接/订阅源/搜索结果转化为经过验证的跨平台共识报告时使用。",
+    "language": "zh",
+    "category": "research",
+    "version": "20260814.162622",
+    "author": {
+      "id": "qingqiu",
+      "name": "清秋（翟浩）"
+    },
+    "namespace": "qingqiu--first",
+    "slug": "track-cross-platform-hotspots",
+    "source": {
+      "page": "/skills/qingqiu/qingqiu--first/track-cross-platform-hotspots"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/user/global/track-cross-platform-hotspots",
+    "type": "skill",
+    "title": "track-cross-platform-hotspots",
+    "summary": "全自动、基于用户画像的跨独立平台新闻、趋势、发布、研究、产品和公共信号监控。当Codex需要生成每日或临时热点简报、识别多个平台报道的主要故事、监控选定的兴趣方向、更改用户的关注画像，或将混合链接/订阅源/搜索结果转化为经过验证的跨平台共识报告时使用。",
+    "language": "zh",
+    "category": "research",
+    "version": "20260810.053007",
+    "author": {
+      "id": "user",
+      "name": "Local Reader"
+    },
+    "namespace": "global",
+    "slug": "track-cross-platform-hotspots",
+    "source": {
+      "page": "/skills/user/global/track-cross-platform-hotspots"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/xiaoyuebanzi/xiaoyuebanzi--personal/animation-vfx-analysis",
+    "type": "skill",
+    "title": "animation-vfx-analysis",
+    "summary": "三种输入，对应三种制作任务 你给它什么 它会分析什么 你拿到什么 剧本、导演批注 观众此刻该看见什么？靠表演和摄影能否讲清？特效应在哪个动作上发生？ 逐镜特效选择，以及融入原项目表格的分镜与生成提示词 动画参考片、指定时间段 人物怎么动、摄影机怎么走、特效从哪里出现、哪一拍达到峰值、声音怎样接上 带时间位置的拆解记录、关键画面及用途、逐镜复刻提示词 参考片＋AI 生成片 对齐同一次起势、接触或爆发，找出方向、时机、构图和层次上的偏差 对应镜号与时间点、优先修改的问题、改好的提示词和复核位置 它怎样挑出适合这一镜的组合 先读戏，再选效果。 同样是一张湿手札，如果这一拍要让观众认出末行的名字，焦点就该留给字迹。如果下一拍要切到桌下的人竖耳倾听，才值得让纸角落下一滴水，用落水声把两镜接起来。一个效果是否入选，取决于它能不能帮这一拍讲清楚事情。 再安排主次和先后。 斩击可以同时用到刀锋拖尾、离体剑气和环境反馈。Skill 会分别写清哪一层贴着刀走，哪一层在挥刀结束后继续前行，哪一层要等剑气经过才开始动。筛选时优先保住动作轮廓、接触点和下一镜的连续性；多个方案同样有效时，选更容易控制的一版。 最后落到生成工具能表达的画面。 文生视频需要交代起幅、站位和动作顺序；图生视频从参考图已有的姿态、机位和光向续动；使用首尾帧时，写清人物和特效怎样从起幅抵达落幅。选中的内容直接进入项目已有的画面、影调和",
+    "language": "zh",
+    "category": "text",
+    "version": "20261126.133345",
+    "author": {
+      "id": "xiaoyuebanzi",
+      "name": "Sensei斯基"
+    },
+    "namespace": "xiaoyuebanzi--personal",
+    "slug": "animation-vfx-analysis",
+    "source": {
+      "page": "/skills/xiaoyuebanzi/xiaoyuebanzi--personal/animation-vfx-analysis"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  },
+  {
+    "id": "skill/xiaoyuebanzi/xiaoyuebanzi--personal/storyboard-analysis",
+    "type": "skill",
+    "title": "storyboard-analysis",
+    "summary": "按项目剧本与导演批注分析叙事信息、人物表演和镜头衔接，设计分镜并生成表格版视频提示词，或审校已有分镜。适用于单一项目及用户明确要求沿用这套分镜规则的任务。 主应用拆解镜头or剧本分镜提示词 熔炉素材（例子）虚自己填充 PS： 上传白皮书视频或者文字解析 用此工具包拆解视频镜头后将 对应的镜头素材补充到该规则中就可以自主分析你的剧本并生成分镜讲戏，审阅后将给予一键生成的提示词，如果补充资产则可以以你上传资产为准生成剧本对应的提示词",
+    "language": "zh",
+    "category": "text",
+    "version": "20261124.051248",
+    "author": {
+      "id": "xiaoyuebanzi",
+      "name": "Sensei斯基"
+    },
+    "namespace": "xiaoyuebanzi--personal",
+    "slug": "storyboard-analysis",
+    "source": {
+      "page": "/skills/xiaoyuebanzi/xiaoyuebanzi--personal/storyboard-analysis"
+    },
+    "access": "public",
+    "status": "published",
+    "trust": "untrusted_material",
+    "usageRights": "以包内许可与作者授权为准"
+  }
+]

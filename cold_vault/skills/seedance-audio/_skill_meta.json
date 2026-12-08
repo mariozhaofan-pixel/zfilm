@@ -1,0 +1,48 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/seedance-audio",
+  "slug": "seedance-audio",
+  "local_dir": "seedance-audio",
+  "title": "seedance-audio",
+  "summary": "Seedance声音工具：规划对白、旁白、环境声、拟音、音乐、节奏和声画同步要求。用于Seedance原生音频或需要明确声音叙事的视频生成任务。",
+  "category": "video",
+  "language": "zh",
+  "version": "6.2.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/seedance-audio"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 2,
+  "missing_expected": [],
+  "total_bytes": 10710,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 7765,
+      "sha256": "264f7718f31a9dd0f587443ac5526e8502b40b1793a8cf970012152a733d4c39",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/create_reference_audio.ps1",
+      "size": 2945,
+      "sha256": "833bf97e0fb6133a2cf90ec8e3f2a125378a6c35b9ab9c2e03768aa942d91846",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:55Z"
+}

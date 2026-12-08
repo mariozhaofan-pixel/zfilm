@@ -1,0 +1,352 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/backlot",
+  "slug": "backlot",
+  "local_dir": "backlot",
+  "title": "backlot",
+  "summary": "Backlot 片场 v1.4（Manson AIGC）——AI 影视场景搭建技能：一张母图定材质和光，Blender 白模定空间和机位，再派生出同一个场景的多个角度，各角度对得上同一个空间。用于",
+  "category": "engineering",
+  "language": "zh",
+  "version": "20261128.014119",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/backlot"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 40,
+  "missing_expected": [],
+  "total_bytes": 5615675,
+  "saved_files": [
+    {
+      "path": "Backlot片场_v1.4_单文件版.md",
+      "size": 194795,
+      "sha256": "e54fa1326d2fcfb6367e90043caf4a701af513f16ae49b52879b1e3b779de4b0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "size": 9787,
+      "sha256": "80b0704104490a2ed070a496d3a7b5c9abf877ee9ddf4d068da7c0cdd56dc513",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "LICENSE",
+      "size": 693,
+      "sha256": "5d077d37cbaf6c55fcbd497ed3ee3f3ae7b26342dc86eaf5b329a450adc61032",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "README.md",
+      "size": 5167,
+      "sha256": "506000df5f5311338d50db1c29dd8cc3d2d120b3181910f4ea35a1c2b90a0e75",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 19626,
+      "sha256": "c86d97c5ce447ae66cbde54c995d96f9fd8ab4472a63ecded8a68f1d2ee95654",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/两层仓库/build_两层仓库_v1.py",
+      "size": 16462,
+      "sha256": "e58a11f03a2e9a36662e5bd2c5d397002a22f162eda0513b3acfed776762cc95",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/两层仓库/两层仓库_白模_v1_A_一楼仰看走廊.png",
+      "size": 351916,
+      "sha256": "1095302af05c7a1558b62adf85bb0b98c024eee5136f44eae5433cacf458c595",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/两层仓库/两层仓库_白模_v1_B_走廊俯看一楼.png",
+      "size": 319168,
+      "sha256": "49136b2e522da553b91d09474d100ca1e55e8c072831a1596b8eff131abdc592",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/两层仓库/两层仓库_白模_v1_C_楼梯脚往上.png",
+      "size": 325808,
+      "sha256": "780ed35c9187c4c25138b3ee180d5fbaa5574e41c5d205164a82e0effb6639b4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/两层仓库/两层仓库_白模_v1_俯视_一楼平面.png",
+      "size": 236494,
+      "sha256": "deda913d57e503170d2998b47a046cdd32a89485c5eaeeebe45c6d16e23b3eaf",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/两层仓库/两层仓库_白模_v1_剖面_东往西.png",
+      "size": 462537,
+      "sha256": "16e6442804c7e180a7f8212e6c140174d76be53d7581e7fa5ccc9d2fe60b7404",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/两层仓库/两层仓库_白模_v1_母图机位_东南角往西北.png",
+      "size": 349998,
+      "sha256": "5853990bc1517f1b9a248198f68b22f80ebc74d9801e97018002f5df5a1c7f47",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/两层仓库/示例说明.md",
+      "size": 21580,
+      "sha256": "4d27b165f6865090382df1bfd9b1e5397dd61cf1a6d6405e190faaee67db87ff",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/老办公室/示例说明.md",
+      "size": 12580,
+      "sha256": "f296634465e2c6c9aec1653801893f34b9a6c7d4c119a069fe308b3f98aeac99",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/老办公室/老办公室_白模_v2_A_门口往北.png",
+      "size": 288554,
+      "sha256": "9909ed623a92d7776918ec8f34c03d5e27d02f7f5f22bbd7ed0f9dcdd03639d9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/老办公室/老办公室_白模_v2_B_窗边往南.png",
+      "size": 281058,
+      "sha256": "9b6ee29560051c264ca5ced4c5d292735f668320d391cac3a3810867bae40ea2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/老办公室/老办公室_白模_v2_俯视布局.png",
+      "size": 489296,
+      "sha256": "a782d7654dfbe6dc213c33f98eda517fb28d279909a851c1c5fb8a9d7f6d0705",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/老办公室/老办公室_白模_v2_椅子检查.png",
+      "size": 355448,
+      "sha256": "33d719922b22af5cea975a3d92402e669306cbaf2dab00fedf2b66863b6f4dfd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/老办公室/老办公室_白模_v2_母图机位_拆东墙.png",
+      "size": 304183,
+      "sha256": "6af3815ce2f4b65b1285155c2f7dde08a8a3238f209282515bef0cd820174fa9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/雨夜老街/build_雨夜老街_v1.py",
+      "size": 13132,
+      "sha256": "635f6f0477002f72fca61bd8882ee0feb25be49b83d8072392ab681bb9fbcdcf",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/雨夜老街/示例说明.md",
+      "size": 19230,
+      "sha256": "e36491ce161ded53c622775a85413ad5abfd14d889ccdbca1d14d98fa0e74754",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/雨夜老街/雨夜老街_白模_v1_A_街心往北.png",
+      "size": 305856,
+      "sha256": "9ea6ca832033182a23d924e39b3c29e888f9080daa006f1d569e24523919dadf",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/雨夜老街/雨夜老街_白模_v1_B_街心往南.png",
+      "size": 302155,
+      "sha256": "3154111eab2ab440be1e62a0fac6f5831cdcef5bb993a6b3604ebb272a0931ad",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/雨夜老街/雨夜老街_白模_v1_C_西人行道往东.png",
+      "size": 291911,
+      "sha256": "8ea5f5f310d0f361f0da5752908e5f631639d4444a4bfca588da270e7d54f788",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/雨夜老街/雨夜老街_白模_v1_俯视布局.png",
+      "size": 198440,
+      "sha256": "7cde265c22705925e8f945995c97ba09ed9f18cd368b8305f6d31a671f449936",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/雨夜老街/雨夜老街_白模_v1_母图机位_南头高处往北.png",
+      "size": 314917,
+      "sha256": "6c87ab0ee639b0c3f2e2cb6170d31ed5302e452ec741b07bb6b9082b98820468",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/blender-whitebox.md",
+      "size": 16285,
+      "sha256": "e01afca1ef897eed3e43869887125f16ca0d415f4fddab3f2cbf08902f63c804",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/derive-prompt.md",
+      "size": 5977,
+      "sha256": "92f3dd5fe6e7d46c67f244cc7b0c5e133d56d8c94afa27e125f8abedfeb144af",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/model-notes.md",
+      "size": 5178,
+      "sha256": "381d95800cbb4826a9cc475aec1d756eb6abbc564f8ac0435fa7358b636ca867",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/mother-image.md",
+      "size": 5230,
+      "sha256": "93cb83ca4b943ed62f1a11af1b3fb2d409f1f3eebbc5455d05adc3ce5e03998e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/pitfalls.md",
+      "size": 27733,
+      "sha256": "51598517b6f1af4451b848a17312c0bb4ac56c51e9c26cf5d83d8784f1e1e9ba",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/prop-swap.md",
+      "size": 13414,
+      "sha256": "a98769372ad22d776b0a5a668cda7514f1b5359b837c17d249be4307c9d68eb3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/qa-and-repair.md",
+      "size": 5042,
+      "sha256": "342641f4713a618241314aa6f16ee12b7b4bbdbe959e69971706c74f72c19caa",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/scene-card.md",
+      "size": 5081,
+      "sha256": "7e176cc1b1c6383659438047683b274749121803cd20e5615c076a583bc1f571",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/build_single_file.py",
+      "size": 3412,
+      "sha256": "a90037099d630104a35fb0515e7a3b0ba5862b59eb2b312d02ca665c0d647ad5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/overlay.py",
+      "size": 1784,
+      "sha256": "906d9c4796214a55e20efabce41b4526dbd3e813beecf2ae23d4eaa76a1215b8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/patch_back.py",
+      "size": 4378,
+      "sha256": "707bb7b75d03ac07c463d1debb53f400ddb4d0958a39044abd864332ff01cb3d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/pixel_diff.py",
+      "size": 1363,
+      "sha256": "cc7ccca96ca81bbada519c22d248f5fd069cfe07a126cab2abb7c43896722104",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/solve_camera.py",
+      "size": 11764,
+      "sha256": "bab5174dfc6337acd4da676c8640f2fe0110d0566658e3959f7f8c8ff6b4b694",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/whitebox_template.py",
+      "size": 18243,
+      "sha256": "9482392a4df3a635ec3018a8380c0bdaa7de95c215a0edb3b5b8ac30253fa7e8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:45Z"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "skill/honghouzi/honghouzi--utilty/concise-user-facing-output",
+  "slug": "concise-user-facing-output",
+  "local_dir": "concise-user-facing-output",
+  "title": "concise-user-facing-output",
+  "summary": "简洁用户输出工具：默认把进度、状态、澄清和最终答复压缩为结论优先、重点清晰、可快速扫描的表达，同时保留必要信息。用于减少冗长回复和提升沟通效率。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--utilty",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--utilty/concise-user-facing-output"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "89ac144fc9c65d544e40708ea98376d524bf135294b16b515c4accf768fa72b9",
+  "zip_ok": true,
+  "expected_file_count": 2,
+  "saved_file_count": 2,
+  "missing_expected": [],
+  "total_bytes": 1716,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 1496,
+      "sha256": "4a993ac124d66b63ef69e70e1bb65f743b626fbec8116529238ff8defdf98743",
+      "expected_sha256": "4a993ac124d66b63ef69e70e1bb65f743b626fbec8116529238ff8defdf98743",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 220,
+      "sha256": "b830db9cadace6482514468f04e745878fd4363f452d0aaf6a26be77300aea62",
+      "expected_sha256": "b830db9cadace6482514468f04e745878fd4363f452d0aaf6a26be77300aea62",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:59:47Z"
+}

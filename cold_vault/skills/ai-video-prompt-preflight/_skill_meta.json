@@ -1,0 +1,80 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/ai-video-prompt-preflight",
+  "slug": "ai-video-prompt-preflight",
+  "local_dir": "ai-video-prompt-preflight",
+  "title": "ai-video-prompt-preflight",
+  "summary": "AI视频提示词提交前检查工具：在生成前检查可执行性、内部冲突、参考图职责、资产准备、时间负载、镜头数量、连续性和模型适配问题。用于正式提交提示词前的最终自检。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/ai-video-prompt-preflight"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 6,
+  "missing_expected": [],
+  "total_bytes": 62968,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 45685,
+      "sha256": "b1422c1d64d864d72049f7081f9cc717289be5f9f7eee98dfad4600cf6be1625",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 334,
+      "sha256": "39d5d37e3bc6e2bf96ef21ce770bb668fb4fccd9ffa0410c6d7f24405cbc23d6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/failure-risk-matrix.md",
+      "size": 2585,
+      "sha256": "78945c10a5875dee2e6c721d64120d71b5fe831a2a9d4ff78d36fd4c41e1533f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/feasibility-and-splitting.md",
+      "size": 1414,
+      "sha256": "2c6c0b7b1a078106605ebfca98e72d3f4690c5aef17da2fe64e9c6a1aa48f5dc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/preflight-checklist.md",
+      "size": 10898,
+      "sha256": "aacf2d79b2f5b5ab3e9b3616169fc78bd4a80074779cb0c4bbaf114979f72107",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/retry-control.md",
+      "size": 2052,
+      "sha256": "f9b7955d5f77727691a0ffc78055881bb658823b9d3de44d291cffd521fe7a9c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:55Z"
+}

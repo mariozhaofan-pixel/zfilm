@@ -1,0 +1,64 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/evidence-driven-self-iteration",
+  "slug": "evidence-driven-self-iteration",
+  "local_dir": "evidence-driven-self-iteration",
+  "title": "evidence-driven-self-iteration",
+  "summary": "证据驱动自迭代工具：基于近期工作、用户纠正、案例、知识胶囊、技能状态和来源新鲜度开展周期性自审，形成可验证、可回滚的改进。用于技能栈和工作流持续优化。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/evidence-driven-self-iteration"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "942c20067f774176bd74e2754483988b89403896f0e511a4b7e9b797b05ea49a",
+  "zip_ok": true,
+  "expected_file_count": 4,
+  "saved_file_count": 4,
+  "missing_expected": [],
+  "total_bytes": 27198,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5923,
+      "sha256": "f71e0af1d77518b87b1f1567ab844d6bd4b1477f44d88c855440810cfdb8a87d",
+      "expected_sha256": "f71e0af1d77518b87b1f1567ab844d6bd4b1477f44d88c855440810cfdb8a87d",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 319,
+      "sha256": "72a28f94c527bbd96e2518d2514297e97c2c86bcd90440010a53a72fa5ea4790",
+      "expected_sha256": "72a28f94c527bbd96e2518d2514297e97c2c86bcd90440010a53a72fa5ea4790",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/review-protocol.md",
+      "size": 2442,
+      "sha256": "154def8b2ac32201a91eede6d94a57f812f68827fff8322f7dce005a0eb650bb",
+      "expected_sha256": "154def8b2ac32201a91eede6d94a57f812f68827fff8322f7dce005a0eb650bb",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/self_iteration_audit.py",
+      "size": 18514,
+      "sha256": "b0282545d4892a186e94666c0ee1bc661e328891f2435c1b7cbde6bc9bf4b89c",
+      "expected_sha256": "b0282545d4892a186e94666c0ee1bc661e328891f2435c1b7cbde6bc9bf4b89c",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:01:45Z"
+}

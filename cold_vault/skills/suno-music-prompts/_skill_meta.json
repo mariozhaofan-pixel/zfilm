@@ -1,0 +1,112 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/suno-music-prompts",
+  "slug": "suno-music-prompts",
+  "local_dir": "suno-music-prompts",
+  "title": "suno-music-prompts",
+  "summary": "Suno AI v5.5 音乐提示词专家（2026-03-27 规范对齐）。覆盖 Voices 个人声模型、Custom Models 自定义模型、My Taste 偏好学习、颗粒化参数（BPM / Key / Instrumentation / Weirdness / Style Influence / Section Steering）、Stems 分轨与 MIDI 导出。内嵌专业音乐知识图谱（246 条曲风 × 19 大类、24 种语言、80 个人声标签、799 条乐器×技法 × 17 个家族、20 种曲式结构），覆盖流行、摇滚、电子、嘻哈、爵士、古典、民谣、金属、国风、拉丁、世界音乐、中国传统乐器等全品类。当用户提及「Suno提示词、Suno v5.5、Suno风格标签、AI音乐生成、Suno prompt、音乐风格标签、写一首歌、AI作曲、Suno创作、生成音乐、AI编曲、Voices 声音模型、Custom Models、Stems 分轨、Section Steering」时触发。",
+  "category": "text",
+  "language": "zh",
+  "version": "20260827.145740",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/suno-music-prompts"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 10,
+  "missing_expected": [],
+  "total_bytes": 814191,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 41957,
+      "sha256": "974108eba0d596a38f67f474d957c9b3755b1e409503d72fb1d3daba53717e75",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "_meta.json",
+      "size": 1013,
+      "sha256": "850da60dd15261b5a46520afd6d19069c3c0582e3cd578bdb9a0f4225f64bcb1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/genre-definitions.md",
+      "size": 5796,
+      "sha256": "a41b072b5d4807d968007a6fd1b64bbf31753b75dbd019a5ecba4c039790b0bd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/genre-library-full.md",
+      "size": 57165,
+      "sha256": "99f32bc43f11c651cc3c0d029baa0c1b8807a868820659ba04b1ab9cdd6a7371",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/instruments-library-full.md",
+      "size": 15238,
+      "sha256": "8707006cc52abd912dfbda2c860f92c939bb81fbd175ed12ea430a2cccf52982",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/instruments-reference.md",
+      "size": 5847,
+      "sha256": "fccee4cd3afb0e0de5efbe62d1429f9474ca701991cf2ca26f0046a9c99060e4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/language-structure-tags.md",
+      "size": 3408,
+      "sha256": "eb53b571e8e08304e1fa5de69f9e94204ac7c8fc562f2b734b95728c54b58c7d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/music-knowledge-graph.json",
+      "size": 504428,
+      "sha256": "459d449bb109c59dfb7756356531922284993a2b8e011301dc695abb6e6291c1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/music-knowledge-graph.xlsx",
+      "size": 170254,
+      "sha256": "93314e7a62eb9d87d31953652ba24f5084a9846ce275cde551c2cfaa2ddfaf75",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/vocals-library-full.md",
+      "size": 9085,
+      "sha256": "57f91ffe96c811b928c30efb171f2e5a3bfa9846d0dbf0b30cdc85687b04c4c0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:07:02Z"
+}

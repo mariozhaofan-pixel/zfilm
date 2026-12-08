@@ -1,0 +1,248 @@
+{
+  "id": "skill/erdong/erdong--personal/image-swiss-poster",
+  "slug": "image-swiss-poster",
+  "local_dir": "image-swiss-poster",
+  "title": "image-swiss-poster",
+  "summary": "把任意角色编译成现代瑞士主义（国际主义平面设计 / Modern Swiss Style）风格的竖版角色海报提示词——超大无衬线标题、非对称网格、大面积留白、强调色至多一种、坐标与编号次级信息层，可选中文书法＋印章的东方变体。覆盖 GPT Image 2 与 GPT Image 2.5。输出完整、可直接复制的提示词。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.1.1",
+  "author": {
+    "id": "erdong",
+    "name": "erdong"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/erdong/erdong--personal/image-swiss-poster"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 27,
+  "missing_expected": [],
+  "total_bytes": 5119470,
+  "saved_files": [
+    {
+      "path": "README.md",
+      "size": 4904,
+      "sha256": "b9f116fd383244be07c6d8c6941c0377de1fe96e741add631eb6b14476b60cd0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 4097,
+      "sha256": "bb7836e85e4f916087c24811daa0c3f214df9668f88b9425ead0cc0c29c955e6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/interface.yaml",
+      "size": 1144,
+      "sha256": "2ea248a89ccfa0e5a2d638cb8e55898f202feef16fc43fb7f80cbb533e813b00",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "evals/trigger_cases.json",
+      "size": 3526,
+      "sha256": "57798b271632d5f63a719175587520ef575091bfd40d750c8d10b935ea685b04",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/china-myth-series/01-great-sage-wukong.jpg",
+      "size": 431209,
+      "sha256": "914f9bbca08beef20a674c4baed5e397d4338d884988dce207d9c15968f95391",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/china-myth-series/02-tripitaka-xuanzang.jpg",
+      "size": 371146,
+      "sha256": "24f19ed40ef2adbb5b557df7756f3c1139624b5a853e96312c52cba33549684c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/china-myth-series/03-taibai-jinxing.jpg",
+      "size": 356608,
+      "sha256": "ceca4ecabc193812bd1a6de9ed1fe36db708b35b25f831c39208f81654a3e99b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/china-myth-series/04-gold-horn-king.jpg",
+      "size": 505222,
+      "sha256": "93aedc2be51f8146251aa9c2566617beb3a609e8a6ef908e78d9b395230019f9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/china-myth-series/05-silver-horn-king.jpg",
+      "size": 478059,
+      "sha256": "bea93d19c135e12f7567aaf858f5dfc704b50514ca79aeb58335e9a5b1cc5128",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/china-myth-series/06-bull-demon-king.jpg",
+      "size": 524454,
+      "sha256": "d5a36e7209d5182c99a85642eb7aed8bc09148c991299afece8465aa2b497ce1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/china-myth-series/07-sand-monk-shawujing.jpg",
+      "size": 401302,
+      "sha256": "97fe1f467be020252a194c544d916675f2772479a2ee68234d7723b0145f5e35",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/china-myth-series/08-marshal-tianpeng.jpg",
+      "size": 432868,
+      "sha256": "980d03baa156b6178f3f17cce0332813f05e0519a6dc9883a29c620ba58b69b0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/china-myth-series/09-dragon-king-east-sea.jpg",
+      "size": 494868,
+      "sha256": "db6ada58dbe7c84a3a71290da022a344da1ce685227a31e8b83eec9b6be510a3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/original-posters/sample-01.jpg",
+      "size": 211080,
+      "sha256": "055da96ce6bcf17afdd22447cc959b248d3098d41adeae29a47f5befedc85825",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/original-posters/sample-02.jpg",
+      "size": 319414,
+      "sha256": "230ba89b06ff0f4f41319743a29f8f5f95e31b31e73bb8617d5a936ec0f2a5a7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/original-posters/sample-03.jpg",
+      "size": 232905,
+      "sha256": "bd033bf7724950a5fb24c8fdbc66b1c2a79f9b4f2dc42a4033a576d2f1d7ff93",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/original-posters/sample-04.jpg",
+      "size": 285717,
+      "sha256": "53f17b1e55a644a39d3263dfb398b0b23ef6df5a7e1618bac4e402e440139aec",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "examples/visual-check.md",
+      "size": 5976,
+      "sha256": "5c04f4e75d2362529498f0dc5cbc2bbdf417aedd687e838804655464e3347208",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "manifest.json",
+      "size": 728,
+      "sha256": "fa00955e21b3bf7c8dfc6c7b7396d290a399604ab451ab4a272245af0fe32bb4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/01-prompt-template.md",
+      "size": 9257,
+      "sha256": "041359ca948ba144689a021e0238d839641f00b317fcdcc9aedeb28a8f63ccb7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/02-model-adaptation.md",
+      "size": 5611,
+      "sha256": "ff9f236a7fbc1d47f93fae377cf8cc6e67816c6c83b3e013e24b97bfbb06f0b9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/03-visual-anatomy.md",
+      "size": 10617,
+      "sha256": "401978af97a95d449890498f2ef9cad4660a8810ede86118ae40bbca1b97b2c7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/04-failure-modes.md",
+      "size": 5367,
+      "sha256": "e2e4441e40ea57277283450213fd87b328084b50e30f8dd715607477c179b68d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "reports/creation-handoff.md",
+      "size": 5176,
+      "sha256": "2988beb693a18bfcca2f865934e40f51b0fac26cb6eae581885580412fb6ba69",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "reports/prior-art-research.md",
+      "size": 5414,
+      "sha256": "a3d3184f1c5f9397f207ce709ef2228f9563a6fd9354d50ff29211f2037289e7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "reports/skill-ir.json",
+      "size": 4367,
+      "sha256": "2f945b70d4c4158e62755cf3bcb78a40d86c6c34f76ec6490bb583022b91be06",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "reports/trigger-eval.json",
+      "size": 8434,
+      "sha256": "f194b6f351ee8b5876e0adab34bb206c4c10d66a61b4db00874881101f568fad",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:48Z"
+}

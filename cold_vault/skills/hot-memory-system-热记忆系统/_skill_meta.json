@@ -1,0 +1,72 @@
+{
+  "id": "skill/honghouzi/honghouzi--personal/hot-memory-system-%E7%83%AD%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F",
+  "slug": "hot-memory-system-热记忆系统",
+  "local_dir": "hot-memory-system-热记忆系统",
+  "title": "Hot Memory System｜热记忆系统",
+  "summary": "采用热、暖、冷三层架构管理会话信息、近期笔记和长期知识，并通过蒸馏、归档、检索与清理流程进行维护。",
+  "category": "learning-knowledge",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--personal",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--personal/hot-memory-system-%E7%83%AD%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "1a45de0f958860c3b9c5eb0827c0f91be5b251bcc65d6461949a4c309011efa0",
+  "zip_ok": true,
+  "expected_file_count": 5,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 18290,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 2860,
+      "sha256": "95815af7780039e5ac8e17d02c6ff518f2fccf6b0e559894c7d4f41a585aa9bf",
+      "expected_sha256": "95815af7780039e5ac8e17d02c6ff518f2fccf6b0e559894c7d4f41a585aa9bf",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/memory_archive.py",
+      "size": 7021,
+      "sha256": "402c0628c7b5d1ebc7cd6e455661b64fe9f9e173626d5923e8ac89d0ca24b7bd",
+      "expected_sha256": "402c0628c7b5d1ebc7cd6e455661b64fe9f9e173626d5923e8ac89d0ca24b7bd",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/memory_distill.py",
+      "size": 6743,
+      "sha256": "e7f837e25c95018004f536a7d28c3c85e547480585a9aa4303b1275c28e6179c",
+      "expected_sha256": "e7f837e25c95018004f536a7d28c3c85e547480585a9aa4303b1275c28e6179c",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "templates/daily_note.md",
+      "size": 764,
+      "sha256": "45d1a3c5d8cc6e6353eb10a1da8e9c1a4c1b30d64ebd532ac86e3991684657dd",
+      "expected_sha256": "45d1a3c5d8cc6e6353eb10a1da8e9c1a4c1b30d64ebd532ac86e3991684657dd",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "templates/memory_template.md",
+      "size": 902,
+      "sha256": "19c8630c07ab73555f7d879bcc7c129accea37816d1066a621e8e0f8c429c3c9",
+      "expected_sha256": "19c8630c07ab73555f7d879bcc7c129accea37816d1066a621e8e0f8c429c3c9",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:58:47Z"
+}

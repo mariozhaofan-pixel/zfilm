@@ -1,0 +1,64 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/performance-scene-director",
+  "slug": "performance-scene-director",
+  "local_dir": "performance-scene-director",
+  "title": "performance-scene-director",
+  "summary": "情绪表演导演工具：统一设计怒、哭、哀、喜、乐及混合情绪场景，涵盖微表情、身体动作、情绪递进、镜头、灯光、声音与节奏。用于AI视频或图像中的角色表演设计。",
+  "category": "video",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/performance-scene-director"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 4,
+  "missing_expected": [],
+  "total_bytes": 13116,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 6329,
+      "sha256": "86fcf6030029542700d19e03605d3c60244fe19afb29def4f6a25e1578509bbf",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 291,
+      "sha256": "3fd464ce527efb5eb54929fd46a24f208bb672906764f264aa5673a234bdb0f6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/atmospheric-character-short.md",
+      "size": 2040,
+      "sha256": "0daf7c59d2196afc23c106f70bb76d768fcd433a2afd48a5c6e8742c03b82dec",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/emotion-profiles.md",
+      "size": 4456,
+      "sha256": "902d6ffbf66910c0979e40cf3275e3ce8c5d041fd814a584fb618ab2954f5ec6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:55Z"
+}

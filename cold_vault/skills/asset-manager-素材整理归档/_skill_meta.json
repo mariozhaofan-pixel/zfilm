@@ -1,0 +1,56 @@
+{
+  "id": "skill/honghouzi/honghouzi--personal/asset-manager-%E7%B4%A0%E6%9D%90%E6%95%B4%E7%90%86%E5%BD%92%E6%A1%A3",
+  "slug": "asset-manager-素材整理归档",
+  "local_dir": "asset-manager-素材整理归档",
+  "title": "Asset Manager｜素材整理归档",
+  "summary": "为图片、视频、音频和文档素材建立项目、日期、类型、标签、命名和元数据规范，便于归档与检索。",
+  "category": "creative-media",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--personal",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--personal/asset-manager-%E7%B4%A0%E6%9D%90%E6%95%B4%E7%90%86%E5%BD%92%E6%A1%A3"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "4883a1e9183027bf5fb3bdb8d0ee04f6f25cdd1a4bd6e3e0f0c088ecb8eea37c",
+  "zip_ok": true,
+  "expected_file_count": 3,
+  "saved_file_count": 3,
+  "missing_expected": [],
+  "total_bytes": 8249,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 2262,
+      "sha256": "5d506e6ec2b924e60f5c1e85089a9c70fd9e2f2152f44a27dcc93b362853b1b3",
+      "expected_sha256": "5d506e6ec2b924e60f5c1e85089a9c70fd9e2f2152f44a27dcc93b362853b1b3",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/asset_organizer.py",
+      "size": 5273,
+      "sha256": "c888930bac63eb5a6304a62da0ef45999f87adc71b0397a8e767fe8deef514e9",
+      "expected_sha256": "c888930bac63eb5a6304a62da0ef45999f87adc71b0397a8e767fe8deef514e9",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "templates/asset_template.md",
+      "size": 714,
+      "sha256": "d9ae4ac38b0ab715cfe05b65182b81024f54f5c5c5b6c0c6af119c7819355db9",
+      "expected_sha256": "d9ae4ac38b0ab715cfe05b65182b81024f54f5c5c5b6c0c6af119c7819355db9",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:58:45Z"
+}

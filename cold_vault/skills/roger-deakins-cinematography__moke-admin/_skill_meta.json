@@ -1,0 +1,56 @@
+{
+  "id": "skill/moke-admin/global/roger-deakins-cinematography",
+  "slug": "roger-deakins-cinematography",
+  "local_dir": "roger-deakins-cinematography__moke-admin",
+  "title": "roger-deakins-cinematography",
+  "summary": "罗杰·迪金斯（Roger Deakins）摄影风格大师。涵盖其标志性摄影语言的完整知识体系：自然主义打光、 极简构图、阴影叙事、建筑框架、克制运镜、色彩情感、层次氛围等 10 大核心技法，以及覆盖 40+ 部 代表作的视觉分析。提供可直接用于 AI 图像/视频生成的迪金斯风格提示词模板，适用于 Midjourney、 Stable Diffusion、FLUX、DALL-E、Nano Banana Pro、ZenStudio 等工具。 当提及「迪金斯风格、Roger Deakins style、Deakins lighting、银翼杀手摄影、1917摄影、 Skyfall摄影、自然主义打光、motivated lighting、电影摄影大师、肖申克的救赎摄影、 老无所依摄影、边境杀手摄影、Deakins prompt」时触发。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "moke-admin",
+    "name": "MOKE Administrator"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/moke-admin/global/roger-deakins-cinematography"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 3,
+  "missing_expected": [],
+  "total_bytes": 48596,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 17124,
+      "sha256": "8e4e3971695fba822e23139d219f2321718962538a1673354da8cb2ac0c9f9d7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filmography-analysis.md",
+      "size": 13538,
+      "sha256": "fa0e3a40b262ee13499055baad0a44da35e33b455ec1f4f30978376a25fe76a9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-prompts.md",
+      "size": 17934,
+      "sha256": "7be42547466e262bf94937c7a8d2e4aae05e61855f362c706c061e39c23cc78c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:58Z"
+}

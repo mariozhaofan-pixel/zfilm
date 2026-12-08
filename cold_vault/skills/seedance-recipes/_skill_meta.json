@@ -1,0 +1,40 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/seedance-recipes",
+  "slug": "seedance-recipes",
+  "local_dir": "seedance-recipes",
+  "title": "seedance-recipes",
+  "summary": "Seedance配方库：提供常见题材、镜头、动作、访谈、产品、叙事和视觉风格的可复用组合方法。用于快速选择成熟结构并按任务调整。",
+  "category": "video",
+  "language": "zh",
+  "version": "6.1.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/seedance-recipes"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 1,
+  "missing_expected": [],
+  "total_bytes": 5071,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5071,
+      "sha256": "a7d8ac388aa49ae0dc39ed711c2c45dd49017e483d92b1c470e1c9eef9ae02d7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:56Z"
+}

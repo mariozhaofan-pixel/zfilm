@@ -1,0 +1,120 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/visual-style-aesthetic-direction",
+  "slug": "visual-style-aesthetic-direction",
+  "local_dir": "visual-style-aesthetic-direction",
+  "title": "visual-style-aesthetic-direction",
+  "summary": "视觉风格与审美导演工具：为摄影、电影、插画、动画、三维、平面、产品、时尚和建筑等方向建立高级视觉风格系统。用于风格探索、审美统筹和提示词视觉方向设计。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/visual-style-aesthetic-direction"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 11,
+  "missing_expected": [],
+  "total_bytes": 125373,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 22037,
+      "sha256": "9cef53d0145a4fb7a054d43523dca11cf1f0e322bfbc39ccc0b9f34dc98d6c83",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 287,
+      "sha256": "0377d70452bda71ceebead27f7ff44dd4a6043d004723a1a13076df345a49e5c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/aesthetic-example-library.md",
+      "size": 35424,
+      "sha256": "ce1e35808a3da4e5328e16d5e9a77b1db64fae41bc528ee5c6d5d8373b03ccb4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/aesthetic-quality-gates.md",
+      "size": 3685,
+      "sha256": "86a1471fc2aa7ece2c4d3d4489b9be4286d2f583c817c2e026ecf225d5a159fe",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/domain-control-vocabulary.md",
+      "size": 12683,
+      "sha256": "c86289771dce0d25c9487d5f7324253e32a291ce2b28e251a2ea409a47c49ec4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/eterna-inspired-look.md",
+      "size": 1968,
+      "sha256": "c5bda214b7d3ce388c18fa1f94fc4591d87d7a0c0bfc779930b2c4ea7253b798",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/motion-trail-fx-grammar.md",
+      "size": 5703,
+      "sha256": "a3f6c9c4458b433538cf7a48301103977de9f066e17a206f2141f212df807221",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-presentation-affordance.md",
+      "size": 9657,
+      "sha256": "e4c3db6bc9fafe99751cbe50e048bb9c89af37c95492f13a3be2bf3c4fa4a057",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-taxonomy.md",
+      "size": 6295,
+      "sha256": "d5ec48631a72c775ebc614d5701a304c6a694d2eb12acceb889de0e9ac48750f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/stylized-ai-video-consistency.md",
+      "size": 9003,
+      "sha256": "91e983cb62aa8405d5d8cef1768e58e067170838f037f039acc1efc2d2514969",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/universal-aesthetic-atlas.md",
+      "size": 18631,
+      "sha256": "9e917ce8a5667934b32f04902bbac78ef0873a1be360f60c9eaef16ecf959afd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:58Z"
+}

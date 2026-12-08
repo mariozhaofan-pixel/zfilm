@@ -1,0 +1,56 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/ai-video-iteration-doctor",
+  "slug": "ai-video-iteration-doctor",
+  "local_dir": "ai-video-iteration-doctor",
+  "title": "ai-video-iteration-doctor",
+  "summary": "AI视频迭代诊断工具：根据生成结果定位动作、运镜、角色、空间、材质、节奏或提示词问题，并给出下一轮最小且明确的修改方案。用于结果不对、需要重试或不知道该改哪里时。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/ai-video-iteration-doctor"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 3,
+  "missing_expected": [],
+  "total_bytes": 19953,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 8627,
+      "sha256": "a0e20d0cb6f7e9e718f341a6298e24d80c7fc636911451cd928efaebab432754",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 303,
+      "sha256": "f889076b31340fe3b2fa86634ed756d97de147d4de5e578a634b2b43f2d63f79",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/failure-diagnosis-map.md",
+      "size": 11023,
+      "sha256": "321af16f38c289c020403245c7f9b0ae77e05825c188a336bcf5a391cec493ea",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:54Z"
+}

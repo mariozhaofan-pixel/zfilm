@@ -1,0 +1,88 @@
+{
+  "id": "skill/erdong/erdong--personal/image-portrait-3x4",
+  "slug": "image-portrait-3x4",
+  "local_dir": "image-portrait-3x4",
+  "title": "image-portrait-3x4",
+  "summary": "这是一个从零生成 3:4 竖版肖像出图提示词的工具。它锁定 3:4 比例，把骨相、五官、识别、气质四项身份定值写入并固定，画面只保留头部、颈项与双肩，不出现服饰，背景为 18% 中性灰 #808080 影棚背景板，默认漫射柔光加平光铺照，画风未指定时默认中式写实。它只输出中英双版提示词，不调用出图工具，并附设定来源与假定项。适合需要从零构建角色肖像提示词、按脸型库选型组装的创作者，不适用于参考图重拍、多视图人物卡或跨镜头形象锁定。",
+  "category": "creative-media",
+  "language": "zh",
+  "version": "1.1.1",
+  "author": {
+    "id": "erdong",
+    "name": "erdong"
+  },
+  "namespace": "erdong--personal",
+  "source": {
+    "page": "/skills/erdong/erdong--personal/image-portrait-3x4"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "c8ff0a46dfbd252ca36a69aac047f6f1742a5dcff7337a7e9e68a5980213af60",
+  "zip_ok": true,
+  "expected_file_count": 7,
+  "saved_file_count": 7,
+  "missing_expected": [],
+  "total_bytes": 61263,
+  "saved_files": [
+    {
+      "path": "README.md",
+      "size": 4218,
+      "sha256": "085db84894c47ea5f32e0aaea66733dd89748ad50d4d239b8e214974c0104133",
+      "expected_sha256": "085db84894c47ea5f32e0aaea66733dd89748ad50d4d239b8e214974c0104133",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 4954,
+      "sha256": "6f41cb40f780a21a1e955be25dc2c733d70b518f14adc409a126995664079435",
+      "expected_sha256": "6f41cb40f780a21a1e955be25dc2c733d70b518f14adc409a126995664079435",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/interface.yaml",
+      "size": 2808,
+      "sha256": "8c22c9d5c2014bc96b9a1b621de7c2d6c314dccd7f8a13a3c91de776d9a01f9b",
+      "expected_sha256": "8c22c9d5c2014bc96b9a1b621de7c2d6c314dccd7f8a13a3c91de776d9a01f9b",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/craft-baseline.md",
+      "size": 4576,
+      "sha256": "3aa53109add19449ab17e3ff1a3f9b330b0fa8868df27f2de4e4b192f4464935",
+      "expected_sha256": "3aa53109add19449ab17e3ff1a3f9b330b0fa8868df27f2de4e4b192f4464935",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/face-library-220.md",
+      "size": 27508,
+      "sha256": "616783cb576bd4bd4ca0a7ccc7c6becb49200f060339f6a1d17dfc33496c2a02",
+      "expected_sha256": "616783cb576bd4bd4ca0a7ccc7c6becb49200f060339f6a1d17dfc33496c2a02",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/portrait-spec.md",
+      "size": 12456,
+      "sha256": "42082fe5b2b07aef5abb052326c8cee288f4901e19ba917b2e3703ed1714ac67",
+      "expected_sha256": "42082fe5b2b07aef5abb052326c8cee288f4901e19ba917b2e3703ed1714ac67",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/lint_prompt.py",
+      "size": 4743,
+      "sha256": "d53313016db1b8ea4616456bdcde944c17187dba509fd3e1aa7e7ea504887901",
+      "expected_sha256": "d53313016db1b8ea4616456bdcde944c17187dba509fd3e1aa7e7ea504887901",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:58:43Z"
+}

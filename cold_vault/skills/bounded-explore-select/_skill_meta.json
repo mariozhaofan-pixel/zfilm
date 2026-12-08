@@ -1,0 +1,72 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/bounded-explore-select",
+  "slug": "bounded-explore-select",
+  "local_dir": "bounded-explore-select",
+  "title": "bounded-explore-select",
+  "summary": "有限预算探索与筛选工具：在固定时间、次数或成本内批量生成候选方案，建立统一评分标准并选择最值得继续深化的方向。用于需要多方案探索但必须控制资源消耗时。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/bounded-explore-select"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "2829795451eb1b9e55f92fb88ee6509383c2a051172be7f7401278397207db59",
+  "zip_ok": true,
+  "expected_file_count": 5,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 22846,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 13501,
+      "sha256": "8b9a102bc1956da6599ba039e7c788e29fed83b8d682a04db120890966465fea",
+      "expected_sha256": "8b9a102bc1956da6599ba039e7c788e29fed83b8d682a04db120890966465fea",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 292,
+      "sha256": "7e688a70a1f62d0db5da97c7624e7470e5c0eb9e29ebb1760b23ed62c0650971",
+      "expected_sha256": "7e688a70a1f62d0db5da97c7624e7470e5c0eb9e29ebb1760b23ed62c0650971",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/midjourney-preference-calibration.md",
+      "size": 1652,
+      "sha256": "791b482cce00f197bbfded28e5187de085ca6decc536441ce014c38111012148",
+      "expected_sha256": "791b482cce00f197bbfded28e5187de085ca6decc536441ce014c38111012148",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "test-prompts.json",
+      "size": 5458,
+      "sha256": "6b5c07ff8f2546c9652ddabf1cb995580da9afffd91bd2f4bb22807967653fb6",
+      "expected_sha256": "6b5c07ff8f2546c9652ddabf1cb995580da9afffd91bd2f4bb22807967653fb6",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "test-results.md",
+      "size": 1943,
+      "sha256": "9dd21dd2f67e4ce7a05e6ef948e4bdc885855c117c8ff8c5b3c09c0138968142",
+      "expected_sha256": "9dd21dd2f67e4ce7a05e6ef948e4bdc885855c117c8ff8c5b3c09c0138968142",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:00:47Z"
+}

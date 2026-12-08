@@ -1,0 +1,144 @@
+{
+  "id": "skill/erdong/erdong--personal/video-seedance25-emotion-performance",
+  "slug": "video-seedance25-emotion-performance",
+  "local_dir": "video-seedance25-emotion-performance",
+  "title": "video-seedance25-emotion-performance",
+  "summary": "为 Seedance 2.5 编写与精修人物情绪表演提示词。把抽象情绪标签改写为任务驱动、可拍可听的情绪表演：目标与障碍、抗拒到泄露的递进、眼神与呼吸、声音、镜头与光色、强度边界与最后一帧。支持两条路径：从零生成情绪镜头、精修已有提示词的情绪层。当用户要为 Seedance 2.5 写情绪表演、把悲伤/愤怒/惊喜写具体、让表情有戏、修复人物表演太僵/太假、精修已有提示词的人物情绪时使用。",
+  "category": "creative-media",
+  "language": "zh",
+  "version": "2.0.0",
+  "author": {
+    "id": "erdong",
+    "name": "erdong"
+  },
+  "namespace": "erdong--personal",
+  "source": {
+    "page": "/skills/erdong/erdong--personal/video-seedance25-emotion-performance"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "c44d1f01b8ddd3afb925f683544cca8804ab56e031917ff236fc86aa0925bd97",
+  "zip_ok": true,
+  "expected_file_count": 14,
+  "saved_file_count": 14,
+  "missing_expected": [],
+  "total_bytes": 91133,
+  "saved_files": [
+    {
+      "path": "README.md",
+      "size": 4167,
+      "sha256": "a032c7486d62d9c259073c7a74e323bb23fe78c41a70b777ccd61cb6dd1e695d",
+      "expected_sha256": "a032c7486d62d9c259073c7a74e323bb23fe78c41a70b777ccd61cb6dd1e695d",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 8669,
+      "sha256": "22264098f775a3bc1227c46f08db08472535ce8e3c4d57cf8db328cec2c762c2",
+      "expected_sha256": "22264098f775a3bc1227c46f08db08472535ce8e3c4d57cf8db328cec2c762c2",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/interface.yaml",
+      "size": 2202,
+      "sha256": "4e0c182d3de9d35a4c574391f6d417b84189cd111c344e80699ce90452001f4d",
+      "expected_sha256": "4e0c182d3de9d35a4c574391f6d417b84189cd111c344e80699ce90452001f4d",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/01-core-philosophy.md",
+      "size": 7089,
+      "sha256": "42a85a733f6021ba976afba0abb344a3fac613789e3cc5d19fc3d04051f4bf3f",
+      "expected_sha256": "42a85a733f6021ba976afba0abb344a3fac613789e3cc5d19fc3d04051f4bf3f",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/02-emotion-dictionary.md",
+      "size": 9346,
+      "sha256": "ddd440ba5bcc768f7c9bb75d4f97cf2616ae3bd4593f4cd734191004f6a49d17",
+      "expected_sha256": "ddd440ba5bcc768f7c9bb75d4f97cf2616ae3bd4593f4cd734191004f6a49d17",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/03-body-signal-library.md",
+      "size": 5466,
+      "sha256": "4415907f8fbacd0d5d85fa8b8c5e99be1eb69d9036ff7065202e7a1537fdbf34",
+      "expected_sha256": "4415907f8fbacd0d5d85fa8b8c5e99be1eb69d9036ff7065202e7a1537fdbf34",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/04-voice-and-breath.md",
+      "size": 3826,
+      "sha256": "928ba00bfc13f5cfb5253cf4c78d9cb006bd2b8c772584e1089bb646d5e544bc",
+      "expected_sha256": "928ba00bfc13f5cfb5253cf4c78d9cb006bd2b8c772584e1089bb646d5e544bc",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/05-timing-and-arcs.md",
+      "size": 4527,
+      "sha256": "f333343bd3b151cef50a0890f7f81f5fc2d313f3ed7087134886e7dd004aa0e6",
+      "expected_sha256": "f333343bd3b151cef50a0890f7f81f5fc2d313f3ed7087134886e7dd004aa0e6",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/06-camera-and-lighting.md",
+      "size": 3163,
+      "sha256": "ca338d73919ab35ecba7e43915ca36eee27ecdef3628cb2392f254c1cf2ba529",
+      "expected_sha256": "ca338d73919ab35ecba7e43915ca36eee27ecdef3628cb2392f254c1cf2ba529",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/07-acting-profile-template.md",
+      "size": 4878,
+      "sha256": "dd87975407d761a3e312bd8a438f48bc0e853924e1958f973974c338b5a5d07e",
+      "expected_sha256": "dd87975407d761a3e312bd8a438f48bc0e853924e1958f973974c338b5a5d07e",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/08-polish-and-audit.md",
+      "size": 8499,
+      "sha256": "c1d9dd4b473f59e0c305b9eae84d6696234a0f3711dc0fed0fdede5e0dd3fd4a",
+      "expected_sha256": "c1d9dd4b473f59e0c305b9eae84d6696234a0f3711dc0fed0fdede5e0dd3fd4a",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/09-quality-scale.md",
+      "size": 6145,
+      "sha256": "182672d4ca991951dc88ae16effce856ea6027583a1d8352b2c8157567a58080",
+      "expected_sha256": "182672d4ca991951dc88ae16effce856ea6027583a1d8352b2c8157567a58080",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/10-output-templates.md",
+      "size": 11358,
+      "sha256": "79ad710f99b13347b861a88e464f08f14c43525a2c461d1493880c4e153a6056",
+      "expected_sha256": "79ad710f99b13347b861a88e464f08f14c43525a2c461d1493880c4e153a6056",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/11-dialogue-and-scene.md",
+      "size": 11798,
+      "sha256": "5b19655966700575adff971e9f4dfea91c8d56ff0c5c71ab72fc594fa2d589ed",
+      "expected_sha256": "5b19655966700575adff971e9f4dfea91c8d56ff0c5c71ab72fc594fa2d589ed",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:58:45Z"
+}

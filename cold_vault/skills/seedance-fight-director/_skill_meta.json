@@ -1,0 +1,72 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/seedance-fight-director",
+  "slug": "seedance-fight-director",
+  "local_dir": "seedance-fight-director",
+  "title": "seedance-fight-director",
+  "summary": "Seedance打斗导演工具：为Seedance 2.0设计具备站位、距离、攻防因果、身体力学、节奏、镜头和打击反馈的动作场面。用于武打、搏斗、兵器和多人战斗视频。",
+  "category": "video",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/seedance-fight-director"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 49785,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 27236,
+      "sha256": "34188bdded94afea5ec35ccacd0856bc61ecaa7b62a5bb78d93cb497002b54d5",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 302,
+      "sha256": "07dfb83be34808d3270d2b3752f67f6373e043d7818121dfe57fdb8200dad246",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/camera-geography-coverage-topology.md",
+      "size": 4918,
+      "sha256": "f2a8f7888f2f4607f880ce3a90d8b35c1b13dc4b341bc81ff68f30f987a66abc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/high-density-environment-fight-pattern.md",
+      "size": 6849,
+      "sha256": "497c9cb2efcbf7f5e63a4e0df5d1a125547bd2de2a0ad790aba692550a53dce3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/imported-fight-action-systems.md",
+      "size": 10480,
+      "sha256": "58f041ee24b59964ffadd9504e7ef2ac8065527368f3f234732fd6ea03aee603",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:04:04Z"
+}

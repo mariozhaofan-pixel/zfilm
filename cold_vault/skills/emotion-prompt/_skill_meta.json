@@ -1,0 +1,42 @@
+{
+  "id": "skill/anisn/anisn--personal/emotion-prompt",
+  "slug": "emotion-prompt",
+  "local_dir": "emotion-prompt",
+  "title": "emotion-prompt",
+  "summary": "AI视频真人表情情绪控制提示词生成系统。三层架构（主体情绪+面部细节+核心姿态），20种情绪全覆盖，双层结构（肌肉动作→视觉结果），支持多阶段情绪转换和呼吸控制。当用户需要生成人物面部表情提示词、情绪表演控制、微表情描写、或AI视频工具的表情控制提示词时触发。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "20260823.062103",
+  "author": {
+    "id": "anisn",
+    "name": "ANISN"
+  },
+  "namespace": "anisn--personal",
+  "source": {
+    "page": "/skills/anisn/anisn--personal/emotion-prompt"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": false,
+  "expected_file_count": 1,
+  "saved_file_count": 1,
+  "missing_expected": [],
+  "total_bytes": 23279,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 23279,
+      "sha256": "7a7f3f7961e5cd5e219812f485ca282f82a466a306120b23c410c779336ed273",
+      "expected_sha256": "7a7f3f7961e5cd5e219812f485ca282f82a466a306120b23c410c779336ed273",
+      "sha_match": true,
+      "source": "read_skill_file"
+    }
+  ],
+  "status": "ok",
+  "errors": [
+    "get_skill_install_info: Failed get_skill_install_info after 7 attempts: MCP initialize HTTP 429: b'{\"error\":\"mcp_rate_limited\"}'"
+  ],
+  "harvested_at": "2026-12-02T13:59:46Z"
+}

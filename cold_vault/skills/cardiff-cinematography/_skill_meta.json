@@ -1,0 +1,72 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cardiff-cinematography",
+  "slug": "cardiff-cinematography",
+  "local_dir": "cardiff-cinematography",
+  "title": "cardiff-cinematography",
+  "summary": "为明确请求 cardiff 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cardiff-cinematography"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 116430,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5371,
+      "sha256": "865169330749e50efe6f68f1481b5981d3760719085cff3408d3dda47c9a797e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 51160,
+      "sha256": "17929a4dc29ccf7b7bf423bae1d97759198449d25b7b4fb6b6d578329dee485d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filmography-analysis.md",
+      "size": 14891,
+      "sha256": "c87b2a84fb89f1f066cfbedb8766bdf8b09fc4a7f9ec7e8bd7a73b6126c6d75d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-prompts.md",
+      "size": 24336,
+      "sha256": "644a51352226d197efd415b17b5e0267306f9aace5c1eb11495f718b5f9bc5ce",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-notes.md",
+      "size": 20672,
+      "sha256": "ce22f13d0f0ed1e0e49e6101dd3a2f0ea93fee10cd12f7896c1ce8d8251cc474",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:04:02Z"
+}

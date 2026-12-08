@@ -1,0 +1,88 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/cinematic-music-sound-design",
+  "slug": "cinematic-music-sound-design",
+  "local_dir": "cinematic-music-sound-design",
+  "title": "cinematic-music-sound-design",
+  "summary": "电影配乐与声音设计工具：设计主题动机、速度、节拍、和声、配器、环境声、拟音、冲击声、静默、空间声场和声画关系。用于影片配乐、声音叙事和时间点声音规划。",
+  "category": "creative-media",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/cinematic-music-sound-design"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "9c04672f998e22897f9b49a7c8c41c344f204a8c4f88adfb1af4cbe6510ab088",
+  "zip_ok": true,
+  "expected_file_count": 7,
+  "saved_file_count": 7,
+  "missing_expected": [],
+  "total_bytes": 21298,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 8608,
+      "sha256": "842a90331dc8246912a6e98d6f8a5361030642e15b1ebc96800dbf8e44b74258",
+      "expected_sha256": "842a90331dc8246912a6e98d6f8a5361030642e15b1ebc96800dbf8e44b74258",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 261,
+      "sha256": "8f37b992ba4d2b739f82c5c2106fc63c030cd55fe4a770eb4f59bb4b4ef5f34c",
+      "expected_sha256": "8f37b992ba4d2b739f82c5c2106fc63c030cd55fe4a770eb4f59bb4b4ef5f34c",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/ai-music-prompting.md",
+      "size": 2010,
+      "sha256": "2993d3cd0d66c53c6733e2963782a0b1211f7f74032c7428dae40b833398e518",
+      "expected_sha256": "2993d3cd0d66c53c6733e2963782a0b1211f7f74032c7428dae40b833398e518",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/film-scoring-workflow.md",
+      "size": 1979,
+      "sha256": "d414ccd2837b4f305ffee1a8f206306f2be02e0c0c8c400d41f00858ff50ce73",
+      "expected_sha256": "d414ccd2837b4f305ffee1a8f206306f2be02e0c0c8c400d41f00858ff50ce73",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/music-control-vocabulary.md",
+      "size": 3069,
+      "sha256": "040a0f8edf6bcfdb5dfca14ec3f363290d98d487a22c5fa0184815d3c0a70e9d",
+      "expected_sha256": "040a0f8edf6bcfdb5dfca14ec3f363290d98d487a22c5fa0184815d3c0a70e9d",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/sound-design-and-mix.md",
+      "size": 3515,
+      "sha256": "5e354f7045852612d33484642f87438267f3dd75654f0ad458df7e7bac495898",
+      "expected_sha256": "5e354f7045852612d33484642f87438267f3dd75654f0ad458df7e7bac495898",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/source-map.md",
+      "size": 1856,
+      "sha256": "8798ddae34b60291b3c18f1603b4f77e82773bac6f5968766eb7f44bec70e1d0",
+      "expected_sha256": "8798ddae34b60291b3c18f1603b4f77e82773bac6f5968766eb7f44bec70e1d0",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:00:48Z"
+}

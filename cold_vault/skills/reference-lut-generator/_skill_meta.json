@@ -1,0 +1,136 @@
+{
+  "id": "skill/mariozhaofan/mariozhaofan--personal/reference-lut-generator",
+  "slug": "reference-lut-generator",
+  "local_dir": "reference-lut-generator",
+  "title": "reference-lut-generator",
+  "summary": "根据参考视频或图片提炼色彩风格，制作可复用 LUT 与效果对比。",
+  "category": "video",
+  "language": "zh",
+  "version": "1.0.1",
+  "author": {
+    "id": "mariozhaofan",
+    "name": "晚上睡不赵"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/mariozhaofan/mariozhaofan--personal/reference-lut-generator"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 13,
+  "missing_expected": [],
+  "total_bytes": 90553,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 7373,
+      "sha256": "624cfe844e5a7fd8c67637755c300177be7880a3b63fc61a1cfe6e80dd94dba0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "SOURCE.md",
+      "size": 665,
+      "sha256": "90e4599792064ae2469ecacb5b4ee3f47178120623ffb8436f2b919c8aba3388",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "_source/SHA256_MANIFEST.json",
+      "size": 1862,
+      "sha256": "2d789d9b553734cf14f6cd8a4f867b95ddcdb7f15363c3b41b9ebe4a590dde19",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "_source/original-SKILL.md",
+      "size": 7358,
+      "sha256": "ffa31dedb5125a2470ba5250c8fd5ac1807472455960e4a8a303c3f6ae9326f4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 404,
+      "sha256": "1b8bfba65a21975ae0faa55bec621f221b6fcf27051caf8ba71cd498810c041b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/chunye-example.json",
+      "size": 1139,
+      "sha256": "60b819bc24c74533ac7dadab876990289d74f168d5022e33b1bba13970059a30",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/delivery.md",
+      "size": 3397,
+      "sha256": "73d77f9634366290f9b4abbdfb374d4a32921438c48efc1a5902fedadff88392",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/media-tools.md",
+      "size": 6919,
+      "sha256": "94cd88034c60f96c069b8a19ddf8796f7822327dd67eec5395aeeefeb1965f33",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/neutral-recipe.json",
+      "size": 563,
+      "sha256": "ef88808dcfadc34ea083ceff86b06b9e4334c59e515aec3392e2a3d311600d85",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/recipe-schema.md",
+      "size": 7044,
+      "sha256": "2fd1f87c993b6fb86c12021e55f2acaea640f3f788f17f40e2f058bfdb15d9f6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/workflow.md",
+      "size": 4780,
+      "sha256": "b9239e5be608f5a32824d00511da00aeb9dda3c8715f92b24c00aae5499d9ecf",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/grade_engine.py",
+      "size": 21297,
+      "sha256": "06f51b9685c03d88ac520729a7eed4c1fd8e9514f07cf2fff06a699c52b45e0e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/media_tools.py",
+      "size": 27752,
+      "sha256": "6e73cad78e813bcb72ddeb2dacba9ac6c952effb8ca7f25ab69de3ed1548fd25",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:58Z"
+}

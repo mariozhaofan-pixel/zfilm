@@ -1,0 +1,72 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/willis-cinematography",
+  "slug": "willis-cinematography",
+  "local_dir": "willis-cinematography",
+  "title": "willis-cinematography",
+  "summary": "为明确请求 willis 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/willis-cinematography"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 110194,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5549,
+      "sha256": "133ea397c4745de73184450c5b00b41fa24449e1314c6c8e592809eed8097e16",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 37560,
+      "sha256": "2a4bc804ecf3b423aa3615f2e6d91e4cc13c464a26830355eab852941e239242",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filmography-analysis.md",
+      "size": 18448,
+      "sha256": "7a0227b1516837af866b54051aa09105affc3b93b40707f1db63194a1339c7fe",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-prompts.md",
+      "size": 27042,
+      "sha256": "5e0f178fbc9173ffce7e996bdbeb7eba60e292adf1ad137e644f8baedc5ea849",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-notes.md",
+      "size": 21595,
+      "sha256": "4f73958547af045a944347127ab167d6f9582fd222c5238eb10adb55db3a9ae0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:58Z"
+}

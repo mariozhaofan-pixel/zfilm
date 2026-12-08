@@ -1,0 +1,64 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/character-continuity-bible",
+  "slug": "character-continuity-bible",
+  "local_dir": "character-continuity-bible",
+  "title": "character-continuity-bible",
+  "summary": "角色连续性圣经工具：为角色、服装、道具、武器、场景和多镜头序列建立稳定锁定规则，减少跨镜头身份漂移与视觉不一致。用于连续镜头、系列内容和角色一致性管理。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/character-continuity-bible"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "b26eefa0b0cfbbc09f3008041dcbf6759ff04ea6025e66e74bda9e2eae36857d",
+  "zip_ok": true,
+  "expected_file_count": 4,
+  "saved_file_count": 4,
+  "missing_expected": [],
+  "total_bytes": 29658,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 14430,
+      "sha256": "5863636086bfdbb7703705350bbf594c062af46c7fe35d4149e090f1b52056a9",
+      "expected_sha256": "5863636086bfdbb7703705350bbf594c062af46c7fe35d4149e090f1b52056a9",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 363,
+      "sha256": "dc3fffa67782306ee47c48254acc234cb87bf84884c086cb2eb152e8fb17c846",
+      "expected_sha256": "dc3fffa67782306ee47c48254acc234cb87bf84884c086cb2eb152e8fb17c846",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/character-combat-identity.md",
+      "size": 8066,
+      "sha256": "7605ba8a43e06cfc74f90b34acc96eb7e4a65716deb19603dacaabc5bd0df942",
+      "expected_sha256": "7605ba8a43e06cfc74f90b34acc96eb7e4a65716deb19603dacaabc5bd0df942",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/continuity-template.md",
+      "size": 6799,
+      "sha256": "c0de3bf84c08a8be87b2cebac83c9a2becfd919f5a010016c2bdfd84d936d96c",
+      "expected_sha256": "c0de3bf84c08a8be87b2cebac83c9a2becfd919f5a010016c2bdfd84d936d96c",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:00:46Z"
+}

@@ -1,0 +1,72 @@
+{
+  "id": "skill/erdong/erdong--personal/image-portrait-4d",
+  "slug": "image-portrait-4d",
+  "local_dir": "image-portrait-4d",
+  "title": "image-portrait-4d",
+  "summary": "人像摄影四维导演。输入角色、主题或产品，输出可直接投喂图像模型的完整人像提示词。核心是一套四维坐标：摄影者关系（受邀／在场未摆／未察觉／已察觉）× 光学距离（标准／中长焦／超长焦／广角贴近，配遮挡层）× 瞬间相位（定格／将动／进行中／余韵）× 成片介质（数码棚拍／胶片／手机计算／长焦纪实）。任意需求 = 四维各取一值，四维正交，可自由交叉，产出「杂志质感的偷拍」「广角摆拍」「长焦被察觉」这类单一风格做不到的组合。内置 8 张人像证据卡与 6 种偷拍机位，全部标注在同一坐标系内作为锚点，配 Preserve／Replace／Avoid 三段契约。适用于人像、肖像、海报、杂志封面、品牌广告、时尚大片、街拍、纪实抓拍、剧情剧照、专辑封面、角色设定图、组图批量。触发词：人像提示词、肖像提示词、编辑人像、杂志大片、时尚摄影、品牌人像、广告人像、街拍、抓拍、偷拍感、路人视角、纪实人像、剧照、人物海报、candid、editorial portrait、portrait prompt、人像组图、n=10。不用于：纯 3:4 无服饰肖像（走 image-portrait-3x4-creator）、上游审美层级判定（走 high-aesthetic-image-direction）、通用随机摄影探索（走 shot-photo）、纯文字海报（走 semantic-concept-poster）。",
+  "category": "text",
+  "language": "zh",
+  "version": "2.0.0",
+  "author": {
+    "id": "erdong",
+    "name": "erdong"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/erdong/erdong--personal/image-portrait-4d"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 55581,
+  "saved_files": [
+    {
+      "path": "README.md",
+      "size": 4929,
+      "sha256": "c012603ffaa2785d0f6677c37e60b3273fe8753b2ac204671597ff0b401ee81d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 18169,
+      "sha256": "ed2be464b8df8c82b08d3742cb74419da075d3155273138044ea13441e50ca46",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/candid-examples.md",
+      "size": 11932,
+      "sha256": "a8594f434ef6eed118dd4ba23e156a30b872ba7be18af29b196c12ba96245030",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/candid-positions.md",
+      "size": 6410,
+      "sha256": "cbcff5a69aee29558d20f0e47a35a8239197ada368dbe42d39af6469135a7421",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/cases.md",
+      "size": 14141,
+      "sha256": "3d27320906ad3b1378d486df7bd90f651475067fc6afe0c1dbd94b7234a7318c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:54Z"
+}

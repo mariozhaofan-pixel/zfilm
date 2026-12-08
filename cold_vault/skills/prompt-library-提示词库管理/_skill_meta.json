@@ -1,0 +1,88 @@
+{
+  "id": "skill/honghouzi/honghouzi--personal/prompt-library-%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%BA%93%E7%AE%A1%E7%90%86",
+  "slug": "prompt-library-提示词库管理",
+  "local_dir": "prompt-library-提示词库管理",
+  "title": "Prompt Library｜提示词库管理",
+  "summary": "引导收集、拆解、评分、归档和复用提示词，覆盖结构分析、技巧识别、质量矩阵、适用性判断和索引更新。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--personal/prompt-library-%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%BA%93%E7%AE%A1%E7%90%86"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 7,
+  "missing_expected": [],
+  "total_bytes": 23130,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 3354,
+      "sha256": "e0394b8bad3e10fc40e61e814dcae854a1d324ab6b92aec47a58e3f27f25be20",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/quality-criteria.md",
+      "size": 4399,
+      "sha256": "b5e5d9a47aecd8b59d5de4df436ed11d39704b7a5f7f1bf8c28db054dab4f586",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/techniques.md",
+      "size": 4531,
+      "sha256": "a2268c2cc3186965eb16454e6c6c8373f7708ec1575acbef2354a0cc3a9a7aab",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/update-index.py",
+      "size": 4376,
+      "sha256": "139677ef878634991edeb20d6c54cc9d19eaab920b050d7c5312f7eb2596ad1c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "templates/disassembly-template.md",
+      "size": 1926,
+      "sha256": "f1e966654309fecc5f40420d90cd9aeeedbe4b566f690207b491677c19f44a8a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "templates/quality-matrix.md",
+      "size": 2579,
+      "sha256": "a8f436a26fe5f72c5fffbc47a17215d0d7e70f156d095e15681852747e3583db",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "templates/storage-template.md",
+      "size": 1965,
+      "sha256": "90bf9f22e76db059d5755b64beb43027de8abc0590632e309c545a50fa1ef2b9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:54Z"
+}

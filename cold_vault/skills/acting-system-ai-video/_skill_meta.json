@@ -1,0 +1,40 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/acting-system-ai-video",
+  "slug": "acting-system-ai-video",
+  "local_dir": "acting-system-ai-video",
+  "title": "acting-system-ai-video",
+  "summary": "为 AI 视频提示词设计和审查可拍摄的角色表演，包括目标、障碍、策略、节拍、潜台词、身体与声音行为。",
+  "category": "text",
+  "language": "zh",
+  "version": "20260827.145947",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/acting-system-ai-video"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 1,
+  "missing_expected": [],
+  "total_bytes": 29704,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 29704,
+      "sha256": "7badc55ba0cee83cc56eb0649f7cd3d548c4056a87a27a7cb7d65ff5fc4ae776",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:58Z"
+}

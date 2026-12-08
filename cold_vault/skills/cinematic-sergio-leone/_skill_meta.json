@@ -1,0 +1,128 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-sergio-leone",
+  "slug": "cinematic-sergio-leone",
+  "local_dir": "cinematic-sergio-leone",
+  "title": "cinematic-sergio-leone",
+  "summary": "使用赛尔乔·莱昂内（Sergio Leone）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+  "category": "text",
+  "language": "zh",
+  "version": "20261004.023451",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-sergio-leone"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 12,
+  "missing_expected": [],
+  "total_bytes": 2672118,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 1858,
+      "sha256": "84525a3c649dd8a53b7066893301332b331334c4ab200207006b91375f180b98",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 326,
+      "sha256": "a4d1df231390a426d10a9e9d98e09ac4bc6873aea7266a193ec0ad4bf4f0a112",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 40634,
+      "sha256": "328dd7d75b611a747d2e441848f2f3168a6e40a6afe66c918669bb344e344628",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/reference-frame.png",
+      "size": 2600869,
+      "sha256": "640064dc41b3fc00f5d78a732791fef7a093958c8e0cd8b640864b7fb4c3d3e4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/amplification.md",
+      "size": 1522,
+      "sha256": "f594d8e54eaaef5686fe00ebe41bd3634cc93a2157add58c5848f758f33863d1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/composition.md",
+      "size": 8168,
+      "sha256": "a65c6790b33a4b140fe73862b5e50cbe88a89c3da9075e9fd6a3bf07edca2a9c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/director-profile.md",
+      "size": 3327,
+      "sha256": "2c002e6ae5164416ad685506d29797d64a63199459504ecdf022051d9d2e93f7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/frame-controls.md",
+      "size": 3500,
+      "sha256": "cce7d6940f9abf3e2d46e55ba889b2069e27a03c1dd2e0fbbcf8cb029c208191",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/materials.md",
+      "size": 2363,
+      "sha256": "c8bcda37b8112dac64e96d2ecca8be4453a1acfd5451cf1726ab8231fde7f707",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/optics.md",
+      "size": 2044,
+      "sha256": "123a4156d2ad99d45839d2ee866aa1266bd14f0f3bd12955690765c5cfd4f504",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/workflow.md",
+      "size": 5259,
+      "sha256": "ca9036b3ad796cb18cc8950dc30f9ba02a5403500ea34c20e6171206d3a56b3a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/crop_to_scope.py",
+      "size": 2248,
+      "sha256": "3447875b3ad427a029f9c00f07652327cb8537f7ed185b9c345c3bc8d2753ada",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:07:13Z"
+}

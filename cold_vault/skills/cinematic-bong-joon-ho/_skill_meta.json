@@ -1,0 +1,128 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-bong-joon-ho",
+  "slug": "cinematic-bong-joon-ho",
+  "local_dir": "cinematic-bong-joon-ho",
+  "title": "cinematic-bong-joon-ho",
+  "summary": "使用奉俊昊（Bong Joon-ho）的构图、光线、色彩与人物关系，生成原创电影单帧或生图提示词。适用于用户指定这位导演视觉语言的电影静帧、关键帧与单镜分镜图；默认2.35:1。",
+  "category": "text",
+  "language": "zh",
+  "version": "20261004.023307",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/cinematic-bong-joon-ho"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 12,
+  "missing_expected": [],
+  "total_bytes": 2238503,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 1833,
+      "sha256": "86f9adb7f34089bba35d7b6649b6dd1cfdb9f8389931419ca06011ea05d3736a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 304,
+      "sha256": "7145e0e008166d04dd9c2281ff7f01c5ef9c08c3adb88e6ed7321142b2d49086",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 38992,
+      "sha256": "03c0862da9291d3e7872adb3b266a0aa8bde7e5937b08607c24730addac6e906",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/reference-frame.png",
+      "size": 2168831,
+      "sha256": "3afd1e55b778c7539c148195696b039a1793f055493747942e8600829183dade",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/amplification.md",
+      "size": 1522,
+      "sha256": "f594d8e54eaaef5686fe00ebe41bd3634cc93a2157add58c5848f758f33863d1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/composition.md",
+      "size": 8170,
+      "sha256": "eb638f880901893ef970f7f6271af6c7ce0baf08df315cafc9b3119d77902ca6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/director-profile.md",
+      "size": 3437,
+      "sha256": "4b819a8ddf43827ce378d57f5fbfb099ccc102ea9adf917a1d5a6ce302d951d3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/frame-controls.md",
+      "size": 3500,
+      "sha256": "cce7d6940f9abf3e2d46e55ba889b2069e27a03c1dd2e0fbbcf8cb029c208191",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/materials.md",
+      "size": 2363,
+      "sha256": "c8bcda37b8112dac64e96d2ecca8be4453a1acfd5451cf1726ab8231fde7f707",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/optics.md",
+      "size": 2044,
+      "sha256": "123a4156d2ad99d45839d2ee866aa1266bd14f0f3bd12955690765c5cfd4f504",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/workflow.md",
+      "size": 5259,
+      "sha256": "c8f54c09bfa0efe214ed8bb69bfbdd7865b59d29d10d025b410e94efc509f801",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/crop_to_scope.py",
+      "size": 2248,
+      "sha256": "3447875b3ad427a029f9c00f07652327cb8537f7ed185b9c345c3bc8d2753ada",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:05:11Z"
+}

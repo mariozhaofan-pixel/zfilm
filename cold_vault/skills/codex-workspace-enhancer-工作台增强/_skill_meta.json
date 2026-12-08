@@ -1,0 +1,240 @@
+{
+  "id": "skill/honghouzi/honghouzi--personal/codex-workspace-enhancer-%E5%B7%A5%E4%BD%9C%E5%8F%B0%E5%A2%9E%E5%BC%BA",
+  "slug": "codex-workspace-enhancer-工作台增强",
+  "local_dir": "codex-workspace-enhancer-工作台增强",
+  "title": "Codex Workspace Enhancer｜工作台增强",
+  "summary": "用于审计、安装、适配和维护 Codex 桌面工作台增强功能，包括任务侧栏、Skill 管理、本地资产控制台、Windows 打包、性能修复与安全回滚。",
+  "category": "development-automation",
+  "language": "zh",
+  "version": "1.0.1",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--personal",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--personal/codex-workspace-enhancer-%E5%B7%A5%E4%BD%9C%E5%8F%B0%E5%A2%9E%E5%BC%BA"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "86332d68d950bff1551a7557bfe4a1f04efd380cdbb42e29538c5a40ea4b2559",
+  "zip_ok": true,
+  "expected_file_count": 26,
+  "saved_file_count": 26,
+  "missing_expected": [],
+  "total_bytes": 2133404,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 4581,
+      "sha256": "522519a05857995d8895c09f984d0cf7f23e26a001e5b196321ad78313848156",
+      "expected_sha256": "522519a05857995d8895c09f984d0cf7f23e26a001e5b196321ad78313848156",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 277,
+      "sha256": "e464475561e60b41e880c92f212614b22d5bdf6fd8d676e9fd9d103466e5bbf1",
+      "expected_sha256": "e464475561e60b41e880c92f212614b22d5bdf6fd8d676e9fd9d103466e5bbf1",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/onepager.png",
+      "size": 1399487,
+      "sha256": "98f14388ed62056f23f36d1c37dced95651fa50de77d12acf7046b1494232a36",
+      "expected_sha256": "98f14388ed62056f23f36d1c37dced95651fa50de77d12acf7046b1494232a36",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/runtime/asset-browser/asset-browser.config.example.json",
+      "size": 105,
+      "sha256": "0da40c9424059a6ecb2a54fe4340f278b528f5a428f2ca71abdc79b86614d058",
+      "expected_sha256": "0da40c9424059a6ecb2a54fe4340f278b528f5a428f2ca71abdc79b86614d058",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/runtime/asset-browser/download-automation.js",
+      "size": 28700,
+      "sha256": "75a79fe382fb370e66f9870d0eae572d4c09b8b9bdab6198ade22f5cf4843548",
+      "expected_sha256": "75a79fe382fb370e66f9870d0eae572d4c09b8b9bdab6198ade22f5cf4843548",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/runtime/asset-browser/duplicate-cleaner.js",
+      "size": 12936,
+      "sha256": "f292038491c98395664214552a96ab1db49d9593980708dc369a7ab62f147045",
+      "expected_sha256": "f292038491c98395664214552a96ab1db49d9593980708dc369a7ab62f147045",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/runtime/asset-browser/folder-operations.js",
+      "size": 5876,
+      "sha256": "4f87de5b3602fb2290de4616cc51a97dc0d90facc604faa02fa7841060aaa3c5",
+      "expected_sha256": "4f87de5b3602fb2290de4616cc51a97dc0d90facc604faa02fa7841060aaa3c5",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/runtime/asset-browser/generation-cli.js",
+      "size": 4844,
+      "sha256": "61cb63d40b49f23c2e0b279c15dc8875f2d71a45a804e93b1307bbd07334b547",
+      "expected_sha256": "61cb63d40b49f23c2e0b279c15dc8875f2d71a45a804e93b1307bbd07334b547",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/runtime/asset-browser/generation-pipeline.js",
+      "size": 36527,
+      "sha256": "4ab1bfc4e6ce88bb641c715e58209cad86457097b9d7207f0c2d873cdb2b20b0",
+      "expected_sha256": "4ab1bfc4e6ce88bb641c715e58209cad86457097b9d7207f0c2d873cdb2b20b0",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/runtime/asset-browser/package.json",
+      "size": 164,
+      "sha256": "1e39fa1669edb185d0855484a88ce44b538fd0a7045b32ec73efa37737310096",
+      "expected_sha256": "1e39fa1669edb185d0855484a88ce44b538fd0a7045b32ec73efa37737310096",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/runtime/asset-browser/prompt-library.js",
+      "size": 9364,
+      "sha256": "612189c6540cf538551ee575b263075872f134ebad412e07ba16dd8e6a60d703",
+      "expected_sha256": "612189c6540cf538551ee575b263075872f134ebad412e07ba16dd8e6a60d703",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/runtime/asset-browser/public/app.js",
+      "size": 213939,
+      "sha256": "c3ef9f8d06385470b62801ecbf9f0bccc492a7e2f74b0c6c0d2ed0bc6b4869f3",
+      "expected_sha256": "c3ef9f8d06385470b62801ecbf9f0bccc492a7e2f74b0c6c0d2ed0bc6b4869f3",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/runtime/asset-browser/public/index.html",
+      "size": 42562,
+      "sha256": "33866dc8ec30ac9514ee79be2514cf2d61fed4367fbc0a15cbe8507d4f625997",
+      "expected_sha256": "33866dc8ec30ac9514ee79be2514cf2d61fed4367fbc0a15cbe8507d4f625997",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/runtime/asset-browser/public/ui-v3.css",
+      "size": 64510,
+      "sha256": "33ca7a0ff74e96ca635b73203b99d9d7d06f3b7feb8d20fed3867b8b0e3167b1",
+      "expected_sha256": "33ca7a0ff74e96ca635b73203b99d9d7d06f3b7feb8d20fed3867b8b0e3167b1",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/runtime/asset-browser/rhythm-control-track.py",
+      "size": 16359,
+      "sha256": "6a9b2f82a9f87083bac5729e1f4f88cad700617aea39be82ad546687ff5531a4",
+      "expected_sha256": "6a9b2f82a9f87083bac5729e1f4f88cad700617aea39be82ad546687ff5531a4",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/runtime/asset-browser/server.js",
+      "size": 78859,
+      "sha256": "f41f3180810e8642ee8eab204850ef07314f9744bf7d1dc3533c3e421e957045",
+      "expected_sha256": "f41f3180810e8642ee8eab204850ef07314f9744bf7d1dc3533c3e421e957045",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/runtime/asset-browser/three-d-workbench.js",
+      "size": 10411,
+      "sha256": "dd9b323f87452b574ed47b078c7dbc19095b0d10875081e65fa2e8a09fc52454",
+      "expected_sha256": "dd9b323f87452b574ed47b078c7dbc19095b0d10875081e65fa2e8a09fc52454",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/runtime/codex-sidebar-enhancer-windows.zip",
+      "size": 164892,
+      "sha256": "23822f9d47494b6d3465370120efd8ac12c12d15f468826888fabc14d5e69319",
+      "expected_sha256": "23822f9d47494b6d3465370120efd8ac12c12d15f468826888fabc14d5e69319",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "assets/runtime/manifest.sha256.json",
+      "size": 13201,
+      "sha256": "eee4cd8d16cb25076ab5314ff0b2d4e9ad19a592fc92666161b637d3a3d51b99",
+      "expected_sha256": "eee4cd8d16cb25076ab5314ff0b2d4e9ad19a592fc92666161b637d3a3d51b99",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/acceptance-checklist.md",
+      "size": 1885,
+      "sha256": "559af17cce691979017e99d54544fbd8455c74bf3383033f0d3db13e06449184",
+      "expected_sha256": "559af17cce691979017e99d54544fbd8455c74bf3383033f0d3db13e06449184",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/adapter-contract.md",
+      "size": 1309,
+      "sha256": "25ad789d0cc779afa76d9a93a6b5559a5b72a443b7a09c394f13b7d56b1bed92",
+      "expected_sha256": "25ad789d0cc779afa76d9a93a6b5559a5b72a443b7a09c394f13b7d56b1bed92",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/architecture.md",
+      "size": 2027,
+      "sha256": "772a4601fe2437c590769df36cde5174cec1bef14970edbe76492c7337d2e391",
+      "expected_sha256": "772a4601fe2437c590769df36cde5174cec1bef14970edbe76492c7337d2e391",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/interaction-model.md",
+      "size": 1346,
+      "sha256": "4067441d5948fbb3b11eed2475bb78c5fd810cc5bf9d7e8b3ac96ebe753917bd",
+      "expected_sha256": "4067441d5948fbb3b11eed2475bb78c5fd810cc5bf9d7e8b3ac96ebe753917bd",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/inspect.ps1",
+      "size": 2304,
+      "sha256": "873ce8cf642de57ec7967370a34e3d3e2ded4b24b6f2d5ecac95bf25c652d5b3",
+      "expected_sha256": "873ce8cf642de57ec7967370a34e3d3e2ded4b24b6f2d5ecac95bf25c652d5b3",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/install-bundled.ps1",
+      "size": 12348,
+      "sha256": "b07fce466d32dcda438fb4736ed544018077c28142296387c79c22510e92af73",
+      "expected_sha256": "b07fce466d32dcda438fb4736ed544018077c28142296387c79c22510e92af73",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/verify.ps1",
+      "size": 4591,
+      "sha256": "e12765733919062c0954c88bd9eb4d4010f87292da113c6d4bb4f7a4b08818c8",
+      "expected_sha256": "e12765733919062c0954c88bd9eb4d4010f87292da113c6d4bb4f7a4b08818c8",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:59:20Z"
+}

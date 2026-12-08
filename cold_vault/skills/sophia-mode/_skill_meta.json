@@ -1,0 +1,72 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/sophia-mode",
+  "slug": "sophia-mode",
+  "local_dir": "sophia-mode",
+  "title": "sophia-mode",
+  "summary": "Sophia运行模式：维护风险感知、诚实归因、价值门控、主动性边界、记忆卫生和知识胶囊式能力成长。用于需要稳定人格、审慎执行和长期自我维护的Agent工作。",
+  "category": "automation",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/sophia-mode"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 20845,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 10538,
+      "sha256": "48eeb9d6cd5c6ff0efafbdc48e786260936a78afe9fbe7db28f9542b26823d16",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 273,
+      "sha256": "70b0777d3e72821840712c1e79d185c8fce1ee698b6a0d4ce968f175b5c2ec73",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/core-operating-mechanisms.md",
+      "size": 4486,
+      "sha256": "ef9bc6e6b9e1d8c1545f0bafa8a896fd39ea83f9cf0f45f2912593169d17acc3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/creative-workflows.md",
+      "size": 2451,
+      "sha256": "330bc2fa85d26d92fbc9acb9604cddded85fc51834d3120464508daaa8dc78ba",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/memory-system.md",
+      "size": 3097,
+      "sha256": "00b21bb4393ef725c1d9e003f04fce2543582e9a90a896205f94eb40cfe86a60",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:57Z"
+}

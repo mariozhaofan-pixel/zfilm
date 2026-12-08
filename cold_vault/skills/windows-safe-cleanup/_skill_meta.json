@@ -1,0 +1,56 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/windows-safe-cleanup",
+  "slug": "windows-safe-cleanup",
+  "local_dir": "windows-safe-cleanup",
+  "title": "windows-safe-cleanup",
+  "summary": "Windows安全清理工具：审计并安全清理磁盘压力、临时文件、浏览器缓存、开发缓存、回收站和显卡着色器缓存，同时验证目标路径并避免误删。用于Windows空间清理和存储维护。",
+  "category": "engineering",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/windows-safe-cleanup"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 3,
+  "missing_expected": [],
+  "total_bytes": 16685,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 4244,
+      "sha256": "e8cbeaf99bf9dc80494db05075134fe955c1a6008cfbb3ee7bb84f01cd7ec2e6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 255,
+      "sha256": "b159a025b1255fa1c783bdb4e4dc1ea8d0a92e0141d9e850670765066357e77a",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/windows_cleanup.ps1",
+      "size": 12186,
+      "sha256": "79d5f368069f1b9b56ac69402f7ffb5028bb850597e03687fe4d7e19e3b75b8f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:57Z"
+}

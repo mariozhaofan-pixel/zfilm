@@ -1,0 +1,104 @@
+{
+  "id": "skill/honghouzi/honghouzi--utilty/semantic-recall",
+  "slug": "semantic-recall",
+  "local_dir": "semantic-recall",
+  "title": "semantic-recall",
+  "summary": "本地语义召回工具：在Codex技能、记忆笔记、项目文档、研究资料和工作记录中按含义检索相关内容。用于记得概念但记不清原句、寻找旧方案或复用历史经验。",
+  "category": "research",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--utilty/semantic-recall"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 9,
+  "missing_expected": [],
+  "total_bytes": 41161,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5112,
+      "sha256": "4ed2f022c9d7bd7f9d4e643ff033d3f3ae971a35306fa1ab531ea315c8288667",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 265,
+      "sha256": "629fbba0e5ff4db5a3549f5c30e6b5b89f8644235ac1047100b48bca61fcef28",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/backend-options.md",
+      "size": 1992,
+      "sha256": "08f9d81822339090027c2aaeb9487d7003ac5c41403bc1a6c2bbdf589b59b674",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/requirements.txt",
+      "size": 80,
+      "sha256": "816f1087841962f4e0ac8f00e40043db95f8b0f4ac2b1c70386559ac2c32cb83",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/semantic_recall.ps1",
+      "size": 530,
+      "sha256": "e1b3d436a4087171e39bb04775883257bad86101bb5bb43b11b32af2f11447cd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/semantic_recall.py",
+      "size": 31693,
+      "sha256": "f23cad679335b960490a074e235000c06fe1085837857bef02ea31410597ba07",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/semantic_recall.sh",
+      "size": 354,
+      "sha256": "08bc75d3fba528d45d636999e6085fad4660490839347a6af2d23e46568677c3",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/setup.ps1",
+      "size": 601,
+      "sha256": "d14c23778625732af683913391595a6488b2a015d4b61ba60fc29f2caae963fa",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/setup.sh",
+      "size": 534,
+      "sha256": "5eed79c65a3b49e231820c6c09162d7cf4f27ac0daf0082f85f414d9f303dad9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:54Z"
+}

@@ -1,0 +1,80 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/creative-production-ledger",
+  "slug": "creative-production-ledger",
+  "local_dir": "creative-production-ledger",
+  "title": "creative-production-ledger",
+  "summary": "创意生产台账工具：把提示词、参考资产及职责、模型设置、版本、生成结果、评审证据和采用决定绑定成可追溯记录。用于多轮生成、团队协作和资产版本管理。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/creative-production-ledger"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 6,
+  "missing_expected": [],
+  "total_bytes": 36848,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5566,
+      "sha256": "f37fe9de14f132291dfc5ebbae86f16750239c19ed6a3aa145575584f9d23cf2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 276,
+      "sha256": "cfe2b950b72d1061de3a4953248ae709cbe1016d5aa9e986762c6e348fcd34c6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/ledger-schema.md",
+      "size": 945,
+      "sha256": "afbdcce9d9b3557418c291a4e757d65473d08476505c3418b8f62f7fc3227c9b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/extract_pose_reference.py",
+      "size": 7387,
+      "sha256": "588d4f66441d28e0705acf32fb6b8e3a162bc3db12384cf2a766ee341302dac8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/inspect_delivery.py",
+      "size": 9169,
+      "sha256": "3a85e740d8d11d25a27dac2b9b43c7e88c269f75aa0c69fe7661aefd20e1f5dc",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/ledger.py",
+      "size": 13505,
+      "sha256": "5028115f60bdb519bce44811452b939b60fcafdf235aaa70724436c5391bc3c7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:54Z"
+}

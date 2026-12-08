@@ -1,0 +1,64 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/cross-shot-consistency-audit",
+  "slug": "cross-shot-consistency-audit",
+  "local_dir": "cross-shot-consistency-audit",
+  "title": "cross-shot-consistency-audit",
+  "summary": "跨镜头一致性审计工具：检查一组镜头或图像中的角色、服装、道具、场景、时间、光线、色彩、镜头逻辑和叙事事实是否一致。用于镜头组选片、成片检查和连续性修复。",
+  "category": "image",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/cross-shot-consistency-audit"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 4,
+  "missing_expected": [],
+  "total_bytes": 19648,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 12940,
+      "sha256": "e6701d7befeb48abf1024fd65f0919e2b8b63f11117eda25ea7dbb53c913c569",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 294,
+      "sha256": "9b892d32f42f91fc093cf1901a5ddd4fbd338931ab88ac5cdd761276d2eac351",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "test-prompts.json",
+      "size": 4792,
+      "sha256": "537ee5b0ca2b7b64969897b9f3ea9145f840f3a436030af4931c7e4f6841b03e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "test-results.md",
+      "size": 1622,
+      "sha256": "9d05bef8bbca712c7d448585b206d4263b82c2038f6426709e3edc81d651a3fb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:55Z"
+}

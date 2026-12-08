@@ -1,0 +1,40 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/lira-image-prompts",
+  "slug": "lira-image-prompts",
+  "local_dir": "lira-image-prompts",
+  "title": "lira-image-prompts",
+  "summary": "为 AI 图像生成与编辑编写、诊断和优化生产级提示词，覆盖角色、场景、道具和局部修复工作流。",
+  "category": "text",
+  "language": "zh",
+  "version": "20260827.145747",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/lira-image-prompts"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 1,
+  "missing_expected": [],
+  "total_bytes": 32655,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 32655,
+      "sha256": "bcb2dc4351f703df3f6dd5722a2e421cb92c4509ba3f10c26599176817f58def",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:49Z"
+}

@@ -1,0 +1,80 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/blender-mcp-previs",
+  "slug": "blender-mcp-previs",
+  "local_dir": "blender-mcp-previs",
+  "title": "blender-mcp-previs",
+  "summary": "Blender MCP预演工具：通过Blender MCP连接Blender 5.1及以上版本，创建、编辑、检查、渲染或导出白模与动作预演场景。用于AI视频镜头规划、空间验证和动作预可视化。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/blender-mcp-previs"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "0d3142989a25c4f0339c113915ba5d3b5876f1bcbabd9bacf958a499f03d0238",
+  "zip_ok": true,
+  "expected_file_count": 6,
+  "saved_file_count": 6,
+  "missing_expected": [],
+  "total_bytes": 12603,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 4148,
+      "sha256": "1f75b2b8871958876b8acbde8ba1971f3fb2a580d082f6e6cddcee984a2cc520",
+      "expected_sha256": "1f75b2b8871958876b8acbde8ba1971f3fb2a580d082f6e6cddcee984a2cc520",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 221,
+      "sha256": "280f97415958154767816eaa49ff87ec4dac79badeabe8c071d332b9ac9d7798",
+      "expected_sha256": "280f97415958154767816eaa49ff87ec4dac79badeabe8c071d332b9ac9d7798",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/setup.md",
+      "size": 838,
+      "sha256": "2e76566fc97f0f02762929ba821f1a8077bb20dd84026bb93fb1956d2ab91850",
+      "expected_sha256": "2e76566fc97f0f02762929ba821f1a8077bb20dd84026bb93fb1956d2ab91850",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/blender_mcp_send.py",
+      "size": 1721,
+      "sha256": "3d36d5ea5d7930540bac039543f3ef57c8609d63c06aa3f95c4e668cd64304ae",
+      "expected_sha256": "3d36d5ea5d7930540bac039543f3ef57c8609d63c06aa3f95c4e668cd64304ae",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/blender_start_bridge.py",
+      "size": 1371,
+      "sha256": "1c7a950da5559b978b7492255232d7f98d4bd27909b13a556d8466bd8c3ff75b",
+      "expected_sha256": "1c7a950da5559b978b7492255232d7f98d4bd27909b13a556d8466bd8c3ff75b",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/ensure_blender_mcp.py",
+      "size": 4304,
+      "sha256": "7a64a68a66fc66ccd191349f85cf02a84c0c09bb90e45a434476a03f7017d2a6",
+      "expected_sha256": "7a64a68a66fc66ccd191349f85cf02a84c0c09bb90e45a434476a03f7017d2a6",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:00:44Z"
+}

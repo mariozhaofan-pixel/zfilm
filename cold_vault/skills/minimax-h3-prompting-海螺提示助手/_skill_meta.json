@@ -1,0 +1,80 @@
+{
+  "id": "skill/honghouzi/honghouzi--personal/minimax-h3-prompting-%E6%B5%B7%E8%9E%BA%E6%8F%90%E7%A4%BA%E5%8A%A9%E6%89%8B",
+  "slug": "minimax-h3-prompting-海螺提示助手",
+  "local_dir": "minimax-h3-prompting-海螺提示助手",
+  "title": "MiniMax H3 Prompting｜海螺提示助手",
+  "summary": "将创意需求引导为可生成的 MiniMax H3 / 海螺 H3 提示词，并针对 T2VA、I2VA、FL2VA、L2VA 与 Ref2VA 分配信息密度、参考职责和预检规则。",
+  "category": "text",
+  "language": "zh",
+  "version": "2.7.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--personal/minimax-h3-prompting-%E6%B5%B7%E8%9E%BA%E6%8F%90%E7%A4%BA%E5%8A%A9%E6%89%8B"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 6,
+  "missing_expected": [],
+  "total_bytes": 82672,
+  "saved_files": [
+    {
+      "path": "LICENSE",
+      "size": 1096,
+      "sha256": "5cf5ea91ec718a530a7587899db4d11523a7eeddf7dbf2d62c0095251ad614bb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 20485,
+      "sha256": "34e4b13a12d05d96bc2573684f4df7190841ee48dd8ce859da231331f61058b2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 485,
+      "sha256": "d9f07e12c867ba66b672640d37f867a8d4496c5f1be1b4a414a20b9b15a9a6f2",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/guided-task-recipes.md",
+      "size": 18145,
+      "sha256": "5b91fe6576134e5a994fcc3d4166bfdcb14ef9a855ee980b38207f08c13c846d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/h3-interoperability-guide.md",
+      "size": 5552,
+      "sha256": "4e830ac5e7b928a385190c47a9f28aa3773a582f86781815ab0adf05351374c8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/validated-findings.md",
+      "size": 36909,
+      "sha256": "d42ba101fc83673c5ebf294e466358b30471150b3ff202cb4cb0bb8f951aaa5f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:53Z"
+}

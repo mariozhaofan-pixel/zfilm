@@ -1,0 +1,55 @@
+{
+  "recommended_threshold": 0.34,
+  "description_required_concepts": [
+    "skill",
+    "source_material",
+    "authoring_action"
+  ],
+  "negative_patterns": [
+    "报错",
+    "充会员",
+    "价格",
+    "账单",
+    "退款",
+    "冷兵器",
+    "武侠"
+  ],
+  "should_trigger": [
+    {
+      "text": "帮我优化一段 Seedance 2.5 的写实徒手打斗提示词，要有真实受力和打击感",
+      "family": "write"
+    },
+    {
+      "text": "优化一条 Seedance 2.5 多参考 MMA 打斗提示词，按2.5结构整理成CLIP",
+      "family": "structure"
+    },
+    {
+      "text": "把这段打斗戏整理成 Seedance 2.5 带时间码的分段提示词",
+      "family": "timing"
+    },
+    {
+      "text": "用户提供参考图，整理并优化一条 Seedance 2.5 写实打斗提示词，分配@素材职责",
+      "family": "reference"
+    }
+  ],
+  "should_not_trigger": [
+    {
+      "text": "我的 Seedance 账号为什么报错 500，怎么充会员",
+      "family": "support"
+    },
+    {
+      "text": "写一个仙侠御剑大招的水墨特效提示词",
+      "family": "fantasy"
+    },
+    {
+      "text": "这条机甲科幻打斗片子哪里拍得不好，纯评价不用改",
+      "family": "critique"
+    }
+  ],
+  "near_neighbor": [
+    {
+      "text": "有一个武侠冷兵器刀客的打斗提示词，想看看怎么写",
+      "family": "weapon"
+    }
+  ]
+}

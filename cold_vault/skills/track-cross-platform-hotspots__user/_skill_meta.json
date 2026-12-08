@@ -1,0 +1,80 @@
+{
+  "id": "skill/user/global/track-cross-platform-hotspots",
+  "slug": "track-cross-platform-hotspots",
+  "local_dir": "track-cross-platform-hotspots__user",
+  "title": "track-cross-platform-hotspots",
+  "summary": "全自动、基于用户画像的跨独立平台新闻、趋势、发布、研究、产品和公共信号监控。当Codex需要生成每日或临时热点简报、识别多个平台报道的主要故事、监控选定的兴趣方向、更改用户的关注画像，或将混合链接/订阅源/搜索结果转化为经过验证的跨平台共识报告时使用。",
+  "category": "research",
+  "language": "zh",
+  "version": "20260810.053007",
+  "author": {
+    "id": "user",
+    "name": "Local Reader"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/user/global/track-cross-platform-hotspots"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 6,
+  "missing_expected": [],
+  "total_bytes": 28264,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5973,
+      "sha256": "1774ab78d96e412bf3d0ea823b77bf891dc282e7f0acb3ca6a4131a727b919f6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 273,
+      "sha256": "337341ebac3d7586ba369f51ecebff173385b9d9f3c7a8fa74535ec6e3741165",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/adapter-contract.md",
+      "size": 1863,
+      "sha256": "ca2dd99819bf291379e3c0575f1a9797d8d6acc2bd03939563c663ee1cfc7cb1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/direction-catalog.md",
+      "size": 1485,
+      "sha256": "f83cde54b8243b269f6db0ebe549e2c8a8099d5504d1ed88d5a02dfb7f0452c4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/cluster_hotspots.py",
+      "size": 10669,
+      "sha256": "cbfbd4617f3467f36c42019903b7d162b424fcd2833a1af312e8c3e10459df9f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/profile.py",
+      "size": 8001,
+      "sha256": "0d85313e7de773a60c68588b273fb58e8b80a0b458c572e3a84e030c7b3580db",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:07:01Z"
+}

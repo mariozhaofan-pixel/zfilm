@@ -1,0 +1,72 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/mechanical-transformation-design",
+  "slug": "mechanical-transformation-design",
+  "local_dir": "mechanical-transformation-design",
+  "title": "mechanical-transformation-design",
+  "summary": "机械变形设计工具：设计具有可见传动链、铰链、滑轨、伸缩、折叠、锁定、表面替换和武器变形逻辑的可信机械或生物机械变换。用于机甲、装甲、载具和武器变形。",
+  "category": "engineering",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/mechanical-transformation-design"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 22790,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 4468,
+      "sha256": "729abfa94e30d5e73a4204db9e2e95f6ea5af7eab0060ede53e4bd7445a393e9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 387,
+      "sha256": "ab4812b9b17e2c5eb58e77a32968084879ca66603150d391ac471a50fb8bd6ce",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/mechanism-vocabulary.md",
+      "size": 10119,
+      "sha256": "ba60523780e7fd89998fed47c902d151f0b46f894d3c53c7563d3471de53e94f",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/tf-mecha-storyboard-import.md",
+      "size": 4227,
+      "sha256": "c9aa96d649ebf98cde2efdac453bdd53faa4e5427ff6b8683e8b979ac4a9e618",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/transformation-frontier.md",
+      "size": 3589,
+      "sha256": "8ed0d005cbe99516aebb2751a295bc0ff195713b766e422b17ba7c03f49a6ae8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:55Z"
+}

@@ -1,0 +1,64 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/action-rhythm-editing",
+  "slug": "action-rhythm-editing",
+  "local_dir": "action-rhythm-editing",
+  "title": "action-rhythm-editing",
+  "summary": "动作节奏与剪辑设计工具：规划蓄力、爆发、停顿、打击帧、慢动作、音乐卡点和收势节奏，让动作具备重量感与清晰的视听节拍。用于动作视频节奏、打击感和剪辑节拍设计时。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/action-rhythm-editing"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "af84b14121d764c04cc1076d6e6695d03b942c6bb75331815108ca25e234d37c",
+  "zip_ok": true,
+  "expected_file_count": 4,
+  "saved_file_count": 4,
+  "missing_expected": [],
+  "total_bytes": 28014,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 10856,
+      "sha256": "be83b6496887c5689963901a23caa0eacaeb08f02831f37afc510245053b4dea",
+      "expected_sha256": "be83b6496887c5689963901a23caa0eacaeb08f02831f37afc510245053b4dea",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 350,
+      "sha256": "2be78ea75424fd43abb8c47e88344062d474d529b84f5a1d8a5e6a1faafb63a2",
+      "expected_sha256": "2be78ea75424fd43abb8c47e88344062d474d529b84f5a1d8a5e6a1faafb63a2",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/close-exchange-density.md",
+      "size": 5747,
+      "sha256": "4e78fa05572298b785c0688ac3a81e803077939d9be3fc591e37e4efce98c6be",
+      "expected_sha256": "4e78fa05572298b785c0688ac3a81e803077939d9be3fc591e37e4efce98c6be",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/rhythm-map.md",
+      "size": 11061,
+      "sha256": "0f3d8d828eb984f11e00c9f7e2cebb56aa5845f98cad0ee830da5734fb17bae8",
+      "expected_sha256": "0f3d8d828eb984f11e00c9f7e2cebb56aa5845f98cad0ee830da5734fb17bae8",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:59:48Z"
+}

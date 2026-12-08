@@ -1,0 +1,56 @@
+{
+  "id": "skill/honghouzi/honghouzi--personal/pre-publish-security-%E5%8F%91%E5%B8%83%E5%89%8D%E5%AE%89%E6%A3%80",
+  "slug": "pre-publish-security-发布前安检",
+  "local_dir": "pre-publish-security-发布前安检",
+  "title": "Pre-Publish Security｜发布前安检",
+  "summary": "在发布代码或内容前检查密钥、外部域名、用户数据、危险函数、依赖与许可证问题，并给出阻断、警告和修复建议。",
+  "category": "operations",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--personal/pre-publish-security-%E5%8F%91%E5%B8%83%E5%89%8D%E5%AE%89%E6%A3%80"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 3,
+  "missing_expected": [],
+  "total_bytes": 9934,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 1879,
+      "sha256": "c186bee7cb0929e803f860db5efdc4a1b13cd40fa498e49996a868edbc66c2c4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/pre_publish_check.py",
+      "size": 6857,
+      "sha256": "a62e7ff396fc2a615cafebb4778ff979e1a8c5d0650a571733ca2111511b944b",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "templates/publish_checklist.md",
+      "size": 1198,
+      "sha256": "6bfbeb1e0ac6e2b830fea5a8f59f2a7c454e9863eab4b64f539b916a4c9fb2b7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:54Z"
+}

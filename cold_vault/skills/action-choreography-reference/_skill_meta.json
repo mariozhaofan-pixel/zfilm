@@ -1,0 +1,128 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/action-choreography-reference",
+  "slug": "action-choreography-reference",
+  "local_dir": "action-choreography-reference",
+  "title": "action-choreography-reference",
+  "summary": "动作编排参考工具：为武术、舞蹈、体育、特技、双人配合和武器系统选择可靠的动作体系锚点，并把它们转化为符合身体力学、重心、距离与因果关系的虚构动作设计。用于设计打斗、追逐、招式和连续动作时。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/action-choreography-reference"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "be33f3e93860e3d586d743687f5cfb1ec14e62b206667049bdd82ebbe7dabcea",
+  "zip_ok": true,
+  "expected_file_count": 12,
+  "saved_file_count": 12,
+  "missing_expected": [],
+  "total_bytes": 130689,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 32698,
+      "sha256": "53bb8cb1a4376320ec6d664dd4f52cf577e4a6f6d00ff45ebd68a4aeef737bde",
+      "expected_sha256": "53bb8cb1a4376320ec6d664dd4f52cf577e4a6f6d00ff45ebd68a4aeef737bde",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 310,
+      "sha256": "6d5afa27dc3c391b6b28d2c716ec40eda1d716fbe7f4cb2ffd40631f7da8c19a",
+      "expected_sha256": "6d5afa27dc3c391b6b28d2c716ec40eda1d716fbe7f4cb2ffd40631f7da8c19a",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/action-prompt-grammar-from-motion.md",
+      "size": 8287,
+      "sha256": "7f49e8c645e855492e65330328fc32263197ff4475ebad9136c50daaa101cd9b",
+      "expected_sha256": "7f49e8c645e855492e65330328fc32263197ff4475ebad9136c50daaa101cd9b",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/action-reference-map.md",
+      "size": 20329,
+      "sha256": "212e4f6bbadebbb8b9eb0d154d1316762c5984fbedaa74a095de2fa09dfb5c81",
+      "expected_sha256": "212e4f6bbadebbb8b9eb0d154d1316762c5984fbedaa74a095de2fa09dfb5c81",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/combat-impact-state-progression.md",
+      "size": 7040,
+      "sha256": "94ec8b69fcd6a4589cdd4d9076321317393502e1f2fb6c97711ef4a3414d0341",
+      "expected_sha256": "94ec8b69fcd6a4589cdd4d9076321317393502e1f2fb6c97711ef4a3414d0341",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/contact-constraint-topology.md",
+      "size": 3815,
+      "sha256": "6f0aa8a5d3139afc69a9c12992cb679a32281bd95989d2290f38a96ded436876",
+      "expected_sha256": "6f0aa8a5d3139afc69a9c12992cb679a32281bd95989d2290f38a96ded436876",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/exchange-response-logic.md",
+      "size": 5144,
+      "sha256": "5880c9ef3ea29681fd145fd547fe085dceb5874da3ded24751d90efbccc7c42c",
+      "expected_sha256": "5880c9ef3ea29681fd145fd547fe085dceb5874da3ded24751d90efbccc7c42c",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/fight-dramaturgy-and-payoff.md",
+      "size": 5633,
+      "sha256": "db3d5e0268fdd807d1343d8d8cc4306b3616f275c080fc5ac362c8228ef2fa56",
+      "expected_sha256": "db3d5e0268fdd807d1343d8d8cc4306b3616f275c080fc5ac362c8228ef2fa56",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/fight-system.md",
+      "size": 13688,
+      "sha256": "c1aa6cd322710ec84a33eb4cd99e3905d75d08b3a722cd866c56799bbab25c67",
+      "expected_sha256": "c1aa6cd322710ec84a33eb4cd99e3905d75d08b3a722cd866c56799bbab25c67",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/full-body-locomotion-grounding.md",
+      "size": 5757,
+      "sha256": "57b72fc2bf6c5723f2ef5cfefd84a18d36c66b424c9ada1e1ef891e1accd52bd",
+      "expected_sha256": "57b72fc2bf6c5723f2ef5cfefd84a18d36c66b424c9ada1e1ef891e1accd52bd",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/martial-arts-visual-mechanics.md",
+      "size": 14163,
+      "sha256": "b214135f49a643403e4707df30740ba7367436d9703fd0dacc2807d68b2a0327",
+      "expected_sha256": "b214135f49a643403e4707df30740ba7367436d9703fd0dacc2807d68b2a0327",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/weapon-body-dynamics.md",
+      "size": 13825,
+      "sha256": "73d70a398c982a6db28c5136db9f7ab77849a71e25bc266dc8eee5e4e9db9e67",
+      "expected_sha256": "73d70a398c982a6db28c5136db9f7ab77849a71e25bc266dc8eee5e4e9db9e67",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:59:49Z"
+}

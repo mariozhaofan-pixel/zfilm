@@ -1,0 +1,72 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/hoytema-cinematography",
+  "slug": "hoytema-cinematography",
+  "local_dir": "hoytema-cinematography",
+  "title": "hoytema-cinematography",
+  "summary": "为明确请求 hoytema 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/hoytema-cinematography"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 118699,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5348,
+      "sha256": "18fec46098efecd47770d9fc36046771a52a18fb54c6682f0d83e0479d65bb81",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 39380,
+      "sha256": "d8a380dfe55a482f936cd2443792979b25d06df742957a1af9cf6a18aac45bbb",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filmography-analysis.md",
+      "size": 18621,
+      "sha256": "adde77ef174212fc81c35ef20dca6faaffab4036f2eae796f90c2d88d65af213",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-prompts.md",
+      "size": 33400,
+      "sha256": "5c0219b20c23aa23152e91b57287b93c41e81148b57628b6e5ef2c52a0b39eb1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-notes.md",
+      "size": 21950,
+      "sha256": "1f4f61cb825de7878d0c9fd3fbf98538fc01ed21157ca5cd0a0ae90171a8c8ee",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:50Z"
+}

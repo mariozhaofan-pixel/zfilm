@@ -1,0 +1,427 @@
+[
+  {
+    "category": "音乐·乐器技法",
+    "file": "音乐·乐器技法.jsonl",
+    "count": 799
+  },
+  {
+    "category": "艺术风格大师",
+    "file": "艺术风格大师.jsonl",
+    "count": 438
+  },
+  {
+    "category": "打斗",
+    "file": "打斗.jsonl",
+    "count": 400
+  },
+  {
+    "category": "电影风格",
+    "file": "电影风格.jsonl",
+    "count": 379
+  },
+  {
+    "category": "绘画·插画风格",
+    "file": "绘画·插画风格.jsonl",
+    "count": 357
+  },
+  {
+    "category": "影视·视觉风格",
+    "file": "影视·视觉风格.jsonl",
+    "count": 318
+  },
+  {
+    "category": "音乐·曲风",
+    "file": "音乐·曲风.jsonl",
+    "count": 273
+  },
+  {
+    "category": "角色·动漫风格",
+    "file": "角色·动漫风格.jsonl",
+    "count": 255
+  },
+  {
+    "category": "视觉·抽象与色彩",
+    "file": "视觉·抽象与色彩.jsonl",
+    "count": 228
+  },
+  {
+    "category": "微表情",
+    "file": "微表情.jsonl",
+    "count": 204
+  },
+  {
+    "category": "胶片 Film Stocks",
+    "file": "胶片 Film Stocks.jsonl",
+    "count": 200
+  },
+  {
+    "category": "摄影·风格参考",
+    "file": "摄影·风格参考.jsonl",
+    "count": 186
+  },
+  {
+    "category": "音乐·人声",
+    "file": "音乐·人声.jsonl",
+    "count": 80
+  },
+  {
+    "category": "Genres & Styles",
+    "file": "Genres & Styles.jsonl",
+    "count": 79
+  },
+  {
+    "category": "设计·平面与界面风格",
+    "file": "设计·平面与界面风格.jsonl",
+    "count": 75
+  },
+  {
+    "category": "视觉·未来与网络美学",
+    "file": "视觉·未来与网络美学.jsonl",
+    "count": 52
+  },
+  {
+    "category": "Assets",
+    "file": "Assets.jsonl",
+    "count": 48
+  },
+  {
+    "category": "建筑·空间风格",
+    "file": "建筑·空间风格.jsonl",
+    "count": 47
+  },
+  {
+    "category": "Camera Work",
+    "file": "Camera Work.jsonl",
+    "count": 34
+  },
+  {
+    "category": "风格·个性化代码",
+    "file": "风格·个性化代码.jsonl",
+    "count": 33
+  },
+  {
+    "category": "Lighting",
+    "file": "Lighting.jsonl",
+    "count": 28
+  },
+  {
+    "category": "音乐·语言",
+    "file": "音乐·语言.jsonl",
+    "count": 24
+  },
+  {
+    "category": "音乐·曲式结构",
+    "file": "音乐·曲式结构.jsonl",
+    "count": 20
+  },
+  {
+    "category": "Composition",
+    "file": "Composition.jsonl",
+    "count": 18
+  },
+  {
+    "category": "材质·工艺风格",
+    "file": "材质·工艺风格.jsonl",
+    "count": 18
+  },
+  {
+    "category": "全球·音乐传统",
+    "file": "全球·音乐传统.jsonl",
+    "count": 17
+  },
+  {
+    "category": "Editing",
+    "file": "Editing.jsonl",
+    "count": 15
+  },
+  {
+    "category": "游戏·音乐、节奏与舞蹈",
+    "file": "游戏·音乐、节奏与舞蹈.jsonl",
+    "count": 13
+  },
+  {
+    "category": "动画·动作表演",
+    "file": "动画·动作表演.jsonl",
+    "count": 12
+  },
+  {
+    "category": "动画·形式",
+    "file": "动画·形式.jsonl",
+    "count": 12
+  },
+  {
+    "category": "故事·写作",
+    "file": "故事·写作.jsonl",
+    "count": 12
+  },
+  {
+    "category": "故事·分镜",
+    "file": "故事·分镜.jsonl",
+    "count": 12
+  },
+  {
+    "category": "摄影·光学与合成",
+    "file": "摄影·光学与合成.jsonl",
+    "count": 11
+  },
+  {
+    "category": "文本·创作任务",
+    "file": "文本·创作任务.jsonl",
+    "count": 11
+  },
+  {
+    "category": "文本·故事类型",
+    "file": "文本·故事类型.jsonl",
+    "count": 11
+  },
+  {
+    "category": "游戏·模拟与经营",
+    "file": "游戏·模拟与经营.jsonl",
+    "count": 11
+  },
+  {
+    "category": "游戏·策略",
+    "file": "游戏·策略.jsonl",
+    "count": 11
+  },
+  {
+    "category": "Storytelling",
+    "file": "Storytelling.jsonl",
+    "count": 10
+  },
+  {
+    "category": "数字人创作",
+    "file": "数字人创作.jsonl",
+    "count": 10
+  },
+  {
+    "category": "游戏·动作",
+    "file": "游戏·动作.jsonl",
+    "count": 10
+  },
+  {
+    "category": "游戏·射击",
+    "file": "游戏·射击.jsonl",
+    "count": 10
+  },
+  {
+    "category": "游戏·解谜",
+    "file": "游戏·解谜.jsonl",
+    "count": 10
+  },
+  {
+    "category": "全球·视觉工艺",
+    "file": "全球·视觉工艺.jsonl",
+    "count": 9
+  },
+  {
+    "category": "游戏·角色扮演",
+    "file": "游戏·角色扮演.jsonl",
+    "count": 9
+  },
+  {
+    "category": "Visual Effects & Promptable FX",
+    "file": "Visual Effects & Promptable FX.jsonl",
+    "count": 8
+  },
+  {
+    "category": "专业·摄影任务",
+    "file": "专业·摄影任务.jsonl",
+    "count": 8
+  },
+  {
+    "category": "专业·色彩与后期",
+    "file": "专业·色彩与后期.jsonl",
+    "count": 8
+  },
+  {
+    "category": "全球·语言与口音",
+    "file": "全球·语言与口音.jsonl",
+    "count": 8
+  },
+  {
+    "category": "动画·动态分镜",
+    "file": "动画·动态分镜.jsonl",
+    "count": 8
+  },
+  {
+    "category": "动画·循环",
+    "file": "动画·循环.jsonl",
+    "count": 8
+  },
+  {
+    "category": "声音·拟音",
+    "file": "声音·拟音.jsonl",
+    "count": 8
+  },
+  {
+    "category": "声音·环境声",
+    "file": "声音·环境声.jsonl",
+    "count": 8
+  },
+  {
+    "category": "声音·空间与同步",
+    "file": "声音·空间与同步.jsonl",
+    "count": 8
+  },
+  {
+    "category": "声音·设计音效",
+    "file": "声音·设计音效.jsonl",
+    "count": 8
+  },
+  {
+    "category": "游戏·交互方案",
+    "file": "游戏·交互方案.jsonl",
+    "count": 8
+  },
+  {
+    "category": "游戏·关卡设计",
+    "file": "游戏·关卡设计.jsonl",
+    "count": 8
+  },
+  {
+    "category": "游戏·冒险",
+    "file": "游戏·冒险.jsonl",
+    "count": 8
+  },
+  {
+    "category": "游戏·场景道具",
+    "file": "游戏·场景道具.jsonl",
+    "count": 8
+  },
+  {
+    "category": "游戏·角色资产",
+    "file": "游戏·角色资产.jsonl",
+    "count": 8
+  },
+  {
+    "category": "专业·声音制作",
+    "file": "专业·声音制作.jsonl",
+    "count": 7
+  },
+  {
+    "category": "专业·设计与可视化",
+    "file": "专业·设计与可视化.jsonl",
+    "count": 7
+  },
+  {
+    "category": "专业·音乐制作",
+    "file": "专业·音乐制作.jsonl",
+    "count": 7
+  },
+  {
+    "category": "专业·3D资产",
+    "file": "专业·3D资产.jsonl",
+    "count": 6
+  },
+  {
+    "category": "专业·人声与数字人",
+    "file": "专业·人声与数字人.jsonl",
+    "count": 6
+  },
+  {
+    "category": "专业·动画制作",
+    "file": "专业·动画制作.jsonl",
+    "count": 6
+  },
+  {
+    "category": "专业·游戏系统",
+    "file": "专业·游戏系统.jsonl",
+    "count": 6
+  },
+  {
+    "category": "专业·灯光基础",
+    "file": "专业·灯光基础.jsonl",
+    "count": 6
+  },
+  {
+    "category": "专业·编剧与非虚构",
+    "file": "专业·编剧与非虚构.jsonl",
+    "count": 6
+  },
+  {
+    "category": "专业·视频与剪辑",
+    "file": "专业·视频与剪辑.jsonl",
+    "count": 6
+  },
+  {
+    "category": "摄影·镜头与景深",
+    "file": "摄影·镜头与景深.jsonl",
+    "count": 6
+  },
+  {
+    "category": "文本·作品形式",
+    "file": "文本·作品形式.jsonl",
+    "count": 6
+  },
+  {
+    "category": "游戏·体育与竞速",
+    "file": "游戏·体育与竞速.jsonl",
+    "count": 6
+  },
+  {
+    "category": "摄影·机位与构图",
+    "file": "摄影·机位与构图.jsonl",
+    "count": 5
+  },
+  {
+    "category": "游戏·休闲与规则玩法",
+    "file": "游戏·休闲与规则玩法.jsonl",
+    "count": 4
+  },
+  {
+    "category": "游戏·叙事与关系",
+    "file": "游戏·叙事与关系.jsonl",
+    "count": 4
+  },
+  {
+    "category": "游戏·格斗",
+    "file": "游戏·格斗.jsonl",
+    "count": 4
+  },
+  {
+    "category": "游戏·派对与社交",
+    "file": "游戏·派对与社交.jsonl",
+    "count": 4
+  },
+  {
+    "category": "游戏·生存与生存竞技",
+    "file": "游戏·生存与生存竞技.jsonl",
+    "count": 4
+  },
+  {
+    "category": "动画·视觉风格",
+    "file": "动画·视觉风格.jsonl",
+    "count": 3
+  },
+  {
+    "category": "摄影·光线",
+    "file": "摄影·光线.jsonl",
+    "count": 3
+  },
+  {
+    "category": "摄影·色彩与组织",
+    "file": "摄影·色彩与组织.jsonl",
+    "count": 3
+  },
+  {
+    "category": "CG·视觉风格",
+    "file": "CG·视觉风格.jsonl",
+    "count": 2
+  },
+  {
+    "category": "全球·音律与节奏",
+    "file": "全球·音律与节奏.jsonl",
+    "count": 2
+  },
+  {
+    "category": "Text",
+    "file": "Text.jsonl",
+    "count": 1
+  },
+  {
+    "category": "文本·编剧通用",
+    "file": "文本·编剧通用.jsonl",
+    "count": 1
+  }
+]

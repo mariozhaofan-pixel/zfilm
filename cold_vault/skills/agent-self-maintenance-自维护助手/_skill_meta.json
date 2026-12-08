@@ -1,0 +1,104 @@
+{
+  "id": "skill/honghouzi/honghouzi--personal/agent-self-maintenance-%E8%87%AA%E7%BB%B4%E6%8A%A4%E5%8A%A9%E6%89%8B",
+  "slug": "agent-self-maintenance-自维护助手",
+  "local_dir": "agent-self-maintenance-自维护助手",
+  "title": "Agent Self-Maintenance｜自维护助手",
+  "summary": "帮助 Agent 建立经验捕获、错误学习、复用实践、定期清理与复盘的自维护闭环；适用于长期运行、能力沉淀和避免重复错误。",
+  "category": "development-automation",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--personal",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--personal/agent-self-maintenance-%E8%87%AA%E7%BB%B4%E6%8A%A4%E5%8A%A9%E6%89%8B"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "42d36af48bda5f2d13c6ce357f39091d26c95e1348a3d3cdc2f88a39f250599a",
+  "zip_ok": true,
+  "expected_file_count": 9,
+  "saved_file_count": 9,
+  "missing_expected": [],
+  "total_bytes": 106050,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 14312,
+      "sha256": "c06ac1e2da78d7685df3f64e249cdbe589194378aca4da2f92b39fb49ce83188",
+      "expected_sha256": "c06ac1e2da78d7685df3f64e249cdbe589194378aca4da2f92b39fb49ce83188",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/brain_loop.md",
+      "size": 17003,
+      "sha256": "d52f7b524fa00b3f4d2856e948a45d04352aafcad6945185cc94e49fc110b6d4",
+      "expected_sha256": "d52f7b524fa00b3f4d2856e948a45d04352aafcad6945185cc94e49fc110b6d4",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/capsule_lifecycle.md",
+      "size": 10145,
+      "sha256": "8a8b6eeb02ec620a0d014fef944dc1f953116db9076df6d398981df4985aea84",
+      "expected_sha256": "8a8b6eeb02ec620a0d014fef944dc1f953116db9076df6d398981df4985aea84",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/file_maintenance.md",
+      "size": 12277,
+      "sha256": "19fdd909bafd3334a069c4c9c21f84b27c4720eeced0e25e932c782afbd074e5",
+      "expected_sha256": "19fdd909bafd3334a069c4c9c21f84b27c4720eeced0e25e932c782afbd074e5",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/capsule_manager.py",
+      "size": 16575,
+      "sha256": "35f40e2c94fb57069e931a61ce23b1adf44f5f2921190d44bba7460a13b4c65f",
+      "expected_sha256": "35f40e2c94fb57069e931a61ce23b1adf44f5f2921190d44bba7460a13b4c65f",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/error_learner.py",
+      "size": 16900,
+      "sha256": "6b03d9c5f3bc63f03244fbe43eb0d917a07b3f586277fa164580299ed6913b69",
+      "expected_sha256": "6b03d9c5f3bc63f03244fbe43eb0d917a07b3f586277fa164580299ed6913b69",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/file_cleaner.py",
+      "size": 15338,
+      "sha256": "2af73d444a10a2637d4251ced1c7c9e0b59fff17f08ed71d22ce16195dcedbf4",
+      "expected_sha256": "2af73d444a10a2637d4251ced1c7c9e0b59fff17f08ed71d22ce16195dcedbf4",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "templates/capsule_template.json",
+      "size": 1528,
+      "sha256": "b3f7c885ac319deef486b91bb1aa836d68aeaa9bb1fae042fe47c61d4afa595f",
+      "expected_sha256": "b3f7c885ac319deef486b91bb1aa836d68aeaa9bb1fae042fe47c61d4afa595f",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "templates/error_log_template.json",
+      "size": 1972,
+      "sha256": "057e03c89111f1e30ac5664f714a95b45224d5af897e0d2760a5c2e85d40543a",
+      "expected_sha256": "057e03c89111f1e30ac5664f714a95b45224d5af897e0d2760a5c2e85d40543a",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:58:45Z"
+}

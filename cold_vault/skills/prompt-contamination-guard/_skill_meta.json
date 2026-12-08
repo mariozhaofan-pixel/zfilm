@@ -1,0 +1,48 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/prompt-contamination-guard",
+  "slug": "prompt-contamination-guard",
+  "local_dir": "prompt-contamination-guard",
+  "title": "prompt-contamination-guard",
+  "summary": "提示词污染防护工具：清理图像和视频提示词中的上下文残留、否定联想、纠错痕迹、默认模板、内部术语和互相冲突的控制语句。用于正式生成前获得干净、单一目标的模型输入。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/prompt-contamination-guard"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 2,
+  "missing_expected": [],
+  "total_bytes": 9924,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 9662,
+      "sha256": "d18243365a11486ed6fb12644218e75a31dff453c7721a68223903aebc51529e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 262,
+      "sha256": "ff5da9c12d82a97e96792b931186c51680d1417498e92fa42b2e2dbee6aea748",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:55Z"
+}

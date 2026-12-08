@@ -1,0 +1,72 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/mark-lee-pingbing-cinematography",
+  "slug": "mark-lee-pingbing-cinematography",
+  "local_dir": "mark-lee-pingbing-cinematography",
+  "title": "mark-lee-pingbing-cinematography",
+  "summary": "为明确请求 mark-lee-pingbing 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/mark-lee-pingbing-cinematography"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 103601,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 4336,
+      "sha256": "05a73a9dc8eff301ca88547e5bfeee33afc15eeb2dd4fc9892cb0353e15ccd89",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 48716,
+      "sha256": "ce61d2a73f2d8689a622bed3699196aab7ec77be4d78b1e029171974f5e2c6ae",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filmography-analysis.md",
+      "size": 12750,
+      "sha256": "1ac899d848b8c6d00f76a603658330ad593b23aa28eed2894ef75e2de934f20e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-prompts.md",
+      "size": 17698,
+      "sha256": "af54c34069b4659d31a91a7b1eca5325010586a9724bf32d286e04a08a257586",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-notes.md",
+      "size": 20101,
+      "sha256": "8a7e7442283c5aede72392f2403bd4416a2b5bc57fe33fca4eba917e09b2cd94",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:50Z"
+}

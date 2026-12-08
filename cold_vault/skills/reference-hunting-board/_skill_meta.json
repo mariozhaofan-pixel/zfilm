@@ -1,0 +1,80 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/reference-hunting-board",
+  "slug": "reference-hunting-board",
+  "local_dir": "reference-hunting-board",
+  "title": "reference-hunting-board",
+  "summary": "参考搜寻板工具：为AI图像和视频创作建立有目标的视觉、动作、影片、镜头、武术、服装、场景与材质参考搜索板。用于缺少参考、需要对标或需要明确搜索方向时。",
+  "category": "video",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/reference-hunting-board"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 6,
+  "missing_expected": [],
+  "total_bytes": 29729,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 8316,
+      "sha256": "30e23e7b4857615c5f554ccaca430c550dac5cc8fd06a828e518c15226eb31a6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 320,
+      "sha256": "629b27db7c79ef955f56611f764f4e9b3c817403e887235b18e1e3028ca39199",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/action-tension-reference-atlas.md",
+      "size": 4152,
+      "sha256": "0737202ab470a9af8df90b36d1921d5a9a6fae825dea351b18b95935d02e7872",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/hunting-playbook.md",
+      "size": 3223,
+      "sha256": "29f416c08a492759033fdad07d5103dc5ac1ba7aa301467ecc1368e8bed3b3fa",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/web-reference-ingestion.md",
+      "size": 2958,
+      "sha256": "a5bc081e0920b06f62ece2ce9f7e2d4f7afb8e5c58613299a15f829ccdd48048",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/capture_web_reference.py",
+      "size": 10760,
+      "sha256": "ab09b6efc172523ab393d8c779510837e1f84e85d1d03cb2c22f48a3c83da01d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:56Z"
+}

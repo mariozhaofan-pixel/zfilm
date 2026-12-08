@@ -1,0 +1,72 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/emmanuel-lubezki-cinematography",
+  "slug": "emmanuel-lubezki-cinematography",
+  "local_dir": "emmanuel-lubezki-cinematography",
+  "title": "emmanuel-lubezki-cinematography",
+  "summary": "为明确请求 emmanuel-lubezki 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/emmanuel-lubezki-cinematography"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 101838,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 4331,
+      "sha256": "e9a274d415c5b161beb87a1050e422adc70fbd9a9d0c5a7344a045e07b105b37",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 46092,
+      "sha256": "1fe59f033fb5f3f0ba2646ab976bddd861a5c22dcc4f1d34653a70f834956ba6",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filmography-analysis.md",
+      "size": 14291,
+      "sha256": "d67f8159ca50c0e216394e8ff36d367cf8bffc0c8752edf0bba1689757f5ba2e",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-prompts.md",
+      "size": 19236,
+      "sha256": "3ab2b20c543a0cc6f732e96620dfd9f060ce03ee1d64e336c51c402cb9f51458",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-notes.md",
+      "size": 17888,
+      "sha256": "af1c42c5a5507f8ee6c6c2ab0a3f95ef9f1e99bba4296aab47e619f73db630a7",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:44Z"
+}

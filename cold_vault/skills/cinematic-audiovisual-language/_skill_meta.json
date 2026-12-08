@@ -1,0 +1,96 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/cinematic-audiovisual-language",
+  "slug": "cinematic-audiovisual-language",
+  "local_dir": "cinematic-audiovisual-language",
+  "title": "cinematic-audiovisual-language",
+  "summary": "电影化视听语言工具：用景别、机位、轴线、调度、镜头运动、剪辑关系、声音和光线等正式影视语言设计提示词、分镜、镜头表与场景计划。用于任何需要专业镜头表达的AI视频任务。",
+  "category": "creative-media",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/cinematic-audiovisual-language"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "7ebe6f006d6962ef254c09fb30d1edd5095b14c405f161c2a144a7aaff7dbfe7",
+  "zip_ok": true,
+  "expected_file_count": 8,
+  "saved_file_count": 8,
+  "missing_expected": [],
+  "total_bytes": 48528,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 26340,
+      "sha256": "dc628d5d1202b70330f9c6c2cd18f6a5a9102cf7c55645002d83add1c6c30ec7",
+      "expected_sha256": "dc628d5d1202b70330f9c6c2cd18f6a5a9102cf7c55645002d83add1c6c30ec7",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 284,
+      "sha256": "1346bc6440258bd478f26a77776840ddf080ad8b2f07997418a2fe9153fbc38e",
+      "expected_sha256": "1346bc6440258bd478f26a77776840ddf080ad8b2f07997418a2fe9153fbc38e",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/ai-video-shot-planning.md",
+      "size": 5260,
+      "sha256": "ec9db432bda4a31a597db09b1095301dacfcb64e39d64d0c38ebc3d2bb5082c9",
+      "expected_sha256": "ec9db432bda4a31a597db09b1095301dacfcb64e39d64d0c38ebc3d2bb5082c9",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/continuity-space-editing.md",
+      "size": 5026,
+      "sha256": "55926722dd98d179cd385422d59effaf1905dcb01cd4be5471a9c81ee441097d",
+      "expected_sha256": "55926722dd98d179cd385422d59effaf1905dcb01cd4be5471a9c81ee441097d",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/shot-function-grammar.md",
+      "size": 3389,
+      "sha256": "20b501e95f1eda8703bf1444f9d876b4ed6303df6304b0f0d4325424c4650356",
+      "expected_sha256": "20b501e95f1eda8703bf1444f9d876b4ed6303df6304b0f0d4325424c4650356",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/sound-rhythm.md",
+      "size": 2251,
+      "sha256": "31bd5b1246d782761ade13032f1ad73fe8d35c1b8390c8819a135452ec3fc62f",
+      "expected_sha256": "31bd5b1246d782761ade13032f1ad73fe8d35c1b8390c8819a135452ec3fc62f",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/source-map.md",
+      "size": 2862,
+      "sha256": "9995a03a5da1c9529d4e7e90a1809fd3595a527c901c992529a15d4e2898e79a",
+      "expected_sha256": "9995a03a5da1c9529d4e7e90a1809fd3595a527c901c992529a15d4e2898e79a",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "references/staging-mise-en-scene.md",
+      "size": 3116,
+      "sha256": "fdebbc9b521d09df0723d3a6a478414fc95e74244e54de02a5de58c8f051747b",
+      "expected_sha256": "fdebbc9b521d09df0723d3a6a478414fc95e74244e54de02a5de58c8f051747b",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:00:46Z"
+}

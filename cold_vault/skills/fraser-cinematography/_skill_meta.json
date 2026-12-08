@@ -1,0 +1,72 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/fraser-cinematography",
+  "slug": "fraser-cinematography",
+  "local_dir": "fraser-cinematography",
+  "title": "fraser-cinematography",
+  "summary": "为明确请求 fraser 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/fraser-cinematography"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 98008,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5339,
+      "sha256": "ffbd42ccf31128a0c3ee067e0cfbbb786c81e48987a173d3d4a7a96e75fa72dd",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 34410,
+      "sha256": "4733117ea4fc2e1690dbfffe407de175c9733cd9978a5bda3f0f7bfbed061471",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filmography-analysis.md",
+      "size": 13911,
+      "sha256": "d7bfc82da8b33bc605476b053504ad6696070dc7fcd08f9b40de77265761671c",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-prompts.md",
+      "size": 24036,
+      "sha256": "b32cb667c963a0b0e675856e0ce1523b962026e117095cda49a7618ace042041",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-notes.md",
+      "size": 20312,
+      "sha256": "348eb3ceff48e722a771d2780a6df800900af58a9f858beb377c03481cc8ae34",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:06:46Z"
+}

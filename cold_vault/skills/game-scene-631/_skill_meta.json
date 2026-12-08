@@ -1,0 +1,56 @@
+{
+  "id": "skill/5efke4no6wd5/5efke4no6wd5--personal/game-scene-631",
+  "slug": "game-scene-631",
+  "local_dir": "game-scene-631",
+  "title": "game-scene-631",
+  "summary": "该技能用于设计、改写、生成或评析游戏环境与影视场景图像，采用灵活的6:3:1层级结构，统筹构图、光照、色彩、空间布局、资产形态与信息密度。适合需要突出视觉焦点和主次分明的场景创作，不适用于无场景设计目标的孤立主体。目标用户为游戏美术师、场景设计师及影视概念创作者。",
+  "category": "image",
+  "language": "zh",
+  "version": "20260903.124418",
+  "author": {
+    "id": "5efke4no6wd5",
+    "name": "eric lee"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/5efke4no6wd5/5efke4no6wd5--personal/game-scene-631"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 3,
+  "missing_expected": [],
+  "total_bytes": 11953,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 4122,
+      "sha256": "2caf82d4ee6e3d89f934aa2773826616dc292674d99c4392327341bea1a695c8",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 286,
+      "sha256": "3e082c01f734b1e1656c3b56c952e070cace0b7bdf1bcfe12f4f75bf50446c7d",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/631-rulebook.md",
+      "size": 7545,
+      "sha256": "bb0f43f9c88dab17cab128b510630038428e6b30428ab43425fb366a2bc3c457",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:54Z"
+}

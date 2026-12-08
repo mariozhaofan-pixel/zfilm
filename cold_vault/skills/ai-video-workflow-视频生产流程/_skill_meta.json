@@ -1,0 +1,72 @@
+{
+  "id": "skill/honghouzi/honghouzi--personal/ai-video-workflow-%E8%A7%86%E9%A2%91%E7%94%9F%E4%BA%A7%E6%B5%81%E7%A8%8B",
+  "slug": "ai-video-workflow-视频生产流程",
+  "local_dir": "ai-video-workflow-视频生产流程",
+  "title": "AI Video Workflow｜视频生产流程",
+  "summary": "将文案、氛围底图、改图和视频生成串成可检查的 AI 视频生产流程，并提供阶段模板和质量检查点。",
+  "category": "creative-media",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--personal",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--personal/ai-video-workflow-%E8%A7%86%E9%A2%91%E7%94%9F%E4%BA%A7%E6%B5%81%E7%A8%8B"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": "cdfff4536f3da66dac013d6748ad8e7e3ec173d02aa5d2e24884cf49683911da",
+  "zip_ok": true,
+  "expected_file_count": 5,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 8188,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 2312,
+      "sha256": "9bf09ed2283bd7b337b31c27b903249483cea3a5aaf187118398cb89056bf256",
+      "expected_sha256": "9bf09ed2283bd7b337b31c27b903249483cea3a5aaf187118398cb89056bf256",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "scripts/workflow_guide.py",
+      "size": 3782,
+      "sha256": "124c4b0db3150989d5045ca3d0a68422632bd43ea6edb346d254f8ceb03dfe9c",
+      "expected_sha256": "124c4b0db3150989d5045ca3d0a68422632bd43ea6edb346d254f8ceb03dfe9c",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "templates/gemini_prompt.md",
+      "size": 675,
+      "sha256": "73b5a9350b74eec1284d1a29dfe2f18197f5906d52bbf1c436fd591ad6e8d713",
+      "expected_sha256": "73b5a9350b74eec1284d1a29dfe2f18197f5906d52bbf1c436fd591ad6e8d713",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "templates/mj_prompt.md",
+      "size": 722,
+      "sha256": "419244a4403442525f2be0e76c1900a2b0be854a1096467219ff1fbf9cb52c03",
+      "expected_sha256": "419244a4403442525f2be0e76c1900a2b0be854a1096467219ff1fbf9cb52c03",
+      "sha_match": true,
+      "source": "zip"
+    },
+    {
+      "path": "templates/video_prompt.md",
+      "size": 697,
+      "sha256": "d8de42899a60b3cd3f8770d5897afd453b854aa9afa557eba9f5a8cce46dd128",
+      "expected_sha256": "d8de42899a60b3cd3f8770d5897afd453b854aa9afa557eba9f5a8cce46dd128",
+      "sha_match": true,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T13:58:45Z"
+}

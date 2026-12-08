@@ -1,0 +1,58 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/action-showcase-direction",
+  "slug": "action-showcase-direction",
+  "local_dir": "action-showcase-direction",
+  "title": "action-showcase-direction",
+  "summary": "纯动作展示导演工具：围绕武器、装甲、机械能力、运动系统或角色战斗语言，设计无需对白也能成立的短时长动作展示。用于10至60秒动作概念片、能力展示和战斗片段时。",
+  "category": "tools-utilities",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": "honghouzi--video",
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/action-showcase-direction"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": "public",
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": false,
+  "expected_file_count": 3,
+  "saved_file_count": 3,
+  "missing_expected": [],
+  "total_bytes": 26518,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 10773,
+      "sha256": "8aa2716424efd28982c76906d22e1ef8550ea68c88d85c6ef5849391735dd5f4",
+      "expected_sha256": "8aa2716424efd28982c76906d22e1ef8550ea68c88d85c6ef5849391735dd5f4",
+      "sha_match": true,
+      "source": "read_skill_file"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 351,
+      "sha256": "6baab92855fa3b33fb6c6408e568fe9d70b8078fb3a257ef9db3606cc3af7014",
+      "expected_sha256": "6baab92855fa3b33fb6c6408e568fe9d70b8078fb3a257ef9db3606cc3af7014",
+      "sha_match": true,
+      "source": "read_skill_file"
+    },
+    {
+      "path": "references/pure-action-showcase-grammar.md",
+      "size": 15394,
+      "sha256": "64b96768ba257816e7e3d617880d71cab869224a6647ebcf3f0f039263e05b2d",
+      "expected_sha256": "64b96768ba257816e7e3d617880d71cab869224a6647ebcf3f0f039263e05b2d",
+      "sha_match": true,
+      "source": "read_skill_file"
+    }
+  ],
+  "status": "ok",
+  "errors": [
+    "get_skill_install_info: Failed get_skill_install_info after 7 attempts: MCP initialize HTTP 429: b'{\"error\":\"mcp_rate_limited\"}'"
+  ],
+  "harvested_at": "2026-12-02T14:00:47Z"
+}

@@ -1,0 +1,72 @@
+{
+  "id": "skill/q7r6a384b4fv/q7r6a384b4fv--personal/prieto-cinematography",
+  "slug": "prieto-cinematography",
+  "local_dir": "prieto-cinematography",
+  "title": "prieto-cinematography",
+  "summary": "为明确请求 prieto 摄影风格或其对应摄影师视觉语言的任务编写图片/视频提示词、分析构图与色彩、设计打光。泛泛的电影感或自然光需求不单独触发；按场景选择技法并尊重用户指定的时代、主体和模型。",
+  "category": "text",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "q7r6a384b4fv",
+    "name": "ke mo"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/q7r6a384b4fv/q7r6a384b4fv--personal/prieto-cinematography"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 5,
+  "missing_expected": [],
+  "total_bytes": 123788,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 5557,
+      "sha256": "c925378b5ac9fcc51f1ab7c53396c5217d89d1f723eebb8a5cda5b8b64d91f08",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "assets/poster.webp",
+      "size": 50226,
+      "sha256": "4c69647d6564a408ac92a4208ea9be7128a065c880a7d2d545b15d3a8312c095",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/filmography-analysis.md",
+      "size": 18682,
+      "sha256": "c7d25f896b496b19128b7a1bd96d9250a4fcd54a5614da2d1c3b28ff080667d9",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/style-prompts.md",
+      "size": 26904,
+      "sha256": "812e7d90bbd727a2f05dd710d8656a276de14a973b42af58efc0c9e3c2021903",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "references/visual-notes.md",
+      "size": 22419,
+      "sha256": "341c4df648e17bf22257310bde7a93d6493f5454eaae32d2705757331cd647e1",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:07:00Z"
+}

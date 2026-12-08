@@ -1,0 +1,64 @@
+{
+  "id": "skill/honghouzi/honghouzi--video/visual-calibration-loop",
+  "slug": "visual-calibration-loop",
+  "local_dir": "visual-calibration-loop",
+  "title": "visual-calibration-loop",
+  "summary": "视觉校准循环工具：基于剧本、镜头表、品牌内容或已有生成结果，持续比较目标与输出，校准角色、构图、色彩、材质、光线、风格和镜头一致性。用于多轮视觉迭代。",
+  "category": "image",
+  "language": "zh",
+  "version": "1.0.0",
+  "author": {
+    "id": "honghouzi",
+    "name": "邪恶红猴子"
+  },
+  "namespace": null,
+  "source": {
+    "page": "/skills/honghouzi/honghouzi--video/visual-calibration-loop"
+  },
+  "usageRights": "以包内许可与作者授权为准",
+  "access": null,
+  "restrictedFilesPresent": false,
+  "manifestSha256": null,
+  "zip_ok": true,
+  "expected_file_count": 0,
+  "saved_file_count": 4,
+  "missing_expected": [],
+  "total_bytes": 16248,
+  "saved_files": [
+    {
+      "path": "SKILL.md",
+      "size": 10002,
+      "sha256": "e056fc6e71c00842e9a122533593d46638beb489a2b6a965354e46ad7f5d23c0",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 282,
+      "sha256": "735990b7d0a3fd7ae414a1f0e95c88ecf389bcd6b32a46f0e01c396083212949",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "test-prompts.json",
+      "size": 4508,
+      "sha256": "35a4d3bb9e09495118fed3fc50099987c31a252807e2b3f3f1abbae28affc3d4",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    },
+    {
+      "path": "test-results.md",
+      "size": 1456,
+      "sha256": "32581199581236763ffb0b1348105b2094e70ef621432953d1ed134347d37c98",
+      "expected_sha256": null,
+      "sha_match": null,
+      "source": "zip"
+    }
+  ],
+  "status": "ok",
+  "errors": [],
+  "harvested_at": "2026-12-02T14:03:57Z"
+}
