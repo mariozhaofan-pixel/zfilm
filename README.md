@@ -17,13 +17,14 @@
 
 ## 项目简介：半教学式 AIGC 影视全栈开源参考工程
 
-**ZFilm Studio** 既是一套开箱即用的 **AI 短剧与影视工业化承制工作台**（覆盖 **编剧立项与大纲 → 逐场剧本定稿 → 实名角色/场景/道具视觉资产定妆 → Seedance 2.5 五栏导演分镜** 全流程），也是一份面向 AIGC 开发者、提示词工程师与影视创作者的**半教学式全栈工程样板**。
+**ZFilm Studio** 既是一套**可直接在个人电脑零服务器运行的本地 AI 影视创作工作台**（也支持团队/云端部署，覆盖 **编剧立项与大纲 → 逐场剧本定稿 → 实名角色/场景/道具视觉资产定妆 → Seedance 2.5 五栏导演分镜** 全流程），也是一份面向 AIGC 开发者、提示词工程师与影视创作者的**半教学式全栈工程样板**。
 
-如果你希望学习如何把大模型真正落地为可控、省钱、可演进的垂类生产级产品，本仓库手把手展示了三个核心工程实践：
+如果你希望在自己电脑上搭建一套私有专属的 AI 影视工作台，或学习如何把大模型真正落地为可控、省钱、可演进的垂类生产级产品，本仓库手把手展示了四个核心工程实践：
 
-1. **🔄 多模型分级路由与解耦演进**：如何用 `zfilm_router_v51.py` + `zfilm_opus_backend.py` 把「审美核心 / 工程流 / 普通问答」解耦分流，并随着新一代大模型迭代通过 `.env` 平滑升级兼容，不被单一模型绑死（见[第三章](#三模型架构平滑演进设计如何兼容未来新一代大模型)与[进阶教学文档](docs/TUTORIAL_EXTENDING_GUIDE.md)）；
-2. **📚 活水知识库 RAG（持续无限扩充）**：如何用零外部向量库依赖的 SQLite FTS5（CJK Bigram）实现「基础种子层 + `/admin` 可视化自定义规则卡层」双层知识库，随时追加新导演/编剧/美术规则卡且重建索引永不丢失（见[第二章](#二活水知识库架构如何持续无限扩充专业规则)）；
-3. **🛠️ Agentic 多轮工具自动归档与治理**：如何通过流式 SSE、多轮工具回调（Mini-RAG 检索、自动归档/补丁文档、跨集连贯性巡检、生图角色板防遮挡）与 `/admin` 多租户双池账本后台，构成完整单仓自包含产品。
+1. **💻 个人本地工作台即开即用（零服务器 / 零域名 / 零邮箱配置）**：Windows 双击 `双击启动本地工作台.bat` 或全平台一行 `python start_workbench.py`，自动建好 1,077 卡本地知识库与免邮验证本地主创账号并弹出浏览器，**所有剧本、资产与知识库 100% 存储在你自己的 `./data` 目录**（见[第六章 · 模式 A](#模式-a个人本地工作台推荐个人自用与学习)）；
+2. **🔄 多模型分级路由与解耦演进**：如何用 `zfilm_router_v51.py` + `zfilm_opus_backend.py` 把「审美核心 / 工程流 / 普通问答」解耦分流，并随着新一代大模型迭代通过 `.env` 平滑升级兼容，不被单一模型绑死（见[第三章](#三模型架构平滑演进设计如何兼容未来新一代大模型)与[进阶教学文档](docs/TUTORIAL_EXTENDING_GUIDE.md)）；
+3. **📚 活水知识库 RAG（持续无限扩充）**：如何用零外部向量库依赖的 SQLite FTS5（CJK Bigram）实现「基础种子层 + `/admin` 可视化自定义规则卡层」双层知识库，随时追加新导演/编剧/美术规则卡且重建索引永不丢失（见[第二章](#二活水知识库架构如何持续无限扩充专业规则)）；
+4. **🛠️ Agentic 多轮工具自动归档与治理**：如何通过流式 SSE、多轮工具回调（Mini-RAG 检索、自动归档/补丁文档、跨集连贯性巡检、生图角色板防遮挡）与 `/admin` 多租户双池账本后台，构成完整单仓自包含产品。
 
 > **协作者零外部依赖承诺**：本仓库不含任何私密密钥、真实用户数据或历史运行库，同时已完整收录前后端全部源码、双主创内置 Skill 包、1,077 张知识库种子卡及 201 套冷存 Skill / 5,050 条分类提示词语料（所有单文件均 `< 8 MB`，免 Git LFS 原生 `git clone`）。填入自己的 API Key 后，3 分钟即可一键完成数据库初始化、知识库构建并拉起完整前后端。
 
@@ -121,87 +122,88 @@ ZFilm 的知识库并非一次性写死的静态 Prompt，而是由 [`zfilm_kb_e
 ├── deploy/                        # 脱敏版 systemd 服务模板与 Caddyfile.example
 ├── .env.example                   # 全量环境变量与多模型 API 密钥对接模板
 ├── requirements.txt               # Python 依赖清单
-├── Dockerfile & docker-compose.yml# 容器化一键部署配置
-├── start_local.ps1 / start_local.sh # Windows / macOS / Linux 本地一键启动脚本
+├── start_workbench.py             # ⭐ 跨平台一键个人本地工作台启动器（自动建库/免邮激活/探活弹浏览器）
+├── 双击启动本地工作台.bat          # ⭐ Windows 双击即跑入口（自动检测 Python 与依赖并启动本地工作台）
+├── start_local.ps1 / start_local.sh # Windows / macOS / Linux 命令行快捷入口（自动调用 start_workbench.py）
+├── Dockerfile & docker-compose.yml# 团队/服务器容器化一键部署配置
 ├── CONTRIBUTING.md                # 开源共建与 PR 提交指南
 └── LICENSE                        # ZFilm 非商业开源协作许可证 v1.0（中英双语）
 ```
 
 ---
 
-## 六、协作者 3 分钟本地启动指南
+## 六、快速开始：双模式部署指南
 
-### 1. 克隆并安装依赖（Python 3.11+）
+ZFilm 支持两种部署形态，**强烈推荐个人创作者与学习者首选「模式 A：个人本地工作台」**，零服务器费用即可在自己电脑上跑通全栈体验：
+
+### 模式 A：个人本地工作台（推荐个人自用与学习）
+
+> **💻 零云服务器 · 零域名 · 零邮箱配置 · 数据 100% 留存本机 `./data/`**
+> 无需购买 VPS，也无需折腾 Resend/SMTP 邮件服务。首次启动自动初始化 **1,077 卡本地 FTS5 知识库**并激活免邮验证的本地主创/管理员账号；若在本机注册新号且未配置邮件，6 位验证码会自动打印在启动终端窗口！
+
+#### 1. 克隆项目并配置你的 API 密钥（Python 3.10+）
 
 ```bash
 git clone https://github.com/mariozhaofan-pixel/zfilm.git
 cd zfilm
-python -m venv .venv
-# Windows PowerShell: .\.venv\Scripts\Activate.ps1
-# macOS / Linux:      source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-### 2. 配置自己的 API 密钥与模型 ID
-
-```bash
 cp .env.example .env
 ```
 
-编辑 `.env`，按第四章建议填入密钥（也可按需替换任意兼容模型 ID）：
+编辑 `.env`，按第四章建议填入你自己的模型密钥（未填密钥前也可以先启动浏览界面与 `/admin` 知识库管理）：
 
-| 环境变量 | 是否必填 | 用途说明 |
+| 环境变量 | 本地自用是否必填 | 用途说明 |
 | :--- | :---: | :--- |
-| `ANTHROPIC_API_KEY` / `ZFILM_OPUS_MODEL` | 必填 | L3 旗舰编剧/导演分镜（推荐 `claude-opus-5-5`）及 L1/L2 备援（`ZFILM_L1_ANTHROPIC_MODEL` / `ZFILM_L2_ANTHROPIC_MODEL`） |
-| `OPENAI_API_KEY` / `ZFILM_L1_MODEL` / `ZFILM_L2_MODEL` | 必填 | L1 普通问答（推荐 `gpt-6-luna`）与 L2 工程工作流（推荐 `gpt-6.2-sol`，走 `/v1/responses`） |
-| `OPENLUX_API_KEY` / `OPENLUX_BASE_URL` | 生图必填 | 角色板、场景基准图、道具图生成与改图上游（兼容 OpenAI Images 协议） |
-| `ZFILM_ADMIN_TOKEN` | 必填 | 网关调用内部后端与本机回环运维鉴权（请设为随机长串） |
-| `ZFILM_INIT_ADMIN_USER` / `ZFILM_INIT_ADMIN_PASSWORD` | 必填 | 首次运行自动创建的 `/admin` 管理员账号与密码 |
-| `ZFILM_DEFAULT_INVITE_CODE` | 选填 | 新用户注册门禁默认邀请码（默认 `ZFILM2026_DEV`） |
-| `ZFILM_RESEND_API_KEY` / `ZFILM_SMTP_*` | 选填 | 邮箱验证码发信通道（本地学习可在 `/admin` 关闭强制邮箱验证） |
+| `ANTHROPIC_API_KEY` / `ZFILM_OPUS_MODEL` | AI 对话必填 | L3 旗舰编剧/导演分镜（推荐 `claude-opus-5-5`）及 L1/L2 备援（`ZFILM_L1_ANTHROPIC_MODEL` / `ZFILM_L2_ANTHROPIC_MODEL`） |
+| `OPENAI_API_KEY` / `ZFILM_L1_MODEL` / `ZFILM_L2_MODEL` | AI 对话必填 | L1 普通问答（推荐 `gpt-6-luna`）与 L2 工程工作流（推荐 `gpt-6.2-sol`，走 `/v1/responses`） |
+| `OPENLUX_API_KEY` / `OPENLUX_BASE_URL` | 生图时必填 | 角色板、场景基准图、道具图生成与改图上游（兼容 OpenAI Images 协议） |
+| `ZFILM_INIT_ADMIN_USER` / `ZFILM_INIT_ADMIN_PASSWORD` | 可用默认 | 首次运行自动创建的免邮激活本地主创/管理员账号（默认 `admin` / `ChangeMeNow#2026`） |
+| `ZFILM_ADMIN_TOKEN` | 可留空自动生成 | 内部鉴权令牌（本地工作台首次启动会自动生成随机安全令牌） |
+| `ZFILM_RESEND_API_KEY` / `ZFILM_SMTP_*` | **本地免填** | 本地模式下未配置时，注册验证码自动直出至终端控制台 |
 
-### 3. 一键初始化知识库并启动服务
+#### 2. 一键启动个人本地工作台（自动弹浏览器）
 
-- **Windows PowerShell**：
-  ```powershell
-  .\start_local.ps1
-  ```
-- **macOS / Linux**：
+- **Windows 用户（最简双击方式）**：直接双击仓库根目录的 **`双击启动本地工作台.bat`**（自动检查 Python 与依赖、建好 1,077 卡知识库并打开浏览器）；或在 PowerShell 执行 `.\start_local.ps1`；
+- **macOS / Linux / 全平台通用命令**：
   ```bash
-  chmod +x start_local.sh && ./start_local.sh
+  pip install -r requirements.txt
+  python start_workbench.py
+  # 或执行: chmod +x start_local.sh && ./start_local.sh
   ```
-- **仅初始化数据库与 1,077 卡知识库（不启动进程）**：
-  ```bash
-  python scripts/bootstrap_dev.py --init-only
-  ```
+- **常用命令行参数**：
+  - `python start_workbench.py --check`：不启动服务，快速自检 Python 环境、数据库与 1,077 卡知识库；
+  - `python start_workbench.py --no-browser`：静默启动双服务，不自动打开浏览器；
+  - `python start_workbench.py --bind 0.0.0.0`：允许局域网内其他设备（如 iPad/手机）访问你的本地工作台；
+  - 按 **`Ctrl+C`** 即可一键安全停止前后端双进程。
 
-启动成功后访问：
+启动成功后自动弹出：
 - 主创作工作台：`http://127.0.0.1:18000/`
-- 管理员后台：`http://127.0.0.1:18000/admin`（使用 `.env` 中配置的管理员账密登录）
+- 本地知识库与后台管理：`http://127.0.0.1:18000/admin`（使用终端打印的本地主创/管理员账密登录，随时增删改查专属规则卡）
 
 ---
 
-## 七、Docker 与 Linux VPS 生产部署
+### 模式 B：团队 / 云端服务器部署（Docker & Linux VPS）
 
-### Docker Compose 一键运行
+如需在独立云主机部署供多人协作（非商业研究/内部教学用途），可使用 Docker Compose 或 systemd + Caddy HTTPS：
+
+#### Docker Compose 一键运行
 
 ```bash
-cp .env.example .env  # 填入你的 API Key
+cp .env.example .env  # 填入你的 API Key、随机 ZFILM_ADMIN_TOKEN 与管理员账密
 docker compose up -d --build
 curl http://127.0.0.1:18000/health
 ```
 
-### Linux VPS（systemd + Caddy HTTPS）
+#### Linux VPS（systemd + Caddy HTTPS）
 
 参考 `deploy/` 目录下的脱敏配置模板：
 1. 将代码部署至 `/opt/zfilm/app`，创建 Python 虚拟环境 `/opt/zfilm/venv` 并安装 `requirements.txt`；
-2. 将 `.env.example` 复制为 `/etc/zfilm/zfilm.env`（权限 `chmod 600`）并填写真实密钥；
+2. 将 `.env.example` 复制为 `/etc/zfilm/zfilm.env`（权限 `chmod 600`）并填写真实密钥与发信配置；
 3. 执行 `/opt/zfilm/venv/bin/python /opt/zfilm/app/scripts/bootstrap_dev.py --init-only --data-dir /opt/zfilm/data`；
 4. 复制 `deploy/zfilm-opus-backend.service.example`、`deploy/zfilm-gateway.service.example` 至 `/etc/systemd/system/` 并启用，配合 `deploy/Caddyfile.example` 签发自动 HTTPS。
 
 ---
 
-## 八、进阶教学与二次开发指引
+## 七、进阶教学与二次开发指引
 
 - 🎓 **半教学实战指南**：**[《ZFilm 进阶教学：如何持续扩充知识库与平滑接入新一代大模型 API》](docs/TUTORIAL_EXTENDING_GUIDE.md)**（手把手演示新增规则卡、`.env` 平滑替换模型 ID、以及扩展自定义 API 端点）
 - 📚 **知识库与冷存语料说明**：[docs/KNOWLEDGE_BASE_AND_VAULT.md](docs/KNOWLEDGE_BASE_AND_VAULT.md)
@@ -213,7 +215,7 @@ python scripts/verify_zero_secrets.py
 
 ---
 
-## 九、🤝 参与共建与合作联系
+## 八、🤝 参与共建与合作联系
 
 我们诚邀全球 AIGC 开发者、AI 导演、编剧及提示词工程师共同参与 ZFilm 开源生态建设：
 - **开源代码与规则卡贡献**：请阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 并直接提交 Issue / Pull Request；
@@ -221,7 +223,7 @@ python scripts/verify_zero_secrets.py
 
 ---
 
-## 十、⚖️ 开源许可与反商用声明
+## 九、⚖️ 开源许可与反商用声明
 
 本项目采用 **[《ZFilm 非商业开源协作许可证 v1.0》（Non-Commercial Open Collaboration License v1.0）](LICENSE)** 发布：
 - ✅ **允许**：个人学习、学术研究、非营利技术探索与向本项目提交 PR/Issue 开源共建；

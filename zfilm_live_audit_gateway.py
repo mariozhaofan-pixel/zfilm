@@ -1777,6 +1777,32 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
         email_cfg = store.get_email_settings(mask_secrets=False)
         backup_smtp_ready = _load_env_backup_smtp_cfg(email_cfg).get("configured", False)
         if not email_cfg.get("is_configured") and not backup_smtp_ready:
+            peer_ip = (request.client.host if request.client else "").strip()
+            forwarded = any(
+                (request.headers.get(h) or "").strip()
+                for h in ("cf-connecting-ip", "x-real-ip", "x-forwarded-for")
+            )
+            if (peer_ip in ("127.0.0.1", "::1", "localhost")) and not forwarded:
+                store.mark_email_code_delivery(code_id, "local_console", "本地工作台终端输出")
+                print(
+                    "\n"
+                    "============================================================\n"
+                    "  [ZFilm 本地工作台] 邮件通道未配置，验证码已直出至本终端\n"
+                    f"  邮箱：{email}\n"
+                    f"  6位验证码：{code_plain}  （15 分钟内有效）\n"
+                    "============================================================\n",
+                    flush=True,
+                )
+                return JSONResponse(
+                    {
+                        "ok": True,
+                        "local_console_mode": True,
+                        "cooldown_seconds": 60,
+                        "ttl_minutes": 15,
+                        "message": "本地工作台模式：未配置邮件服务，6 位验证码已直接打印到启动终端窗口（15 分钟内有效）",
+                    },
+                    status_code=200,
+                )
             store.mark_email_code_delivery(code_id, "pending_config", "未配置发信密钥")
             return JSONResponse(
                 {"ok": False, "detail": "系统邮件发信服务尚未配置，请联系管理员在后台开启或获取验证码"},

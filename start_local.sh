@@ -2,9 +2,10 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-if [ ! -f ".env" ]; then
-  cp ".env.example" ".env"
-  echo "[ZFilm] Created .env from .env.example. Please fill in your API keys."
+if [ -x ".venv/bin/python" ]; then
+  PY_CMD=".venv/bin/python"
+else
+  PY_CMD="python3"
 fi
 
-exec python3 scripts/bootstrap_dev.py "$@"
+exec "$PY_CMD" start_workbench.py "$@"
