@@ -1,0 +1,57 @@
+# ZFilm 非商业开源协作许可证（ZFilm Non-Commercial Open Collaboration License v1.0）
+
+版权所有 © 2026 Mario（抖音：晚上睡不赵 / 唯一官方授权与合作联系微信：`MARIOZHAOFAN`）。保留所有权利。
+
+---
+
+## 中文正本（以中文条款为准）
+
+本仓库（ZFilm Studio 全栈前后端架构、智能路由与审计引擎、知识库种子、内置双主创 Skill 及相关工程文档与资产，以下统称「本项目」）旨在推动 AIGC 影视创作与生成技术生态的开放交流与共同进步。
+
+### 1. 允许的非商业使用与开源共建（Permitted Non-Commercial Uses）
+在完整保留本许可证文件及原作者版权声明的前提下，本项目向个人及非营利机构授予免费、非独占、不可转让的许可，用于：
+- **个人学习与技术研究**：阅读、克隆、本地部署、调试与二次修改本项目代码及架构；
+- **学术研究与非营利交流**：在非商业性的学术论文、技术分享或开源社区讨论中引用本项目（须注明来源及作者）；
+- **开源共建（Issue / PR）**：向本仓库提交 Bug 修复、功能优化、架构升级、非涉密视听规则卡与文档改进，共同完善 AIGC 影视创作工具链。
+
+### 2. 严格禁止的商业用途（Strict Prohibition of Commercial Use）
+**未经版权所有人（Mario）本人事先书面授权，严禁任何个人、团队、公司或商业组织将本项目的全部或任何部分（含前后端源码、路由/提示词工程、内置 Skill、知识库规则卡或衍生作品）用于任何直接或间接的商业用途**，包括但不限于：
+1. **收费网站 / SaaS / 会员制运营**：基于本项目搭建或部署面向公众/企业的收费创作平台、订阅制网站、点数充值系统或广告变现服务；
+2. **商业 API 转售与代制作服务**：将本项目封装为商业 API 接口对外售卖，或作为商业影视/广告/短剧代制作公司的对外盈利平台；
+3. **企业内部商业生产部署**：将本项目部署于盈利性企业、MCN 机构或商业工作室的生产环境中用于商业项目交付与降本增效；
+4. **换皮去署名与打包售卖**：删除/篡改原作者版权声明与署名后进行换皮二次分发，或在任何渠道以课程附件、源码包、提示词包或私有镜像形式有偿售卖。
+
+### 3. 商业授权与官方合作联系方式（Commercial Licensing & Collaboration）
+如您或您的企业希望将本项目用于商业部署、企业级定制开发、品牌联名或深度技术合作，**必须事先取得版权所有人（Mario）本人的正式书面授权**：
+- **唯一官方授权与合作联系微信：`MARIOZHAOFAN`**（添加时请注明「ZFilm 商业授权 / 开源合作 + 机构或团队名称」）。
+
+### 4. 免责声明（Disclaimer of Warranty）
+本项目按「现状（AS IS）」提供，不附带任何明示或暗示的担保（包括但不限于适销性、特定用途适用性及不侵权担保）。在任何情况下，版权所有人不对因使用或无法使用本项目而引起的任何直接、间接、附带或后果性损失承担责任。
+
+> 说明：仓库中 `cold_vault/` 目录下收录的第三方公开语料/参考资料仅作非商业学习、研究与规则提炼参考，其原始版权归各自原作者所有，不得用于任何商业打包或转售。
+
+---
+
+## English Translation (For Reference; Chinese Version Prevails)
+
+Copyright © 2026 Mario (Official Licensing & Collaboration Contact — WeChat: `MARIOZHAOFAN`). All Rights Reserved.
+
+### 1. Permitted Non-Commercial Use & Open Collaboration
+Subject to retaining this License file and all copyright notices intact, permission is granted free of charge to individuals and non-profit entities solely for:
+- Personal study, local experimentation, and non-commercial technical research;
+- Academic publication and non-profit community exchange with clear attribution;
+- Contributing Issues, Pull Requests, architecture improvements, and documentation back to this open repository to advance the AIGC filmmaking ecosystem.
+
+### 2. Prohibited Commercial Uses (Authorization Required)
+**Without prior explicit written authorization from the Copyright Holder (Mario), NO individual, team, or organization may use any part of this Project (including frontend/backend code, routing/prompt engineering, built-in skills, curated KB cards, or derivative works) for any direct or indirect commercial purpose**, including but not limited to:
+1. Operating paid SaaS platforms, subscription/credit-based websites, or ad-monetized public services;
+2. Reselling commercial APIs or using the platform for paid client production services;
+3. Deploying inside for-profit companies, MCNs, or commercial studios for commercial production workflows;
+4. White-labeling, stripping attribution, or bundling/selling source code, prompts, or knowledge assets in courses or paid packages.
+
+### 3. Commercial Authorization & Official Contact
+For any commercial licensing, enterprise customization, or official partnership, prior written authorization from Mario is strictly required:
+- **Official WeChat Contact: `MARIOZHAOFAN`**
+
+### 4. Disclaimer
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THIS SOFTWARE.

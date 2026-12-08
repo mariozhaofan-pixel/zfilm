@@ -41,6 +41,12 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("personal_email", re.compile(r"mariozhaofan@gmail\.com|\b\d{6,12}@qq\.com\b", re.IGNORECASE)),
     ("prod_invite_code", re.compile(r"\bganlanqiu\b", re.IGNORECASE)),
     ("real_refresh_token", re.compile(r'"refresh_token"\s*:\s*"[A-Za-z0-9._-]{24,}"')),
+    ("aws_akia", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+    ("slack_webhook", re.compile(r"https://hooks\.slack\.com/services/[A-Za-z0-9/_-]+")),
+    ("discord_webhook", re.compile(r"https://(?:ptb\.|canary\.)?discord(?:app)?\.com/api/webhooks/\d+/[A-Za-z0-9_-]+")),
+    ("feishu_webhook", re.compile(r"https://open\.(?:feishu\.cn|larksuite\.com)/open-apis/bot/v2/hook/[A-Za-z0-9_-]+")),
+    ("dingtalk_webhook", re.compile(r"https://oapi\.dingtalk\.com/robot/send\?access_token=[A-Za-z0-9_-]+")),
+    ("telegram_bot", re.compile(r"\b\d{8,11}:AA[A-Za-z0-9_-]{30,}\b")),
 ]
 
 ALLOWLIST_VALUES = (

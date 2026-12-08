@@ -1,5 +1,17 @@
 # ZFilm Studio — AI 影视承制全栈工作台（v9.9 · GPT-6 + Opus 5.5 三级智能路由）
 
+![Version](https://img.shields.io/badge/Version-v9.9%20GPT--6%20%2B%20Opus%205.5-2563eb?style=flat-square)
+![License](https://img.shields.io/badge/License-Non--Commercial%20(Auth%20Required)-dc2626?style=flat-square)
+![WeChat](https://img.shields.io/badge/WeChat-%E5%90%88%E4%BD%9C%E4%B8%8E%E6%8E%88%E6%9D%83%3A%20MARIOZHAOFAN-16a34a?style=flat-square)
+![PRs Welcome](https://img.shields.io/badge/PRs-Welcome%20(%E5%BC%80%E6%BA%90%E5%85%B1%E5%BB%BA)-7c3aed?style=flat-square)
+
+**开源初心与共建邀请**：我们开源 ZFilm 完整前后端架构、三级智能路由与视听知识库工程，希望汇聚更多开发者、AI 导演、编剧与视觉创作者共同参与打磨完善，一起为 AIGC 影视创作与生成技术生态出一份力！欢迎提交 Issue / PR 共建（详见 [CONTRIBUTING.md](CONTRIBUTING.md)）。
+
+> [!IMPORTANT]
+> **🚫 非商用开源声明（Non-Commercial Only）**
+> 本项目遵循 [《ZFilm 非商业开源协作许可证 v1.0》](LICENSE)：**仅限个人学习、学术研究、非营利交流与开源共建，严禁未经版权所有人书面授权用于任何商业用途**（包括收费 SaaS/会员站、付费 API 转售、商业代制作平台、企业商业生产部署及去署名换皮售卖）。
+> **如需商业授权、企业定制合作或深度技术共建，请联系作者本人授权 —— 唯一官方合作联系微信：`MARIOZHAOFAN`**。
+
 ZFilm Studio 是一套面向 AI 短剧与影视工业化承制的**全栈单仓自包含系统**，涵盖五步共创工作台（创意选向 → 项目立项与大纲 → 逐场剧本定稿 → 实名视觉资产与角色板定妆 → 导演分镜与 Seedance 2.5 五栏视频提示词编译）、双主创专家 Skill 引擎、本地 FTS5 影视知识库（1,077 规则卡）、201 套冷存 Skill 与 5,050 条结构化提示词语料库，以及多租户权限与账本管理后台（`/admin`）。
 
 > **协作者零外部依赖承诺**：本仓库不含任何私密密钥、真实用户数据或历史运行库，同时已完整收录前后端全部源码、双主创内置 Skill 包、知识库种子卡及结构化冷存语料（所有单文件均 `< 8 MB`，免 Git LFS 原生 `git clone`）。协作者仅需填入自己的 API Key，即可 3 分钟内一键完成数据库初始化、1,077 张知识库构建并启动完整前后端。
@@ -148,3 +160,21 @@ curl http://127.0.0.1:18000/health
 ```bash
 python scripts/verify_zero_secrets.py
 ```
+
+---
+
+## 七、🤝 参与共建与合作联系
+
+我们诚邀全球 AIGC 开发者、AI 导演、编剧及提示词工程师共同参与 ZFilm 开源生态建设：
+- **开源代码与规则卡贡献**：请阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 并直接提交 Issue / Pull Request；
+- **商业授权 / 企业合作 / 深度交流**：请添加版权所有人（Mario）唯一官方微信 **`MARIOZHAOFAN`**（添加请备注「ZFilm 开源合作 / 商业授权」）。
+
+---
+
+## 八、⚖️ 开源许可与反商用声明
+
+本项目采用 **[《ZFilm 非商业开源协作许可证 v1.0》（Non-Commercial Open Collaboration License v1.0）](LICENSE)** 发布：
+- ✅ **允许**：个人学习、学术研究、非营利技术探索与向本项目提交 PR/Issue 开源共建；
+- 🚫 **严禁**：未经版权所有人（Mario）事先书面授权的任何商业用途（含收费 SaaS/会员站、付费 API 转售、企业商业生产部署、去署名换皮及打包售卖源码/提示词/知识库资产）；
+- 📩 **唯一商业授权联系微信**：**`MARIOZHAOFAN`**。
+
