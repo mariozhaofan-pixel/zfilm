@@ -7774,7 +7774,7 @@
     return b64 ? `data:${mime};base64,${b64}` : "";
   }
 
-  function parseAssetSlotAndMetaFromFilename(rawFilename) {
+  function parseAssetSlotAndMetaFromFilename(rawFilename, relPath = "") {
     const fn = String(rawFilename || "").split("/").pop() || "";
     const noExt = fn.replace(/\.[^.]+$/, "");
     const m = noExt.match(/^@?图片\s*0*(\d+)[_\-\s]+(.+?)(?:[_\-\s]+(角色身份板|角色板|场景基准图|场景图|关键道具图|道具图|视觉资产))?$/);
@@ -7787,11 +7787,29 @@
     };
     if (m) {
       const slotNum = Number(m[1]);
-      const name = String(m[2] || `资产${slotNum}`).replace(/^_+|_+$/g, "").slice(0, 32) || `资产${slotNum}`;
+      const name = String(m[2] || `资产${slotNum}`).replace(/^_+|_+$/g, "").slice(0, 48) || `资产${slotNum}`;
       const cat = mapCat(m[3]) || inferAssetNameAndCategory(name, "", slotNum - 1).category || "视觉资产";
       return { slotNum, name, category: cat, hasExplicitSlot: true };
     }
-    const cleanBase = noExt.replace(/^_+|_+$/g, "").slice(0, 32) || "本地导入图";
+    let cleanBase = noExt.replace(/^_+|_+$/g, "").trim() || "本地导入图";
+    if (relPath) {
+      const normSegs = normalizeRelPath(relPath).split("/");
+      normSegs.pop();
+      const stdDirs = new Set(["01_立项与剧本", "02_视觉资产", "03_导演分镜", "04_视觉资产原图"]);
+      if (normSegs.length > 0 && stdDirs.has(normSegs[0])) normSegs.shift();
+      const customDirs = normSegs
+        .map((s) => String(s || "").replace(/[\\/:*?"<>|]+/g, "_").replace(/^_+|_+$/g, "").trim())
+        .filter(Boolean);
+      if (customDirs.length > 0) {
+        const lastDir = customDirs[customDirs.length - 1];
+        const prefixDirs = cleanBase.toLowerCase().startsWith(lastDir.toLowerCase())
+          ? customDirs.slice(0, -1)
+          : customDirs;
+        const combined = [...prefixDirs, cleanBase].join("_");
+        if (combined) cleanBase = combined;
+      }
+    }
+    cleanBase = cleanBase.slice(0, 48) || "本地导入图";
     const inferred = inferAssetNameAndCategory(cleanBase, "", 0);
     return { slotNum: 0, name: cleanBase, category: inferred.category || "本地导入图", hasExplicitSlot: false };
   }
@@ -7898,17 +7916,82 @@
     return String(txt || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
   }
 
+  const STANDARD_ARCHIVE_TOP_DIRS = new Set(["01_立项与剧本", "02_视觉资产", "03_导演分镜", "04_视觉资产原图"]);
+
   function extractCleanDocStem(rawName) {
     const base = String(rawName || "").split("/").pop() || "";
     return base
       .replace(/\.[^.]+$/, "")
       .replace(/[\\/:*?"<>|]+/g, "_")
       .trim()
-      .slice(0, 48) || "导入文档";
+      .slice(0, 64) || "导入文档";
   }
 
-  function classifyImportedDocTargetRel(origRel, origFilename, contentText = "") {
-    const safeStem = extractCleanDocStem(origFilename || origRel);
+  function buildSubfolderAwareStem(relPath, rawFilename = "") {
+    const norm = normalizeRelPath(relPath || rawFilename || "");
+    const segs = norm.split("/").filter(Boolean);
+    const base = segs.pop() || String(rawFilename || "").split("/").pop() || "";
+    const rawStem = base
+      .replace(/\.[^.]+$/, "")
+      .replace(/[\\/:*?"<>|]+/g, "_")
+      .replace(/^_+|_+$/g, "")
+      .trim() || "导入文档";
+    if (segs.length > 0 && STANDARD_ARCHIVE_TOP_DIRS.has(segs[0])) {
+      segs.shift();
+    }
+    const dirParts = [];
+    for (const seg of segs) {
+      const cleanSeg = String(seg || "")
+        .replace(/[\\/:*?"<>|]+/g, "_")
+        .replace(/^_+|_+$/g, "")
+        .trim();
+      if (!cleanSeg) continue;
+      if (dirParts.length && dirParts[dirParts.length - 1].toLowerCase() === cleanSeg.toLowerCase()) continue;
+      dirParts.push(cleanSeg);
+    }
+    if (dirParts.length > 0 && rawStem.toLowerCase().startsWith(dirParts[dirParts.length - 1].toLowerCase())) {
+      dirParts.pop();
+    }
+    const merged = [...dirParts, rawStem].join("_").replace(/^_+|_+$/g, "").trim();
+    return (merged || rawStem || "导入文档").slice(0, 72);
+  }
+
+  function extractCleanFileExt(rawName) {
+    const m = String(rawName || "").match(/\.([a-z0-9]+)$/i);
+    return m ? m[1].toLowerCase() : "";
+  }
+
+  function reserveDisambiguatedStem(baseStem, sourceRel, sourceExt, batchClaimedStemToSource) {
+    const cleanBase = String(baseStem || "导入文档").trim();
+    const tryClaim = (candidate) => {
+      const key = candidate.toLowerCase();
+      const prevOwner = batchClaimedStemToSource.get(key);
+      if (!prevOwner || prevOwner === sourceRel) {
+        batchClaimedStemToSource.set(key, sourceRel);
+        return candidate;
+      }
+      return "";
+    };
+    const direct = tryClaim(cleanBase);
+    if (direct) return direct;
+    const extTag = String(sourceExt || "").replace(/[^a-z0-9]/gi, "").toLowerCase();
+    if (extTag) {
+      const withExt = tryClaim(`${cleanBase.slice(0, 62)}_${extTag}`);
+      if (withExt) return withExt;
+      for (let n = 2; n <= 99; n++) {
+        const numberedExt = tryClaim(`${cleanBase.slice(0, 58)}_${extTag}_${n}`);
+        if (numberedExt) return numberedExt;
+      }
+    }
+    for (let n = 2; n <= 99; n++) {
+      const numbered = tryClaim(`${cleanBase.slice(0, 64)}_${n}`);
+      if (numbered) return numbered;
+    }
+    return `${cleanBase.slice(0, 58)}_${Date.now().toString(36)}`;
+  }
+
+  function classifyImportedDocTargetRel(origRel, origFilename, contentText = "", forcedStem = "") {
+    const safeStem = String(forcedStem || buildSubfolderAwareStem(origRel, origFilename)).trim() || "导入文档";
     const reservedStems = new Set([
       MASTER_INDEX_FILE.replace(/\.md$/i, ""),
       WIKI_FILE.replace(/\.md$/i, ""),
@@ -7927,26 +8010,39 @@
     return normalizeRelPath(`${folder}/${finalStem}.md`);
   }
 
-  function findExistingMdByStem(p, stem, diskMdMap) {
-    const key = String(stem || "").trim().toLowerCase();
-    if (!key) return null;
-    if (p && p.files) {
-      for (const [rel, val] of Object.entries(p.files)) {
-        if (!/\.md$/i.test(rel) || !String(val || "").trim()) continue;
-        if (extractCleanDocStem(rel).toLowerCase() === key) {
-          return { rel, source: "workspace", lastModified: Infinity };
-        }
-      }
+  function isCanonicalSingleLevelMdRel(relPath) {
+    const norm = normalizeRelPath(relPath);
+    const segs = norm.split("/");
+    if (segs.length === 1) return true;
+    if (segs.length === 2 && STANDARD_ARCHIVE_TOP_DIRS.has(segs[0])) return true;
+    return false;
+  }
+
+  function allocateNonCollidingTargetRel(p, preferredRel, reservedBatchTargets) {
+    const norm = normalizeRelPath(preferredRel);
+    const claim = (cand) => {
+      const k = cand.toLowerCase();
+      if (reservedBatchTargets && reservedBatchTargets.has(k)) return "";
+      if (p && p.files && String(p.files[cand] || "").trim()) return "";
+      if (reservedBatchTargets) reservedBatchTargets.add(k);
+      return cand;
+    };
+    const first = claim(norm);
+    if (first) return first;
+    const m = norm.match(/^(.*?)(\.md)$/i);
+    const prefix = m ? m[1] : norm;
+    const ext = m ? m[2] : ".md";
+    for (let n = 2; n <= 99; n++) {
+      const cand = claim(`${prefix}_${n}${ext}`);
+      if (cand) return cand;
     }
-    if (diskMdMap && diskMdMap.has(key)) {
-      return diskMdMap.get(key);
-    }
-    return null;
+    return norm;
   }
 
   async function runRichDocConversionPool(queue, p, opts = {}) {
     if (!Array.isArray(queue) || !queue.length) return { converted: [], failed: [] };
     const concurrency = Math.max(1, Math.min(3, Number(opts.concurrency || 3)));
+    const reservedBatchTargets = opts.reservedBatchTargets || new Set();
     const total = queue.length;
     const converted = [];
     const failed = [];
@@ -7959,7 +8055,7 @@
         const item = queue[idx];
         if (!item || !item.file) continue;
         started++;
-        updateDiskStatusBanner(p, `⏳ 正在智能转换文档 ${Math.min(started, total)}/${total}：${item.name}…`);
+        updateDiskStatusBanner(p, `⏳ 正在智能转换文档 ${Math.min(started, total)}/${total}：${item.rel || item.name}…`);
         try {
           const parsed = await parseDocFile(item.file);
           const fullTxt = String(
@@ -7968,16 +8064,15 @@
             ""
           ).trim();
           if (!fullTxt) {
-            failed.push({ name: item.name, reason: "正文为空" });
+            failed.push({ name: item.rel || item.name, reason: "正文为空" });
             continue;
           }
-          const targetRel = classifyImportedDocTargetRel(item.rel, item.name, fullTxt);
-          if (!p.files[targetRel] || !String(p.files[targetRel]).trim()) {
-            p.files[targetRel] = fullTxt;
-            converted.push({ rel: targetRel, sourceName: item.name, chars: fullTxt.length });
-          }
+          const preferredRel = classifyImportedDocTargetRel(item.rel, item.name, fullTxt, item.reservedStem);
+          const targetRel = allocateNonCollidingTargetRel(p, preferredRel, reservedBatchTargets);
+          p.files[targetRel] = fullTxt;
+          converted.push({ rel: targetRel, sourceName: item.rel || item.name, chars: fullTxt.length });
         } catch (err) {
-          failed.push({ name: item.name, reason: (err && err.message) || "解析失败" });
+          failed.push({ name: item.rel || item.name, reason: (err && err.message) || "解析失败" });
         }
       }
     }
@@ -7994,13 +8089,17 @@
     if (!p || !Array.isArray(restoredEntries) || !restoredEntries.length) return 0;
     p.assetImages = normalizeProjectAssetImages(p);
     const existingBySlotName = new Set();
-    const existingCanonKeys = new Set();
+    const existingCanonicalMirrors = new Set();
     const existingBinSigs = new Set();
+    const existingUsedNames = new Set();
     const registerExisting = (it, idx) => {
       const mt = getAssetMeta(it, idx);
       existingBySlotName.add(formatStandardAssetFilename(mt, idx).toLowerCase());
       const ck = canonicalAssetDedupKey(mt.name);
-      if (ck) existingCanonKeys.add(ck);
+      if (ck) {
+        existingCanonicalMirrors.add(ck);
+        existingUsedNames.add(ck);
+      }
       const bs = assetBinarySignature(mt.url || it.url);
       if (bs) existingBinSigs.add(bs);
     };
@@ -8013,7 +8112,6 @@
     let added = 0;
 
     if (p.assetImages.length === 0 && slotted.length > 0) {
-      // Fresh project restoration: preserve exact slot order 1..N!
       const maxSlot = Math.min(60, Math.max(...slotted.map((x) => x.slotNum)));
       const slotArr = new Array(maxSlot).fill(null);
       slotted.forEach((entry) => {
@@ -8031,7 +8129,10 @@
             createdAt: Date.now()
           };
           const ck = canonicalAssetDedupKey(entry.name);
-          if (ck) existingCanonKeys.add(ck);
+          if (ck) {
+            existingCanonicalMirrors.add(ck);
+            existingUsedNames.add(ck);
+          }
           if (bs) existingBinSigs.add(bs);
           added++;
         }
@@ -8044,7 +8145,7 @@
         const stdKey = formatStandardAssetFilename({ name: entry.name, category: entry.category }, targetIdx).toLowerCase();
         const ck = canonicalAssetDedupKey(entry.name);
         const bs = assetBinarySignature(entry.url);
-        if (existingBySlotName.has(stdKey) || (ck && existingCanonKeys.has(ck)) || (bs && existingBinSigs.has(bs))) continue;
+        if (existingBySlotName.has(stdKey) || (ck && existingCanonicalMirrors.has(ck)) || (bs && existingBinSigs.has(bs))) continue;
         const assetObj = {
           url: entry.url,
           visionUrl: entry.visionUrl || entry.url,
@@ -8060,26 +8161,43 @@
           p.assetImages.push(assetObj);
         }
         existingBySlotName.add(stdKey);
-        if (ck) existingCanonKeys.add(ck);
+        if (ck) {
+          existingCanonicalMirrors.add(ck);
+          existingUsedNames.add(ck);
+        }
         if (bs) existingBinSigs.add(bs);
         added++;
       }
     }
 
     for (const entry of unslotted) {
-      const ck = canonicalAssetDedupKey(entry.name);
       const bs = assetBinarySignature(entry.url);
-      if ((ck && existingCanonKeys.has(ck)) || (bs && existingBinSigs.has(bs))) continue;
+      if (bs && existingBinSigs.has(bs)) continue;
+      let finalName = String(entry.name || "本地导入图").trim();
+      const ck = canonicalAssetDedupKey(finalName);
+      // Only skip by name if it matches an already-synced canonical/slotted mirror copy
+      if (ck && existingCanonicalMirrors.has(ck)) continue;
+      if (ck && existingUsedNames.has(ck)) {
+        for (let n = 2; n <= 99; n++) {
+          const cand = `${finalName.slice(0, 42)}_${n}`;
+          const candKey = canonicalAssetDedupKey(cand);
+          if (!existingUsedNames.has(candKey)) {
+            finalName = cand;
+            break;
+          }
+        }
+      }
       p.assetImages.push({
         url: entry.url,
         visionUrl: entry.visionUrl || entry.url,
-        name: entry.name,
+        name: finalName,
         category: entry.category,
         prompt: "",
         frontHeadMasked: false,
         createdAt: Date.now()
       });
-      if (ck) existingCanonKeys.add(ck);
+      const finalCk = canonicalAssetDedupKey(finalName);
+      if (finalCk) existingUsedNames.add(finalCk);
       if (bs) existingBinSigs.add(bs);
       added++;
     }
@@ -8100,21 +8218,22 @@
     }
   }
 
-  async function scanDirHandleIntoProject(dirHandle, p) {
+  async function ingestNormalizedFolderEntries(entries, p) {
     const mdExts = /\.md$/i;
     const convertibleTextExts = /\.(txt|srt|vtt|ass|csv|tsv)$/i;
     const rawConfigTextExts = /\.(json|yaml|yml)$/i;
     const richDocExts = /\.(docx|pdf|xlsx|xlsm|epub|rtf)$/i;
     const imgExts = /\.(png|jpe?g|webp)$/i;
-    const skipDirs = new Set([".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build", "__MACOSX"]);
 
     p.assetImages = normalizeProjectAssetImages(p);
     ensureProjectFiles(p);
 
-    const preExistingWorkspaceMdStems = new Set();
+    // Immutable pre-scan snapshot of workspace .md files (prevents 3-concurrency race & protects user edits)
+    const preExistingMdSnapshot = new Map(); // canonicalStemLower -> { rel, source: "workspace"|"disk", lastModified }
     for (const [k, v] of Object.entries(p.files || {})) {
       if (/\.md$/i.test(k) && String(v || "").trim()) {
-        preExistingWorkspaceMdStems.add(extractCleanDocStem(k).toLowerCase());
+        const stemKey = buildSubfolderAwareStem(k).toLowerCase();
+        preExistingMdSnapshot.set(stemKey, { rel: k, source: "workspace", lastModified: Infinity });
       }
     }
 
@@ -8124,50 +8243,73 @@
     const richDocCandidates = [];
     const imgCandidates = [];
 
-    async function walk(handle, prefix, depth) {
-      if (depth > 5) return;
-      for await (const entry of handle.values()) {
-        if (shouldSkipLocalEntryName(entry.name)) continue;
-        if (entry.kind === "directory") {
-          if (skipDirs.has(entry.name)) continue;
-          await walk(entry, prefix ? `${prefix}/${entry.name}` : entry.name, depth + 1);
-        } else if (entry.kind === "file") {
-          const rel = normalizeRelPath(prefix ? `${prefix}/${entry.name}` : entry.name);
-          if (mdExts.test(entry.name) && mdCandidates.length < 200) {
-            mdCandidates.push({ entry, name: entry.name, rel });
-          } else if (convertibleTextExts.test(entry.name) && plainTextCandidates.length < 100) {
-            plainTextCandidates.push({ entry, name: entry.name, rel });
-          } else if (rawConfigTextExts.test(entry.name) && rawConfigCandidates.length < 60) {
-            rawConfigCandidates.push({ entry, name: entry.name, rel });
-          } else if (richDocExts.test(entry.name) && richDocCandidates.length < 40) {
-            richDocCandidates.push({ entry, name: entry.name, rel });
-          } else if (imgExts.test(entry.name) && imgCandidates.length < 160) {
-            imgCandidates.push({ entry, name: entry.name, rel });
-          }
-        }
-      }
+    for (const item of entries) {
+      if (!item || !item.rel || !item.name) continue;
+      if (mdExts.test(item.name) && mdCandidates.length < 200) mdCandidates.push(item);
+      else if (convertibleTextExts.test(item.name) && plainTextCandidates.length < 120) plainTextCandidates.push(item);
+      else if (rawConfigTextExts.test(item.name) && rawConfigCandidates.length < 60) rawConfigCandidates.push(item);
+      else if (richDocExts.test(item.name) && richDocCandidates.length < 60) richDocCandidates.push(item);
+      else if (imgExts.test(item.name) && imgCandidates.length < 160) imgCandidates.push(item);
     }
 
-    await walk(dirHandle, "", 0);
+    // Deterministic sort order so repeated binds assign identical canonical/disambiguated stems
+    const sortByRel = (a, b) => String(a.rel).localeCompare(String(b.rel), "zh-CN");
+    mdCandidates.sort((a, b) => {
+      const aCanon = isCanonicalSingleLevelMdRel(a.rel) ? 0 : 1;
+      const bCanon = isCanonicalSingleLevelMdRel(b.rel) ? 0 : 1;
+      return (aCanon - bCanon) || sortByRel(a, b);
+    });
+    plainTextCandidates.sort(sortByRel);
+    rawConfigCandidates.sort(sortByRel);
+    richDocCandidates.sort(sortByRel);
+    imgCandidates.sort(sortByRel);
 
     let fileCount = 0;
     const importedDocsMeta = [];
-    const diskMdMap = new Map();
+    const reservedBatchTargets = new Set(
+      Object.entries(p.files || {})
+        .filter(([, v]) => String(v || "").trim().length > 0)
+        .map(([k]) => normalizeRelPath(k).toLowerCase())
+    );
+    const batchClaimedMdStems = new Map();
 
-    // 1. Load existing .md files first (with UTF-8 -> GB18030 smart decode)
+    // 1. Load existing .md files first (canonical single-level paths first, subfolder .md flattened deterministically)
     for (const item of mdCandidates) {
       if (fileCount >= 200) break;
       try {
-        const f = await item.entry.getFile();
-        if (f.size > 2 * 1024 * 1024) continue;
+        const f = await item.getFile();
+        if (!f || f.size > 2 * 1024 * 1024) continue;
         const txt = await decodeTextFileSmart(f);
         if (!txt.trim()) continue;
-        const stemKey = extractCleanDocStem(item.name).toLowerCase();
-        diskMdMap.set(stemKey, { rel: item.rel, source: "disk", lastModified: Number(f.lastModified || 0) });
-        if (!p.files[item.rel] || !String(p.files[item.rel]).trim()) {
-          p.files[item.rel] = txt;
+        const canonStem = buildSubfolderAwareStem(item.rel, item.name);
+        const canonKey = canonStem.toLowerCase();
+        const isCanon = isCanonicalSingleLevelMdRel(item.rel);
+        const prevSnap = preExistingMdSnapshot.get(canonKey);
+
+        if (isCanon) {
+          if (!prevSnap || prevSnap.source !== "workspace") {
+            preExistingMdSnapshot.set(canonKey, { rel: item.rel, source: "disk", lastModified: Number(f.lastModified || 0) });
+          }
+          batchClaimedMdStems.set(canonKey, item.rel);
+          if (!p.files[item.rel] || !String(p.files[item.rel]).trim()) {
+            p.files[item.rel] = txt;
+            reservedBatchTargets.add(normalizeRelPath(item.rel).toLowerCase());
+            fileCount++;
+            importedDocsMeta.push({ rel: item.rel, chars: txt.length });
+          }
+        } else {
+          // User subfolder .md (e.g. 第01集/设定.md vs 第02集/设定.md): map to canonical 01_立项与剧本/第01集_设定.md
+          if (prevSnap && (prevSnap.source === "workspace" || !f.lastModified || prevSnap.lastModified >= Number(f.lastModified || 0))) {
+            batchClaimedMdStems.set(canonKey, prevSnap.rel);
+            continue;
+          }
+          const finalStem = reserveDisambiguatedStem(canonStem, item.rel, "md", batchClaimedMdStems);
+          const preferredRel = classifyImportedDocTargetRel(item.rel, item.name, txt, finalStem);
+          const targetRel = allocateNonCollidingTargetRel(p, preferredRel, reservedBatchTargets);
+          p.files[targetRel] = txt;
+          preExistingMdSnapshot.set(finalStem.toLowerCase(), { rel: targetRel, source: "disk", lastModified: Number(f.lastModified || 0) });
           fileCount++;
-          importedDocsMeta.push({ rel: item.rel, chars: txt.length });
+          importedDocsMeta.push({ rel: targetRel, chars: txt.length });
         }
       } catch {}
     }
@@ -8176,8 +8318,8 @@
     for (const item of rawConfigCandidates) {
       if (fileCount >= 200) break;
       try {
-        const f = await item.entry.getFile();
-        if (f.size > 1024 * 1024) continue;
+        const f = await item.getFile();
+        if (!f || f.size > 1024 * 1024) continue;
         const txt = await decodeTextFileSmart(f);
         if (txt.trim() && (!p.files[item.rel] || !String(p.files[item.rel]).trim())) {
           p.files[item.rel] = txt;
@@ -8186,54 +8328,61 @@
       } catch {}
     }
 
-    // 3. Convert plain text scripts/notes (.txt/.srt/.vtt/.ass/.csv/.tsv) with GB18030 fallback -> canonical .md (idempotent)
-    let convertedTextCount = 0;
+    // 3. Synchronously reserve unique stems across ALL convertible sources (rich docs + plain text) BEFORE async conversion!
+    //    This guarantees zero 3-concurrency race AND zero silent drop when same folder has both .docx and .pdf (or A_B/x vs A/B_x)!
+    const batchClaimedConvertibleStems = new Map(); // stemKey -> sourceRel
+    const plainTextPlan = [];
     for (const item of plainTextCandidates) {
-      if (fileCount >= 200) break;
       try {
-        const f = await item.entry.getFile();
-        if (f.size > 2 * 1024 * 1024) continue;
-        const stem = extractCleanDocStem(item.name);
-        const stemKey = stem.toLowerCase();
-        if (preExistingWorkspaceMdStems.has(stemKey)) continue;
-        const existingDiskMd = diskMdMap.get(stemKey);
-        if (existingDiskMd && (!f.lastModified || existingDiskMd.lastModified >= Number(f.lastModified || 0))) {
+        const f = await item.getFile();
+        if (!f || f.size <= 0 || f.size > 2 * 1024 * 1024) continue;
+        const baseStem = buildSubfolderAwareStem(item.rel, item.name);
+        const reservedStem = reserveDisambiguatedStem(baseStem, item.rel, extractCleanFileExt(item.name), batchClaimedConvertibleStems);
+        const existingSnap = preExistingMdSnapshot.get(reservedStem.toLowerCase());
+        if (existingSnap && (existingSnap.source === "workspace" || !f.lastModified || existingSnap.lastModified >= Number(f.lastModified || 0))) {
           continue;
         }
-        const txt = await decodeTextFileSmart(f);
-        if (!txt.trim()) continue;
-        const targetRel = classifyImportedDocTargetRel(item.rel, item.name, txt);
-        if (!p.files[targetRel] || !String(p.files[targetRel]).trim()) {
-          p.files[targetRel] = txt;
-          diskMdMap.set(stemKey, { rel: targetRel, source: "converted_txt", lastModified: Date.now() });
-          fileCount++;
-          convertedTextCount++;
-          importedDocsMeta.push({ rel: targetRel, chars: txt.length });
-        }
+        plainTextPlan.push({ file: f, name: item.name, rel: item.rel, reservedStem });
       } catch {}
     }
 
-    // 4. Filter & convert rich documents (.docx/.pdf/.xlsx/.xlsm/.epub/.rtf <= 25MB) via 3-concurrency /web-api/parse-doc
     const richQueue = [];
     for (const item of richDocCandidates) {
       try {
-        const f = await item.entry.getFile();
-        if (f.size <= 0 || f.size > 25 * 1024 * 1024) continue;
-        const stem = extractCleanDocStem(item.name);
-        const stemKey = stem.toLowerCase();
-        if (preExistingWorkspaceMdStems.has(stemKey)) continue;
-        const existingMd = findExistingMdByStem(p, stem, diskMdMap);
-        if (existingMd && (existingMd.source === "workspace" || !f.lastModified || existingMd.lastModified >= Number(f.lastModified || 0))) {
+        const f = await item.getFile();
+        if (!f || f.size <= 0 || f.size > 25 * 1024 * 1024) continue;
+        const baseStem = buildSubfolderAwareStem(item.rel, item.name);
+        const reservedStem = reserveDisambiguatedStem(baseStem, item.rel, extractCleanFileExt(item.name), batchClaimedConvertibleStems);
+        const existingSnap = preExistingMdSnapshot.get(reservedStem.toLowerCase());
+        if (existingSnap && (existingSnap.source === "workspace" || !f.lastModified || existingSnap.lastModified >= Number(f.lastModified || 0))) {
           continue;
         }
-        richQueue.push({ file: f, name: item.name, rel: item.rel, stemKey });
+        richQueue.push({ file: f, name: item.name, rel: item.rel, reservedStem });
       } catch {}
     }
+
+    // 4. Execute plain text conversions (.txt/.srt/.vtt/.ass/.csv/.tsv with UTF-8 -> GB18030)
+    let convertedTextCount = 0;
+    for (const item of plainTextPlan) {
+      if (fileCount >= 200) break;
+      try {
+        const txt = await decodeTextFileSmart(item.file);
+        if (!txt.trim()) continue;
+        const preferredRel = classifyImportedDocTargetRel(item.rel, item.name, txt, item.reservedStem);
+        const targetRel = allocateNonCollidingTargetRel(p, preferredRel, reservedBatchTargets);
+        p.files[targetRel] = txt;
+        fileCount++;
+        convertedTextCount++;
+        importedDocsMeta.push({ rel: targetRel, chars: txt.length });
+      } catch {}
+    }
+
+    // 5. Execute 3-concurrency rich document conversions via /web-api/parse-doc
     let convertedRichCount = 0;
     let failedRichCount = 0;
     if (richQueue.length > 0) {
       showStudioToast(`📄 发现 ${richQueue.length} 份富格式文档，正在智能转换归档为 .md...`);
-      const convRes = await runRichDocConversionPool(richQueue, p, { concurrency: 3 });
+      const convRes = await runRichDocConversionPool(richQueue, p, { concurrency: 3, reservedBatchTargets });
       convertedRichCount = convRes.converted.length;
       failedRichCount = convRes.failed.length;
       fileCount += convertedRichCount;
@@ -8242,42 +8391,44 @@
       });
     }
 
-    // 5. Load & deduplicate asset images (canonical 02_视觉资产/@图片N_ first so root originals never double!)
-    const existingImgCanonKeys = new Set();
+    // 6. Load & deduplicate asset images (subfolder-aware naming + canonical 02_视觉资产/@图片N_ priority + binary-sig dedup)
+    const existingCanonicalMirrorKeys = new Set();
     const existingImgFileNames = new Set();
     const existingImgBinSigs = new Set();
     p.assetImages.forEach((it, idx) => {
       const mt = getAssetMeta(it, idx);
       existingImgFileNames.add(formatStandardAssetFilename(mt, idx).toLowerCase());
       const ck = canonicalAssetDedupKey(mt.name);
-      if (ck) existingImgCanonKeys.add(ck);
+      if (ck) existingCanonicalMirrorKeys.add(ck);
       const bs = assetBinarySignature(mt.url || it.url);
       if (bs) existingImgBinSigs.add(bs);
     });
 
     const parsedImgCandidates = imgCandidates.map((item) => {
-      const parsedMeta = parseAssetSlotAndMetaFromFilename(item.name);
+      const parsedMeta = parseAssetSlotAndMetaFromFilename(item.name, item.rel);
       const isCanonicalAssetDir = /^02_视觉资产\//.test(item.rel);
       const isLegacyDir = /^04_视觉资产原图\//.test(item.rel);
       const priority = (isCanonicalAssetDir && parsedMeta.hasExplicitSlot)
         ? 0
         : (parsedMeta.hasExplicitSlot && !isLegacyDir ? 1 : (isLegacyDir ? 3 : 2));
-      return { ...item, parsedMeta, isLegacyDir, priority };
-    }).sort((a, b) => (a.priority - b.priority) || (a.parsedMeta.slotNum - b.parsedMeta.slotNum));
+      return { ...item, parsedMeta, isCanonicalAssetDir, isLegacyDir, priority };
+    }).sort((a, b) => (a.priority - b.priority) || (a.parsedMeta.slotNum - b.parsedMeta.slotNum) || sortByRel(a, b));
 
     let imgCount = 0;
     const restoredAssets = [];
     for (const item of parsedImgCandidates) {
       if (imgCount >= 60) break;
-      const lowerEntry = String(item.name || "").toLowerCase();
+      const lowerRel = String(item.rel || "").toLowerCase();
       const ck = canonicalAssetDedupKey(item.parsedMeta.name);
-      if (existingImgFileNames.has(lowerEntry) || (ck && existingImgCanonKeys.has(ck))) continue;
+      if (existingImgFileNames.has(lowerRel)) continue;
+      // Skip unslotted image only if a canonical 02_视觉资产/@图片N_* mirror with same canonical key already exists
+      if (!item.parsedMeta.hasExplicitSlot && ck && existingCanonicalMirrorKeys.has(ck)) continue;
       if (item.isLegacyDir && item.parsedMeta.hasExplicitSlot && restoredAssets.some((x) => x.slotNum === item.parsedMeta.slotNum)) {
         continue;
       }
       try {
-        const f = await item.entry.getFile();
-        if (f.size <= 0 || f.size > 18 * 1024 * 1024) continue;
+        const f = await item.getFile();
+        if (!f || f.size <= 0 || f.size > 18 * 1024 * 1024) continue;
         const binData = await readFileEntryLosslessAsAsset(f);
         if (!binData || !binData.url) continue;
         const bs = assetBinarySignature(binData.url);
@@ -8292,8 +8443,10 @@
           visionUrl: binData.visionUrl || binData.url,
           fromLegacy: item.isLegacyDir
         });
-        existingImgFileNames.add(lowerEntry);
-        if (ck) existingImgCanonKeys.add(ck);
+        existingImgFileNames.add(lowerRel);
+        if ((item.isCanonicalAssetDir || item.parsedMeta.hasExplicitSlot) && ck) {
+          existingCanonicalMirrorKeys.add(ck);
+        }
         if (bs) existingImgBinSigs.add(bs);
         imgCount++;
       } catch {}
@@ -8301,6 +8454,41 @@
 
     const restoredAssetCount = applySlottedRestoredAssets(p, restoredAssets);
     migrateLegacyStoryboardFile(p);
+
+    return {
+      fileCount,
+      convertedTextCount,
+      convertedRichCount,
+      failedRichCount,
+      restoredAssetCount,
+      importedDocsMeta
+    };
+  }
+
+  async function scanDirHandleIntoProject(dirHandle, p) {
+    const skipDirs = new Set([".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build", "__MACOSX"]);
+    const collectedEntries = [];
+
+    async function walk(handle, prefix, depth) {
+      if (depth > 5 || collectedEntries.length >= 600) return;
+      for await (const entry of handle.values()) {
+        if (shouldSkipLocalEntryName(entry.name)) continue;
+        if (entry.kind === "directory") {
+          if (skipDirs.has(entry.name)) continue;
+          await walk(entry, prefix ? `${prefix}/${entry.name}` : entry.name, depth + 1);
+        } else if (entry.kind === "file") {
+          const rel = normalizeRelPath(prefix ? `${prefix}/${entry.name}` : entry.name);
+          collectedEntries.push({
+            rel,
+            name: entry.name,
+            getFile: () => entry.getFile()
+          });
+        }
+      }
+    }
+
+    await walk(dirHandle, "", 0);
+    const res = await ingestNormalizedFolderEntries(collectedEntries, p);
 
     const keys = Object.keys(p.files);
     if (!p.files[DEFAULT_MAIN_FILE] && keys.length > 2) {
@@ -8317,20 +8505,20 @@
     p.localFolderName = dirHandle.name;
     p.lastDiskSyncAt = new Date().toLocaleTimeString("zh-CN", { hour12: false });
     await idbPut("fs_handles", { projId: p.id, handle: dirHandle, folderName: dirHandle.name });
-    if (convertedRichCount > 0 || convertedTextCount > 0 || restoredAssetCount > 0) {
+    if (res.convertedRichCount > 0 || res.convertedTextCount > 0 || res.restoredAssetCount > 0) {
       drawerOpen = true;
     }
     saveProjects();
     renderAll();
     updateContextTokenMeter();
     const syncRes = await syncAllProjectFilesToDisk(p, { interactive: false });
-    await finalizeFolderImportSyncAndWiki(p, importedDocsMeta);
+    await finalizeFolderImportSyncAndWiki(p, res.importedDocsMeta);
     if (syncRes && syncRes.ok) {
       const parts = [];
-      if (fileCount > 0) parts.push(`${fileCount} 份文档`);
-      if (convertedRichCount + convertedTextCount > 0) parts.push(`含智能转换 ${convertedRichCount + convertedTextCount} 份`);
-      if (restoredAssetCount > 0) parts.push(`${restoredAssetCount} 张资产图`);
-      if (failedRichCount > 0) parts.push(`${failedRichCount} 份解析跳过`);
+      if (res.fileCount > 0) parts.push(`${res.fileCount} 份文档`);
+      if (res.convertedRichCount + res.convertedTextCount > 0) parts.push(`含智能转换 ${res.convertedRichCount + res.convertedTextCount} 份`);
+      if (res.restoredAssetCount > 0) parts.push(`${res.restoredAssetCount} 张资产图`);
+      if (res.failedRichCount > 0) parts.push(`${res.failedRichCount} 份解析跳过`);
       const extraRestore = parts.length ? `（${parts.join("，")}）` : "";
       showStudioToast(`✓ 已绑定「${dirHandle.name}」${extraRestore}并同步 ${syncRes.docCount} 份文档与 ${syncRes.imgCount} 张资产图至本地目录`);
     }
@@ -8339,29 +8527,10 @@
   async function importFallbackFileListIntoProject(fileList, p) {
     const files = Array.from(fileList || []);
     if (!files.length) return;
-    const mdExts = /\.md$/i;
-    const convertibleTextExts = /\.(txt|srt|vtt|ass|csv|tsv)$/i;
-    const rawConfigTextExts = /\.(json|yaml|yml)$/i;
-    const richDocExts = /\.(docx|pdf|xlsx|xlsm|epub|rtf)$/i;
-    const imgExts = /\.(png|jpe?g|webp)$/i;
     let folderRoot = "";
-    p.assetImages = normalizeProjectAssetImages(p);
-    ensureProjectFiles(p);
+    const collectedEntries = [];
 
-    const preExistingWorkspaceMdStems = new Set();
-    for (const [k, v] of Object.entries(p.files || {})) {
-      if (/\.md$/i.test(k) && String(v || "").trim()) {
-        preExistingWorkspaceMdStems.add(extractCleanDocStem(k).toLowerCase());
-      }
-    }
-
-    const mdItems = [];
-    const txtItems = [];
-    const cfgItems = [];
-    const richItems = [];
-    const imgItems = [];
-
-    for (const f of files.slice(0, 400)) {
+    for (const f of files.slice(0, 600)) {
       const rawRel = (f.webkitRelativePath || f.name).replace(/\\/g, "/");
       const segs = rawRel.split("/");
       if (!folderRoot && segs.length > 1) folderRoot = segs[0];
@@ -8370,151 +8539,25 @@
       if (shouldSkipLocalEntryName(baseName)) continue;
       if (/(^|\/)(\.git|node_modules|__pycache__|\.venv|venv|dist|build|__MACOSX)\//.test(rel)) continue;
       if (rel.split("/").some((seg) => shouldSkipLocalEntryName(seg))) continue;
-
-      if (mdExts.test(baseName) && mdItems.length < 200) mdItems.push({ file: f, name: baseName, rel });
-      else if (convertibleTextExts.test(baseName) && txtItems.length < 100) txtItems.push({ file: f, name: baseName, rel });
-      else if (rawConfigTextExts.test(baseName) && cfgItems.length < 60) cfgItems.push({ file: f, name: baseName, rel });
-      else if (richDocExts.test(baseName) && richItems.length < 40) richItems.push({ file: f, name: baseName, rel });
-      else if (imgExts.test(baseName) && imgItems.length < 160) imgItems.push({ file: f, name: baseName, rel });
-    }
-
-    let fileCount = 0;
-    const importedDocsMeta = [];
-    const diskMdMap = new Map();
-
-    for (const item of mdItems) {
-      if (fileCount >= 200 || item.file.size > 2 * 1024 * 1024) continue;
-      try {
-        const txt = await decodeTextFileSmart(item.file);
-        if (!txt.trim()) continue;
-        const stemKey = extractCleanDocStem(item.name).toLowerCase();
-        diskMdMap.set(stemKey, { rel: item.rel, source: "disk", lastModified: Number(item.file.lastModified || 0) });
-        if (!p.files[item.rel] || !String(p.files[item.rel]).trim()) {
-          p.files[item.rel] = txt;
-          fileCount++;
-          importedDocsMeta.push({ rel: item.rel, chars: txt.length });
-        }
-      } catch {}
-    }
-
-    for (const item of cfgItems) {
-      if (fileCount >= 200 || item.file.size > 1024 * 1024) continue;
-      try {
-        const txt = await decodeTextFileSmart(item.file);
-        if (txt.trim() && (!p.files[item.rel] || !String(p.files[item.rel]).trim())) {
-          p.files[item.rel] = txt;
-          fileCount++;
-        }
-      } catch {}
-    }
-
-    let convertedTextCount = 0;
-    for (const item of txtItems) {
-      if (fileCount >= 200 || item.file.size > 2 * 1024 * 1024) continue;
-      try {
-        const stem = extractCleanDocStem(item.name);
-        const stemKey = stem.toLowerCase();
-        if (preExistingWorkspaceMdStems.has(stemKey)) continue;
-        const existingDiskMd = diskMdMap.get(stemKey);
-        if (existingDiskMd && (!item.file.lastModified || existingDiskMd.lastModified >= Number(item.file.lastModified || 0))) {
-          continue;
-        }
-        const txt = await decodeTextFileSmart(item.file);
-        if (!txt.trim()) continue;
-        const targetRel = classifyImportedDocTargetRel(item.rel, item.name, txt);
-        if (!p.files[targetRel] || !String(p.files[targetRel]).trim()) {
-          p.files[targetRel] = txt;
-          diskMdMap.set(stemKey, { rel: targetRel, source: "converted_txt", lastModified: Date.now() });
-          fileCount++;
-          convertedTextCount++;
-          importedDocsMeta.push({ rel: targetRel, chars: txt.length });
-        }
-      } catch {}
-    }
-
-    const richQueue = [];
-    for (const item of richItems) {
-      if (item.file.size <= 0 || item.file.size > 25 * 1024 * 1024) continue;
-      const stem = extractCleanDocStem(item.name);
-      const stemKey = stem.toLowerCase();
-      if (preExistingWorkspaceMdStems.has(stemKey)) continue;
-      const existingMd = findExistingMdByStem(p, stem, diskMdMap);
-      if (existingMd && (existingMd.source === "workspace" || !item.file.lastModified || existingMd.lastModified >= Number(item.file.lastModified || 0))) {
-        continue;
-      }
-      richQueue.push({ file: item.file, name: item.name, rel: item.rel, stemKey });
-    }
-    let convertedRichCount = 0;
-    if (richQueue.length > 0) {
-      showStudioToast(`📄 发现 ${richQueue.length} 份富格式文档，正在智能转换归档为 .md...`);
-      const convRes = await runRichDocConversionPool(richQueue, p, { concurrency: 3 });
-      convertedRichCount = convRes.converted.length;
-      fileCount += convertedRichCount;
-      convRes.converted.forEach((c) => {
-        importedDocsMeta.push({ rel: c.rel, chars: c.chars });
+      collectedEntries.push({
+        rel,
+        name: baseName,
+        getFile: async () => f
       });
     }
 
-    const existingImgCanonKeys = new Set();
-    const existingImgFileNames = new Set();
-    const existingImgBinSigs = new Set();
-    p.assetImages.forEach((it, idx) => {
-      const mt = getAssetMeta(it, idx);
-      existingImgFileNames.add(formatStandardAssetFilename(mt, idx).toLowerCase());
-      const ck = canonicalAssetDedupKey(mt.name);
-      if (ck) existingImgCanonKeys.add(ck);
-      const bs = assetBinarySignature(mt.url || it.url);
-      if (bs) existingImgBinSigs.add(bs);
-    });
-
-    const parsedImgItems = imgItems.map((item) => {
-      const parsedMeta = parseAssetSlotAndMetaFromFilename(item.name);
-      const isCanonicalAssetDir = /^02_视觉资产\//.test(item.rel);
-      const isLegacyDir = /^04_视觉资产原图\//.test(item.rel);
-      const priority = (isCanonicalAssetDir && parsedMeta.hasExplicitSlot)
-        ? 0
-        : (parsedMeta.hasExplicitSlot && !isLegacyDir ? 1 : (isLegacyDir ? 3 : 2));
-      return { ...item, parsedMeta, isLegacyDir, priority };
-    }).sort((a, b) => (a.priority - b.priority) || (a.parsedMeta.slotNum - b.parsedMeta.slotNum));
-
-    let imgCount = 0;
-    const restoredAssets = [];
-    for (const item of parsedImgItems) {
-      if (imgCount >= 60 || item.file.size <= 0 || item.file.size > 18 * 1024 * 1024) continue;
-      const lowerEntry = String(item.name || "").toLowerCase();
-      const ck = canonicalAssetDedupKey(item.parsedMeta.name);
-      if (existingImgFileNames.has(lowerEntry) || (ck && existingImgCanonKeys.has(ck))) continue;
-      try {
-        const binData = await readFileEntryLosslessAsAsset(item.file);
-        if (!binData || !binData.url) continue;
-        const bs = assetBinarySignature(binData.url);
-        if (bs && existingImgBinSigs.has(bs)) continue;
-        restoredAssets.push({
-          ...item.parsedMeta,
-          url: binData.url,
-          visionUrl: binData.visionUrl || binData.url,
-          fromLegacy: item.isLegacyDir
-        });
-        existingImgFileNames.add(lowerEntry);
-        if (ck) existingImgCanonKeys.add(ck);
-        if (bs) existingImgBinSigs.add(bs);
-        imgCount++;
-      } catch {}
-    }
-
-    const restoredAssetCount = applySlottedRestoredAssets(p, restoredAssets);
-    migrateLegacyStoryboardFile(p);
+    const res = await ingestNormalizedFolderEntries(collectedEntries, p);
     p.localFolderName = folderRoot || "本地导入目录";
     ensureProjectFiles(p);
     p.prodStage = Math.max(p.prodStage || 1, inferProdStageFromProjectFiles(p));
-    if (convertedRichCount > 0 || convertedTextCount > 0 || restoredAssetCount > 0) {
+    if (res.convertedRichCount > 0 || res.convertedTextCount > 0 || res.restoredAssetCount > 0) {
       drawerOpen = true;
     }
     saveProjects();
     renderAll();
     updateContextTokenMeter();
-    await finalizeFolderImportSyncAndWiki(p, importedDocsMeta);
-    showStudioToast(`✓ 已导入「${p.localFolderName}」（${fileCount} 份文档${convertedRichCount + convertedTextCount > 0 ? `，含智能转换 ${convertedRichCount + convertedTextCount} 份` : ""}、${restoredAssetCount} 张资产图）`);
+    await finalizeFolderImportSyncAndWiki(p, res.importedDocsMeta);
+    showStudioToast(`✓ 已导入「${p.localFolderName}」（${res.fileCount} 份文档${res.convertedRichCount + res.convertedTextCount > 0 ? `，含智能转换 ${res.convertedRichCount + res.convertedTextCount} 份` : ""}、${res.restoredAssetCount} 张资产图）`);
   }
 
   /* ==================== 3. Unlimited Multi-Skill Parser, Pure-JS ZIP/.skill Extractor & Registry ==================== */
