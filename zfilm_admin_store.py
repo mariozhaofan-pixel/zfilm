@@ -1414,8 +1414,23 @@ class ZFilmAdminStore:
         return bool(ov["hard_stop_triggered"]), ov["remaining_usd"], float(ov["hard_stop_floor_usd"])
 
     # ------------------------------------------------------------------
-    # 3-Tier Smart Routing & Time-Limited Auxiliary Credit Pool (`aux_billing_state_v1`)
+    # 3-Tier Smart Routing & Auto-Renewing OpenAI Auxiliary Credit Pool (`aux_billing_state_v1`)
     # ------------------------------------------------------------------
+    @staticmethod
+    def _compute_monthly_cycle_window(today_u8: Any, renew_day: int) -> tuple[str, str, int]:
+        """Return `(cycle_tag, next_renew_at, days_to_renew)` for monthly renewal day (1..28)."""
+        d = max(1, min(28, int(renew_day)))
+        y, m = today_u8.year, today_u8.month
+        if today_u8.day >= d:
+            cycle_start = datetime(y, m, d).date()
+            ny, nm = (y + 1, 1) if m == 12 else (y, m + 1)
+            next_renew = datetime(ny, nm, d).date()
+        else:
+            py, pm = (y - 1, 12) if m == 1 else (y, m - 1)
+            cycle_start = datetime(py, pm, d).date()
+            next_renew = datetime(y, m, d).date()
+        return cycle_start.strftime("%Y-%m-%d"), next_renew.strftime("%Y-%m-%d"), int((next_renew - today_u8).days)
+
     def _get_aux_billing_state_unlocked(self, conn: sqlite3.Connection) -> dict[str, Any]:
         row = conn.execute("SELECT value FROM settings WHERE key = 'aux_billing_state_v1'").fetchone()
         mx_row = conn.execute("SELECT COALESCE(MAX(id), 0) AS mx FROM request_logs").fetchone()
@@ -1426,7 +1441,10 @@ class ZFilmAdminStore:
             "budget_usd": 80.56,
             "calibrated_remaining_usd": 80.56,
             "baseline_log_id": cur_max_id,
-            "expires_at": "2026-12-13",
+            "key_never_expires": True,
+            "auto_renew_day": 13,
+            "cycle_tag": "",
+            "expires_at": "never",
             "hard_stop_floor_usd": 0.30,
             "calibrated_at": _utc_now(),
         }
@@ -1459,10 +1477,36 @@ class ZFilmAdminStore:
             enabled = bool(st.get("enabled", True))
             allow_l2 = bool(st.get("allow_l2_writer", False))
             budget_usd = max(0.01, float(st.get("budget_usd", 80.56)))
+            key_never_expires = bool(st.get("key_never_expires", True))
+            auto_renew_day = int(st.get("auto_renew_day", 13) or 0)
+            floor_usd = max(0.0, float(st.get("hard_stop_floor_usd", 0.30)))
+
+            next_renew_at = ""
+            days_to_renew: int | None = None
+            if auto_renew_day > 0:
+                cur_cycle_tag, next_renew_at, days_to_renew = self._compute_monthly_cycle_window(
+                    today_u8_date, auto_renew_day
+                )
+                prev_cycle_tag = str(st.get("cycle_tag") or "").strip()
+                if not prev_cycle_tag:
+                    st["cycle_tag"] = cur_cycle_tag
+                    self._save_aux_billing_state_unlocked(conn, st)
+                    conn.commit()
+                elif prev_cycle_tag < cur_cycle_tag:
+                    # Crossed monthly auto-renewal day -> roll over cycle anchor cleanly
+                    mx_row = conn.execute("SELECT COALESCE(MAX(id), 0) AS mx FROM request_logs").fetchone()
+                    cur_max_id = int(mx_row["mx"] if mx_row else 0)
+                    st["baseline_log_id"] = cur_max_id
+                    st["calibrated_remaining_usd"] = round(budget_usd, 4)
+                    st["cycle_tag"] = cur_cycle_tag
+                    st["calibrated_at"] = _utc_now()
+                    self._save_aux_billing_state_unlocked(conn, st)
+                    conn.commit()
+
             cal_rem = max(0.0, float(st.get("calibrated_remaining_usd", budget_usd)))
             base_id = int(st.get("baseline_log_id", 0))
-            expires_at = str(st.get("expires_at") or "2026-12-13").strip()[:10]
-            floor_usd = max(0.0, float(st.get("hard_stop_floor_usd", 0.30)))
+            raw_exp = str(st.get("expires_at") or "").strip()
+            expires_at = "never" if key_never_expires else (raw_exp[:10] if raw_exp else "")
 
             delta_row = conn.execute(
                 """
@@ -1505,13 +1549,22 @@ class ZFilmAdminStore:
         spent_usd = round(max(0.0, budget_usd - remaining_usd), 4)
         used_pct = round(min(100.0, max(0.0, (spent_usd / budget_usd) * 100.0)), 1)
 
-        try:
-            exp_d = datetime.strptime(expires_at, "%Y-%m-%d").date()
-            days_left = (exp_d - today_u8_date).days
-        except Exception:
-            days_left = 0
-        expired = days_left < 0
-        hard_stop_triggered = bool(expired or remaining_usd <= floor_usd)
+        if key_never_expires:
+            days_left: int | None = days_to_renew
+            expired = False
+            low_balance_warning = bool(remaining_usd <= floor_usd)
+            # Permanent auto-renewing key: NEVER hard-block locally based on date or local estimate;
+            # only real upstream 429 insufficient_quota / 401 / 5xx errors trigger Anthropic fallback.
+            hard_stop_triggered = False
+        else:
+            try:
+                exp_d = datetime.strptime(expires_at, "%Y-%m-%d").date()
+                days_left = (exp_d - today_u8_date).days
+            except Exception:
+                days_left = 0
+            expired = bool(days_left is not None and days_left < 0)
+            low_balance_warning = bool(remaining_usd <= floor_usd)
+            hard_stop_triggered = bool(expired or low_balance_warning)
 
         return {
             "enabled": enabled,
@@ -1521,9 +1574,15 @@ class ZFilmAdminStore:
             "spent_usd": spent_usd,
             "today_spent_usd": round(today_spent, 6),
             "used_pct": used_pct,
+            "key_never_expires": key_never_expires,
+            "auto_renew_day": auto_renew_day,
+            "next_renew_at": next_renew_at,
+            "days_to_renew": days_to_renew,
+            "cycle_tag": str(st.get("cycle_tag") or ""),
             "expires_at": expires_at,
-            "days_left": int(days_left),
+            "days_left": days_left,
             "expired": expired,
+            "low_balance_warning": low_balance_warning,
             "hard_stop_floor_usd": round(floor_usd, 2),
             "hard_stop_triggered": hard_stop_triggered,
             "tier_counts": {
@@ -1541,12 +1600,17 @@ class ZFilmAdminStore:
         """Resolve v9.9 3-tier execution target:
         - `flagship`: Opus 5.5 exclusive (concrete director storyboards & concrete screenwriter content).
           Only downgrades screenwriter to L2 if admin explicitly enables `allow_l2_writer`.
-        - `l2`: OpenAI `gpt-5.4` primary -> Anthropic `claude-sonnet-5-5` (`l2_anth`) fallback (NEVER Opus!).
-        - `l1`: OpenAI `gpt-5-mini` primary -> Anthropic `claude-haiku-5-5` (`l1_anth`) fallback (NEVER Opus!).
+        - `l2`: OpenAI `gpt-6.2-sol` primary -> Anthropic `claude-sonnet-5-5` (`l2_anth`) fallback on real upstream error.
+        - `l1`: OpenAI `gpt-6-luna` primary -> Anthropic `claude-haiku-5-5` (`l1_anth`) fallback on real upstream error.
+        For permanent auto-renewing OpenAI keys (`key_never_expires=True`), local date/balance estimates NEVER block
+        requests; only manual `enabled=False` or real upstream 429/401/5xx switches to Anthropic fallback.
         """
         req = (requested_tier or "l1").strip().lower()
         ov = self.get_aux_billing_overview()
-        openai_healthy = bool(ov["enabled"] and (not ov["expired"]) and (not ov["hard_stop_triggered"]))
+        if ov.get("key_never_expires", True):
+            openai_healthy = bool(ov["enabled"])
+        else:
+            openai_healthy = bool(ov["enabled"] and (not ov["expired"]) and (not ov["hard_stop_triggered"]))
 
         if req in ("l1_anth", "l2_anth"):
             return req
@@ -1556,12 +1620,13 @@ class ZFilmAdminStore:
             return "flagship"
         if req == "l2":
             return "l2" if openai_healthy else "l2_anth"
-        # Default / `l1`: general questions prefer OpenAI `gpt-5-mini`, fallback Anthropic `claude-haiku-5-5`
+        # Default / `l1`: general questions prefer OpenAI L1, fallback Anthropic `claude-haiku-5-5`
         return "l1" if openai_healthy else "l1_anth"
 
     def apply_aux_billing_action(self, body: dict[str, Any]) -> dict[str, Any]:
         payload = body if isinstance(body, dict) else {}
         act = str(payload.get("action") or "").strip().lower()
+        today_u8_date = (datetime.now(timezone.utc) + timedelta(hours=8)).date()
         with self._lock, self._connect() as conn:
             st = self._get_aux_billing_state_unlocked(conn)
             mx_row = conn.execute("SELECT COALESCE(MAX(id), 0) AS mx FROM request_logs").fetchone()
@@ -1578,11 +1643,27 @@ class ZFilmAdminStore:
                     st["budget_usd"] = round(max(0.01, float(bud_raw)), 4)
                 else:
                     st["budget_usd"] = round(max(rem_f, float(st.get("budget_usd", 80.56))), 4)
+                if "key_never_expires" in payload:
+                    st["key_never_expires"] = bool(payload["key_never_expires"])
+                if payload.get("auto_renew_day") is not None and str(payload.get("auto_renew_day")).strip() != "":
+                    ard = int(payload["auto_renew_day"])
+                    st["auto_renew_day"] = 0 if ard <= 0 else max(1, min(28, ard))
                 exp_raw = payload.get("expires_at")
-                if exp_raw is not None and str(exp_raw).strip() != "":
-                    exp_s = str(exp_raw).strip()[:10]
-                    datetime.strptime(exp_s, "%Y-%m-%d")
-                    st["expires_at"] = exp_s
+                if exp_raw is not None:
+                    exp_s = str(exp_raw).strip()
+                    if not exp_s or exp_s.lower() == "never":
+                        st["key_never_expires"] = True
+                        st["expires_at"] = "never"
+                    else:
+                        exp_d = exp_s[:10]
+                        datetime.strptime(exp_d, "%Y-%m-%d")
+                        st["expires_at"] = exp_d
+                        if "key_never_expires" not in payload:
+                            st["key_never_expires"] = False
+                ard_now = int(st.get("auto_renew_day", 13) or 0)
+                if ard_now > 0:
+                    cur_cycle_tag, _, _ = self._compute_monthly_cycle_window(today_u8_date, ard_now)
+                    st["cycle_tag"] = cur_cycle_tag
                 st["baseline_log_id"] = cur_max_id
                 st["calibrated_at"] = _utc_now()
             elif act == "toggle_routing":
@@ -1590,6 +1671,13 @@ class ZFilmAdminStore:
                     st["enabled"] = bool(payload["enabled"])
                 if "allow_l2_writer" in payload:
                     st["allow_l2_writer"] = bool(payload["allow_l2_writer"])
+                if "key_never_expires" in payload:
+                    st["key_never_expires"] = bool(payload["key_never_expires"])
+                    if st["key_never_expires"]:
+                        st["expires_at"] = "never"
+                if payload.get("auto_renew_day") is not None and str(payload.get("auto_renew_day")).strip() != "":
+                    ard = int(payload["auto_renew_day"])
+                    st["auto_renew_day"] = 0 if ard <= 0 else max(1, min(28, ard))
                 fl_raw = payload.get("floor_usd") if payload.get("floor_usd") is not None else payload.get("hard_stop_floor_usd")
                 if fl_raw is not None and str(fl_raw).strip() != "":
                     st["hard_stop_floor_usd"] = round(max(0.0, float(fl_raw)), 2)

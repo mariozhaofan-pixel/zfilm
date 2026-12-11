@@ -2155,8 +2155,8 @@
             <input type="checkbox" id="auxAllowL2Chk" />
             <span>编剧强制降级走 L2（默认关 · 保留 Opus）</span>
           </label>
-          <span style="font-size:12px;color:var(--ink-secondary);">低额切轻量备援阈值 $</span>
-          <input id="auxFloorInput" type="number" step="0.05" min="0" value="0.30" style="width:74px;padding:5px 8px;" />
+          <span style="font-size:12px;color:var(--ink-secondary);">低额预警提示阈值 $</span>
+          <input id="auxFloorInput" type="number" step="0.05" min="0" value="0.30" style="width:74px;padding:5px 8px;" title="永久 Key 模式下仅作黄色提醒不拦截请求；仅上游真实 429/401/5xx 触发 Anthropic 备援" />
           <button type="button" id="auxSaveRoutingBtn" class="btn-ghost" style="padding:5px 10px;">应用分流</button>
         </div>
 
@@ -3397,11 +3397,16 @@
       ? Math.max(0, Math.min(100, Number(ab.used_pct)))
       : (budgetUsd > 0 ? Math.max(0, Math.min(100, (spentUsd / budgetUsd) * 100)) : 0);
     const remPct = Math.max(0, Math.min(100, 100 - usedPct));
-    const expiresAt = String(ab.expires_at || "2026-12-13");
+    const expiresAt = String(ab.expires_at || "never");
+    const keyNeverExpires = Boolean(ab.key_never_expires || expiresAt.toLowerCase() === "never");
+    const autoRenewDay = Number(ab.auto_renew_day || 0);
+    const nextRenewAt = String(ab.next_renew_at || "");
+    const daysToRenew = ab.days_to_renew !== undefined && ab.days_to_renew !== null ? Number(ab.days_to_renew) : null;
     const daysLeft = ab.days_left !== undefined && ab.days_left !== null ? Number(ab.days_left) : null;
-    const expired = Boolean(ab.expired || (daysLeft !== null && daysLeft <= 0));
+    const expired = keyNeverExpires ? false : Boolean(ab.expired || (daysLeft !== null && daysLeft < 0));
     const floorUsd = pickNum(ab, ["hard_stop_floor_usd", "floor_usd"], 0.30);
-    const hsTriggered = Boolean(ab.hard_stop_triggered);
+    const lowBalWarn = Boolean(ab.low_balance_warning || (remUsd <= floorUsd));
+    const hsTriggered = keyNeverExpires ? false : Boolean(ab.hard_stop_triggered);
     const tc = ab.tier_counts || {};
 
     $("auxRemUsdText").textContent = fmtUsd4(remUsd);
@@ -3409,25 +3414,41 @@
     setBarClass($("auxBalanceBarFill"), remPct, true);
 
     const calNote = ab.calibrated_at ? ` · 校准于 ${fmtLocalTime(ab.calibrated_at)}` : "";
-    $("auxMetaFootnote").textContent = `累计已耗 ${fmtUsd4(spentUsd)} · 今日已耗 ${fmtUsd4(todaySpentUsd)} · 已用 ${usedPct.toFixed(1)}%${calNote}`;
+    const renewNote = (keyNeverExpires && nextRenewAt)
+      ? ` · 下期自动续发 ${nextRenewAt}${daysToRenew !== null ? ` (剩 ${daysToRenew} 天)` : ""}`
+      : "";
+    $("auxMetaFootnote").textContent = `累计已耗 ${fmtUsd4(spentUsd)} · 今日已耗 ${fmtUsd4(todaySpentUsd)} · 已用 ${usedPct.toFixed(1)}%${renewNote}${calNote}`;
 
     const statusBadge = $("auxRoutingStatusBadge");
-    if (expired) {
+    if (!enabled) {
+      statusBadge.className = "pill-warn";
+      statusBadge.textContent = "OpenAI 分流已手动关闭 · L1/L2 走 Haiku/Sonnet 5.5";
+    } else if (expired) {
       statusBadge.className = "pill-off";
       statusBadge.textContent = "OpenAI 池已到期 · L1/L2 切 Haiku/Sonnet 5.5";
     } else if (hsTriggered) {
       statusBadge.className = "pill-off";
       statusBadge.textContent = `触及阈值 (≤$${floorUsd.toFixed(2)}) · L1/L2 切 Haiku/Sonnet 5.5`;
-    } else if (enabled) {
-      statusBadge.className = "pill-ok";
-      statusBadge.textContent = allowL2 ? "v9.9 路由已开启 (编剧强制降级 L2)" : "v9.9 路由已开启 (OpenAI 优先 · Opus 专攻编导)";
-    } else {
+    } else if (keyNeverExpires && lowBalWarn) {
       statusBadge.className = "pill-warn";
-      statusBadge.textContent = "OpenAI 分流已关 · L1/L2 走 Haiku/Sonnet 5.5";
+      statusBadge.textContent = `估算余量偏低 (≤$${floorUsd.toFixed(2)}，不拦截 · 上游 429 自动备援)`;
+    } else {
+      statusBadge.className = "pill-ok";
+      statusBadge.textContent = allowL2
+        ? "v9.9 路由已开启 (编剧强制降级 L2)"
+        : "v9.9 路由已开启 (OpenAI 优先 · 上游真实报错才切 Anthropic)";
     }
 
     const expBadge = $("auxExpiryBadge");
-    if (expired) {
+    if (keyNeverExpires) {
+      expBadge.className = "pill-ok";
+      expBadge.textContent = autoRenewDay > 0
+        ? `♾️ Key 永不过期 · 每月 ${autoRenewDay} 日自动续发额度`
+        : "♾️ Key 永不过期";
+      expBadge.title = nextRenewAt
+        ? `Key 永久有效，每月 ${autoRenewDay} 日自动续发订阅额度（下期 ${nextRenewAt}，剩余 ${daysToRenew ?? "--"} 天）`
+        : "Key 永久有效，永不因本地日期拦截请求";
+    } else if (expired) {
       expBadge.className = "pill-off";
       expBadge.textContent = `到期 ${expiresAt} · 已过期`;
     } else if (daysLeft !== null && daysLeft <= 7) {
