@@ -7837,13 +7837,178 @@
     return { url: origUrl, visionUrl };
   }
 
+  function canonicalAssetDedupKey(rawName) {
+    const base = String(rawName || "").split("/").pop() || "";
+    let s = base.replace(/\.[^.]+$/, "").trim();
+    s = s.replace(/^@?图片\s*0*\d+[_\-\s]*/i, "");
+    s = s.replace(/(?:^|[_\-\s]+)(角色身份板|角色板|角色定妆|场景基准图|场景图|关键道具图|道具图|视觉资产)(?=$|[_\-\s]+)/g, " ");
+    s = s.replace(/[\s_\-]+/g, "").toLowerCase();
+    return s;
+  }
+
+  function assetBinarySignature(dataUrl) {
+    const s = String(dataUrl || "");
+    if (!s) return "";
+    const comma = s.indexOf(",");
+    const payload = comma >= 0 ? s.slice(comma + 1) : s;
+    if (payload.length < 64) return `b:${payload.length}:${payload}`;
+    return `b:${payload.length}:${payload.slice(0, 96)}:${payload.slice(-64)}`;
+  }
+
+  function shouldSkipLocalEntryName(name) {
+    const n = String(name || "").trim();
+    if (!n) return true;
+    if (n.startsWith("~$") || n.startsWith(".")) return true;
+    const low = n.toLowerCase();
+    if (low === "thumbs.db" || low === "desktop.ini") return true;
+    return false;
+  }
+
+  async function decodeTextFileSmart(fileObj) {
+    if (!fileObj) return "";
+    let ab = null;
+    if (typeof fileObj.arrayBuffer === "function") {
+      ab = await fileObj.arrayBuffer();
+    } else if (typeof fileObj.text === "function") {
+      return String(await fileObj.text()).replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
+    }
+    if (!ab || !ab.byteLength) return "";
+    const u8 = new Uint8Array(ab);
+    let txt = "";
+    try {
+      if (u8.length >= 2 && u8[0] === 0xFF && u8[1] === 0xFE) {
+        txt = new TextDecoder("utf-16le").decode(u8.subarray(2));
+      } else if (u8.length >= 2 && u8[0] === 0xFE && u8[1] === 0xFF) {
+        txt = new TextDecoder("utf-16be").decode(u8.subarray(2));
+      } else {
+        const slice = (u8.length >= 3 && u8[0] === 0xEF && u8[1] === 0xBB && u8[2] === 0xBF) ? u8.subarray(3) : u8;
+        txt = new TextDecoder("utf-8", { fatal: true }).decode(slice);
+      }
+    } catch {
+      try {
+        txt = new TextDecoder("gb18030").decode(u8);
+      } catch {
+        try {
+          txt = new TextDecoder("gbk").decode(u8);
+        } catch {
+          txt = new TextDecoder("utf-8", { fatal: false }).decode(u8);
+        }
+      }
+    }
+    return String(txt || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
+  }
+
+  function extractCleanDocStem(rawName) {
+    const base = String(rawName || "").split("/").pop() || "";
+    return base
+      .replace(/\.[^.]+$/, "")
+      .replace(/[\\/:*?"<>|]+/g, "_")
+      .trim()
+      .slice(0, 48) || "导入文档";
+  }
+
+  function classifyImportedDocTargetRel(origRel, origFilename, contentText = "") {
+    const safeStem = extractCleanDocStem(origFilename || origRel);
+    const reservedStems = new Set([
+      MASTER_INDEX_FILE.replace(/\.md$/i, ""),
+      WIKI_FILE.replace(/\.md$/i, ""),
+      CONFLICT_AUDIT_FILE.replace(/\.md$/i, "")
+    ]);
+    const finalStem = (reservedStems.has(safeStem) || /^00[_\-\s]?$/.test(safeStem))
+      ? `导入_${safeStem}`
+      : safeStem;
+    const head = String(contentText || "").slice(0, 1600);
+    const relStr = String(origRel || "");
+    const isStoryboard =
+      /(^|\/)(03_导演分镜|分镜|storyboard)/i.test(relStr) ||
+      /分镜|镜头表|分镜表|storyboard|seedance|导演.*提示词/i.test(finalStem) ||
+      (/\|\s*(?:镜号|景别|运镜|时长|Seedance)/i.test(head) && /(?:镜号|镜头|CUT\s*\d+|Seedance)/i.test(head));
+    const folder = isStoryboard ? "03_导演分镜" : "01_立项与剧本";
+    return normalizeRelPath(`${folder}/${finalStem}.md`);
+  }
+
+  function findExistingMdByStem(p, stem, diskMdMap) {
+    const key = String(stem || "").trim().toLowerCase();
+    if (!key) return null;
+    if (p && p.files) {
+      for (const [rel, val] of Object.entries(p.files)) {
+        if (!/\.md$/i.test(rel) || !String(val || "").trim()) continue;
+        if (extractCleanDocStem(rel).toLowerCase() === key) {
+          return { rel, source: "workspace", lastModified: Infinity };
+        }
+      }
+    }
+    if (diskMdMap && diskMdMap.has(key)) {
+      return diskMdMap.get(key);
+    }
+    return null;
+  }
+
+  async function runRichDocConversionPool(queue, p, opts = {}) {
+    if (!Array.isArray(queue) || !queue.length) return { converted: [], failed: [] };
+    const concurrency = Math.max(1, Math.min(3, Number(opts.concurrency || 3)));
+    const total = queue.length;
+    const converted = [];
+    const failed = [];
+    let cursor = 0;
+    let started = 0;
+
+    async function worker() {
+      while (cursor < total) {
+        const idx = cursor++;
+        const item = queue[idx];
+        if (!item || !item.file) continue;
+        started++;
+        updateDiskStatusBanner(p, `⏳ 正在智能转换文档 ${Math.min(started, total)}/${total}：${item.name}…`);
+        try {
+          const parsed = await parseDocFile(item.file);
+          const fullTxt = String(
+            (parsed && parsed.full_text) ||
+            ((parsed && Array.isArray(parsed.sections)) ? parsed.sections.map((s) => s.content || "").join("\n\n") : "") ||
+            ""
+          ).trim();
+          if (!fullTxt) {
+            failed.push({ name: item.name, reason: "正文为空" });
+            continue;
+          }
+          const targetRel = classifyImportedDocTargetRel(item.rel, item.name, fullTxt);
+          if (!p.files[targetRel] || !String(p.files[targetRel]).trim()) {
+            p.files[targetRel] = fullTxt;
+            converted.push({ rel: targetRel, sourceName: item.name, chars: fullTxt.length });
+          }
+        } catch (err) {
+          failed.push({ name: item.name, reason: (err && err.message) || "解析失败" });
+        }
+      }
+    }
+
+    const workers = [];
+    for (let w = 0; w < Math.min(concurrency, total); w++) {
+      workers.push(worker());
+    }
+    await Promise.all(workers);
+    return { converted, failed };
+  }
+
   function applySlottedRestoredAssets(p, restoredEntries) {
     if (!p || !Array.isArray(restoredEntries) || !restoredEntries.length) return 0;
     p.assetImages = normalizeProjectAssetImages(p);
-    const existingBySlotName = new Set(
-      p.assetImages.map((it, idx) => formatStandardAssetFilename(getAssetMeta(it, idx), idx).toLowerCase())
-    );
-    const slotted = restoredEntries.filter((x) => x.hasExplicitSlot && x.slotNum >= 1).sort((a, b) => a.slotNum - b.slotNum);
+    const existingBySlotName = new Set();
+    const existingCanonKeys = new Set();
+    const existingBinSigs = new Set();
+    const registerExisting = (it, idx) => {
+      const mt = getAssetMeta(it, idx);
+      existingBySlotName.add(formatStandardAssetFilename(mt, idx).toLowerCase());
+      const ck = canonicalAssetDedupKey(mt.name);
+      if (ck) existingCanonKeys.add(ck);
+      const bs = assetBinarySignature(mt.url || it.url);
+      if (bs) existingBinSigs.add(bs);
+    };
+    p.assetImages.forEach(registerExisting);
+
+    const slotted = restoredEntries
+      .filter((x) => x.hasExplicitSlot && x.slotNum >= 1)
+      .sort((a, b) => a.slotNum - b.slotNum);
     const unslotted = restoredEntries.filter((x) => !x.hasExplicitSlot || x.slotNum < 1);
     let added = 0;
 
@@ -7853,6 +8018,8 @@
       const slotArr = new Array(maxSlot).fill(null);
       slotted.forEach((entry) => {
         const idx = entry.slotNum - 1;
+        const bs = assetBinarySignature(entry.url);
+        if (bs && existingBinSigs.has(bs)) return;
         if (idx >= 0 && idx < maxSlot && !slotArr[idx]) {
           slotArr[idx] = {
             url: entry.url,
@@ -7863,15 +8030,21 @@
             frontHeadMasked: false,
             createdAt: Date.now()
           };
+          const ck = canonicalAssetDedupKey(entry.name);
+          if (ck) existingCanonKeys.add(ck);
+          if (bs) existingBinSigs.add(bs);
           added++;
         }
       });
       p.assetImages = slotArr.filter(Boolean);
+      p.assetImages.forEach(registerExisting);
     } else {
       for (const entry of slotted) {
         const targetIdx = entry.slotNum - 1;
         const stdKey = formatStandardAssetFilename({ name: entry.name, category: entry.category }, targetIdx).toLowerCase();
-        if (existingBySlotName.has(stdKey)) continue;
+        const ck = canonicalAssetDedupKey(entry.name);
+        const bs = assetBinarySignature(entry.url);
+        if (existingBySlotName.has(stdKey) || (ck && existingCanonKeys.has(ck)) || (bs && existingBinSigs.has(bs))) continue;
         const assetObj = {
           url: entry.url,
           visionUrl: entry.visionUrl || entry.url,
@@ -7887,14 +8060,16 @@
           p.assetImages.push(assetObj);
         }
         existingBySlotName.add(stdKey);
+        if (ck) existingCanonKeys.add(ck);
+        if (bs) existingBinSigs.add(bs);
         added++;
       }
     }
 
     for (const entry of unslotted) {
-      const lowerNm = String(entry.name || "").toLowerCase();
-      const dup = p.assetImages.some((it, i) => String(getAssetMeta(it, i).name || "").toLowerCase() === lowerNm);
-      if (dup) continue;
+      const ck = canonicalAssetDedupKey(entry.name);
+      const bs = assetBinarySignature(entry.url);
+      if ((ck && existingCanonKeys.has(ck)) || (bs && existingBinSigs.has(bs))) continue;
       p.assetImages.push({
         url: entry.url,
         visionUrl: entry.visionUrl || entry.url,
@@ -7904,89 +8079,232 @@
         frontHeadMasked: false,
         createdAt: Date.now()
       });
+      if (ck) existingCanonKeys.add(ck);
+      if (bs) existingBinSigs.add(bs);
       added++;
     }
     return added;
   }
 
+  async function finalizeFolderImportSyncAndWiki(p, importedDocsMeta) {
+    try {
+      const wsPayload = buildWorkspaceStatePayload(p);
+      await syncWorkspaceDeltaBeforeChat(p, wsPayload);
+    } catch {}
+    const totalImportedChars = (importedDocsMeta || []).reduce((acc, it) => acc + Number(it.chars || 0), 0);
+    const hasCoreScriptOrOutline = (importedDocsMeta || []).some(
+      (it) => classifyProjectFileFolder(it.rel) === "01_立项与剧本" && it.rel !== MASTER_INDEX_FILE && it.rel !== WIKI_FILE && it.rel !== CONFLICT_AUDIT_FILE && it.chars >= 300
+    );
+    if (totalImportedChars >= 1800 && (!(p.files[WIKI_FILE] || "").trim() || hasCoreScriptOrOutline)) {
+      compileProjectWiki(p, { silent: true }).catch(() => {});
+    }
+  }
+
   async function scanDirHandleIntoProject(dirHandle, p) {
-    const textExts = /\.(md|txt|json|srt|vtt|csv|yaml|yml)$/i;
+    const mdExts = /\.md$/i;
+    const convertibleTextExts = /\.(txt|srt|vtt|ass|csv|tsv)$/i;
+    const rawConfigTextExts = /\.(json|yaml|yml)$/i;
+    const richDocExts = /\.(docx|pdf|xlsx|xlsm|epub|rtf)$/i;
     const imgExts = /\.(png|jpe?g|webp)$/i;
-    const skipDirs = new Set([".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build"]);
-    let fileCount = 0;
-    let imgCount = 0;
-    const restoredAssets = [];
+    const skipDirs = new Set([".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build", "__MACOSX"]);
 
     p.assetImages = normalizeProjectAssetImages(p);
     ensureProjectFiles(p);
 
-    const existingImgNames = new Set();
-    p.assetImages.forEach((it, idx) => {
-      const mt = getAssetMeta(it, idx);
-      existingImgNames.add(formatStandardAssetFilename(mt, idx).toLowerCase());
-      existingImgNames.add(String(mt.name || "").trim().toLowerCase());
-    });
+    const preExistingWorkspaceMdStems = new Set();
+    for (const [k, v] of Object.entries(p.files || {})) {
+      if (/\.md$/i.test(k) && String(v || "").trim()) {
+        preExistingWorkspaceMdStems.add(extractCleanDocStem(k).toLowerCase());
+      }
+    }
+
+    const mdCandidates = [];
+    const plainTextCandidates = [];
+    const rawConfigCandidates = [];
+    const richDocCandidates = [];
+    const imgCandidates = [];
 
     async function walk(handle, prefix, depth) {
-      if (depth > 5 || fileCount >= 200) return;
+      if (depth > 5) return;
       for await (const entry of handle.values()) {
+        if (shouldSkipLocalEntryName(entry.name)) continue;
         if (entry.kind === "directory") {
           if (skipDirs.has(entry.name)) continue;
           await walk(entry, prefix ? `${prefix}/${entry.name}` : entry.name, depth + 1);
         } else if (entry.kind === "file") {
           const rel = normalizeRelPath(prefix ? `${prefix}/${entry.name}` : entry.name);
-          if (textExts.test(entry.name) && fileCount < 200) {
-            try {
-              const f = await entry.getFile();
-              if (f.size <= 1024 * 1024) {
-                const txt = await f.text();
-                if (txt.trim() && (!p.files[rel] || !String(p.files[rel]).trim())) {
-                  p.files[rel] = txt;
-                  fileCount++;
-                }
-              }
-            } catch {}
-          } else if (imgExts.test(entry.name) && imgCount < 60) {
-            const lowerEntry = String(entry.name || "").toLowerCase();
-            const parsedMeta = parseAssetSlotAndMetaFromFilename(entry.name);
-            if (existingImgNames.has(lowerEntry) || existingImgNames.has(parsedMeta.name.toLowerCase())) continue;
-            // Prefer 02_视觉资产/ over legacy 04_视觉资产原图/ if same slot already collected
-            const isLegacyDir = /^04_视觉资产原图\//.test(rel);
-            if (isLegacyDir && parsedMeta.hasExplicitSlot && restoredAssets.some((x) => x.slotNum === parsedMeta.slotNum)) {
-              continue;
-            }
-            try {
-              const f = await entry.getFile();
-              if (f.size <= 18 * 1024 * 1024) {
-                const binData = await readFileEntryLosslessAsAsset(f);
-                if (binData && binData.url) {
-                  if (!isLegacyDir && parsedMeta.hasExplicitSlot) {
-                    const legacyPos = restoredAssets.findIndex((x) => x.slotNum === parsedMeta.slotNum && x.fromLegacy);
-                    if (legacyPos >= 0) restoredAssets.splice(legacyPos, 1);
-                  }
-                  restoredAssets.push({
-                    ...parsedMeta,
-                    url: binData.url,
-                    visionUrl: binData.visionUrl || binData.url,
-                    fromLegacy: isLegacyDir
-                  });
-                  existingImgNames.add(lowerEntry);
-                  imgCount++;
-                }
-              }
-            } catch {}
+          if (mdExts.test(entry.name) && mdCandidates.length < 200) {
+            mdCandidates.push({ entry, name: entry.name, rel });
+          } else if (convertibleTextExts.test(entry.name) && plainTextCandidates.length < 100) {
+            plainTextCandidates.push({ entry, name: entry.name, rel });
+          } else if (rawConfigTextExts.test(entry.name) && rawConfigCandidates.length < 60) {
+            rawConfigCandidates.push({ entry, name: entry.name, rel });
+          } else if (richDocExts.test(entry.name) && richDocCandidates.length < 40) {
+            richDocCandidates.push({ entry, name: entry.name, rel });
+          } else if (imgExts.test(entry.name) && imgCandidates.length < 160) {
+            imgCandidates.push({ entry, name: entry.name, rel });
           }
         }
       }
     }
 
     await walk(dirHandle, "", 0);
+
+    let fileCount = 0;
+    const importedDocsMeta = [];
+    const diskMdMap = new Map();
+
+    // 1. Load existing .md files first (with UTF-8 -> GB18030 smart decode)
+    for (const item of mdCandidates) {
+      if (fileCount >= 200) break;
+      try {
+        const f = await item.entry.getFile();
+        if (f.size > 2 * 1024 * 1024) continue;
+        const txt = await decodeTextFileSmart(f);
+        if (!txt.trim()) continue;
+        const stemKey = extractCleanDocStem(item.name).toLowerCase();
+        diskMdMap.set(stemKey, { rel: item.rel, source: "disk", lastModified: Number(f.lastModified || 0) });
+        if (!p.files[item.rel] || !String(p.files[item.rel]).trim()) {
+          p.files[item.rel] = txt;
+          fileCount++;
+          importedDocsMeta.push({ rel: item.rel, chars: txt.length });
+        }
+      } catch {}
+    }
+
+    // 2. Load raw config/data files (.json/.yaml/.yml)
+    for (const item of rawConfigCandidates) {
+      if (fileCount >= 200) break;
+      try {
+        const f = await item.entry.getFile();
+        if (f.size > 1024 * 1024) continue;
+        const txt = await decodeTextFileSmart(f);
+        if (txt.trim() && (!p.files[item.rel] || !String(p.files[item.rel]).trim())) {
+          p.files[item.rel] = txt;
+          fileCount++;
+        }
+      } catch {}
+    }
+
+    // 3. Convert plain text scripts/notes (.txt/.srt/.vtt/.ass/.csv/.tsv) with GB18030 fallback -> canonical .md (idempotent)
+    let convertedTextCount = 0;
+    for (const item of plainTextCandidates) {
+      if (fileCount >= 200) break;
+      try {
+        const f = await item.entry.getFile();
+        if (f.size > 2 * 1024 * 1024) continue;
+        const stem = extractCleanDocStem(item.name);
+        const stemKey = stem.toLowerCase();
+        if (preExistingWorkspaceMdStems.has(stemKey)) continue;
+        const existingDiskMd = diskMdMap.get(stemKey);
+        if (existingDiskMd && (!f.lastModified || existingDiskMd.lastModified >= Number(f.lastModified || 0))) {
+          continue;
+        }
+        const txt = await decodeTextFileSmart(f);
+        if (!txt.trim()) continue;
+        const targetRel = classifyImportedDocTargetRel(item.rel, item.name, txt);
+        if (!p.files[targetRel] || !String(p.files[targetRel]).trim()) {
+          p.files[targetRel] = txt;
+          diskMdMap.set(stemKey, { rel: targetRel, source: "converted_txt", lastModified: Date.now() });
+          fileCount++;
+          convertedTextCount++;
+          importedDocsMeta.push({ rel: targetRel, chars: txt.length });
+        }
+      } catch {}
+    }
+
+    // 4. Filter & convert rich documents (.docx/.pdf/.xlsx/.xlsm/.epub/.rtf <= 25MB) via 3-concurrency /web-api/parse-doc
+    const richQueue = [];
+    for (const item of richDocCandidates) {
+      try {
+        const f = await item.entry.getFile();
+        if (f.size <= 0 || f.size > 25 * 1024 * 1024) continue;
+        const stem = extractCleanDocStem(item.name);
+        const stemKey = stem.toLowerCase();
+        if (preExistingWorkspaceMdStems.has(stemKey)) continue;
+        const existingMd = findExistingMdByStem(p, stem, diskMdMap);
+        if (existingMd && (existingMd.source === "workspace" || !f.lastModified || existingMd.lastModified >= Number(f.lastModified || 0))) {
+          continue;
+        }
+        richQueue.push({ file: f, name: item.name, rel: item.rel, stemKey });
+      } catch {}
+    }
+    let convertedRichCount = 0;
+    let failedRichCount = 0;
+    if (richQueue.length > 0) {
+      showStudioToast(`📄 发现 ${richQueue.length} 份富格式文档，正在智能转换归档为 .md...`);
+      const convRes = await runRichDocConversionPool(richQueue, p, { concurrency: 3 });
+      convertedRichCount = convRes.converted.length;
+      failedRichCount = convRes.failed.length;
+      fileCount += convertedRichCount;
+      convRes.converted.forEach((c) => {
+        importedDocsMeta.push({ rel: c.rel, chars: c.chars });
+      });
+    }
+
+    // 5. Load & deduplicate asset images (canonical 02_视觉资产/@图片N_ first so root originals never double!)
+    const existingImgCanonKeys = new Set();
+    const existingImgFileNames = new Set();
+    const existingImgBinSigs = new Set();
+    p.assetImages.forEach((it, idx) => {
+      const mt = getAssetMeta(it, idx);
+      existingImgFileNames.add(formatStandardAssetFilename(mt, idx).toLowerCase());
+      const ck = canonicalAssetDedupKey(mt.name);
+      if (ck) existingImgCanonKeys.add(ck);
+      const bs = assetBinarySignature(mt.url || it.url);
+      if (bs) existingImgBinSigs.add(bs);
+    });
+
+    const parsedImgCandidates = imgCandidates.map((item) => {
+      const parsedMeta = parseAssetSlotAndMetaFromFilename(item.name);
+      const isCanonicalAssetDir = /^02_视觉资产\//.test(item.rel);
+      const isLegacyDir = /^04_视觉资产原图\//.test(item.rel);
+      const priority = (isCanonicalAssetDir && parsedMeta.hasExplicitSlot)
+        ? 0
+        : (parsedMeta.hasExplicitSlot && !isLegacyDir ? 1 : (isLegacyDir ? 3 : 2));
+      return { ...item, parsedMeta, isLegacyDir, priority };
+    }).sort((a, b) => (a.priority - b.priority) || (a.parsedMeta.slotNum - b.parsedMeta.slotNum));
+
+    let imgCount = 0;
+    const restoredAssets = [];
+    for (const item of parsedImgCandidates) {
+      if (imgCount >= 60) break;
+      const lowerEntry = String(item.name || "").toLowerCase();
+      const ck = canonicalAssetDedupKey(item.parsedMeta.name);
+      if (existingImgFileNames.has(lowerEntry) || (ck && existingImgCanonKeys.has(ck))) continue;
+      if (item.isLegacyDir && item.parsedMeta.hasExplicitSlot && restoredAssets.some((x) => x.slotNum === item.parsedMeta.slotNum)) {
+        continue;
+      }
+      try {
+        const f = await item.entry.getFile();
+        if (f.size <= 0 || f.size > 18 * 1024 * 1024) continue;
+        const binData = await readFileEntryLosslessAsAsset(f);
+        if (!binData || !binData.url) continue;
+        const bs = assetBinarySignature(binData.url);
+        if (bs && existingImgBinSigs.has(bs)) continue;
+        if (!item.isLegacyDir && item.parsedMeta.hasExplicitSlot) {
+          const legacyPos = restoredAssets.findIndex((x) => x.slotNum === item.parsedMeta.slotNum && x.fromLegacy);
+          if (legacyPos >= 0) restoredAssets.splice(legacyPos, 1);
+        }
+        restoredAssets.push({
+          ...item.parsedMeta,
+          url: binData.url,
+          visionUrl: binData.visionUrl || binData.url,
+          fromLegacy: item.isLegacyDir
+        });
+        existingImgFileNames.add(lowerEntry);
+        if (ck) existingImgCanonKeys.add(ck);
+        if (bs) existingImgBinSigs.add(bs);
+        imgCount++;
+      } catch {}
+    }
+
     const restoredAssetCount = applySlottedRestoredAssets(p, restoredAssets);
     migrateLegacyStoryboardFile(p);
 
     const keys = Object.keys(p.files);
     if (!p.files[DEFAULT_MAIN_FILE] && keys.length > 2) {
-      const firstCustom = keys.find((k) => k !== DEFAULT_MAIN_FILE && k !== DEFAULT_NOTES_FILE && k !== MASTER_INDEX_FILE && /\.md|\.txt/i.test(k));
+      const firstCustom = keys.find((k) => k !== DEFAULT_MAIN_FILE && k !== DEFAULT_NOTES_FILE && k !== MASTER_INDEX_FILE && k !== WIKI_FILE && k !== CONFLICT_AUDIT_FILE && /\.md$/i.test(k) && String(p.files[k] || "").trim());
       if (firstCustom) p.activeFile = firstCustom;
     }
     ensureProjectFiles(p);
@@ -7999,12 +8317,21 @@
     p.localFolderName = dirHandle.name;
     p.lastDiskSyncAt = new Date().toLocaleTimeString("zh-CN", { hour12: false });
     await idbPut("fs_handles", { projId: p.id, handle: dirHandle, folderName: dirHandle.name });
+    if (convertedRichCount > 0 || convertedTextCount > 0 || restoredAssetCount > 0) {
+      drawerOpen = true;
+    }
     saveProjects();
     renderAll();
     updateContextTokenMeter();
     const syncRes = await syncAllProjectFilesToDisk(p, { interactive: false });
+    await finalizeFolderImportSyncAndWiki(p, importedDocsMeta);
     if (syncRes && syncRes.ok) {
-      const extraRestore = (fileCount > 0 || restoredAssetCount > 0) ? `（恢复 ${fileCount} 份文档、${restoredAssetCount} 张资产图）` : "";
+      const parts = [];
+      if (fileCount > 0) parts.push(`${fileCount} 份文档`);
+      if (convertedRichCount + convertedTextCount > 0) parts.push(`含智能转换 ${convertedRichCount + convertedTextCount} 份`);
+      if (restoredAssetCount > 0) parts.push(`${restoredAssetCount} 张资产图`);
+      if (failedRichCount > 0) parts.push(`${failedRichCount} 份解析跳过`);
+      const extraRestore = parts.length ? `（${parts.join("，")}）` : "";
       showStudioToast(`✓ 已绑定「${dirHandle.name}」${extraRestore}并同步 ${syncRes.docCount} 份文档与 ${syncRes.imgCount} 张资产图至本地目录`);
     }
   }
@@ -8012,32 +8339,182 @@
   async function importFallbackFileListIntoProject(fileList, p) {
     const files = Array.from(fileList || []);
     if (!files.length) return;
-    const textExts = /\.(md|txt|json|srt|vtt|csv|yaml|yml)$/i;
+    const mdExts = /\.md$/i;
+    const convertibleTextExts = /\.(txt|srt|vtt|ass|csv|tsv)$/i;
+    const rawConfigTextExts = /\.(json|yaml|yml)$/i;
+    const richDocExts = /\.(docx|pdf|xlsx|xlsm|epub|rtf)$/i;
     const imgExts = /\.(png|jpe?g|webp)$/i;
     let folderRoot = "";
+    p.assetImages = normalizeProjectAssetImages(p);
     ensureProjectFiles(p);
-    let imgCount = 0;
-    for (const f of files.slice(0, 80)) {
+
+    const preExistingWorkspaceMdStems = new Set();
+    for (const [k, v] of Object.entries(p.files || {})) {
+      if (/\.md$/i.test(k) && String(v || "").trim()) {
+        preExistingWorkspaceMdStems.add(extractCleanDocStem(k).toLowerCase());
+      }
+    }
+
+    const mdItems = [];
+    const txtItems = [];
+    const cfgItems = [];
+    const richItems = [];
+    const imgItems = [];
+
+    for (const f of files.slice(0, 400)) {
       const rawRel = (f.webkitRelativePath || f.name).replace(/\\/g, "/");
       const segs = rawRel.split("/");
       if (!folderRoot && segs.length > 1) folderRoot = segs[0];
-      const rel = segs.length > 1 ? segs.slice(1).join("/") : segs[0];
-      if (/(\/|^)(\.git|node_modules|__pycache__|\.venv)\//.test(rel)) continue;
-      if (textExts.test(f.name) && f.size <= 600 * 1024) {
-        p.files[normalizeRelPath(rel)] = await f.text();
-      } else if (imgExts.test(f.name) && imgCount < 12 && f.size <= 12 * 1024 * 1024) {
-        const norm = await normalizeImageFile(f);
-        p.assetImages = p.assetImages || [];
-        const baseNm = (f.name || "导入资产").replace(/\.[^.]+$/, "").slice(0, 32) || "导入资产";
-        p.assetImages.push({ url: norm.url, name: baseNm, category: "本地导入图", prompt: "", frontHeadMasked: false, createdAt: Date.now() });
-        imgCount++;
-      }
+      const rel = normalizeRelPath(segs.length > 1 ? segs.slice(1).join("/") : segs[0]);
+      const baseName = rel.split("/").pop() || f.name;
+      if (shouldSkipLocalEntryName(baseName)) continue;
+      if (/(^|\/)(\.git|node_modules|__pycache__|\.venv|venv|dist|build|__MACOSX)\//.test(rel)) continue;
+      if (rel.split("/").some((seg) => shouldSkipLocalEntryName(seg))) continue;
+
+      if (mdExts.test(baseName) && mdItems.length < 200) mdItems.push({ file: f, name: baseName, rel });
+      else if (convertibleTextExts.test(baseName) && txtItems.length < 100) txtItems.push({ file: f, name: baseName, rel });
+      else if (rawConfigTextExts.test(baseName) && cfgItems.length < 60) cfgItems.push({ file: f, name: baseName, rel });
+      else if (richDocExts.test(baseName) && richItems.length < 40) richItems.push({ file: f, name: baseName, rel });
+      else if (imgExts.test(baseName) && imgItems.length < 160) imgItems.push({ file: f, name: baseName, rel });
     }
+
+    let fileCount = 0;
+    const importedDocsMeta = [];
+    const diskMdMap = new Map();
+
+    for (const item of mdItems) {
+      if (fileCount >= 200 || item.file.size > 2 * 1024 * 1024) continue;
+      try {
+        const txt = await decodeTextFileSmart(item.file);
+        if (!txt.trim()) continue;
+        const stemKey = extractCleanDocStem(item.name).toLowerCase();
+        diskMdMap.set(stemKey, { rel: item.rel, source: "disk", lastModified: Number(item.file.lastModified || 0) });
+        if (!p.files[item.rel] || !String(p.files[item.rel]).trim()) {
+          p.files[item.rel] = txt;
+          fileCount++;
+          importedDocsMeta.push({ rel: item.rel, chars: txt.length });
+        }
+      } catch {}
+    }
+
+    for (const item of cfgItems) {
+      if (fileCount >= 200 || item.file.size > 1024 * 1024) continue;
+      try {
+        const txt = await decodeTextFileSmart(item.file);
+        if (txt.trim() && (!p.files[item.rel] || !String(p.files[item.rel]).trim())) {
+          p.files[item.rel] = txt;
+          fileCount++;
+        }
+      } catch {}
+    }
+
+    let convertedTextCount = 0;
+    for (const item of txtItems) {
+      if (fileCount >= 200 || item.file.size > 2 * 1024 * 1024) continue;
+      try {
+        const stem = extractCleanDocStem(item.name);
+        const stemKey = stem.toLowerCase();
+        if (preExistingWorkspaceMdStems.has(stemKey)) continue;
+        const existingDiskMd = diskMdMap.get(stemKey);
+        if (existingDiskMd && (!item.file.lastModified || existingDiskMd.lastModified >= Number(item.file.lastModified || 0))) {
+          continue;
+        }
+        const txt = await decodeTextFileSmart(item.file);
+        if (!txt.trim()) continue;
+        const targetRel = classifyImportedDocTargetRel(item.rel, item.name, txt);
+        if (!p.files[targetRel] || !String(p.files[targetRel]).trim()) {
+          p.files[targetRel] = txt;
+          diskMdMap.set(stemKey, { rel: targetRel, source: "converted_txt", lastModified: Date.now() });
+          fileCount++;
+          convertedTextCount++;
+          importedDocsMeta.push({ rel: targetRel, chars: txt.length });
+        }
+      } catch {}
+    }
+
+    const richQueue = [];
+    for (const item of richItems) {
+      if (item.file.size <= 0 || item.file.size > 25 * 1024 * 1024) continue;
+      const stem = extractCleanDocStem(item.name);
+      const stemKey = stem.toLowerCase();
+      if (preExistingWorkspaceMdStems.has(stemKey)) continue;
+      const existingMd = findExistingMdByStem(p, stem, diskMdMap);
+      if (existingMd && (existingMd.source === "workspace" || !item.file.lastModified || existingMd.lastModified >= Number(item.file.lastModified || 0))) {
+        continue;
+      }
+      richQueue.push({ file: item.file, name: item.name, rel: item.rel, stemKey });
+    }
+    let convertedRichCount = 0;
+    if (richQueue.length > 0) {
+      showStudioToast(`📄 发现 ${richQueue.length} 份富格式文档，正在智能转换归档为 .md...`);
+      const convRes = await runRichDocConversionPool(richQueue, p, { concurrency: 3 });
+      convertedRichCount = convRes.converted.length;
+      fileCount += convertedRichCount;
+      convRes.converted.forEach((c) => {
+        importedDocsMeta.push({ rel: c.rel, chars: c.chars });
+      });
+    }
+
+    const existingImgCanonKeys = new Set();
+    const existingImgFileNames = new Set();
+    const existingImgBinSigs = new Set();
+    p.assetImages.forEach((it, idx) => {
+      const mt = getAssetMeta(it, idx);
+      existingImgFileNames.add(formatStandardAssetFilename(mt, idx).toLowerCase());
+      const ck = canonicalAssetDedupKey(mt.name);
+      if (ck) existingImgCanonKeys.add(ck);
+      const bs = assetBinarySignature(mt.url || it.url);
+      if (bs) existingImgBinSigs.add(bs);
+    });
+
+    const parsedImgItems = imgItems.map((item) => {
+      const parsedMeta = parseAssetSlotAndMetaFromFilename(item.name);
+      const isCanonicalAssetDir = /^02_视觉资产\//.test(item.rel);
+      const isLegacyDir = /^04_视觉资产原图\//.test(item.rel);
+      const priority = (isCanonicalAssetDir && parsedMeta.hasExplicitSlot)
+        ? 0
+        : (parsedMeta.hasExplicitSlot && !isLegacyDir ? 1 : (isLegacyDir ? 3 : 2));
+      return { ...item, parsedMeta, isLegacyDir, priority };
+    }).sort((a, b) => (a.priority - b.priority) || (a.parsedMeta.slotNum - b.parsedMeta.slotNum));
+
+    let imgCount = 0;
+    const restoredAssets = [];
+    for (const item of parsedImgItems) {
+      if (imgCount >= 60 || item.file.size <= 0 || item.file.size > 18 * 1024 * 1024) continue;
+      const lowerEntry = String(item.name || "").toLowerCase();
+      const ck = canonicalAssetDedupKey(item.parsedMeta.name);
+      if (existingImgFileNames.has(lowerEntry) || (ck && existingImgCanonKeys.has(ck))) continue;
+      try {
+        const binData = await readFileEntryLosslessAsAsset(item.file);
+        if (!binData || !binData.url) continue;
+        const bs = assetBinarySignature(binData.url);
+        if (bs && existingImgBinSigs.has(bs)) continue;
+        restoredAssets.push({
+          ...item.parsedMeta,
+          url: binData.url,
+          visionUrl: binData.visionUrl || binData.url,
+          fromLegacy: item.isLegacyDir
+        });
+        existingImgFileNames.add(lowerEntry);
+        if (ck) existingImgCanonKeys.add(ck);
+        if (bs) existingImgBinSigs.add(bs);
+        imgCount++;
+      } catch {}
+    }
+
+    const restoredAssetCount = applySlottedRestoredAssets(p, restoredAssets);
+    migrateLegacyStoryboardFile(p);
     p.localFolderName = folderRoot || "本地导入目录";
     ensureProjectFiles(p);
+    p.prodStage = Math.max(p.prodStage || 1, inferProdStageFromProjectFiles(p));
+    if (convertedRichCount > 0 || convertedTextCount > 0 || restoredAssetCount > 0) {
+      drawerOpen = true;
+    }
     saveProjects();
     renderAll();
     updateContextTokenMeter();
+    await finalizeFolderImportSyncAndWiki(p, importedDocsMeta);
+    showStudioToast(`✓ 已导入「${p.localFolderName}」（${fileCount} 份文档${convertedRichCount + convertedTextCount > 0 ? `，含智能转换 ${convertedRichCount + convertedTextCount} 份` : ""}、${restoredAssetCount} 张资产图）`);
   }
 
   /* ==================== 3. Unlimited Multi-Skill Parser, Pure-JS ZIP/.skill Extractor & Registry ==================== */
@@ -13175,7 +13652,7 @@
             const isWiki = it.rel === WIKI_FILE;
             const isConflict = it.rel === CONFLICT_AUDIT_FILE;
             const isSegFile = /^03_导演分镜\//.test(it.rel);
-            const displayRel = isSegFile ? it.rel.replace(/^03_导演分镜\//, "") : it.rel;
+            const displayRel = it.rel.replace(/^(?:01_立项与剧本|02_视觉资产|03_导演分镜)\//, "");
             const rowIco = isWiki
               ? "✦"
               : (isConflict ? "⚠️" : ((isLedger || isMasterIndex) ? "📋" : (isSegFile ? "🎬" : "📄")));
@@ -17788,6 +18265,10 @@
     migrateLegacyStoryboardFile,
     parseAssetSlotAndMetaFromFilename,
     scanDirHandleIntoProject,
+    importFallbackFileListIntoProject,
+    decodeTextFileSmart,
+    canonicalAssetDedupKey,
+    classifyImportedDocTargetRel,
     restoreProjectFromZipBuffer,
     setPinnedTargetFile: (rel) => { pinnedTargetFile = String(rel || ""); renderComposerAttachments(); },
     getPinnedTargetFile: () => pinnedTargetFile,

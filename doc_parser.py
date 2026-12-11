@@ -25,12 +25,50 @@ from typing import Any
 
 
 def decode_text_bytes(raw: bytes) -> str:
-    for enc in ("utf-8-sig", "utf-8", "utf-16", "gb18030", "big5", "latin-1"):
+    if not raw:
+        return ""
+    if raw.startswith(b"\xef\xbb\xbf"):
+        return raw.decode("utf-8-sig", errors="replace")
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        try:
+            return raw.decode("utf-16")
+        except UnicodeDecodeError:
+            pass
+    # Only try BOM-less UTF-16 if null bytes are prevalent (avoid misdecoding even-length GBK as Hangul UTF-16!)
+    sample = raw[:4096]
+    if len(raw) % 2 == 0 and sample.count(b"\x00") > max(4, len(sample) // 8):
+        for enc in ("utf-16-le", "utf-16-be"):
+            try:
+                return raw.decode(enc)
+            except UnicodeDecodeError:
+                continue
+    for enc in ("utf-8", "gb18030", "big5", "latin-1"):
         try:
             return raw.decode(enc)
         except UnicodeDecodeError:
             continue
     return raw.decode("utf-8", errors="replace")
+
+
+def _parse_rtf(raw: bytes) -> str:
+    txt = decode_text_bytes(raw)
+    # Strip non-body RTF metadata header groups (fonttbl/colortbl/stylesheet/info)
+    txt = re.sub(r"\{\\(?:fonttbl|colortbl|stylesheet|info|pict)\b[^{}]*(?:\{[^{}]*\}[^{}]*)*\}", "", txt, flags=re.IGNORECASE)
+    # Decode RTF Unicode escapes (`\uNNNN?`) and hex byte escapes (`\'xx`)
+    def _u_repl(m: re.Match[str]) -> str:
+        n = int(m.group(1))
+        if n < 0:
+            n += 65536
+        return chr(n) if 0 <= n <= 0x10FFFF else ""
+    txt = re.sub(r"\\u(-?\d+)[? ]?", _u_repl, txt)
+    def _hex_run_repl(m: re.Match[str]) -> str:
+        bs = bytes(int(h, 16) for h in re.findall(r"\\'([0-9a-fA-F]{2})", m.group(0)))
+        return decode_text_bytes(bs)
+    txt = re.sub(r"(?:\\'[0-9a-fA-F]{2})+", _hex_run_repl, txt)
+    txt = re.sub(r"\\(?:par|line)\b ?", "\n", txt)
+    txt = re.sub(r"\\tab\b ?", "\t", txt)
+    txt = re.sub(r"\\[a-zA-Z]+-?\d* ?|\\[^a-zA-Z\s]|[{}]", "", txt)
+    return re.sub(r"\n{3,}", "\n\n", txt).strip()
 
 
 def _strip_html_tags(raw_html: str) -> str:
@@ -233,8 +271,7 @@ def parse_uploaded_document(filename: str, raw_bytes: bytes) -> dict[str, Any]:
         else:
             extracted = json.dumps(json.loads(raw_txt), ensure_ascii=False, indent=2)
     elif ext == ".rtf":
-        txt = decode_text_bytes(raw_bytes)
-        extracted = re.sub(r"\\[a-z0-9-]+ ?|[{}]", "", txt).strip()
+        extracted = _parse_rtf(raw_bytes)
     else:
         extracted = decode_text_bytes(raw_bytes).strip()
 
