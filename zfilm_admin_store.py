@@ -783,6 +783,7 @@ class ZFilmAdminStore:
             "base_spent_offset_usd": INITIAL_PROBE_SEED_USD,
             "hard_stop_enabled": True,
             "hard_stop_floor_usd": 0.20,
+            "expires_at": "",
             "last_calibrated_at": _utc_now(),
         }
         if not row:
@@ -942,11 +943,27 @@ class ZFilmAdminStore:
             img_tot = img_ok + img_fail
             img_rate = round((img_ok * 100.0 / img_tot), 1) if img_tot > 0 else 100.0
 
+            expires_at = str(st.get("expires_at") or "").strip()[:10]
+            days_left: int | None = None
+            expired = False
+            if expires_at:
+                try:
+                    today_u8_date = (datetime.now(timezone.utc) + timedelta(hours=8)).date()
+                    exp_d = datetime.strptime(expires_at, "%Y-%m-%d").date()
+                    days_left = int((exp_d - today_u8_date).days)
+                    expired = days_left < 0
+                except Exception:
+                    days_left = None
+                    expired = False
+
             return {
                 "budget_usd": round(budget_usd, 4),
                 "remaining_usd": remaining_usd,
                 "spent_cycle_usd": spent_cycle_usd,
                 "today_spent_usd": today_spent_usd,
+                "expires_at": expires_at,
+                "days_left": days_left,
+                "expired": expired,
                 "saved_by_cache_usd": round(saved_usd_total, 6),
                 "cache_hit_rate_pct": cache_hit_pct,
                 "cache_gross_saved_usd": cache_gross_saved_usd,
@@ -1063,16 +1080,23 @@ class ZFilmAdminStore:
                 if rem_val is None:
                     raise ValueError("Missing remaining_usd for calibrate")
                 rem_f = max(0.0, float(rem_val))
-                bud_f = max(rem_f, float(st.get("budget_usd", 100.0)))
+                if body.get("budget_usd") is not None:
+                    bud_f = max(rem_f, float(body["budget_usd"]))
+                else:
+                    bud_f = max(rem_f, float(st.get("budget_usd", 100.0)))
                 st["budget_usd"] = round(bud_f, 4)
                 st["baseline_log_id"] = cur_max_id
                 st["base_spent_offset_usd"] = round(max(0.0, bud_f - rem_f), 6)
+                if "expires_at" in body:
+                    st["expires_at"] = str(body.get("expires_at") or "").strip()[:10]
                 st["last_calibrated_at"] = _utc_now()
             elif action == "set_budget":
                 bud_val = body.get("budget_usd", body.get("amount_usd", body.get("amount", body.get("value"))))
                 if bud_val is None:
                     raise ValueError("Missing budget_usd for set_budget")
                 st["budget_usd"] = round(max(0.01, float(bud_val)), 4)
+                if "expires_at" in body:
+                    st["expires_at"] = str(body.get("expires_at") or "").strip()[:10]
             elif action == "reset_cycle":
                 if body.get("budget_usd") is not None:
                     st["budget_usd"] = round(max(0.01, float(body["budget_usd"])), 4)

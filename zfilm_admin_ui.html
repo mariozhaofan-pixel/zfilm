@@ -1883,6 +1883,7 @@
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span id="hardStopStatusPill" class="pill-ok">自动熔断保护已开启 ($0.20)</span>
+        <span id="anthropicExpiryBadge" class="pill-neutral" style="display:none;">Key 到期：--</span>
         <span id="lastCalibratedLabel" class="pill-neutral">基准校准：加载中...</span>
       </div>
     </div>
@@ -3161,6 +3162,31 @@
     } else {
       healthBadge.className = "pill-off";
       healthBadge.textContent = `低额预警 (${remPct.toFixed(1)}%)`;
+    }
+
+    const anthExpBadge = $("anthropicExpiryBadge");
+    if (anthExpBadge) {
+      const anthExp = String(b.expires_at || "").trim();
+      const anthDays = (b.days_left !== undefined && b.days_left !== null) ? Number(b.days_left) : null;
+      const anthExpired = Boolean(b.expired || (anthDays !== null && anthDays < 0));
+      if (anthExp) {
+        anthExpBadge.style.display = "";
+        if (anthExpired) {
+          anthExpBadge.className = "pill-off";
+          anthExpBadge.textContent = `Key 已过期 (${anthExp}) · 请更换新 Key`;
+        } else if (anthDays !== null && anthDays <= 7) {
+          anthExpBadge.className = "pill-warn";
+          anthExpBadge.textContent = `⚠ Key 到期 ${anthExp} · 仅剩 ${anthDays} 天`;
+        } else if (anthDays !== null) {
+          anthExpBadge.className = "pill-ok";
+          anthExpBadge.textContent = `Key 到期 ${anthExp} · 剩余 ${anthDays} 天`;
+        } else {
+          anthExpBadge.className = "pill-neutral";
+          anthExpBadge.textContent = `Key 到期 ${anthExp}`;
+        }
+      } else {
+        anthExpBadge.style.display = "none";
+      }
     }
 
     $("estTurnsText").textContent = `~${Math.max(0, Math.round(estTurns)).toLocaleString()}`;
