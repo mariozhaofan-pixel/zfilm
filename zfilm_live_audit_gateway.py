@@ -2129,12 +2129,19 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
         )
         prompt_is_char_board = bool(
             re.search(
-                r"大头特写|角色.*身份板|角色板|中性身份板|character\s*(?:turnaround|identity|reference)?\s*(?:sheet|board)|turnaround\s*sheet|close-?up\s*(?:headshot|portrait)",
+                r"角色板|角色身份板|角色三视图|人物三视图|人物设定板|character\s*(?:turnaround|identity|reference)?\s*(?:sheet|board)|turnaround\s*sheet",
                 raw_prompt,
                 re.I,
             )
-            and re.search(r"正面全身|front\s*(?:full[- ]?body|view|standing)|full[- ]?body\s*front", raw_prompt, re.I)
-            and re.search(r"背面全身|back\s*(?:full[- ]?body|view|standing)|full[- ]?body\s*back|rear\s*view", raw_prompt, re.I)
+            or (
+                re.search(
+                    r"大头特写|角色.*身份板|中性身份板|close-?up\s*(?:headshot|portrait)",
+                    raw_prompt,
+                    re.I,
+                )
+                and re.search(r"正面全身|front\s*(?:full[- ]?body|view|standing)|full[- ]?body\s*front", raw_prompt, re.I)
+                and re.search(r"背面全身|back\s*(?:full[- ]?body|view|standing)|full[- ]?body\s*back|rear\s*view", raw_prompt, re.I)
+            )
         )
         prompt_skip_mask = bool(re.search(r"多人半身|类型群像|保留正面.*头|不盖头|不要盖头", raw_prompt, re.I))
 
@@ -2267,9 +2274,10 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
                     return "data:image/png;base64," + base64.b64encode(out_buf.getvalue()).decode("ascii"), rep
 
                 masked_url, mask_report = await asyncio.to_thread(_run_mask)
-                unmasked_data_url = data_url
-                data_url = masked_url
-                front_head_masked = True
+                front_head_masked = bool(mask_report.get("ok", True))
+                if front_head_masked:
+                    unmasked_data_url = data_url
+                    data_url = masked_url
             except Exception as m_exc:
                 mask_report = {"ok": False, "note": str(m_exc)}
 
@@ -2316,6 +2324,111 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
             "model": pub_img_model,
             "elapsed_seconds": res_data.get("elapsed_seconds", dt),
         })
+
+    @app.post("/web-api/mask-front-head")
+    async def web_mask_front_head(request: Request):
+        """One-click front-head masking endpoint for character turnaround boards (supports optional cut_y_offset_pct)."""
+        client_ip = _extract_client_ip(request)
+        auth_info = _resolve_request_auth(store, request)
+        caller_src = auth_info["caller_src"]
+        if not auth_info["ok"]:
+            msg_i = auth_info.get("error") or "未授权访问"
+            return JSONResponse({"ok": False, "detail": msg_i}, status_code=401)
+        if _PILImage is None or _mask_fh is None:
+            return JSONResponse({"ok": False, "detail": "服务端未启用图像遮挡引擎（缺少 Pillow 或 mask_front_head 模块）"}, status_code=503)
+
+        raw_b = await request.body()
+        try:
+            body = json.loads(raw_b.decode("utf-8")) if raw_b else {}
+        except Exception:
+            return JSONResponse({"ok": False, "detail": "无效的 JSON 请求体"}, status_code=400)
+
+        data_url = str(body.get("data_url") or "").strip()
+        if not data_url:
+            return JSONResponse({"ok": False, "detail": "缺少待处理图片 data_url"}, status_code=400)
+
+        try:
+            offset_pct = float(body.get("cut_y_offset_pct") or 0.0)
+        except Exception:
+            offset_pct = 0.0
+        offset_pct = max(-0.12, min(0.15, offset_pct))
+
+        front_arg = str(body.get("front") or "").strip() or None
+        cut_y_arg = str(body.get("cut_y") or "").strip() or None
+
+        t0 = time.time()
+        try:
+            b64_part = data_url.split(",", 1)[1] if "," in data_url else data_url
+            raw_img_bytes = base64.b64decode(b64_part)
+        except Exception:
+            return JSONResponse({"ok": False, "detail": "图片 Base64 编码解析失败"}, status_code=400)
+
+        def _run_manual_mask() -> tuple[str, dict[str, Any]]:
+            pil_in = _PILImage.open(io.BytesIO(raw_img_bytes))
+            pil_in.load()
+            front_span = _mask_fh.parse_span(front_arg, pil_in.width) if front_arg else None
+            cut_px = _mask_fh.parse_pos(cut_y_arg, pil_in.height) if cut_y_arg else None
+            masked_img, rep = _mask_fh.mask_front_head(
+                pil_in,
+                front=front_span,
+                cut_y=cut_px,
+                cut_y_offset_pct=offset_pct,
+            )
+            out_buf = io.BytesIO()
+            masked_img.save(out_buf, format="PNG")
+            return "data:image/png;base64," + base64.b64encode(out_buf.getvalue()).decode("ascii"), rep
+
+        try:
+            masked_url, rep = await asyncio.to_thread(_run_manual_mask)
+            dt = round(time.time() - t0, 3)
+            with contextlib.suppress(Exception):
+                store.log_request(
+                    source=caller_src,
+                    route="asset_board_mask",
+                    mode="mask_front_head",
+                    batch_size=1,
+                    prompt_tokens=0,
+                    completion_tokens=0,
+                    elapsed_sec=dt,
+                    status="ok",
+                    preview=f"[/web-api/mask-front-head] cut_y={rep.get('cut_y')} method={rep.get('method')} offset={offset_pct}",
+                    http_status=200,
+                    endpoint="/web-api/mask-front-head",
+                    client_ip=client_ip,
+                    response_detail=json.dumps(rep, ensure_ascii=False)[:2000],
+                )
+            return JSONResponse({
+                "ok": True,
+                "data_url": masked_url,
+                "mask_report": rep,
+            })
+        except Exception as exc:
+            dt = round(time.time() - t0, 3)
+            err_msg = str(exc)
+            with contextlib.suppress(Exception):
+                store.log_request(
+                    source=caller_src,
+                    route="asset_board_mask",
+                    mode="mask_front_head_err",
+                    batch_size=1,
+                    prompt_tokens=0,
+                    completion_tokens=0,
+                    elapsed_sec=dt,
+                    status="err_400",
+                    preview=f"[/web-api/mask-front-head] failed: {err_msg[:180]}",
+                    http_status=400,
+                    endpoint="/web-api/mask-front-head",
+                    client_ip=client_ip,
+                    error_detail=err_msg[:2000],
+                )
+            return JSONResponse(
+                {
+                    "ok": False,
+                    "detail": f"自动遮挡未能识别标准三格角色板：{err_msg}",
+                    "mask_report": {"ok": False, "error": err_msg},
+                },
+                status_code=400,
+            )
 
     def _build_upstream_fwd_headers(request: Request, auth_info: dict[str, Any], path: str) -> dict[str, str]:
         fwd_headers = {

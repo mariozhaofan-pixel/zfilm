@@ -6073,6 +6073,9 @@
         <button type="button" id="dvCopyBtn" class="mini-act-btn">📋 复制全文</button>
         <button type="button" id="dvCiteBtn" class="mini-act-btn" style="display:none;">📎 引用 @图片</button>
         <button type="button" id="dvCatBtn" class="mini-act-btn" style="display:none;">🏷️ 切换类别</button>
+        <button type="button" id="dvMaskHeadBtn" class="mini-act-btn" style="display:none;" title="自动精准遮挡角色板中间正脸（保留左大头与右背影）">🎭 遮挡正脸</button>
+        <button type="button" id="dvMaskDeeperBtn" class="mini-act-btn" style="display:none;" title="基于原图向下微调加深遮挡切线 (+1.8%)">↓ 加深遮挡</button>
+        <button type="button" id="dvRestoreUnmaskedBtn" class="mini-act-btn" style="display:none;" title="还原为遮挡前的原始图片">↺ 还原原图</button>
         <button type="button" id="dvTargetEditBtn" class="mini-act-btn" style="display:none;" title="在输入框挂载此文件作为定点修改目标">🎯 定点修改</button>
         <button type="button" id="dvRenameBtn" class="mini-act-btn" style="display:none;">✏️ 重命名</button>
         <button type="button" id="dvDownloadBtn" class="mini-act-btn">⬇️ 下载</button>
@@ -12392,6 +12395,7 @@
       return {
         url,
         visionUrl,
+        unmaskedUrl: typeof item.unmaskedUrl === "string" ? item.unmaskedUrl : "",
         name: String(item.name || item.title || `未命名资产 #${idx + 1}`).trim() || `未命名资产 #${idx + 1}`,
         category: String(item.category || item.assetType || "视觉资产").trim() || "视觉资产",
         prompt: String(item.prompt || ""),
@@ -13573,6 +13577,9 @@
       copyBtn.style.display = "inline-flex";
       citeBtn.style.display = "none";
       catBtn.style.display = "none";
+      if ($("dvMaskHeadBtn")) $("dvMaskHeadBtn").style.display = "none";
+      if ($("dvMaskDeeperBtn")) $("dvMaskDeeperBtn").style.display = "none";
+      if ($("dvRestoreUnmaskedBtn")) $("dvRestoreUnmaskedBtn").style.display = "none";
       if (targetEditBtn) {
         targetEditBtn.style.display = "inline-flex";
         targetEditBtn.onclick = () => {
@@ -13684,6 +13691,25 @@
       citeBtn.style.display = hasAsset ? "inline-flex" : "none";
       if (hasAsset) citeBtn.textContent = `📎 引用 @图片${idx + 1}`;
       catBtn.style.display = hasAsset ? "inline-flex" : "none";
+      const maskHeadBtn = $("dvMaskHeadBtn");
+      const maskDeeperBtn = $("dvMaskDeeperBtn");
+      const restoreUnmaskedBtn = $("dvRestoreUnmaskedBtn");
+      const isCharAsset = Boolean(hasAsset && (/角色|人物|身份板/.test(meta.category || "") || /角色|身份板/.test(stdName || "")));
+      const hasUnmaskedBackup = Boolean(isCharAsset && meta.unmaskedUrl);
+      if (maskHeadBtn) {
+        maskHeadBtn.style.display = isCharAsset ? "inline-flex" : "none";
+        maskHeadBtn.disabled = false;
+        maskHeadBtn.textContent = "🎭 遮挡正脸";
+      }
+      if (maskDeeperBtn) {
+        maskDeeperBtn.style.display = hasUnmaskedBackup ? "inline-flex" : "none";
+        maskDeeperBtn.disabled = false;
+        maskDeeperBtn.textContent = "↓ 加深遮挡";
+      }
+      if (restoreUnmaskedBtn) {
+        restoreUnmaskedBtn.style.display = hasUnmaskedBackup ? "inline-flex" : "none";
+        restoreUnmaskedBtn.disabled = false;
+      }
       if (targetEditBtn) targetEditBtn.style.display = "none";
       renameBtn.style.display = hasAsset ? "inline-flex" : "none";
       dlBtn.textContent = "⬇️ 下载图片 (.png)";
@@ -13732,6 +13758,101 @@
         renderDeliverableViewerBody();
       };
       dlBtn.onclick = () => downloadAssetImage(meta.url, stdName);
+
+      const syncAssetUrlAcrossMessages = (projObj, slotNum, nextUrl, nextVisionUrl, isMaskedFlag) => {
+        if (!projObj || !Array.isArray(projObj.messages)) return;
+        for (const msg of projObj.messages) {
+          if (!msg || !Array.isArray(msg.genImages)) continue;
+          for (const g of msg.genImages) {
+            if (g && Number(g.assetNum) === slotNum) {
+              g.url = nextUrl;
+              g.visionUrl = nextVisionUrl || nextUrl;
+              g.frontHeadMasked = Boolean(isMaskedFlag);
+            }
+          }
+        }
+      };
+
+      const runMaskFrontHead = async (offsetPct = 0, triggerBtn = null) => {
+        if (!hasAsset || !p) return;
+        const curItem = normalizeAssetItem(p.assetImages[idx], idx);
+        const sourceDataUrl = curItem.unmaskedUrl || curItem.url;
+        if (!sourceDataUrl) return;
+        const prevTxt = triggerBtn ? triggerBtn.textContent : "";
+        if (maskHeadBtn) maskHeadBtn.disabled = true;
+        if (maskDeeperBtn) maskDeeperBtn.disabled = true;
+        if (restoreUnmaskedBtn) restoreUnmaskedBtn.disabled = true;
+        if (triggerBtn) triggerBtn.textContent = "⏳ 处理中...";
+        try {
+          const r = await fetch("/web-api/mask-front-head", {
+            method: "POST",
+            headers: buildAuthHeaders({ "Content-Type": "application/json" }),
+            credentials: "include",
+            body: JSON.stringify({
+              data_url: sourceDataUrl,
+              cut_y_offset_pct: offsetPct || 0
+            })
+          });
+          if (r.status === 401) { handleUnauthorized401(); throw new Error("请先登录账号"); }
+          const d = await parseJsonSafeOrThrow(r, "image");
+          if (!d || !d.data_url) throw new Error("未返回遮挡后的图片数据");
+          const nextVisionUrl = await compressDataUrlForVision(d.data_url);
+          const oldUrl = curItem.url;
+          p.assetImages[idx] = {
+            ...curItem,
+            unmaskedUrl: curItem.unmaskedUrl || oldUrl,
+            url: d.data_url,
+            visionUrl: nextVisionUrl || d.data_url,
+            frontHeadMasked: true
+          };
+          syncAssetUrlAcrossMessages(p, idx + 1, d.data_url, nextVisionUrl || d.data_url, true);
+          const imgEl = body.querySelector(".dv-img-stage img");
+          if (imgEl) imgEl.src = d.data_url;
+          saveProjects();
+          scheduleAssetImageDiskWrite(p, idx);
+          renderDrawer();
+          renderConversation();
+          renderDeliverableViewerBody();
+          showStudioToast(offsetPct > 0 ? `🎭 已加深遮挡 @图片${idx + 1} 中间正脸` : `🎭 已精准遮挡 @图片${idx + 1} 中间正脸`);
+        } catch (err) {
+          const cleanErr = extractReadableErrorMessage(err && err.message ? err.message : "正脸遮挡失败", 0, "image");
+          showStudioToast(`⚠️ 遮挡正脸失败：${cleanErr}`);
+          if (triggerBtn) triggerBtn.textContent = prevTxt;
+          if (maskHeadBtn) maskHeadBtn.disabled = false;
+          if (maskDeeperBtn) maskDeeperBtn.disabled = false;
+          if (restoreUnmaskedBtn) restoreUnmaskedBtn.disabled = false;
+        }
+      };
+
+      if (maskHeadBtn) {
+        maskHeadBtn.onclick = () => runMaskFrontHead(0, maskHeadBtn);
+      }
+      if (maskDeeperBtn) {
+        maskDeeperBtn.onclick = () => runMaskFrontHead(0.018, maskDeeperBtn);
+      }
+      if (restoreUnmaskedBtn) {
+        restoreUnmaskedBtn.onclick = async () => {
+          if (!hasAsset || !p) return;
+          const curItem = normalizeAssetItem(p.assetImages[idx], idx);
+          if (!curItem.unmaskedUrl) return;
+          const origUrl = curItem.unmaskedUrl;
+          const origVisionUrl = await compressDataUrlForVision(origUrl);
+          p.assetImages[idx] = {
+            ...curItem,
+            url: origUrl,
+            visionUrl: origVisionUrl || origUrl,
+            unmaskedUrl: "",
+            frontHeadMasked: false
+          };
+          syncAssetUrlAcrossMessages(p, idx + 1, origUrl, origVisionUrl || origUrl, false);
+          saveProjects();
+          scheduleAssetImageDiskWrite(p, idx);
+          renderDrawer();
+          renderConversation();
+          renderDeliverableViewerBody();
+          showStudioToast(`↺ 已还原 @图片${idx + 1} 原始未遮挡图片`);
+        };
+      }
     }
   }
 
@@ -14419,6 +14540,7 @@
       const assetObj = {
         url: d.data_url,
         visionUrl: visionUrl || d.data_url,
+        unmaskedUrl: typeof d.unmasked_data_url === "string" ? d.unmasked_data_url : "",
         name: assetName,
         category: assetCategory,
         prompt: promptText,
@@ -16615,6 +16737,7 @@
         p.assetImages.push({
           url: d.data_url,
           visionUrl: visionUrl || d.data_url,
+          unmaskedUrl: typeof d.unmasked_data_url === "string" ? d.unmasked_data_url : "",
           name: finalInlineName,
           category: finalInlineCat,
           prompt: userTxt,
