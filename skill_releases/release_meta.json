@@ -4,19 +4,21 @@
       "slug": "director-seedance-prompt",
       "filename": "director-seedance-prompt.zip",
       "label": "导演分镜与资产预制 Skill",
-      "version": "2026-11-26-v34",
-      "size_bytes": 685975,
-      "file_count": 110,
-      "sha256": "963cbd2fca5bcd9ba516223c8945f03b2753bb5751f4168522f14a24be02c643"
+      "version": "2026-12-11-v42",
+      "size_bytes": 635883,
+      "file_count": 85,
+      "sha256": "f9855b99301c08f0b691e0fd89374b7580fd54a21c92716fa2b676805f4f31ac",
+      "updated_at": "2026-12-12T22:12:52Z"
     },
     {
       "slug": "viral-screenwriter",
       "filename": "viral-screenwriter.zip",
       "label": "爆款编剧 Skill（本地版）",
-      "version": "2026-11-27-v20",
-      "size_bytes": 292204,
-      "file_count": 64,
-      "sha256": "2aa987bb737e8f8c61c3d44f4548a38f33f2d00cc5f304a6a201fe7332aa65d3"
+      "version": "2026-12-10-v21",
+      "size_bytes": 327514,
+      "file_count": 69,
+      "sha256": "1e4271086aeba3e92d51c02c599c51266490d0b225753378c2a208b450713258",
+      "updated_at": "2026-12-12T22:12:52Z"
     }
   ]
 }

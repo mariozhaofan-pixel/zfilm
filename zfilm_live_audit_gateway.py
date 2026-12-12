@@ -574,8 +574,7 @@ def _extract_prompt_preview(req_obj: Any, path: str) -> str:
 _PUBLIC_SENSITIVE_SCRUB_RE = re.compile(
     r"Qwen\s*3\.?[0-9]*|Qwen|通义千问|Alibaba|Unsloth|(?<![a-z])(?:rs)?lora(?![a-z])|"
     r"(?<![a-z])Anthropic(?:'s)?(?![a-z])|安索帕克|"
-    r"(?<![a-z])Claude(?:[-_\s]+(?:Opus|Sonnet|Haiku)(?:[-_\s]*[0-9.]+)?|[-_\s]*[0-9.]+)?(?![a-z])|克劳德|"
-    r"(?:(?<![a-z])|(?<=zfilm))(?:Opus|Sonnet|Haiku)(?:\s*[-_0-9.]+)?(?![a-z])|"
+    r"(?<![a-z])Claude(?:[-_\s]+(?:Sonnet|Haiku)(?:[-_\s]*[0-9.]+)?|[-_\s]*[0-9.]+)?(?![a-z])|克劳德|"
     r"Google\s*Colab|(?<![a-z])colab(?![a-z])|openlux(?:[-_]image)?|mask_front_head(?:\.py)?|"
     + (
         f"{re.escape(os.getenv('ZFILM_SERVER_PUBLIC_IP', '').strip())}|"
@@ -792,14 +791,19 @@ def _strip_sse_done_lines(chunk: bytes) -> tuple[bytes, bool]:
     return out, saw_done
 
 
-def _sanitize_sse_payload_obj(obj: Any) -> Any:
-    """Recursively scrub vendor/model leak terms from string leaves in SSE extension payloads."""
+_SSE_PRESERVE_KEYS = frozenset({"model", "provider", "providers", "collab_mode", "tier", "label", "swarm_title", "mode"})
+
+
+def _sanitize_sse_payload_obj(obj: Any, *, key_name: str = "") -> Any:
+    """Recursively scrub vendor/model leak terms from string leaves in SSE extension payloads, preserving v10 model badges."""
     if isinstance(obj, str):
+        if key_name in _SSE_PRESERVE_KEYS:
+            return obj
         return _scrub_public_text(obj)
     if isinstance(obj, list):
-        return [_sanitize_sse_payload_obj(x) for x in obj]
+        return [_sanitize_sse_payload_obj(x, key_name=key_name) for x in obj]
     if isinstance(obj, dict):
-        return {k: _sanitize_sse_payload_obj(v) for k, v in obj.items()}
+        return {k: _sanitize_sse_payload_obj(v, key_name=str(k)) for k, v in obj.items()}
     return obj
 
 
@@ -877,16 +881,22 @@ def _apply_v51_routing_to_body(body: dict[str, Any]) -> tuple[dict[str, Any], di
     if not clean_msgs:
         return hydrated, {"expects_json": False, "max_tokens": 14336}
 
+    raw_collab_mode = str(hydrated.get("collab_mode") or "auto").strip().lower()
     plan = classify_v51_intent(
         hydrated.get("model"),
         clean_msgs,
         hydrated.get("workflow_stage"),
         style_pack=str(hydrated.get("style_pack") or "auto"),
         workspace_state=hydrated.get("workspace_state") if isinstance(hydrated.get("workspace_state"), dict) else None,
+        collab_mode=raw_collab_mode,
     )
     new_body = dict(hydrated)
+    eff_collab_mode = str(plan.get("collab_mode") or raw_collab_mode or "auto").strip().lower()
+    new_body["collab_mode"] = eff_collab_mode
     has_explicit_swarm = "swarm_mode" in hydrated and hydrated.get("swarm_mode") is not None
-    if has_explicit_swarm:
+    if eff_collab_mode in ("roundtable", "multi_agent"):
+        new_body["swarm_mode"] = ""
+    elif has_explicit_swarm:
         new_body["swarm_mode"] = hydrated["swarm_mode"]
     elif plan.get("swarm_mode"):
         new_body["swarm_mode"] = str(plan["swarm_mode"])
@@ -3205,6 +3215,9 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
         # Enforce mandatory account auth on all `/web-api/*` business endpoints (except `/web-api/auth/*`)
         if path.startswith("/web-api/") and not path.startswith("/web-api/auth/") and not auth_info["ok"]:
             return JSONResponse({"ok": False, "detail": "请先注册并登录账号"}, status_code=401)
+        if auth_info.get("ok") and auth_info.get("user") is not None:
+            with contextlib.suppress(Exception):
+                store.touch_user_activity(user_id=int(auth_info["user"]["id"]))
 
         client_ip = (
             request.headers.get("x-forwarded-for", "").split(",")[0].strip()
@@ -3319,14 +3332,17 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
                     "zfilm_routing": {"route": "safety_guard", "mode": "policy_refusal", "batch_size_executed": 1},
                 }, headers={"X-ZFilm-KB-Hits": "0", "X-ZFilm-Tier": "flagship"})
             requested_tier = str(plan.get("model_tier") or "l1")
+            eff_collab_req = str(plan.get("collab_mode") or rewritten_body.get("collab_mode") or "auto").strip().lower()
             effective_tier = store.resolve_effective_tier(
                 requested_tier,
-                is_writer_core=bool(plan.get("writer_downgradable")),
+                is_writer_core=bool(plan.get("writer_downgradable")) and eff_collab_req == "auto",
             )
             rewritten_body["model_tier"] = effective_tier
+            rewritten_body["collab_mode"] = eff_collab_req
             if "last_user_has_images" in plan:
                 rewritten_body["last_user_has_images"] = bool(plan["last_user_has_images"])
             fwd_headers["X-ZFilm-Tier"] = effective_tier
+            fwd_headers["X-ZFilm-Collab-Mode"] = eff_collab_req
             kb_hits_count = _maybe_inject_kb_tail(
                 rewritten_body,
                 auth_info,
@@ -3383,8 +3399,31 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
                     "choices": [{"index": 0, "delta": {"role": "assistant", "content": ""}, "finish_reason": None}],
                     "zfilm_status": init_status,
                 }
-                if pub_ov:
-                    init_ev["zfilm_routing"] = {"route": pub_ov[0], "mode": pub_ov[1], "batch_size_executed": 1}
+                eff_cm_ev = str(plan.get("collab_mode") or req_obj.get("collab_mode") or "auto").strip().lower()
+                _init_tier_lbl_map = {
+                    "l3_astra": ("gpt-6.3-astra", "Astra 6.3 旗舰编导", ["openai"]),
+                    "flagship": ("claude-opus-5-5", "Opus 5.5 专席", ["anthropic"]),
+                    "l3_opus": ("claude-opus-5-5", "Opus 5.5 专席", ["anthropic"]),
+                    "l2": ("gpt-6.2-sol", "Sol 6.2 专席分析", ["openai"]),
+                    "l1": ("gpt-6-luna", "Luna 6.0 极速助手", ["openai"]),
+                    "l2_anth": ("claude-sonnet-5-5", "Sonnet 5.5 备援", ["anthropic"]),
+                    "l1_anth": ("claude-haiku-5-5", "Haiku 5.5 备援", ["anthropic"]),
+                }
+                _im, _il, _ip = _init_tier_lbl_map.get(effective_tier, ("gpt-6.3-astra", "Astra 6.3 旗舰编导", ["openai"]))
+                if eff_cm_ev == "roundtable":
+                    _il, _ip = "Astra 6.3 × Opus 5.5 联席圆桌", ["openai", "anthropic"]
+                elif eff_cm_ev == "multi_agent":
+                    _il, _ip = "多模多Agent蜂群", ["openai", "anthropic"]
+                init_ev["zfilm_routing"] = {
+                    "route": pub_ov[0] if pub_ov else "general",
+                    "mode": pub_ov[1] if pub_ov else eff_cm_ev,
+                    "batch_size_executed": 1,
+                    "tier": effective_tier,
+                    "model": _im,
+                    "label": _il,
+                    "collab_mode": eff_cm_ev,
+                    "providers": _ip,
+                }
                 yield f"data: {json.dumps(init_ev, ensure_ascii=False)}\n\n".encode("utf-8")
 
                 sse_chunks: list[bytes] = []
@@ -3410,7 +3449,7 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
                             up_req = client.build_request(request.method, target_url, content=send_bytes, headers=fwd_headers)
                             up_stream = await client.send(up_req, stream=True)
                             hdr_t = (up_stream.headers.get("x-zfilm-tier-used") or "").strip().lower()
-                            if hdr_t in ("flagship", "l2", "l1", "l2_anth", "l1_anth"):
+                            if hdr_t in ("flagship", "l3_opus", "l3_astra", "l2", "l1", "l2_anth", "l1_anth", "l2_fallback", "l1_fallback"):
                                 stream_tier_used = hdr_t
                             hdr_m = (up_stream.headers.get("x-zfilm-model-used") or "").strip()
                             if hdr_m:
@@ -3625,7 +3664,7 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
                         uncached_in_tokens=eff_uncached_in,
                         cache_write_tokens=int(parsed.get("cache_write_tokens") or 0),
                         cache_read_tokens=int(parsed.get("cache_read_tokens") or 0),
-                        cache_ttl=str(parsed.get("cache_ttl") or ("auto" if stream_tier_used in ("l1", "l2") else "5m")),
+                        cache_ttl=str(parsed.get("cache_ttl") or ("auto" if stream_tier_used in ("l1", "l2", "l3_astra") else "5m")),
                         ttft_ms=int(round((first_delta_ts - t0) * 1000)) if locals().get("first_delta_ts") else 0,
                         model_tier=stream_tier_used,
                         model_name=stream_model_used,
@@ -3713,7 +3752,7 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
             if k.lower() not in ("content-encoding", "transfer-encoding", "content-length", "x-zfilm-model-used")
         }
         ns_tier_used = (up_resp.headers.get("x-zfilm-tier-used") or effective_tier).strip().lower()
-        if ns_tier_used not in ("flagship", "l2", "l1", "l2_anth", "l1_anth"):
+        if ns_tier_used not in ("flagship", "l3_opus", "l3_astra", "l2", "l1", "l2_anth", "l1_anth", "l2_fallback", "l1_fallback"):
             ns_tier_used = effective_tier
         ns_model_used = (up_resp.headers.get("x-zfilm-model-used") or "").strip()
         elapsed = round(time.time() - t0, 2)

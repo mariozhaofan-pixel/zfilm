@@ -217,6 +217,12 @@ def lint_warnings(text: str, sections: dict[str, str], project_rules: list[dict]
     warnings.extend(crew_warnings(text))
     warnings.extend(long_lens_warnings(sections))
     warnings.extend(vehicle_warnings(sections))
+    warnings.extend(requoted_line_warnings(timeline))
+    warnings.extend(reference_order_warnings(lock, timeline))
+    warnings.extend(silent_partner_warnings(lock, timeline))
+    warnings.extend(restriction_load_warnings(restrictions))
+    warnings.extend(simile_warnings(lock, timeline))
+    warnings.extend(eye_effect_warnings("\n".join((lock, timeline))))
     for rule in project_rules or []:
         scope_text = timeline if rule.get("scope", "timeline") == "timeline" else text
         if re.search(rule["pattern"], scope_text):
@@ -473,7 +479,7 @@ ACTION_MARK_RE = re.compile(r"【[^】\n]*】")
 # Only quotes introduced by a colon or a speech verb count as dialogue; quoted signs and labels do not.
 # An action may sit between the colon and the quote: 角色A：【贴近】“（这个数值……不会错。）”.
 QUOTED_SPEECH_RE = re.compile(
-    r"(?:[：:]|(?:说|问|喊|叫|答|念|道|唱|嘀咕|低语|喃喃)[^“「『。；\n]{0,8}?)"
+    r"(?:[：:]|(?:说|问|喊|叫|答|念|道|唱|嘀咕|低语|喃喃)(?!到[ \t]*[“「『])[^“「『。；\n]{0,8}?)"
     r"(?:[ \t]*【[^】\n]*】)*[ \t]*[“「『]([^”」』\n]+)[”」』]"
 )
 # 06 also writes unquoted lines: an action between two spoken parts (角色A：我……【抬起手】你……？) and an
@@ -529,6 +535,155 @@ def speech_capacity_warnings(timeline: str, duration: Decimal, lang: str) -> lis
             f"{format_decimal(SPEECH_MARGIN)}s in {format_decimal(duration)}s (rough estimate; pauses come on top)"
         )
     return warnings
+
+
+ANY_QUOTE_RE = re.compile(r"[“「『]([^”」』\n]+)[”」』]")
+REQUOTE_INTRO_RE = re.compile(r"(?:说|念|讲|听|提|喊|问|唱|读)到[ \t]*[“「『]([^”」』\n]+)[”」』]")
+SPOKEN_NOISE_RE = re.compile(r"[\s，。！？、；：,.!?…—\-~～*（）()]")
+
+
+def requoted_line_warnings(timeline: str) -> list[str]:
+    """M38: part of a spoken line quoted again to describe delivery or to time a reaction. The official 2.5
+    guide lists restating words after a line as a cause of burned-in subtitles; split the line there instead."""
+    intro_spans = {m.span(1) for m in REQUOTE_INTRO_RE.finditer(timeline)}
+    spoken = {SPOKEN_NOISE_RE.sub("", ACTION_MARK_RE.sub("", line)) for line in dialogue_lines(timeline)} - {""}
+    flagged = []
+    offset = 0
+    for number, block in cut_blocks(timeline):
+        offset = timeline.find(block, offset)
+        speech_spans = {m.span(1) for m in QUOTED_SPEECH_RE.finditer(block)}
+        for found in ANY_QUOTE_RE.finditer(block):
+            fragment = SPOKEN_NOISE_RE.sub("", found.group(1))
+            absolute = (found.start(1) + offset, found.end(1) + offset)
+            if absolute in intro_spans and fragment:
+                flagged.append(number)
+                break
+            if found.span(1) in speech_spans or len(fragment) < 2:
+                continue
+            if any(fragment in line and fragment != line for line in spoken):
+                flagged.append(number)
+                break
+    if not flagged:
+        return []
+    return ["lint M38 words of a spoken line are quoted again to describe delivery or time a reaction (this can "
+            "trigger burned-in subtitles; split the line at that point or use an inline 【动作】 mark): CUT "
+            + "、".join(flagged)]
+
+
+CHARACTER_REF_RE = re.compile(
+    r"(?m)^[ \t]*@图片(\d+)[ \t]*(?:｜[ \t]*([^：:｜\n]{1,10})[：:]|命名为([^，,。；\n]{1,10})[，,])([^\n]*)$"
+)
+
+
+PERSON_HEAD_RE = re.compile(r"\d+\s*岁|成年|男性|女性|男人|女人|男孩|女孩|少年|少女|老人|老年|中年|青年|孩子|儿童|婴儿|脸")
+
+
+def lock_character_names(lock: str) -> set[str]:
+    """Names of lock lines that describe a person (same test as M22)."""
+    return {
+        name for name, body in LOCK_LINE_RE.findall(lock)
+        if name not in GENERIC_LOCK_LABELS and len(name) >= 2
+        and (CHARACTER_LABEL_RE.match(name) or CHARACTER_LOCK_RE.search(body))
+    }
+
+
+def reference_order_warnings(lock: str, timeline: str) -> list[str]:
+    """M39: the official 2.5 guide asks for character references to be uploaded and numbered in the order the
+    characters first appear; other orders can swap identities in multi-character clips."""
+    refs = []
+    for found in CHARACTER_REF_RE.finditer(lock):
+        name = (found.group(2) or found.group(3) or "").strip()
+        # A character line says who the person is at its start; scene lines may mention people further on.
+        if len(name) < 2 or not (CHARACTER_LABEL_RE.match(name) or PERSON_HEAD_RE.search(found.group(4)[:30])):
+            continue
+        position = timeline.find(name)
+        if position >= 0:
+            refs.append((int(found.group(1)), name, position))
+    refs.sort()
+    swapped = [f"图片{later[0]} {later[1]} appears before 图片{earlier[0]} {earlier[1]}"
+               for earlier, later in zip(refs, refs[1:]) if later[2] < earlier[2]]
+    if not swapped:
+        return []
+    return ["lint M39 character references are not numbered in first-appearance order (renumber the uploads and "
+            "the prompt together): " + "; ".join(swapped[:4])]
+
+
+MOUTH_STATE_RE = re.compile(
+    r"闭口|闭着嘴|嘴唇?闭合|嘴闭着|合着嘴|不说话|不出声|不开口|没有?开口|沉默|听着|在听|倾听|静静地?听|只用眼神"
+)
+
+
+def silent_partner_warnings(lock: str, timeline: str) -> list[str]:
+    """M40: a CUT with dialogue that also names another character but gives no mouth state for the one who
+    is not speaking; an unmarked mouth may start talking."""
+    names = lock_character_names(lock)
+    first_cut = CUT_LABEL_RE.search(timeline)
+    if MOUTH_STATE_RE.search(timeline[:first_cut.start()] if first_cut else ""):
+        return []  # the dialogue rule line already says that whoever is not speaking keeps the mouth closed
+    flagged = []
+    for number, block in cut_blocks(timeline):
+        present = [name for name in names if name in block]
+        if len(present) < 2:
+            continue
+        speakers = set()
+        for found in list(QUOTED_SPEECH_RE.finditer(block)) + list(INLINE_SPEECH_RE.finditer(block)):
+            before = block[:found.start(1)]
+            position, speaker = max(((before.rfind(name), name) for name in present), default=(-1, ""))
+            if position >= 0:
+                speakers.add(speaker)
+        if speakers and len(speakers) < len(present) and not MOUTH_STATE_RE.search(ANY_QUOTE_RE.sub("", block)):
+            flagged.append(number)
+    if not flagged:
+        return []
+    return ["lint M40 dialogue CUT names another character without a mouth state (write 不说话时闭口 in the "
+            "对白规则 line, or 某某闭口在听 in the CUT; skip if that character is off screen): CUT "
+            + "、".join(flagged)]
+
+
+RESTRICTION_SENTENCE_LIMIT = 10
+
+
+def restriction_load_warnings(restrictions: str) -> list[str]:
+    """M41: the fixed hygiene template is two sentences; a long list of extra patches usually means the
+    timeline carries too much, and more negatives will not fix that."""
+    sentences = [part for part in re.split(r"[；;。\n]", restrictions) if part.strip()]
+    if len(sentences) < RESTRICTION_SENTENCE_LIMIT:
+        return []
+    return [f"lint M41 the restriction block has {len(sentences)} sentences (many patches suggest an overloaded "
+            "timeline; trim or split the timeline before adding more restrictions)"]
+
+
+# Manner comparisons such as 像普通人一样 are common and intended; only the literary forms are flagged.
+SIMILE_RE = re.compile(r"仿佛|如同|宛如|犹如|宛若|好似")
+
+
+def simile_warnings(lock: str, timeline: str) -> list[str]:
+    """M42: literary similes in visual description may be rendered literally; spoken lines keep theirs."""
+    text = ANY_QUOTE_RE.sub("", "\n".join((lock, timeline)))
+    hits = sorted({m.group(0) for m in SIMILE_RE.finditer(text)})
+    if not hits:
+        return []
+    return ["lint M42 literary simile in the description (write the visible fact; it may be drawn literally): "
+            + "、".join(hits[:8])]
+
+
+EYE_EFFECT_RE = re.compile(
+    r"(?:眼睛|眼神(?!光)|眼里|眼中|眼底|双眼|瞳孔|目光)[^，。；\n]{0,10}"
+    r"(?:燃烧|燃着|燃起|喷火|冒火|放光|发亮|发光|炽热|灼热|狂热|光芒|火焰|闪着[^，。；\n]{0,4}光|闪烁着)"
+)
+
+
+def eye_effect_warnings(text: str) -> list[str]:
+    """M43: the official 2.5 guide reports glowing pupils when a strong emotion is written as an eye effect."""
+    hits = []
+    for sentence in SENTENCE_SPLIT_RE.split(ANY_QUOTE_RE.sub("", text)):
+        found = EYE_EFFECT_RE.search(sentence)
+        if found and "不发光" not in sentence:
+            hits.append(found.group(0))
+    if not hits:
+        return []
+    return ["lint M43 emotion written as an eye effect (eyes may glow; describe the expression plainly and add "
+            "眼睛不发光, or say what is reflected): " + "、".join(sorted(set(hits))[:6])]
 
 
 def load_project_lint(path: str) -> list[dict]:

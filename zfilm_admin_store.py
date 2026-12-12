@@ -32,8 +32,7 @@ _DATA_URL_RE = re.compile(r"data:([a-zA-Z0-9.+/-]+);base64,([A-Za-z0-9+/=\s]{256
 _BASE_LEAK_RE = re.compile(
     r"Qwen\s*3\.?[0-9]*|Qwen|通义千问|Alibaba|Unsloth|"
     r"(?<![a-z])Anthropic(?:'s)?(?![a-z])|安索帕克|"
-    r"(?<![a-z])Claude(?:[-_\s]+(?:Opus|Sonnet|Haiku)(?:[-_\s]*[0-9.]+)?|[-_\s]*[0-9.]+)?(?![a-z])|克劳德|"
-    r"(?:(?<![a-z])|(?<=zfilm))(?:Opus|Sonnet|Haiku)(?:\s*[-_0-9.]+)?(?![a-z])|"
+    r"(?<![a-z])Claude(?:[-_\s]+(?:Sonnet|Haiku)(?:[-_\s]*[0-9.]+)?|[-_\s]*[0-9.]+)?(?![a-z])|克劳德|"
     r"Google\s*Colab|(?<![a-z])colab(?![a-z])|"
     r"RTX\s*PRO\s*6000|(?<![a-z0-9])(?:blackwell|h100|g4)(?![a-z0-9])|"
     r"(?<![a-z])(?:rslora|multi-lora|qlora|lora|grpo)(?![a-z])|"
@@ -45,6 +44,20 @@ _BASE_LEAK_RE = re.compile(
         else ""
     ),
     flags=re.IGNORECASE,
+)
+
+# Mutually-exclusive dual-pool SQL predicates (strictly zero cross-pool bleed)
+_VALID_MODEL_TIERS = frozenset({
+    "flagship", "l3_opus", "l3_astra", "l2", "l1",
+    "l2_anth", "l1_anth", "l2_fallback", "l1_fallback",
+})
+_OPENAI_POOL_SQL = (
+    "(COALESCE(model_tier, 'flagship') IN ('l1', 'l2', 'l3_astra') "
+    "OR LOWER(COALESCE(model_name, '')) LIKE 'gpt-%')"
+)
+_ANTHROPIC_POOL_SQL = (
+    "(COALESCE(model_tier, 'flagship') IN ('flagship', 'l3_opus', 'l2_anth', 'l1_anth', 'l2_fallback', 'l1_fallback') "
+    "AND LOWER(COALESCE(model_name, '')) NOT LIKE 'gpt-%')"
 )
 
 # Standalone cloud cutover UTC anchor (pre-cutover GPU logs #1~#830 have 0 API dollar cost)
@@ -72,6 +85,11 @@ def compute_turn_cost_and_savings(
     is_1h = str(cache_ttl or "5m").strip().lower() == "1h"
 
     # Model-specific exact pricing overrides (official USD / 1M tokens)
+    if "gpt-6.3-astra" in mname or "gpt-6.2-astra" in mname or "gpt-6-astra" in mname:
+        # L3 OpenAI Astra 6.3 flagship: $4.00 in / $0.20 cached (95% discount) / $20.00 out per 1M
+        cost = ((u_in + cw) * 4.00 + cr * 0.20 + out_t * 20.00) / 1_000_000.0
+        saved = (cr * (4.00 - 0.20)) / 1_000_000.0
+        return round(cost, 8), round(saved, 8)
     if "gpt-6.2-sol" in mname:
         cost = ((u_in + cw) * 2.00 + cr * 0.10 + out_t * 10.00) / 1_000_000.0
         saved = (cr * (2.00 - 0.10)) / 1_000_000.0
@@ -92,7 +110,21 @@ def compute_turn_cost_and_savings(
         cost = ((u_in + cw) * 0.25 + cr * 0.025 + out_t * 2.00) / 1_000_000.0
         saved = (cr * (0.25 - 0.025)) / 1_000_000.0
         return round(cost, 8), round(saved, 8)
+    if "claude-sonnet" in mname:
+        cw_rate = 6.0 if is_1h else 3.75
+        cost = (u_in * 3.0 + cw * cw_rate + cr * 0.30 + out_t * 15.0) / 1_000_000.0
+        saved = (cr * (3.0 - 0.30)) / 1_000_000.0
+        return round(cost, 8), round(saved, 8)
+    if "claude-haiku" in mname:
+        cw_rate = 2.0 if is_1h else 1.25
+        cost = (u_in * 1.0 + cw * cw_rate + cr * 0.10 + out_t * 5.0) / 1_000_000.0
+        saved = (cr * (1.0 - 0.10)) / 1_000_000.0
+        return round(cost, 8), round(saved, 8)
 
+    if tier == "l3_astra":
+        cost = ((u_in + cw) * 4.00 + cr * 0.20 + out_t * 20.00) / 1_000_000.0
+        saved = (cr * (4.00 - 0.20)) / 1_000_000.0
+        return round(cost, 8), round(saved, 8)
     if tier == "l2":
         # L2 default (`gpt-6.2-sol`): $2.00 in / $0.10 cached / $10.00 out per 1M
         cost = ((u_in + cw) * 2.00 + cr * 0.10 + out_t * 10.00) / 1_000_000.0
@@ -103,13 +135,13 @@ def compute_turn_cost_and_savings(
         cost = ((u_in + cw) * 0.10 + cr * 0.01 + out_t * 0.50) / 1_000_000.0
         saved = (cr * (0.10 - 0.01)) / 1_000_000.0
         return round(cost, 8), round(saved, 8)
-    if tier == "l2_anth":
+    if tier in ("l2_anth", "l2_fallback"):
         # L2 Anthropic fallback (`claude-sonnet-5-5`): $3.00 in / $3.75(5m) or $6.00(1h) cw / $0.30 cr / $15.00 out per 1M
         cw_rate = 6.0 if is_1h else 3.75
         cost = (u_in * 3.0 + cw * cw_rate + cr * 0.30 + out_t * 15.0) / 1_000_000.0
         saved = (cr * (3.0 - 0.30)) / 1_000_000.0
         return round(cost, 8), round(saved, 8)
-    if tier == "l1_anth":
+    if tier in ("l1_anth", "l1_fallback"):
         # L1 Anthropic fallback (`claude-haiku-5-5`): $1.00 in / $1.25(5m) or $2.00(1h) cw / $0.10 cr / $5.00 out per 1M
         cw_rate = 2.0 if is_1h else 1.25
         cost = (u_in * 1.0 + cw * cw_rate + cr * 0.10 + out_t * 5.0) / 1_000_000.0
@@ -318,6 +350,7 @@ class ZFilmAdminStore:
                     invite_code_used TEXT NOT NULL DEFAULT '',
                     created_at TEXT NOT NULL,
                     last_login_at TEXT DEFAULT '',
+                    last_active_at TEXT NOT NULL DEFAULT '',
                     note TEXT NOT NULL DEFAULT '',
                     email TEXT NOT NULL DEFAULT '',
                     email_verified INTEGER NOT NULL DEFAULT 0,
@@ -438,6 +471,7 @@ class ZFilmAdminStore:
                 ("email", "TEXT NOT NULL DEFAULT ''"),
                 ("email_verified", "INTEGER NOT NULL DEFAULT 0"),
                 ("password_cipher", "TEXT NOT NULL DEFAULT ''"),
+                ("last_active_at", "TEXT NOT NULL DEFAULT ''"),
             ]
             for col_name, col_def in user_migrations:
                 if col_name not in existing_user_cols:
@@ -812,9 +846,9 @@ class ZFilmAdminStore:
             hard_stop_en = bool(st.get("hard_stop_enabled", True))
             hard_stop_floor = max(0.0, float(st.get("hard_stop_floor_usd", 0.20)))
 
-            # Sum cycle token breakdown & costs after max(baseline_log_id, post-cutover) — FLAGSHIP ONLY!
+            # Sum cycle token breakdown & costs after max(baseline_log_id, post-cutover) — ANTHROPIC POOL ONLY!
             agg = conn.execute(
-                """
+                f"""
                 SELECT
                     COUNT(*) AS chat_turns,
                     COALESCE(SUM(uncached_in_tokens), 0) AS u_in,
@@ -829,7 +863,7 @@ class ZFilmAdminStore:
                 WHERE id > ?
                   AND ts_utc >= ?
                   AND endpoint IN ('/v1/chat/completions', '/web-api/chat', '/mcp', '/web-api/wiki/compile')
-                  AND COALESCE(model_tier, 'flagship') IN ('flagship', 'l2_anth', 'l1_anth')
+                  AND {_ANTHROPIC_POOL_SQL}
                   AND cost_usd > 0
                 """,
                 (base_id, STANDALONE_CUTOVER_UTC),
@@ -837,7 +871,7 @@ class ZFilmAdminStore:
 
             # All-time post-cutover cache savings (never wiped when calibrating balance!) — ANTHROPIC POOL!
             all_cache = conn.execute(
-                """
+                f"""
                 SELECT
                     COALESCE(SUM(uncached_in_tokens), 0) AS u_in,
                     COALESCE(SUM(cache_write_tokens), 0) AS cw,
@@ -851,15 +885,15 @@ class ZFilmAdminStore:
                 FROM request_logs
                 WHERE ts_utc >= ?
                   AND endpoint IN ('/v1/chat/completions', '/web-api/chat', '/mcp', '/web-api/wiki/compile')
-                  AND COALESCE(model_tier, 'flagship') IN ('flagship', 'l2_anth', 'l1_anth')
+                  AND {_ANTHROPIC_POOL_SQL}
                   AND cost_usd > 0
                 """,
                 (STANDALONE_CUTOVER_UTC,),
             ).fetchone()
 
-            # Aux tiers (L2/L1) free automatic prefix cache metrics
+            # OpenAI pool (L3 Astra / L2 Sol / L1 Luna) free automatic prefix cache metrics
             aux_cache = conn.execute(
-                """
+                f"""
                 SELECT
                     COALESCE(SUM(uncached_in_tokens), 0) AS u_in,
                     COALESCE(SUM(cache_read_tokens), 0) AS cr,
@@ -867,19 +901,19 @@ class ZFilmAdminStore:
                 FROM request_logs
                 WHERE ts_utc >= ?
                   AND endpoint IN ('/v1/chat/completions', '/web-api/chat', '/mcp', '/web-api/wiki/compile')
-                  AND COALESCE(model_tier, 'flagship') IN ('l2', 'l1')
+                  AND {_OPENAI_POOL_SQL}
                   AND http_status < 400
                 """,
                 (STANDALONE_CUTOVER_UTC,),
             ).fetchone()
 
             today_row = conn.execute(
-                """
+                f"""
                 SELECT COALESCE(SUM(cost_usd), 0.0) AS td_cost
                 FROM request_logs
                 WHERE ts_utc LIKE ?
                   AND ts_utc >= ?
-                  AND COALESCE(model_tier, 'flagship') IN ('flagship', 'l2_anth', 'l1_anth')
+                  AND {_ANTHROPIC_POOL_SQL}
                   AND cost_usd > 0
                 """,
                 (f"{today_prefix}%", STANDALONE_CUTOVER_UTC),
@@ -1509,21 +1543,21 @@ class ZFilmAdminStore:
             expires_at = "never" if key_never_expires else (raw_exp[:10] if raw_exp else "")
 
             delta_row = conn.execute(
-                """
+                f"""
                 SELECT COALESCE(SUM(cost_usd), 0.0) AS d_cost
                 FROM request_logs
                 WHERE id > ?
-                  AND COALESCE(model_tier, 'flagship') IN ('l1', 'l2')
+                  AND {_OPENAI_POOL_SQL}
                   AND cost_usd > 0
                 """,
                 (base_id,),
             ).fetchone()
             today_row = conn.execute(
-                """
+                f"""
                 SELECT COALESCE(SUM(cost_usd), 0.0) AS td_cost
                 FROM request_logs
                 WHERE ts_utc >= ?
-                  AND COALESCE(model_tier, 'flagship') IN ('l1', 'l2')
+                  AND {_OPENAI_POOL_SQL}
                   AND cost_usd > 0
                 """,
                 (today_start_utc,),
@@ -1531,11 +1565,12 @@ class ZFilmAdminStore:
             cnt_row = conn.execute(
                 """
                 SELECT
-                    COALESCE(SUM(CASE WHEN endpoint IN ('/v1/chat/completions', '/web-api/chat', '/mcp', '/web-api/wiki/compile') AND COALESCE(model_tier, 'flagship') = 'flagship' THEN 1 ELSE 0 END), 0) AS c_flagship,
+                    COALESCE(SUM(CASE WHEN endpoint IN ('/v1/chat/completions', '/web-api/chat', '/mcp', '/web-api/wiki/compile') AND COALESCE(model_tier, 'flagship') IN ('flagship', 'l3_opus') AND LOWER(COALESCE(model_name, '')) NOT LIKE 'gpt-%' THEN 1 ELSE 0 END), 0) AS c_flagship,
+                    COALESCE(SUM(CASE WHEN endpoint IN ('/v1/chat/completions', '/web-api/chat', '/mcp', '/web-api/wiki/compile') AND (model_tier = 'l3_astra' OR LOWER(COALESCE(model_name, '')) LIKE 'gpt-6.3-astra%') THEN 1 ELSE 0 END), 0) AS c_l3_astra,
                     COALESCE(SUM(CASE WHEN endpoint IN ('/v1/chat/completions', '/web-api/chat', '/mcp', '/web-api/wiki/compile') AND model_tier = 'l2' THEN 1 ELSE 0 END), 0) AS c_l2,
                     COALESCE(SUM(CASE WHEN endpoint IN ('/v1/chat/completions', '/web-api/chat', '/mcp', '/web-api/wiki/compile') AND model_tier = 'l1' THEN 1 ELSE 0 END), 0) AS c_l1,
-                    COALESCE(SUM(CASE WHEN endpoint IN ('/v1/chat/completions', '/web-api/chat', '/mcp', '/web-api/wiki/compile') AND model_tier = 'l2_anth' THEN 1 ELSE 0 END), 0) AS c_l2_anth,
-                    COALESCE(SUM(CASE WHEN endpoint IN ('/v1/chat/completions', '/web-api/chat', '/mcp', '/web-api/wiki/compile') AND model_tier = 'l1_anth' THEN 1 ELSE 0 END), 0) AS c_l1_anth,
+                    COALESCE(SUM(CASE WHEN endpoint IN ('/v1/chat/completions', '/web-api/chat', '/mcp', '/web-api/wiki/compile') AND model_tier IN ('l2_anth', 'l2_fallback') THEN 1 ELSE 0 END), 0) AS c_l2_anth,
+                    COALESCE(SUM(CASE WHEN endpoint IN ('/v1/chat/completions', '/web-api/chat', '/mcp', '/web-api/wiki/compile') AND model_tier IN ('l1_anth', 'l1_fallback') THEN 1 ELSE 0 END), 0) AS c_l1_anth,
                     COALESCE(SUM(CASE WHEN endpoint = '/mcp' THEN 1 ELSE 0 END), 0) AS c_mcp
                 FROM request_logs
                 WHERE ts_utc >= ?
@@ -1587,6 +1622,7 @@ class ZFilmAdminStore:
             "hard_stop_triggered": hard_stop_triggered,
             "tier_counts": {
                 "flagship": int(cnt_row["c_flagship"] or 0),
+                "l3_astra": int(cnt_row["c_l3_astra"] or 0),
                 "l2": int(cnt_row["c_l2"] or 0),
                 "l1": int(cnt_row["c_l1"] or 0),
                 "l2_anth": int(cnt_row["c_l2_anth"] or 0),
@@ -1597,9 +1633,10 @@ class ZFilmAdminStore:
         }
 
     def resolve_effective_tier(self, requested_tier: str, *, is_writer_core: bool = False) -> str:
-        """Resolve v9.9 3-tier execution target:
-        - `flagship`: Opus 5.5 exclusive (concrete director storyboards & concrete screenwriter content).
-          Only downgrades screenwriter to L2 if admin explicitly enables `allow_l2_writer`.
+        """Resolve v10.0 dual-pool 3-tier execution target:
+        - `l3_astra`: OpenAI `gpt-6.3-astra` primary -> Anthropic `claude-opus-5-5` (`flagship`) fallback if OpenAI disabled.
+          Downgrades screenwriter to L2 only if admin explicitly enables `allow_l2_writer`.
+        - `flagship` / `l3_opus`: Anthropic `claude-opus-5-5` exclusive (Opus lead / roundtable / subagent / fallback).
         - `l2`: OpenAI `gpt-6.2-sol` primary -> Anthropic `claude-sonnet-5-5` (`l2_anth`) fallback on real upstream error.
         - `l1`: OpenAI `gpt-6-luna` primary -> Anthropic `claude-haiku-5-5` (`l1_anth`) fallback on real upstream error.
         For permanent auto-renewing OpenAI keys (`key_never_expires=True`), local date/balance estimates NEVER block
@@ -1612,9 +1649,13 @@ class ZFilmAdminStore:
         else:
             openai_healthy = bool(ov["enabled"] and (not ov["expired"]) and (not ov["hard_stop_triggered"]))
 
-        if req in ("l1_anth", "l2_anth"):
-            return req
-        if req == "flagship":
+        if req in ("l1_anth", "l2_anth", "l1_fallback", "l2_fallback"):
+            return "l1_anth" if req.startswith("l1") else "l2_anth"
+        if req == "l3_astra":
+            if is_writer_core and ov["allow_l2_writer"]:
+                return "l2" if openai_healthy else "l2_anth"
+            return "l3_astra" if openai_healthy else "flagship"
+        if req in ("flagship", "l3_opus"):
             if is_writer_core and ov["allow_l2_writer"]:
                 return "l2" if openai_healthy else "l2_anth"
             return "flagship"
@@ -1853,12 +1894,67 @@ class ZFilmAdminStore:
         s = str(ts or "").strip()
         if not s:
             return None
-        for fmt in ("%Y-%m-%d %H:%M:%S UTC", "%Y-%m-%d %H:%M:%S"):
+        for fmt in (
+            "%Y-%m-%d %H:%M:%S UTC",
+            "%Y-%m-%d %H:%M:%S",
+            "%Y-%m-%dT%H:%M:%SZ",
+            "%Y-%m-%dT%H:%M:%S.%fZ",
+            "%Y-%m-%dT%H:%M:%S",
+        ):
             try:
                 return datetime.strptime(s, fmt).replace(tzinfo=timezone.utc)
             except Exception:
                 continue
-        return None
+        try:
+            dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+            return dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+        except Exception:
+            return None
+
+    @classmethod
+    def _parse_ts_to_epoch(cls, ts: str) -> int:
+        dt = cls._parse_utc_str(ts)
+        return int(dt.timestamp()) if dt is not None else 0
+
+    def _touch_user_activity_unlocked(
+        self,
+        conn: sqlite3.Connection,
+        *,
+        user_id: int | None = None,
+        username: str = "",
+        source: str = "",
+        ts_utc: str = "",
+    ) -> None:
+        now_s = (ts_utc or "").strip() or _utc_now()
+        if user_id is not None and int(user_id) > 0:
+            conn.execute("UPDATE users SET last_active_at = ? WHERE id = ?", (now_s, int(user_id)))
+            return
+        uname = (username or "").strip()
+        if not uname and source and str(source).strip().lower().startswith("user:"):
+            uname = str(source).strip()[5:].strip()
+        if uname:
+            conn.execute("UPDATE users SET last_active_at = ? WHERE LOWER(username) = LOWER(?)", (now_s, uname))
+
+    def touch_user_activity(
+        self,
+        *,
+        user_id: int | None = None,
+        username: str = "",
+        source: str = "",
+        ts_utc: str = "",
+    ) -> None:
+        """Real-time update `users.last_active_at` on every authenticated request or audit event."""
+        if user_id is None and not (username or "").strip() and not str(source or "").strip().lower().startswith("user:"):
+            return
+        with self._lock, self._connect() as conn:
+            self._touch_user_activity_unlocked(
+                conn,
+                user_id=user_id,
+                username=username,
+                source=source,
+                ts_utc=ts_utc,
+            )
+            conn.commit()
 
     @staticmethod
     def _hash_email_code(email: str, purpose: str, code: str) -> str:
@@ -2690,9 +2786,17 @@ class ZFilmAdminStore:
             if str(row["status"] or "active") != "active":
                 return None
             if str(row["today_date"] or "") != today_str:
-                conn.execute("UPDATE users SET today_date = ?, today_used = 0 WHERE id = ?", (today_str, int(row["id"])))
+                conn.execute(
+                    "UPDATE users SET today_date = ?, today_used = 0, last_active_at = ? WHERE id = ?",
+                    (today_str, now_s, int(row["id"])),
+                )
+                conn.execute("UPDATE user_sessions SET last_seen_at = ? WHERE session_token = ?", (now_s, tok))
                 conn.commit()
                 row = conn.execute("SELECT * FROM users WHERE id = ?", (int(row["id"]),)).fetchone()
+            else:
+                conn.execute("UPDATE users SET last_active_at = ? WHERE id = ?", (now_s, int(row["id"])))
+                conn.execute("UPDATE user_sessions SET last_seen_at = ? WHERE session_token = ?", (now_s, tok))
+                conn.commit()
             return self._format_user_public(row, include_full_key=True)
 
     def logout_session(self, session_token: str) -> None:
@@ -2921,10 +3025,17 @@ class ZFilmAdminStore:
                 return False, "Invalid ZFilm personal API key", "", None
             if str(row["status"] or "active") != "active":
                 return False, "账号已被管理员禁用", "", None
+            now_s = _utc_now()
             if str(row["today_date"] or "") != today_str:
-                conn.execute("UPDATE users SET today_date = ?, today_used = 0 WHERE id = ?", (today_str, int(row["id"])))
+                conn.execute(
+                    "UPDATE users SET today_date = ?, today_used = 0, last_active_at = ? WHERE id = ?",
+                    (today_str, now_s, int(row["id"])),
+                )
                 conn.commit()
                 row = conn.execute("SELECT * FROM users WHERE id = ?", (int(row["id"]),)).fetchone()
+            else:
+                conn.execute("UPDATE users SET last_active_at = ? WHERE id = ?", (now_s, int(row["id"])))
+                conn.commit()
             u = self._format_user_public(row, include_full_key=True)
             return True, u["display_name"], f"user:{u['username']}", u
 
@@ -2967,13 +3078,31 @@ class ZFilmAdminStore:
             rows = conn.execute("SELECT * FROM users ORDER BY id DESC").fetchall()
             cost_rows = conn.execute(
                 """
-                SELECT source, COALESCE(SUM(cost_usd), 0.0) AS sum_cost, COUNT(*) AS log_cnt
+                SELECT LOWER(source) AS src_low,
+                       COALESCE(SUM(cost_usd), 0.0) AS sum_cost,
+                       COUNT(*) AS log_cnt,
+                       MAX(ts_utc) AS latest_log_ts
                 FROM request_logs
                 WHERE source LIKE 'user:%'
-                GROUP BY source
+                GROUP BY LOWER(source)
                 """
             ).fetchall()
-            cost_map = {str(r["source"]): (round(float(r["sum_cost"] or 0.0), 6), int(r["log_cnt"] or 0)) for r in cost_rows}
+            cost_map = {
+                str(r["src_low"]): (
+                    round(float(r["sum_cost"] or 0.0), 6),
+                    int(r["log_cnt"] or 0),
+                    str(r["latest_log_ts"] or ""),
+                )
+                for r in cost_rows
+            }
+            sess_rows = conn.execute(
+                """
+                SELECT user_id, MAX(last_seen_at) AS latest_seen
+                FROM user_sessions
+                GROUP BY user_id
+                """
+            ).fetchall()
+            sess_seen_map = {int(r["user_id"]): str(r["latest_seen"] or "") for r in sess_rows}
             reg_row = conn.execute("SELECT value FROM settings WHERE key = 'allow_open_registration'").fetchone()
             allow_reg = False
             if reg_row is not None:
@@ -3014,9 +3143,25 @@ class ZFilmAdminStore:
             ):
                 continue
 
-            cost_usd, log_cnt = cost_map.get(f"user:{uname}", (0.0, 0))
+            cost_usd, log_cnt, latest_log_ts = cost_map.get(f"user:{uname.lower()}", (0.0, 0, ""))
             t_used = int(r["today_used"] or 0) if str(r["today_date"] or "") == today_str else 0
             tot_used = max(int(r["total_used"] or 0), log_cnt)
+            created_str = str(r["created_at"] or "")
+            last_login_str = str(r["last_login_at"] or "")
+            last_active_col = str(r["last_active_at"] or "") if "last_active_at" in r_keys else ""
+            latest_sess_str = sess_seen_map.get(int(r["id"]), "")
+
+            # Compute true real-time latest activity across users.last_active_at, last_login_at, request_logs, sessions, created_at
+            best_ts = 0
+            best_str = ""
+            for cand_s in (last_active_col, latest_log_ts, last_login_str, latest_sess_str, created_str):
+                ep = self._parse_ts_to_epoch(cand_s)
+                if ep > best_ts:
+                    best_ts = ep
+                    best_str = cand_s.strip()
+            if not best_str:
+                best_str = last_active_col or latest_log_ts or last_login_str or created_str
+
             users_out.append({
                 "id": int(r["id"]),
                 "username": uname,
@@ -3034,8 +3179,10 @@ class ZFilmAdminStore:
                 "status": st,
                 "personal_key_masked": self._mask_personal_key(pk_raw),
                 "invite_code_used": inv_u,
-                "created_at": str(r["created_at"] or ""),
-                "last_login_at": str(r["last_login_at"] or ""),
+                "created_at": created_str,
+                "last_login_at": last_login_str,
+                "last_active_at": best_str,
+                "last_active_ts": best_ts,
                 "note": note,
             })
 
@@ -3348,7 +3495,7 @@ class ZFilmAdminStore:
         norm_mode = scrub_audit_leaks(mode or "-")[:64]
         clean_ep = (endpoint or "/")[:96]
         norm_tier = (model_tier or "flagship").strip().lower()
-        if norm_tier not in ("flagship", "l2", "l1", "l2_anth", "l1_anth"):
+        if norm_tier not in _VALID_MODEL_TIERS:
             norm_tier = "flagship"
         clean_model_name = (model_name or "").strip()[:64]
 
@@ -3364,6 +3511,7 @@ class ZFilmAdminStore:
                 u_in_tok, cw_tok, cr_tok, c_tok, cache_ttl=cache_ttl, model_tier=norm_tier, model_name=clean_model_name
             )
 
+        now_ts_utc = _utc_now()
         with self._lock, self._connect() as conn:
             cur = conn.execute(
                 """
@@ -3377,7 +3525,7 @@ class ZFilmAdminStore:
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
-                    _utc_now(),
+                    now_ts_utc,
                     scrub_audit_leaks(source or "anonymous")[:96],
                     norm_route,
                     norm_mode,
@@ -3408,6 +3556,7 @@ class ZFilmAdminStore:
                 ),
             )
             row_id = int(cur.lastrowid or 0)
+            self._touch_user_activity_unlocked(conn, source=source or "", ts_utc=now_ts_utc)
             conn.execute(
                 "DELETE FROM request_logs WHERE id NOT IN (SELECT id FROM request_logs ORDER BY id DESC LIMIT 10000)"
             )
@@ -3455,7 +3604,7 @@ class ZFilmAdminStore:
         clean_rid = (request_id or "").strip()[:64]
         clean_ep = (endpoint or "/")[:96]
         norm_tier = (model_tier or "flagship").strip().lower()
-        if norm_tier not in ("flagship", "l2", "l1", "l2_anth", "l1_anth"):
+        if norm_tier not in _VALID_MODEL_TIERS:
             norm_tier = "flagship"
         clean_model_name = (model_name or "").strip()[:64]
 
@@ -3570,6 +3719,7 @@ class ZFilmAdminStore:
                         rid,
                     ),
                 )
+                self._touch_user_activity_unlocked(conn, source=source or "")
                 conn.commit()
                 return rid
 

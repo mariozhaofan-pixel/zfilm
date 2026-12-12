@@ -1656,6 +1656,26 @@
     background: #F5F3FF;
     border: 1px solid rgba(109, 40, 217, 0.28);
   }
+  .tier-badge-astra {
+    color: #0369A1;
+    background: linear-gradient(135deg, #ECFDF5, #E0F2FE);
+    border: 1px solid rgba(14, 165, 233, 0.34);
+  }
+  .tier-badge-roundtable {
+    color: #92400E;
+    background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+    border: 1px solid rgba(217, 119, 6, 0.32);
+  }
+  .tier-badge-pool-openai {
+    color: #047857;
+    background: rgba(16, 185, 129, 0.10);
+    border: 1px solid rgba(16, 185, 129, 0.26);
+  }
+  .tier-badge-pool-anth {
+    color: #9A3412;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(217, 119, 6, 0.28);
+  }
 </style>
 </head>
 <body class="admin-auth-locked">
@@ -1793,7 +1813,7 @@
     <span class="brand-mark"><svg style="width:100%;height:100%;display:block;"><use href="#zfBrandLogo"/></svg></span>
     <span class="brand-title">晚上睡不赵 · ZFilm</span>
     <span class="brand-sub">云端常驻管理与实时账本中枢</span>
-    <span class="ver-pill">v9.9 三级智能路由 · GPT-6</span>
+    <span class="ver-pill">v10 多模协同路由 · Astra 6.3 × Opus 5.5</span>
   </div>
   <div class="top-actions">
     <span id="lastSyncTimeLabel" style="font-size:11.8px;color:var(--ink-muted);font-family:var(--mono);">等待同步...</span>
@@ -1879,7 +1899,7 @@
     <div class="panel-head">
       <div>
         <h3>💰 API 实时美金余额、周期账单与智能前缀缓存收益大盘</h3>
-        <div class="panel-sub" id="billingSubHint">基于 SQLite WAL 持久化逐笔精确计量（5m 跨用户静态规则共享缓存 + 标准/轻轨免费前缀复用 + 维基编译全量入账）</div>
+        <div class="panel-sub" id="billingSubHint">Anthropic 池承接 <strong>Opus 5.5 圆桌联席 / 专席子 Agent / 旗舰备援</strong> · 基于 SQLite WAL 持久化逐笔精确计量（5m 跨用户静态规则共享缓存 + 标准/轻轨免费前缀复用）</div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span id="hardStopStatusPill" class="pill-ok">自动熔断保护已开启 ($0.20)</span>
@@ -2065,9 +2085,9 @@
     <!-- Card E: v9.9 Three-Tier Smart Routing & Dual-Pool Monitor -->
     <div class="bill-card" id="auxBillingCard" style="margin-top:14px;border:1px solid rgba(59,130,246,0.22);background:linear-gradient(135deg,rgba(239,246,255,0.52),rgba(255,255,255,0.97));">
       <div class="bill-k" style="margin-bottom:8px;flex-wrap:wrap;gap:8px;">
-        <span style="font-size:13.5px;font-weight:700;color:var(--ink);">⚡ v9.9 三级智能路由与 OpenAI 辅助赠金池</span>
+        <span style="font-size:13.5px;font-weight:700;color:var(--ink);">⚡ v10 多模协同路由 · OpenAI 永久订阅池 ($100/月 每月13日自动续发)</span>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <span class="pill-ok" id="auxRoutingStatusBadge" style="font-size:11px;">v9.9 路由已开启</span>
+          <span class="pill-ok" id="auxRoutingStatusBadge" style="font-size:11px;">v10 路由已开启</span>
           <span class="pill-neutral" id="auxExpiryBadge" style="font-size:11px;">到期 -- · 剩余 -- 天</span>
         </div>
       </div>
@@ -2134,14 +2154,14 @@
         <div class="routing-tier-card tier-l3">
           <div class="routing-tier-head">
             <span>👑 L3 核心编导旗舰轨</span>
-            <span class="tier-badge tier-badge-l3">白名单专属</span>
+            <span class="tier-badge tier-badge-astra">Astra 6.3 × Opus 5.5</span>
           </div>
           <div class="routing-tier-models">
-            <span class="tier-badge tier-badge-l3" id="v99L3PrimaryPill">claude-opus-5-5 专属</span>
-            <span style="color:var(--ink-muted);">→</span>
-            <span class="tier-badge tier-badge-sonnet" id="v99L3FallbackPill">极端故障 Sonnet 5.5</span>
+            <span class="tier-badge tier-badge-astra" id="v99L3PrimaryPill">OpenAI gpt-6.3-astra 主编导</span>
+            <span style="color:var(--ink-muted);">×</span>
+            <span class="tier-badge tier-badge-l3" id="v99L3FallbackPill">Opus 5.5 圆桌/专席/备援</span>
           </div>
-          <div class="routing-tier-desc">仅限具体五栏导演分镜 / Seedance 提示词导演调度、完整剧本成稿/改戏与大纲定稿等核心审美创作</div>
+          <div class="routing-tier-desc">OpenAI 永久订阅池（$100/月）承接 L3 Astra 6.3 主编导 + L2 Sol 6.2 + L1 Luna 主力流量；Anthropic 池承接 Opus 5.5 圆桌联席、专席子 Agent 与旗舰备援</div>
         </div>
       </div>
 
@@ -2788,9 +2808,18 @@
   }
 
   function fmtLocalTime(utcStr) {
-    if (!utcStr) return "--";
-    const clean = String(utcStr).replace(" UTC", "Z").replace(" ", "T");
-    const d = new Date(clean);
+    if (utcStr === undefined || utcStr === null || utcStr === "") return "--";
+    let d;
+    if (typeof utcStr === "number" && Number.isFinite(utcStr) && utcStr > 0) {
+      d = new Date(utcStr > 1e12 ? utcStr : utcStr * 1000);
+    } else if (/^\d{10,13}(\.\d+)?$/.test(String(utcStr).trim())) {
+      const n = Number(utcStr);
+      d = new Date(n > 1e12 ? n : n * 1000);
+    } else {
+      let clean = String(utcStr).trim().replace(" UTC", "Z").replace(" ", "T");
+      if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?$/.test(clean)) clean += "Z";
+      d = new Date(clean);
+    }
     if (Number.isNaN(d.getTime())) return scrubDisplay(utcStr);
     const pad = (n) => String(n).padStart(2, "0");
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
@@ -3435,8 +3464,8 @@
     } else {
       statusBadge.className = "pill-ok";
       statusBadge.textContent = allowL2
-        ? "v9.9 路由已开启 (编剧强制降级 L2)"
-        : "v9.9 路由已开启 (OpenAI 优先 · 上游真实报错才切 Anthropic)";
+        ? "v10 路由已开启 (编剧强制降级 L2)"
+        : "v10 路由已开启 (OpenAI Astra/Sol/Luna 主力 · Anthropic Opus 圆桌/专席/备援)";
     }
 
     const expBadge = $("auxExpiryBadge");
@@ -3462,17 +3491,23 @@
       expBadge.textContent = `到期 ${expiresAt}`;
     }
 
-    const l3Cnt = Number(tc.flagship || 0);
+    const l3AstraCnt = Number(tc.l3_astra || tc.astra || 0);
+    const l3OpusCnt = Number(tc.flagship || tc.l3_opus || 0);
+    const l3Cnt = l3AstraCnt + l3OpusCnt;
     const l2MainCnt = Number(tc.l2 || 0);
     const l2SonnetCnt = Number(tc.l2_anth || tc.l2_sonnet || tc.sonnet || tc.l2_anthropic || 0);
     const l1MainCnt = Number(tc.l1 || 0);
     const l1HaikuCnt = Number(tc.l1_anth || tc.l1_haiku || tc.haiku || tc.l1_anthropic || 0);
     const l1ModelName = String(ab.l1_model || ab.models?.l1 || "gpt-6-luna").trim();
     const l2ModelName = String(ab.l2_model || ab.models?.l2 || "gpt-6.2-sol").trim();
+    const l3ModelName = String(ab.l3_model || ab.models?.l3 || "gpt-6.3-astra").trim();
     if ($("v99L1PrimaryPill")) $("v99L1PrimaryPill").textContent = `OpenAI ${l1ModelName} 优先`;
     if ($("v99L2PrimaryPill")) $("v99L2PrimaryPill").textContent = `OpenAI ${l2ModelName} 优先`;
-    $("auxTierFlagship").textContent = `${l3Cnt.toLocaleString()} 次`;
-    $("auxTierFlagship").title = `L3 旗舰核心轨 (claude-opus-5-5): ${l3Cnt} 次`;
+    if ($("v99L3PrimaryPill")) $("v99L3PrimaryPill").textContent = `OpenAI ${l3ModelName} 主编导`;
+    $("auxTierFlagship").textContent = (l3AstraCnt > 0 && l3OpusCnt > 0)
+      ? `${l3Cnt.toLocaleString()} 次 (Astra ${l3AstraCnt} · Opus ${l3OpusCnt})`
+      : `${l3Cnt.toLocaleString()} 次`;
+    $("auxTierFlagship").title = `L3 旗舰核心轨 · OpenAI ${l3ModelName}: ${l3AstraCnt} 次 · Anthropic claude-opus-5-5 圆桌/专席/备援: ${l3OpusCnt} 次`;
     $("auxTierL2").textContent = l2SonnetCnt > 0
       ? `${(l2MainCnt + l2SonnetCnt).toLocaleString()} 次 (Sonnet ${l2SonnetCnt})`
       : `${l2MainCnt.toLocaleString()} 次`;
@@ -3540,62 +3575,86 @@
     const tier = String(lg?.model_tier || "").trim().toLowerCase();
     const explicitModel = String(lg?.model_name || lg?.actual_model || lg?.model || "").trim().toLowerCase();
     const rawMode = String(lg?.mode || "").trim().toLowerCase();
+    const reqSnip = String(lg?.request_snippet || lg?.preview || "");
     const combined = `${tier} ${explicitModel} ${rawMode}`;
 
-    // 1. Anthropic lightweight fallback tiers
-    if (tier === "l1_anth" || tier === "l1_haiku" || tier === "l1_anthropic" || combined.includes("haiku")) {
-      return `<span class="tier-badge tier-badge-haiku" title="Anthropic 轻量备援 (claude-haiku-5-5)">🍃 L1备援 · Haiku 5.5</span>`;
+    const isRoundtable = reqSnip.includes("[圆桌") || combined.includes("roundtable");
+    const isSubAgent = reqSnip.includes("[子agent") || reqSnip.includes("[子Agent") || combined.includes("subagent") || combined.includes("multi_agent");
+
+    let mainBadge = "";
+    let poolTag = "";
+
+    // 0. OpenAI L3 Astra 6.3 flagship
+    if (tier === "l3_astra" || combined.includes("gpt-6.3-astra") || combined.includes("6.3-astra")) {
+      mainBadge = `<span class="tier-badge tier-badge-astra" title="OpenAI 旗舰主演编导 (gpt-6.3-astra · OpenAI 永久订阅池扣费)">⚡ L3 · Astra 6.3</span>`;
+      poolTag = `<span class="tier-badge tier-badge-pool-openai" title="OpenAI 永久订阅池扣费腿">OpenAI池</span>`;
     }
-    if (tier === "l2_anth" || tier === "l2_sonnet" || tier === "l2_anthropic" || combined.includes("sonnet")) {
-      return `<span class="tier-badge tier-badge-sonnet" title="Anthropic 轻量主力备援 (claude-sonnet-5-5)">✨ L2备援 · Sonnet 5.5</span>`;
+    // 1. Anthropic lightweight fallback tiers
+    else if (tier === "l1_anth" || tier === "l1_haiku" || tier === "l1_anthropic" || combined.includes("haiku")) {
+      mainBadge = `<span class="tier-badge tier-badge-haiku" title="Anthropic 轻量备援 (claude-haiku-5-5)">🍃 L1备援 · Haiku 5.5</span>`;
+      poolTag = `<span class="tier-badge tier-badge-pool-anth" title="Anthropic 池扣费腿">Anth池</span>`;
+    }
+    else if (tier === "l2_anth" || tier === "l2_sonnet" || tier === "l2_anthropic" || combined.includes("sonnet")) {
+      mainBadge = `<span class="tier-badge tier-badge-sonnet" title="Anthropic 轻量主力备援 (claude-sonnet-5-5)">✨ L2备援 · Sonnet 5.5</span>`;
+      poolTag = `<span class="tier-badge tier-badge-pool-anth" title="Anthropic 池扣费腿">Anth池</span>`;
     }
     // 2. Explicit GPT-6 family model names
-    if (combined.includes("gpt-6-luna") || combined.includes("6-luna") || tier === "l1_gpt6") {
-      return `<span class="tier-badge tier-badge-l1" title="OpenAI GPT-6 普通问答优先池 (gpt-6-luna)">⚡ L1 · GPT-6-luna</span>`;
+    else if (combined.includes("gpt-6-luna") || combined.includes("6-luna") || tier === "l1_gpt6") {
+      mainBadge = `<span class="tier-badge tier-badge-l1" title="OpenAI GPT-6 普通问答优先池 (gpt-6-luna)">⚡ L1 · GPT-6-luna</span>`;
+      poolTag = `<span class="tier-badge tier-badge-pool-openai" title="OpenAI 池扣费腿">OpenAI池</span>`;
     }
-    if (combined.includes("gpt-6.2-sol") || combined.includes("6.2-sol") || tier === "l2_gpt6") {
-      return `<span class="tier-badge tier-badge-l2" title="OpenAI GPT-6.2 工作流优先池 (gpt-6.2-sol)">🧠 L2 · GPT-6.2-sol</span>`;
+    else if (combined.includes("gpt-6.2-sol") || combined.includes("6.2-sol") || tier === "l2_gpt6") {
+      mainBadge = `<span class="tier-badge tier-badge-l2" title="OpenAI GPT-6.2 工作流优先池 (gpt-6.2-sol)">🧠 L2 · GPT-6.2-sol</span>`;
+      poolTag = `<span class="tier-badge tier-badge-pool-openai" title="OpenAI 池扣费腿">OpenAI池</span>`;
     }
-    if (combined.includes("gpt-6.2-astra")) {
-      return `<span class="tier-badge tier-badge-l2" title="OpenAI GPT-6.2-astra">🧠 L2 · GPT-6.2-astra</span>`;
+    else if (combined.includes("gpt-6.2-astra")) {
+      mainBadge = `<span class="tier-badge tier-badge-l2" title="OpenAI GPT-6.2-astra">🧠 L2 · GPT-6.2-astra</span>`;
+      poolTag = `<span class="tier-badge tier-badge-pool-openai" title="OpenAI 池扣费腿">OpenAI池</span>`;
     }
-    if (combined.includes("gpt-6.1-terra")) {
-      return `<span class="tier-badge tier-badge-l2" title="OpenAI GPT-6.1-terra">🧠 L2 · GPT-6.1-terra</span>`;
+    else if (combined.includes("gpt-6.1-terra")) {
+      mainBadge = `<span class="tier-badge tier-badge-l2" title="OpenAI GPT-6.1-terra">🧠 L2 · GPT-6.1-terra</span>`;
     }
-    if (combined.includes("gpt-6.1-sol")) {
-      return `<span class="tier-badge tier-badge-l2" title="OpenAI GPT-6.1-sol">🧠 L2 · GPT-6.1-sol</span>`;
+    else if (combined.includes("gpt-6.1-sol")) {
+      mainBadge = `<span class="tier-badge tier-badge-l2" title="OpenAI GPT-6.1-sol">🧠 L2 · GPT-6.1-sol</span>`;
     }
-    if (combined.includes("gpt-6-sol")) {
-      return `<span class="tier-badge tier-badge-l2" title="OpenAI GPT-6-sol">🧠 L2 · GPT-6-sol</span>`;
+    else if (combined.includes("gpt-6-sol")) {
+      mainBadge = `<span class="tier-badge tier-badge-l2" title="OpenAI GPT-6-sol">🧠 L2 · GPT-6-sol</span>`;
     }
     // 3. Explicit legacy GPT-5 / GPT-4 model names (backward-compatible historical invoices)
-    if (combined.includes("gpt-5.4-mini")) {
-      return `<span class="tier-badge tier-badge-l1" title="OpenAI 历史模型 (gpt-5.4-mini)">⚡ L1 · GPT-5.4-mini</span>`;
+    else if (combined.includes("gpt-5.4-mini")) {
+      mainBadge = `<span class="tier-badge tier-badge-l1" title="OpenAI 历史模型 (gpt-5.4-mini)">⚡ L1 · GPT-5.4-mini</span>`;
     }
-    if (combined.includes("gpt-5.4-nano")) {
-      return `<span class="tier-badge tier-badge-l1" title="OpenAI 历史模型 (gpt-5.4-nano)">⚡ L1 · GPT-5.4-nano</span>`;
+    else if (combined.includes("gpt-5.4-nano")) {
+      mainBadge = `<span class="tier-badge tier-badge-l1" title="OpenAI 历史模型 (gpt-5.4-nano)">⚡ L1 · GPT-5.4-nano</span>`;
     }
-    if (combined.includes("gpt-5-mini") || combined.includes("gpt-4o-mini") || combined.includes("gpt-4.1-mini")) {
-      return `<span class="tier-badge tier-badge-l1" title="OpenAI 历史模型 (gpt-5-mini)">⚡ L1 · GPT-5-mini</span>`;
+    else if (combined.includes("gpt-5-mini") || combined.includes("gpt-4o-mini") || combined.includes("gpt-4.1-mini")) {
+      mainBadge = `<span class="tier-badge tier-badge-l1" title="OpenAI 历史模型 (gpt-5-mini)">⚡ L1 · GPT-5-mini</span>`;
     }
-    if (combined.includes("gpt-5.5")) {
-      return `<span class="tier-badge tier-badge-l2" title="OpenAI gpt-5.5">🧠 L2 · GPT-5.5</span>`;
+    else if (combined.includes("gpt-5.5")) {
+      mainBadge = `<span class="tier-badge tier-badge-l2" title="OpenAI gpt-5.5">🧠 L2 · GPT-5.5</span>`;
     }
-    if (combined.includes("gpt-5.4") || combined.includes("gpt-5.2") || combined.includes("gpt-5") || combined.includes("gpt-4.1")) {
+    else if (combined.includes("gpt-5.4") || combined.includes("gpt-5.2") || combined.includes("gpt-5") || combined.includes("gpt-4.1")) {
       const mLabel = combined.includes("4.1") ? "GPT-4.1" : "GPT-5.4";
-      return `<span class="tier-badge tier-badge-l2" title="OpenAI 历史模型 (${mLabel})">🧠 L2 · ${mLabel}</span>`;
+      mainBadge = `<span class="tier-badge tier-badge-l2" title="OpenAI 历史模型 (${mLabel})">🧠 L2 · ${mLabel}</span>`;
     }
-    // 4. Bare tier fallbacks (historical rows before model_name column stay labeled GPT-5-mini / GPT-5.4)
-    if (tier === "l1") {
-      return `<span class="tier-badge tier-badge-l1" title="OpenAI 历史 L1 模型 (gpt-5-mini)">⚡ L1 · GPT-5-mini</span>`;
+    // 4. Bare tier fallbacks
+    else if (tier === "l1") {
+      mainBadge = `<span class="tier-badge tier-badge-l1" title="OpenAI 历史 L1 模型 (gpt-5-mini)">⚡ L1 · GPT-5-mini</span>`;
     }
-    if (tier === "l2") {
-      return `<span class="tier-badge tier-badge-l2" title="OpenAI 历史 L2 模型 (gpt-5.4)">🧠 L2 · GPT-5.4</span>`;
+    else if (tier === "l2") {
+      mainBadge = `<span class="tier-badge tier-badge-l2" title="OpenAI 历史 L2 模型 (gpt-5.4)">🧠 L2 · GPT-5.4</span>`;
     }
-    if (tier === "flagship" || tier === "l3" || combined.includes("opus")) {
-      return `<span class="tier-badge tier-badge-l3" title="核心编剧与导演分镜旗舰 (claude-opus-5-5)">👑 L3 · Opus 5.5</span>`;
+    else if (tier === "flagship" || tier === "l3" || combined.includes("opus")) {
+      mainBadge = `<span class="tier-badge tier-badge-l3" title="Anthropic 旗舰 (claude-opus-5-5 · 圆桌联席/专席/备援)">👑 L3 · Opus 5.5</span>`;
+      poolTag = `<span class="tier-badge tier-badge-pool-anth" title="Anthropic 池扣费腿">Anth池</span>`;
     }
-    return "";
+
+    const collabTag = isRoundtable
+      ? `<span class="tier-badge tier-badge-roundtable" title="双模圆桌联席辩论子单">🏛️ 圆桌联席</span>`
+      : (isSubAgent ? `<span class="tier-badge tier-badge-roundtable" title="多模多Agent专席子单">🐝 子Agent</span>` : "");
+
+    if (!mainBadge && !collabTag) return "";
+    return `${mainBadge}${collabTag}${(isRoundtable || isSubAgent) ? poolTag : ""}`;
   }
 
   async function loadLogsOnly() {
@@ -4238,6 +4297,8 @@
       tasks.push(loadKbStats().catch(() => {}));
       tasks.push(loadEmailSettings().catch(() => {}));
       tasks.push(loadEmailCodes().catch(() => {}));
+    } else {
+      tasks.push(loadUsers({ silent: true, skipIfEditing: true }).catch(() => {}));
     }
     await Promise.all(tasks);
   }
@@ -4473,18 +4534,32 @@
   function getUserLastActiveRaw(u) {
     const activeAt = String(u?.last_active_at || "").trim();
     const loginAt = String(u?.last_login_at || "").trim();
-    if (activeAt && loginAt) {
-      const ta = parseUtcTimeMs(activeAt);
-      const tl = parseUtcTimeMs(loginAt);
-      if (!Number.isNaN(ta) && !Number.isNaN(tl)) return ta >= tl ? activeAt : loginAt;
-      return activeAt;
+    const createdAt = String(u?.created_at || "").trim();
+    const candidates = [activeAt, loginAt, createdAt].filter(Boolean);
+    let bestStr = "";
+    let bestMs = -Infinity;
+    for (const s of candidates) {
+      const ms = parseUtcTimeMs(s);
+      if (!Number.isNaN(ms) && ms > bestMs) {
+        bestMs = ms;
+        bestStr = s;
+      }
     }
-    return activeAt || loginAt || "";
+    return bestStr || activeAt || loginAt || createdAt || "";
+  }
+
+  function getUserLastActiveMs(u) {
+    const ts = Number(u?.last_active_ts || 0);
+    if (Number.isFinite(ts) && ts > 0) {
+      return ts > 1e12 ? ts : ts * 1000;
+    }
+    const raw = getUserLastActiveRaw(u);
+    return raw ? parseUtcTimeMs(raw) : NaN;
   }
 
   function compareUsersByActive(a, b, dir = "desc") {
-    const aMs = parseUtcTimeMs(getUserLastActiveRaw(a));
-    const bMs = parseUtcTimeMs(getUserLastActiveRaw(b));
+    const aMs = getUserLastActiveMs(a);
+    const bMs = getUserLastActiveMs(b);
     const aHas = !Number.isNaN(aMs);
     const bHas = !Number.isNaN(bMs);
     // NULLS LAST: empty / inactive accounts always stay at the bottom
@@ -4567,6 +4642,7 @@
     userCurrentPage = 1;
     persistUserTablePrefs();
     renderUsersTable();
+    loadUsers({ silent: true }).catch(() => {});
   }
 
   function buildPageNumbers(current, total) {
@@ -4767,7 +4843,17 @@
   $("userCredPwdInput").onkeydown = (e) => { if (e.key === "Enter") submitUserCredModal(); };
   $("userCredEmailInput").onkeydown = (e) => { if (e.key === "Enter") submitUserCredModal(); };
 
-  async function loadUsers() {
+  function isEditingUsersTable() {
+    const tbody = $("usersTbody");
+    const ae = document.activeElement;
+    if (!tbody || !ae || !tbody.contains(ae)) return false;
+    const tag = String(ae.tagName || "").toUpperCase();
+    return tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA";
+  }
+
+  async function loadUsers(opts = {}) {
+    const silent = Boolean(opts && opts.silent);
+    const skipIfEditing = Boolean(opts && opts.skipIfEditing);
     const tbody = $("usersTbody");
     try {
       const res = await api("/admin-api/users");
@@ -4781,9 +4867,11 @@
       $("usrSumAdmin").textContent = `Admin ${Number(sum.admin || 0)}`;
       $("usrSumDisabled").textContent = `禁用 ${Number(sum.disabled || 0)}`;
       cachedUsersList = Array.isArray(res.users) ? res.users : [];
-      renderUsersTable();
+      if (!(skipIfEditing && isEditingUsersTable())) {
+        renderUsersTable();
+      }
     } catch (err) {
-      if (tbody) {
+      if (!silent && tbody) {
         tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;color:var(--err-ink);padding:20px;">用户管理接口暂不可用：${esc(scrubDisplay(err.message || "加载失败"))}</td></tr>`;
       }
     }
@@ -4838,8 +4926,11 @@
       const totalUsed = Number(u.total_used || 0);
       const totalCost = Number(u.total_cost_usd || 0);
       const invBadge = u.invite_code_used ? `<span class="pill-ok" style="font-size:10.5px;padding:1px 6px;">邀:${esc(scrubDisplay(u.invite_code_used))}</span>` : "";
+      const lastActiveTs = Number(u.last_active_ts || 0);
       const lastActiveRaw = getUserLastActiveRaw(u);
-      const lastLogin = lastActiveRaw ? fmtLocalTime(lastActiveRaw) : "未登录";
+      const lastLogin = (Number.isFinite(lastActiveTs) && lastActiveTs > 0)
+        ? fmtLocalTime(lastActiveTs)
+        : (lastActiveRaw ? fmtLocalTime(lastActiveRaw) : "未登录");
 
       const emailStr = String(u.email || "").trim();
       const emailVerified = Boolean(u.email_verified);
@@ -5079,6 +5170,7 @@
       userCurrentPage = 1;
       persistUserTablePrefs();
       renderUsersTable();
+      loadUsers({ silent: true }).catch(() => {});
     };
   }
   if ($("userPageSizeSelect")) {

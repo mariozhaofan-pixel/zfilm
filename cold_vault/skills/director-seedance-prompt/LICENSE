@@ -1,44 +1,53 @@
-Private Proprietary License
+Copyright and Usage Terms
 
-Copyright (c) 2026 MARIOZHAOFAN. All rights reserved.
+Copyright (c) 2026 MARIOZHAOFAN.
+All rights reserved unless explicitly granted in writing.
 
-Effective 2026-07-29, this repository and its contents are private proprietary
-materials. Access, invitation, cloning capability, or collaborator status does
-not grant a license to use, copy, modify, redistribute, publish, commercialize,
-train on, or create derivative products from the materials except within the
-scope of prior written permission from the copyright holder.
+This project is made publicly visible for review, learning, personal testing,
+and non-commercial use. Public visibility of the source does not grant
+permission to redistribute, repackage, resell, sublicense, or commercially
+exploit the project.
 
-Without prior written permission from the copyright holder, you may not:
+Allowed use:
 
-1. Copy, rename, repackage, mirror, or redistribute this project, in whole or in
-   part, through another repository, website, cloud drive, community, course,
-   prompt library, template library, or similar distribution channel.
-2. Sell, rent, sublicense, or commercially exploit this project, its knowledge
-   base, prompt structures, adapters, documentation, or derived packages.
-3. Package this project as a paid product, SaaS service, API, plugin, GPT/Agent
-   product, training material, consulting deliverable, operations service, or
-   commercial workflow.
-4. Remove copyright notices, contact information, provenance, or source
-   attribution and then distribute the materials.
-5. Use the core rules, knowledge files, prompt structures, or adapters for
-   unauthorized resale, sublicensing, bulk commercial delivery, or unauthorized
-   model/dataset training.
-6. Use the materials for personal study, evaluation, internal deployment,
-collaboration, modification, or derivative work beyond the scope explicitly
-authorized in writing.
+1. You may read and study the source files.
+2. You may use the project for personal learning, private testing, or internal
+   non-commercial workflows.
+3. You may link to the original GitHub repository with proper attribution.
 
-Copies obtained before 2026-07-29 remain subject to the license notice that
-accompanied those copies. This notice governs the current and future private
-versions and does not claim retroactive withdrawal where such withdrawal is
-not legally effective.
+Restricted use:
 
-For commercial use, redistribution, sublicensing, or special permission,
-contact:
+Commercial use is prohibited. Without prior written permission from the
+copyright holder, you may not:
 
-MARIOZHAOFAN (WeChat)
+1. Use this project, its knowledge base, rules, prompt structures, scripts, or
+   derived packages for any commercial purpose, including paid production
+   services, client deliverables, or revenue-generating workflows.
+2. Republish, mirror, redistribute, sublicense, or repackage this project or
+   substantial portions of it.
+3. Sell this project, include it in a paid bundle, or use it as the core
+   component of a commercial product, hosted service, API, paid GPT, agent,
+   plugin, template library, marketplace listing, course, training product, or
+   similar offering.
+4. Use the materials to train or fine-tune models or to build datasets.
+5. Remove or obscure copyright notices, attribution, contact information, or
+   usage restrictions.
+6. Claim authorship of this project or of a lightly modified copy.
 
-THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR
-A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT
-HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM OR IN
-CONNECTION WITH THE MATERIALS OR THEIR USE.
+Commercial licensing, redistribution permission, paid deployment, partnership,
+or other authorization requests must be approved in writing by the copyright
+holder.
+
+Contact:
+
+WeChat: MARIOZHAOFAN
+
+Third-party projects, names, references, and trademarks mentioned in this
+repository remain the property of their respective owners and may be governed
+by their own licenses or terms.
+
+THE PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING
+FROM USE OF THE PROJECT.

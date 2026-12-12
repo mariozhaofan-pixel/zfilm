@@ -1,253 +1,18 @@
 {
   "schema_version": 1,
   "package": "viral-screenwriter",
-  "edition": "2026-11-03-v15-local",
+  "edition": "2026-12-10-v21-local",
   "path_base": "package-root",
   "files": [
     {
       "path": "INSTALL.md",
-      "bytes": 8078,
-      "sha256": "053ba81e09e217e56e004470fc082c8a602842c25443467638fa5aee417c26d0"
+      "bytes": 6635,
+      "sha256": "4a3834867ec68ce05a5a4b8b6fcb9346037bbf481d79b8fcad329589e5688569"
     },
     {
       "path": "SKILL.md",
-      "bytes": 12581,
-      "sha256": "af12c3d04dee3dab52bab86f574b24f71971599b12b2e3c2185e61ebaf65066b"
-    },
-    {
-      "path": "agents/openai.yaml",
-      "bytes": 453,
-      "sha256": "5c4648b09fa192a0b183ce1a41404901ef261c549172a06941fb4cd1425018ab"
-    },
-    {
-      "path": "assets/books/SOURCES.md",
-      "bytes": 3226,
-      "sha256": "f3243b30329e1c976cbc554e28eff8007abcafbd836a21206ff4bd71c282cf16"
-    },
-    {
-      "path": "assets/books/VALIDATION.md",
-      "bytes": 2954,
-      "sha256": "02d389a4db35a29b254e4ad4ffe5e8ea0fd134f51fd4ed7eea4b22b89ba23556"
-    },
-    {
-      "path": "assets/books/coffee-break/chapters/appendix.md",
-      "bytes": 29727,
-      "sha256": "40d5a35960ff89eef19cae26a9731e27c0fd4ffd6370986cfc4c0b6e48ec3885"
-    },
-    {
-      "path": "assets/books/coffee-break/chapters/back-cover.md",
-      "bytes": 1934,
-      "sha256": "524ba1b93abc83b90b853dda6233c563ab28b36ec2c2f56f7381a9517e7a19e3"
-    },
-    {
-      "path": "assets/books/coffee-break/chapters/ch01.md",
-      "bytes": 30006,
-      "sha256": "137b27cd5773b29d4728674db83e580bd80e17573168ae9b9fa4ff3a55ff4a2e"
-    },
-    {
-      "path": "assets/books/coffee-break/chapters/ch02.md",
-      "bytes": 16988,
-      "sha256": "7a28d6ad0e84f62a968740fba74b7ad589452737e491c6a166972ab441842809"
-    },
-    {
-      "path": "assets/books/coffee-break/chapters/ch03.md",
-      "bytes": 41907,
-      "sha256": "e593467f4218c25580fc878b45790a5e98938126be9bb71974272fef79a4ae12"
-    },
-    {
-      "path": "assets/books/coffee-break/chapters/ch04.md",
-      "bytes": 23983,
-      "sha256": "469dda527fd87e765b772e98cf675b131e6b02f2e761b8956187970cb070eba4"
-    },
-    {
-      "path": "assets/books/coffee-break/chapters/ch05.md",
-      "bytes": 38419,
-      "sha256": "f707e610180705bd0261b3b73351d27793cbbeaf0882590b696452df34c5b73f"
-    },
-    {
-      "path": "assets/books/coffee-break/chapters/ch06.md",
-      "bytes": 18948,
-      "sha256": "feff6991aab50a0fca8bc3f8e0f498f30d31f490c399adee595e3bc5b9eeedc1"
-    },
-    {
-      "path": "assets/books/coffee-break/chapters/ch07.md",
-      "bytes": 60364,
-      "sha256": "8e0e4b7f61f1144716afb45a324841dac84f40097760481a7cd81f5cd1c447eb"
-    },
-    {
-      "path": "assets/books/coffee-break/chapters/ch08.md",
-      "bytes": 31508,
-      "sha256": "d820372c03cabd1b7c4699cb2eb16c350bdb9cac09a9ef2fa43777bff98af967"
-    },
-    {
-      "path": "assets/books/coffee-break/chapters/ch09.md",
-      "bytes": 15463,
-      "sha256": "fdac506567041ebde4a5513fe40edfd2f1e697a8c7905e2de6c01ebcf2f670fd"
-    },
-    {
-      "path": "assets/books/coffee-break/chapters/ch10.md",
-      "bytes": 33785,
-      "sha256": "9d9fd6fd476800462c17e66d4403cf96fdb1e9b419f1a2e2e36351124fbd0523"
-    },
-    {
-      "path": "assets/books/coffee-break/chapters/ch11.md",
-      "bytes": 18710,
-      "sha256": "7fc496d880eea64ab09a8ecd15921b396b53a3cf324c9ccba947fa18ba361269"
-    },
-    {
-      "path": "assets/books/coffee-break/chapters/front-matter.md",
-      "bytes": 28372,
-      "sha256": "a8a33ca9136096c11218d9b4f879d289d36753b49b5b7f23b46f07d23443bc86"
-    },
-    {
-      "path": "assets/books/coffee-break/full.md",
-      "bytes": 381424,
-      "sha256": "0228acb61917b3930faf974913901084bd1e30d9129d3ec668442c832637b7c2"
-    },
-    {
-      "path": "assets/books/coffee-break/source-manifest.json",
-      "bytes": 42648,
-      "sha256": "991b9dfb24cbadd77d33c37517887d110158584cf5aaf56657c050c5d81793a0"
-    },
-    {
-      "path": "assets/books/inventory.json",
-      "bytes": 7298,
-      "sha256": "f4c4ad7601f33c05c1e081fed1c7534220e52388bd08a0f2af4810351637fadb"
-    },
-    {
-      "path": "assets/books/library/B01/full.md",
-      "bytes": 142673,
-      "sha256": "b6cd89e8a6518779207d89c2d1e9a36d22637eadf3024cb5b9ff5fa486a8f706"
-    },
-    {
-      "path": "assets/books/library/B01/index.json",
-      "bytes": 2117,
-      "sha256": "21c5df618ce4abaa483a9a8fe1bda7feba45c00b473177821f4ed3e02413eed5"
-    },
-    {
-      "path": "assets/books/library/B02/full.md",
-      "bytes": 736768,
-      "sha256": "5c534379db76d2b14025e7a5929dfa35628ca5c8c6a4b424a6fd99355bb78b88"
-    },
-    {
-      "path": "assets/books/library/B02/index.json",
-      "bytes": 28212,
-      "sha256": "c61049d591be62c0e41ef6d0455d7acb39c5c9b2fca46e4c55ecd6d2f897bd00"
-    },
-    {
-      "path": "assets/books/library/B03/full.md",
-      "bytes": 242028,
-      "sha256": "378f03b23d73ef981c8163dba85d9270fb7bd0e52054b8982da1248d8219ca73"
-    },
-    {
-      "path": "assets/books/library/B03/index.json",
-      "bytes": 13216,
-      "sha256": "9ca6cfe2c1fe759f11d1b9f7589975db4bb3929517aae9fc341eb799d9e0ddf0"
-    },
-    {
-      "path": "assets/books/library/B04/full.md",
-      "bytes": 577872,
-      "sha256": "227092c3b04fb0b09c9e587ac7fcb81ece25912a7c840990a9a6968eb471ff6d"
-    },
-    {
-      "path": "assets/books/library/B04/index.json",
-      "bytes": 68823,
-      "sha256": "e3086d3e680120e68505dc328009239ef53a995e5fed25b477e549a87d04b92f"
-    },
-    {
-      "path": "assets/books/library/B05/full.md",
-      "bytes": 470208,
-      "sha256": "86e5338a7b6b8071b7bf1a4f3360e78d94d0da1de90e79c7fcb8adba05bb9357"
-    },
-    {
-      "path": "assets/books/library/B05/index.json",
-      "bytes": 18332,
-      "sha256": "84ccb74c515f6e98d05cce591b7c3824ce32136687e41528520296ab8103fb68"
-    },
-    {
-      "path": "assets/books/library/B06/full.md",
-      "bytes": 431257,
-      "sha256": "c85aefcd8e155b52aafda229b12b74944efc7354e1ab9d8064f583087a562b7a"
-    },
-    {
-      "path": "assets/books/library/B06/index.json",
-      "bytes": 96752,
-      "sha256": "80814bd4716d25ca3469a79b3012e584baa6a7fb6ab2bfd3c96b9bb01cd1319e"
-    },
-    {
-      "path": "assets/books/library/B07/full.md",
-      "bytes": 518281,
-      "sha256": "c6b99b58fc495655c24048654a2032bf488b587a15a935f417dd26f1694a63df"
-    },
-    {
-      "path": "assets/books/library/B07/index.json",
-      "bytes": 10002,
-      "sha256": "d95273e5a451cb09966406f4017aa136ddd9104d2f5c1c1776e526a1c788a98b"
-    },
-    {
-      "path": "assets/books/library/B08/full.md",
-      "bytes": 1281574,
-      "sha256": "fe40f0277c075ea765deacaf4425c6422da142b489296c6f1e83269de8841f13"
-    },
-    {
-      "path": "assets/books/library/B08/index.json",
-      "bytes": 81566,
-      "sha256": "8c749384c1c6a859bd4fe5047e4170a039a2e954daeaa306573d5119ed713a51"
-    },
-    {
-      "path": "assets/books/library/B09/full.md",
-      "bytes": 359274,
-      "sha256": "3e70eba7e54caa95a39f2eeebd39511afbd7466f0b23e88c35a9ddb36f20524e"
-    },
-    {
-      "path": "assets/books/library/B09/index.json",
-      "bytes": 64672,
-      "sha256": "ea8b57b65048ac4e89b4ee80983723fa9c87c00d50735ac7d57f7008f24e20db"
-    },
-    {
-      "path": "assets/books/library/B10/full.md",
-      "bytes": 338645,
-      "sha256": "8abdd7983f029cac0c0c987c96276e77e5d53c94ea736b5fe533fc6abbc620bf"
-    },
-    {
-      "path": "assets/books/library/B10/index.json",
-      "bytes": 61783,
-      "sha256": "79254c649f793d3294805a43e8cdcd3f820d349c692726c10b9c340a98f2e44a"
-    },
-    {
-      "path": "assets/books/library/B11/full.md",
-      "bytes": 358984,
-      "sha256": "e357b9fd82bcd0e920f9c9fbbc8d8fecf96ab384115fcb41e082b2d9c53e729e"
-    },
-    {
-      "path": "assets/books/library/B11/index.json",
-      "bytes": 17888,
-      "sha256": "89782b792e675d5fd481b26c235564257ec2c48bfad291b8587782fbf6baddb3"
-    },
-    {
-      "path": "assets/books/library/index.md",
-      "bytes": 2456,
-      "sha256": "e7459fc4500bcfd647f4647336b3e80acce3225b3ae6d6888a8322678ffbbf62"
-    },
-    {
-      "path": "assets/books/library/manifest.json",
-      "bytes": 9298,
-      "sha256": "dc22f43ee793e923ff687b9641fc992fca5b3688c004e57cf6c7ca270546600e"
-    },
-    {
-      "path": "assets/books/library/reading-status.json",
-      "bytes": 1223,
-      "sha256": "7de5f98ff6aa3c3b401baaccae800943b73fd1c16d157cbfd10f558f1ba192c9"
-    },
-    {
-      "path": "assets/books/sources.json",
-      "bytes": 9857,
-      "sha256": "9d09316436a252ece8e01dac3cdcde5fc21729b2b3a0bd66323c8cf02e81bca4"
-    },
-    {
-      "path": "assets/books/validation.json",
-      "bytes": 8361,
-      "sha256": "f9c0dfc3e5e6d7e2b0158c8f13be3d1148e1f057792b5040c95c778668f059c0"
+      "bytes": 15961,
+      "sha256": "5cc21e6cf7e7bc4486107e0bbc7cd42b685a48389f764566c317b30deba8ca49"
     },
     {
       "path": "assets/evidence/README.md",
@@ -266,168 +31,163 @@
     },
     {
       "path": "assets/templates/delivery-reference-text.md",
-      "bytes": 26314,
-      "sha256": "fab2c51b2374b750cec47a95a92b5e8f41546096253ee2fcd5022d91ea99f995"
+      "bytes": 26610,
+      "sha256": "0cf36b31154bfc2ecc118e37bd3d68864e8efdfa3c0ae74e9ca506ef5286ce66"
     },
     {
       "path": "assets/templates/screenplay-template.md",
-      "bytes": 823,
-      "sha256": "02c5b3d2621e3ceb2b8c55bccd1c4424c71c04eedd58400304f7e5dd574417f9"
+      "bytes": 822,
+      "sha256": "53a6097e420eddbfac12a12f5bdf70dc763466126deaa72e99a0fb8f71727e7a"
     },
     {
       "path": "modules/video-reverse-storyboard/MODULE.md",
-      "bytes": 9765,
-      "sha256": "b536648c7a7d5e92df0065ba65e36daa879415361144dedf7010301ae3c2e997"
+      "bytes": 9945,
+      "sha256": "d94fc0c3913f481bf99bbc4e9cfd97ed09136faac2343ce833ae41705e77f799"
     },
     {
       "path": "modules/video-reverse-storyboard/RUNTIME.md",
-      "bytes": 3470,
-      "sha256": "cf5788bbb2f21ef6724422f338489d86e38e19945158a45c41164252e6acad8d"
+      "bytes": 4621,
+      "sha256": "f33bc4f260f35eb02c012da6ed47ba551b16ef612d87c42e691d1db775920843"
     },
     {
       "path": "modules/video-reverse-storyboard/references/analysis-protocol.md",
-      "bytes": 9861,
-      "sha256": "2570225ed15ad6c56970d52171359fad06b91124559ea182a085f3989e743dff"
+      "bytes": 10661,
+      "sha256": "767d5dc455fe6c05c2ebe51a29ee31e1d9bd0454b9e73c1a8b1db7d921f35c89"
     },
     {
       "path": "modules/video-reverse-storyboard/references/gag-context-research.md",
-      "bytes": 9438,
-      "sha256": "c6c169b9782ed28e4632c7155c8b922c49f621f572dd3eac64937610295ea940"
+      "bytes": 9459,
+      "sha256": "6c34d2d06f31053d9c785ca040b9e14d55c43f3521dbe14bda6a5f43758f0da9"
     },
     {
       "path": "modules/video-reverse-storyboard/references/storyboard-contract.md",
-      "bytes": 7882,
-      "sha256": "4b958af87521ab6185c3c3f5bd17a3274da01cfc1912bd6f0eee892e03614a04"
+      "bytes": 6928,
+      "sha256": "760718a68b4bf993ef8930d4718bfb965d9d28e301961ec25f1655aef2899247"
     },
     {
       "path": "modules/video-reverse-storyboard/scripts/extract_subtitles_ocr.py",
-      "bytes": 26280,
-      "sha256": "9553f3d2908d7e75c62952ea37d4011be1e26c12abdad8dd4d1c1e1b589b335d"
+      "bytes": 29962,
+      "sha256": "6d15ae4d54e0aeff15a3db96343c619140ca25059ab88ca12a5a8fe5d57f1f1b"
     },
     {
       "path": "modules/video-reverse-storyboard/scripts/prepare_video_evidence.py",
-      "bytes": 66014,
-      "sha256": "08dc58c7ecd52c2bfca14de850539593cd3204fe21b317b2d5508af48b278648"
+      "bytes": 92411,
+      "sha256": "25f2c0c686e40e9e370470a262934a9bf4b00f27d2f35a6885b252dd06e4efed"
     },
     {
       "path": "modules/video-reverse-storyboard/scripts/transcribe_audio.py",
-      "bytes": 11180,
-      "sha256": "e2856c0f7083909864fb0bb255dcdcd411cfdc7d8e85278433e806c8be87ed05"
+      "bytes": 12295,
+      "sha256": "2204a42bae6fade151aa20f05077a781f763ef23e963fec8c3318b6d23b2662c"
     },
     {
       "path": "modules/video-reverse-storyboard/scripts/validate_storyboard.py",
-      "bytes": 28236,
-      "sha256": "dcaced960bcd9e56921410537eb3ee4069039c790cc045c7ec146123894f34d7"
-    },
-    {
-      "path": "references/book-library.md",
-      "bytes": 11523,
-      "sha256": "483b4bdb2dba7bd30feff71f4bc005918ba8c6e7a7de3b500b2ceb502bc1af86"
+      "bytes": 31827,
+      "sha256": "455959dc27d210f4d3fdd557aa059284eb80e496435882fd3bf940be9f645ff7"
     },
     {
       "path": "references/challenge-variety.md",
-      "bytes": 8544,
-      "sha256": "32b2143f72fd3fc9134085ab589a9be3231844bd299f0fb418a25f19df16925c"
+      "bytes": 7969,
+      "sha256": "52fe5e66422308c0a6f9776fa90421d0b63347f353e27d53aae80049ac9b1978"
     },
     {
       "path": "references/character-theme.md",
-      "bytes": 7957,
-      "sha256": "4b71665fa1ab1edb0e4483871d413b3ce3cfc640679180cec364d288f5c64ba4"
+      "bytes": 7390,
+      "sha256": "3159131246c5f4ce51df9716ec2626dad2fa8093e69b4a454d2894a991cbd232"
     },
     {
       "path": "references/coffee-break-method.md",
-      "bytes": 6085,
-      "sha256": "02ae53dd7a0a03fe8de16c917c3c266a37eafd8d1c5003c0e83e1b5fe2bf26db"
+      "bytes": 5086,
+      "sha256": "de064e7d97c4658fcd6d14852a923326113f7b6fa56916d630192ef8c3951ceb"
     },
     {
       "path": "references/coffee-break/appendix-notes.md",
-      "bytes": 5621,
-      "sha256": "45dccc001e278629fe4c12e029265ba367585e2726a4465e96276d13395133d6"
+      "bytes": 5336,
+      "sha256": "598f662205be9bb78e015a34091905fe9c3ab50d2e2a2c9c45cd449a89a4a875"
     },
     {
       "path": "references/coffee-break/ch01-story.md",
-      "bytes": 8863,
-      "sha256": "3b1ffc3a4ae740e47dbbf7806889877ac0cc5f467e5845fcc6bdb884dbf58283"
+      "bytes": 9787,
+      "sha256": "c9dd26e32ec9dfdbb27ad76ffcfe7bf6b6ff0b227ab67ed09da7087ba6c5f791"
     },
     {
       "path": "references/coffee-break/ch02-structure.md",
-      "bytes": 4370,
-      "sha256": "c8a5081e467edd14731f0f4881fb35caef44f911e2512769d2be37b329d4ebcb"
+      "bytes": 4124,
+      "sha256": "c867e29742ef51102a1c3bfad6e3623b6442476fc40e242257a6cb1a6e9762f4"
     },
     {
       "path": "references/coffee-break/ch03-outline.md",
-      "bytes": 11833,
-      "sha256": "e11baa782e5fd25073c5ae7d70525edf047297847a8391e23640ad339153b8a4"
+      "bytes": 12199,
+      "sha256": "f29c77beb840472ddc253204f59ce8c6be77605f6db54b644f4d2fa35375c0ec"
     },
     {
       "path": "references/coffee-break/ch04-character.md",
-      "bytes": 7249,
-      "sha256": "2fdb39565277e3b972041d07b082da6bd458ff1928cf1817cf6bd235bae89909"
+      "bytes": 7895,
+      "sha256": "70dcb18b34d8404ac805801026e49967bd0205abf10c64a89391bb0bfb379e70"
     },
     {
       "path": "references/coffee-break/ch05-draft.md",
-      "bytes": 7763,
-      "sha256": "b05945eff33e04185e040f8011826f215ff6e51c94f325d91ff9e6be1f4b0165"
+      "bytes": 8917,
+      "sha256": "4e8148f5717a9da01e5893168caf2c6ef2da94b756fddd687679c7a7d61c367a"
     },
     {
       "path": "references/coffee-break/ch06-dialogue.md",
-      "bytes": 4866,
-      "sha256": "d1946f8ba5bfa8e3302434fc636c926a8a1e6514f730483ef13ca3604116ea19"
+      "bytes": 5454,
+      "sha256": "15e735fa44ed6fb58cf39cbbaf27f5d0045295480ad59153378c3a216d1118d2"
     },
     {
       "path": "references/coffee-break/ch07-rewrite.md",
-      "bytes": 17056,
-      "sha256": "1ed62587624827542d41e01ca1929fd8274f3eb7fc6ded83fd40ae6b085a29ff"
+      "bytes": 18353,
+      "sha256": "67e9fe55ec962b0d701fb5b540643ffd411e83a50a0f054268761b068aa5ba32"
     },
     {
       "path": "references/coffee-break/ch08-polish.md",
-      "bytes": 6467,
-      "sha256": "145765d0f54d237c37f172af8809a0c53db00265faa66989c1fb9ab1a47f9a53"
+      "bytes": 6664,
+      "sha256": "a12c7052c8b97a5aaa570831933905698fe00ed2bf159334ed69dfd8e85099cd"
     },
     {
       "path": "references/coffee-break/ch09-finalize.md",
-      "bytes": 3430,
-      "sha256": "cdccfb3ad79e79c6b0366fabe49e9a060220a1f74d597d958347163f5798d667"
+      "bytes": 3604,
+      "sha256": "32b5a5e28b105f5e3e502700c32a2aa6d425e59a5cd2fc62d8ab61e71c982fc1"
     },
     {
       "path": "references/coffee-break/ch10-pitch.md",
-      "bytes": 8225,
-      "sha256": "43831cb185a8f48c32848bad821522dece689d4801e13af258ae17873f6110dd"
+      "bytes": 7670,
+      "sha256": "75951582ec7d10c532df07629c58aa10522c55d7fa979afff8ae5ba4b11d37c1"
     },
     {
       "path": "references/coffee-break/ch11-opportunities.md",
-      "bytes": 3178,
-      "sha256": "ff71bec1bca20597232eb0ed647cb9b8b0e930eb8a7cf5e4114fb79e22c8b516"
-    },
-    {
-      "path": "references/coffee-break/coverage.json",
-      "bytes": 38126,
-      "sha256": "d992075c45569b7fd007b9a865383cf240b619548d0644a4478023335c0c8c50"
+      "bytes": 2828,
+      "sha256": "c73e1406c5f4b44b521a179671ebc9df7d5388ae99c494e5a13a92c513929a27"
     },
     {
       "path": "references/coffee-break/index.md",
-      "bytes": 3583,
-      "sha256": "09c5782271e6e540977418e99c9c5beed63bbca3a0c56f3d4f9f211e63574476"
+      "bytes": 1981,
+      "sha256": "bb4ced48e6e7a643289fb3f18b0e4f5c2907faceed777271aca356570ec463b8"
     },
     {
       "path": "references/daily-evolution.md",
-      "bytes": 5567,
-      "sha256": "65755ae37ab79afcdf2e7f42be06ce9e2e7ea8a03996d8d40c7d49dd9499e9bf"
+      "bytes": 5225,
+      "sha256": "a0a5995d3ce908ba55ab77e7c7f2765865eee0321ba9d2020144cf8ae0562094"
+    },
+    {
+      "path": "references/dialogue-naturalness.md",
+      "bytes": 9681,
+      "sha256": "dab6f373db9f5c150953076a3257a282adb73cf60fa1bf07ef3a83ca2e06aa1b"
     },
     {
       "path": "references/dialogue-performance.md",
-      "bytes": 7553,
-      "sha256": "2319a3d05455587f1d3113556a49b9d28e8d13d07f97bebedf2fb3474bc63040"
+      "bytes": 7480,
+      "sha256": "551fb7c04d685644a1b5d52ec30271ededfaf59936cf04b47c5493bd3c355867"
     },
     {
       "path": "references/director-handoff.md",
-      "bytes": 6206,
-      "sha256": "9b6de931cf4d73874299fc195a53c6290ac38e916d4582e1dcf9163db97109b5"
+      "bytes": 6818,
+      "sha256": "3175d340e34a9609ff2e8c15c81ff7c83b30156612c0e224df4a81873f85c9bc"
     },
     {
       "path": "references/dynamic-viral-rules.md",
-      "bytes": 7619,
-      "sha256": "56fe5ed6b38d068bbcdf5bcda0a6bc3b6b7cee6e1425af56212013753efa9c11"
+      "bytes": 7219,
+      "sha256": "399a7d83d526f89e5457de01e07c747c0cbfdf47a3b5695f2fd1e5fe1292b782"
     },
     {
       "path": "references/evolution/history/20260907T011043p0800-v0000-to-v0001.json",
@@ -451,73 +211,108 @@
     },
     {
       "path": "references/exercise-orchestration.md",
-      "bytes": 9996,
-      "sha256": "9a1681b60214ee825de79936bbc7186b4ee71895997d6c223160d7722cee50dd"
+      "bytes": 7245,
+      "sha256": "24a5d6e955e39d80bfb25f7a83cc33d7a5e9ddc76149da09d7b6ada0cf04a83d"
     },
     {
-      "path": "references/library/index.md",
-      "bytes": 3234,
-      "sha256": "3f888d922c6a9e28e14e074664d93a39a9f6f701ee617e4ada245da12b846e3a"
+      "path": "references/library/craft-cast.md",
+      "bytes": 6457,
+      "sha256": "dbdffc2516ec64bb7787972b1862e9f88425ef661af88ea4c2c093e22af50921"
+    },
+    {
+      "path": "references/library/craft-premise.md",
+      "bytes": 14196,
+      "sha256": "b767ed2a12b2b9647b6ba92507523a67fbb59a8097d7b87191eff2ed9b8b9ebf"
+    },
+    {
+      "path": "references/library/craft-scene.md",
+      "bytes": 11645,
+      "sha256": "5ea7a442da02f09caf45b9bf8d248f37623b4c7c9a1db1e9298f9d3807e54d37"
+    },
+    {
+      "path": "references/library/craft-structure.md",
+      "bytes": 9814,
+      "sha256": "e7a2a43800b02f4a68d00132c946fc0142ba4bfcb3ac707df9bae1e0c50fe6cf"
     },
     {
       "path": "references/library/supplement-cron.md",
-      "bytes": 12144,
-      "sha256": "1b2fe59b4708f3bc7ac1e36fdba2576e5e05a4c7f5fe5fd1bdcd58ad7e1cc57f"
+      "bytes": 10945,
+      "sha256": "667c2ec5522a70740c3630c4eaf8ddb67fe32b789eca85bf514924f0b93c7805"
     },
     {
       "path": "references/library/supplement-snyder.md",
-      "bytes": 3655,
-      "sha256": "5595fa4d998e9c062e69956495b9e8706351807474ba0aeab03daa1099839a67"
+      "bytes": 3104,
+      "sha256": "71f055273ea90306a64c37bc7f48f3db7678f7bbd288a910702fe67a229551de"
     },
     {
       "path": "references/library/supplement-walter.md",
-      "bytes": 10589,
-      "sha256": "ea5eccdd2456da5e05ab40d8739c2aec8b5e93916c001361c05b38e0160d3631"
+      "bytes": 9480,
+      "sha256": "2adab0239372c22d3ee8985c8320cb6c64f027f1f1876e9e664e13c21d008f3e"
     },
     {
       "path": "references/media-tools.md",
-      "bytes": 3140,
-      "sha256": "0fc9c9e51e9cdba3b34dfa4fe709f9e641ead792c41c5c78f3f927f84d1f7d3a"
+      "bytes": 3128,
+      "sha256": "b71f45bbbf5bea63e9113159d5d70d0c83ec68c127f79aec0c0990089ed14620"
+    },
+    {
+      "path": "references/method-cards.md",
+      "bytes": 9926,
+      "sha256": "965c058d3cdd9ea3cad02207d4c1fe687f6b1d07ba9a60ef3b0aa2112a45beaa"
+    },
+    {
+      "path": "references/microdrama-compliance.md",
+      "bytes": 3979,
+      "sha256": "099b1f873de2ef4b62d1698fa71c5506ab1d3676cf22ff4f57a33f737a465f42"
     },
     {
       "path": "references/project-delivery.md",
-      "bytes": 8483,
-      "sha256": "21feea21d1e7753a0a7a1c243db5532ca8fe153d7c3a3c20e100d51d01acb4e5"
+      "bytes": 7993,
+      "sha256": "16e07dc4ad855f55323d6b5659b2d05ba228ba88cd86544b4d36ece561310486"
+    },
+    {
+      "path": "references/project-evaluation.md",
+      "bytes": 6294,
+      "sha256": "a238538e178cb5b0b38b36bd9d61a075f5e7d2ef8f06ae7d474c387c44e835b0"
+    },
+    {
+      "path": "references/project-feedback.md",
+      "bytes": 1717,
+      "sha256": "22d0a4f855a696d0842872e8afab2f24122aa2757c77615ee87909a9630e6c6f"
     },
     {
       "path": "references/reference-to-original.md",
-      "bytes": 12350,
-      "sha256": "b3e441bd4de2d1b7a93e3531aa9655efc1c257a7bddd99cf40c6e3dd0cda96c5"
+      "bytes": 12435,
+      "sha256": "f46ee1046ac8b1f2bf23ea5c4e360fd318f0b7e9af2606133f5ce3de95fec604"
     },
     {
       "path": "references/research-protocol.md",
-      "bytes": 12619,
-      "sha256": "2e6bbaeceed36f5e8538d16db887c6626fa71430bfb60ef1fdee1f538a5dd3c2"
+      "bytes": 14562,
+      "sha256": "a59dfd697223a5e95ed1c78dcb3439693604a620aa03f4c53fec435e57aa350f"
     },
     {
       "path": "references/screenplay-format.md",
-      "bytes": 10924,
-      "sha256": "a2e5d3d72b511a5a554f85f855b165496c17be4b4740233ddfcd07a4e9fe0b9f"
+      "bytes": 9370,
+      "sha256": "73267d45ec1473328e02c2946d20e09b62e2059ff806b2ddba8accc96e3741f0"
     },
     {
       "path": "references/shortform-craft.md",
-      "bytes": 10712,
-      "sha256": "71f142404fa762fab6d46e1d44eea6a18cc0f0108947bfa0e26447f1dc8d30be"
+      "bytes": 10938,
+      "sha256": "886619be22b9e312959d286f3fb6f1003a0423af1e14d38e95aa63d46bc464fc"
     },
     {
       "path": "references/soul-questioning.md",
-      "bytes": 3930,
-      "sha256": "76a597960d7ed34004bb459d4295ae15bb2b2e8ea44fbc0bac2555438da5e414"
+      "bytes": 3927,
+      "sha256": "5d4214cfb03706a4822c1be8f1168debaed33e4f12bae042a97d0fac716aff49"
     },
     {
       "path": "references/story-scene-structure.md",
-      "bytes": 9474,
-      "sha256": "96b695ac687d9e74c9375a29aee853367c9926b2eedaee043d784860b53ad634"
+      "bytes": 12423,
+      "sha256": "caa33658aa48c8ff6522527d3d0234c082f37b8eebd33acb4a46e7ffc66b7dce"
     },
     {
       "path": "references/storyboard-contract.md",
-      "bytes": 14475,
-      "sha256": "dc7a15e8df04e670662d3b906e85441524a2b914ed992fa7b25eadcfdd6b0e21"
+      "bytes": 14654,
+      "sha256": "4e6d1b9ad81dfbef42a522bec0c55c89e7ef1a2cf9447171214aa2325230dc88"
     },
     {
       "path": "references/storyboard-revision.md",
@@ -526,53 +321,41 @@
     },
     {
       "path": "references/viral-rules.md",
-      "bytes": 18144,
-      "sha256": "ea2c9097ab38f46f2b1b715e3eb2f15fa30f0d9cb6af805863791fb685f99736"
+      "bytes": 17280,
+      "sha256": "2a63b260d92c28e1f8a12c0e3c5350007446a3b92d6f391baf3bbc99833177bb"
     },
     {
       "path": "references/visual-storyboarding.md",
-      "bytes": 14309,
-      "sha256": "ba7bce0f29ad3d4f711e429724e5389867ac58edb4c5aa74d2b5bcd553d101fa"
+      "bytes": 14113,
+      "sha256": "86495569aac1119a6f9836860b7ef637a7b07b72e2493051d0b65dd8b0caac3e"
     },
     {
       "path": "scripts/check_environment.py",
-      "bytes": 1802,
-      "sha256": "5eda08211141a59b7ff292308e8fc77485cc0e6740fecc4875b685469b5338b7"
+      "bytes": 2284,
+      "sha256": "b6825c2dabcedfed88bec2547de25b0b5c7bcc69922f93955f4d3e32639bfd66"
     },
     {
       "path": "scripts/validate_output.py",
-      "bytes": 30806,
-      "sha256": "17bcaa09630314a5f297aa4a541ee3ff1c1d697a0424e19736b78aec17e528e7"
+      "bytes": 24627,
+      "sha256": "2632a44b827bd6277163022b03db426d0d08105c4756d14f2f59ceb69f2b0a42"
     },
     {
       "path": "scripts/verify_portable.py",
-      "bytes": 9388,
-      "sha256": "9f815548f09ed7d936072d75ca13df3a158595fa3a78f188f585129b4db84443"
+      "bytes": 5541,
+      "sha256": "e13a28f9388c2eac9bd54b3ad9a9bebc5adb77c50833fbe158ba284bcae34460"
     }
   ],
-  "baseline": {
-    "archive": "viral-screenwriter_v10_feishu_2026-10-15.zip",
-    "sha256": "7b073d74e369caf3ccebb7cf44d96032469f256b6a2fa039187e8b5cab41295b"
-  },
   "optional_external_skills": [
     {
-      "name": "director-seedance-prompt",
+      "name": "any director skill the user has installed (director-seedance-prompt is a known compatible one)",
       "purpose": "User-requested video model prompts; not required for ordinary writing",
       "bundled": false
     }
   ],
   "entrypoint": "SKILL.md",
-  "layout": "compact-full-text-v1",
-  "packaging_revision": "2026-11-03-v15-dual-editions",
-  "compact_source": {
-    "archive": "viral-screenwriter_v11_2026-10-22_claude-upload.zip",
-    "sha256": "bf77087d140de66e76895b05dabc15d4164b127395657fefaac57801a0793d59"
-  },
-  "text_repair_source": {
-    "archive": "viral-screenwriter_v11_2026-10-22_b11-fix_claude-upload.zip",
-    "sha256": "ccb3b1dc372ba9e0dba49269bd3962e9f0fd8af89c9988b998853cfb247e2323"
-  },
-  "release_version": "v15",
-  "release_date": "2026-11-03",
+  "layout": "method-cards-v1",
+  "packaging_revision": "2026-12-10-v21-dual-editions",
+  "release_version": "v21",
+  "release_date": "2026-12-10",
   "workspace_edition": "local"
 }

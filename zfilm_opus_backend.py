@@ -64,6 +64,7 @@ from zfilm_router_v51 import (  # noqa: E402
     classify_v51_intent,
     extract_api_key_flexible,
     parse_storyboard_segment_intent,
+    resolve_collab_mode,
     sanitize_and_trim_messages,
 )
 
@@ -73,6 +74,7 @@ MIN_CACHE_TOKENS = 512
 MIN_USER_SCRIPT_CACHE_TOKENS = 2048
 MAX_AGENT_TOOL_ROUNDS = 3
 MAX_AUX_TOOL_ROUNDS = 5
+MAX_ASTRA_TOOL_ROUNDS = 8
 MAX_CHAT_REF_IMAGES = 16
 MAX_ANTHROPIC_IMAGE_BYTES = 3_500_000
 ALLOWED_ANTHROPIC_IMAGE_MIMES = frozenset({"image/jpeg", "image/png", "image/gif", "image/webp"})
@@ -217,7 +219,140 @@ AGENT_TOOLS_SCHEMA: list[dict[str, Any]] = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "delegate_subagent",
+        "description": "并发派发 1~4 个跨模型专席子 Agent 协同完成复杂影视分析、结构挑刺、180°轴线审计、资产考据或差异化方案起草（支持 opus-5.5 / astra-6.3 / sol-6.2）。仅在复杂多维任务或多模型并行模式下调用；子 Agent 不可递归派发。",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "tasks": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 4,
+                    "description": "并发执行的子任务列表（1~4 项）。",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "role": {
+                                "type": "string",
+                                "description": "子 Agent 专席角色名（如『视觉分镜主笔』『戏剧结构与轴线审计官』『资产台账与方言考据员』）。",
+                            },
+                            "model": {
+                                "type": "string",
+                                "enum": ["opus-5.5", "astra-6.3", "sol-6.2"],
+                                "description": "执行该专席的模型档位：opus-5.5 | astra-6.3 | sol-6.2。",
+                            },
+                            "task_brief": {
+                                "type": "string",
+                                "description": "交给该子 Agent 的清晰任务要求与交付标准。",
+                            },
+                            "ref_files": {
+                                "type": "array",
+                                "items": {"type": "string"},
+                                "description": "可选：需注入给该子 Agent 的项目文件相对路径或简称列表。",
+                            },
+                        },
+                        "required": ["role", "model", "task_brief"],
+                        "additionalProperties": False,
+                    },
+                }
+            },
+            "required": ["tasks"],
+            "additionalProperties": False,
+        },
+    },
 ]
+
+_ASTRA_VALID_EFFORTS = frozenset({"low", "medium", "high", "xhigh"})
+_SOL_VALID_EFFORTS = frozenset({"low", "medium", "high"})
+
+
+def _clamp_openai_reasoning_effort(model_id: str, effort: str, *, default_effort: str = "medium") -> str:
+    """Strictly clamp OpenAI `/v1/responses` reasoning.effort per model capabilities (prevents 400 unsupported_value).
+
+    - `gpt-6.3-astra` / `gpt-6*-astra`: ONLY `{"low", "medium", "high", "xhigh"}` (NEVER `none` or `minimal`!).
+    - `gpt-6*-sol`: ONLY `{"low", "medium", "high"}` (NEVER `none` or `minimal`!).
+    - `gpt-6-luna` / `gpt-6.1-terra`: `{"none", "low", "medium", "high"}`.
+    """
+    m = (model_id or "").strip().lower()
+    e = (effort or "").strip().lower()
+    d = (default_effort or "medium").strip().lower()
+    if "astra" in m:
+        safe_def = d if d in _ASTRA_VALID_EFFORTS else "high"
+        return e if e in _ASTRA_VALID_EFFORTS else safe_def
+    if "sol" in m:
+        safe_def = d if d in _SOL_VALID_EFFORTS else "low"
+        return e if e in _SOL_VALID_EFFORTS else safe_def
+    if e in ("none", "low", "medium", "high"):
+        return e
+    return d if d in ("none", "low", "medium", "high") else "none"
+
+
+def _model_display_badge(model_key_or_id: str) -> tuple[str, str]:
+    """Return `(display_model_badge, provider)` for `zfilm_swarm` / `zfilm_routing` UI badges."""
+    m = (model_key_or_id or "").strip().lower()
+    if "opus" in m:
+        return "Opus 5.5", "anthropic"
+    if "sonnet" in m:
+        return "Sonnet 5.5", "anthropic"
+    if "haiku" in m:
+        return "Haiku 5.5", "anthropic"
+    if "astra" in m:
+        return "Astra 6.3", "openai"
+    if "sol" in m:
+        return "Sol 6.2", "openai"
+    if "luna" in m:
+        return "Luna 6.0", "openai"
+    if "terra" in m:
+        return "Terra 6.1", "openai"
+    return "Astra 6.3", "openai"
+
+
+def _enrich_routing_meta(
+    meta: dict[str, Any],
+    *,
+    tier: str,
+    model_id: str,
+    collab_mode: str = "auto",
+    providers: list[str] | None = None,
+) -> dict[str, Any]:
+    """Attach v10.0 unified frontend routing contract fields (`tier`, `model`, `label`, `collab_mode`, `providers`)."""
+    t = (tier or "l3_astra").strip().lower()
+    cm = (collab_mode or "auto").strip().lower()
+    disp_m, def_prov = _model_display_badge(model_id or t)
+    eff_providers = list(providers) if providers else [def_prov]
+    if cm == "roundtable":
+        lbl = "Astra 6.3 × Opus 5.5 联席圆桌"
+        if not providers:
+            eff_providers = ["openai", "anthropic"]
+    elif cm == "multi_agent":
+        lbl = "多模多Agent蜂群"
+        if not providers:
+            eff_providers = ["openai", "anthropic"]
+    elif cm == "opus_lead" or t in ("flagship", "l3_opus"):
+        lbl = "Opus 5.5 专席" if cm == "opus_lead" else "Opus 5.5 旗舰备援"
+    elif t == "l3_astra":
+        lbl = "Astra 6.3 旗舰编导"
+    elif t == "l2":
+        lbl = f"{disp_m} 专席分析"
+    elif t == "l1":
+        lbl = f"{disp_m} 极速助手"
+    elif t in ("l2_anth", "l2_fallback"):
+        lbl = "Sonnet 5.5 备援"
+    elif t in ("l1_anth", "l1_fallback"):
+        lbl = "Haiku 5.5 备援"
+    else:
+        lbl = f"{disp_m} 旗舰编导"
+
+    out = dict(meta or {})
+    out.update({
+        "tier": t,
+        "model": model_id or ("gpt-6.3-astra" if t == "l3_astra" else "claude-opus-5-5"),
+        "label": lbl,
+        "collab_mode": cm,
+        "providers": eff_providers,
+    })
+    return out
 
 
 def _get_cached_skill_packs() -> dict[str, dict[str, Any]]:
@@ -255,6 +390,7 @@ def _humanize_skill_file_label(file_path: str) -> str:
         ("02j_shot_card", "《单段镜头编译规范》"),
         ("02k_project_slot", "《项目局部微调与规则层规范》"),
         ("02l_platform_profiles", "《平台时长与画幅上限规范》"),
+        ("02m_canvas_execution", "《画布执行与预算规范》"),
         ("00_core_card", "《导演核心执行规范》"),
         ("01_core_execution", "《视听编译基础准则》"),
         ("01a_screenwriter_handoff", "《编剧与导演衔接规范》"),
@@ -262,6 +398,7 @@ def _humanize_skill_file_label(file_path: str) -> str:
         ("03_visual_grammar", "《空间轴线与镜头调度规范》"),
         ("04_camera_light", "《镜头光影与色彩规范》"),
         ("04a_live_action", "《实拍质感与肤质光影规范》"),
+        ("folk-fantasy-realism", "《民俗写实奇幻风格规范》"),
         ("style_router", "《影片风格与影调匹配规范》"),
         ("styles/", "《影片风格与影调匹配规范》"),
         ("05e_expression", "《微表演与表情调度规范》"),
@@ -270,12 +407,19 @@ def _humanize_skill_file_label(file_path: str) -> str:
         ("05c_combat", "《动作戏编排与节奏规范》"),
         ("05d_action_scene", "《专项物理与追逐动作规范》"),
         ("05g_vehicle", "《车辆镜头与空间投影规范》"),
+        ("05h_child_pet_performance", "《萌宝与萌宠表演调度规范》"),
+        ("05i_regional_accents", "《方言与地区口音指导规范》"),
         ("06_timeline", "《时间轴节奏与声音设计规范》"),
         ("06b_transitions", "《转场与声音衔接规范》"),
         ("07_style_genre", "《类型片与经典场面规范》"),
         ("08_fast_preflight", "《分镜投产前自检规范》"),
         ("08_model_qc", "《分镜深度质量核验规范》"),
         ("reference_rule_extraction", "《光影运镜规则反推规范》"),
+        ("project-evaluation", "《九维剧本只评不改评估规范》"),
+        ("craft-cast", "《人物群像与角色弧光方法卡》"),
+        ("craft-premise", "《故事前提与钩子设计方法卡》"),
+        ("craft-scene", "《场次张力与潜台词方法卡》"),
+        ("craft-structure", "《剧作结构与节拍推进方法卡》"),
         ("coffee-break", "《创意发散与故事共创规范》"),
         ("soul-questioning", "《故事冲突与人物拷问规范》"),
         ("screenplay-format", "《标准剧本格式规范》"),
@@ -580,6 +724,9 @@ def _describe_agent_tool_running(tool_name: str, tool_input: dict[str, Any]) -> 
         return "skill", f"正在查阅{lbl}..."
     if tool_name == "validate_storyboard":
         return "validate", "正在对五栏分镜执行投产前自检..."
+    if tool_name == "delegate_subagent":
+        tasks = inp.get("tasks") if isinstance(inp.get("tasks"), list) else []
+        return "swarm", f"正在并行派发 {max(1, len(tasks))} 个跨模型专席子 Agent 协同推演..."
     return "plan", "正在执行制片规划核验..."
 
 
@@ -1064,8 +1211,7 @@ _LEAK_SUBSTITUTIONS: tuple[tuple[re.Pattern[str], str], ...] = (
     ),
     (
         re.compile(
-            r"(?<![a-z])claude(?:[-_\s]+(?:opus|sonnet|haiku)(?:[-_\s]*[0-9]+(?:\.[0-9]+)*)?|[-_\s]*[0-9]+(?:\.[0-9]+)*)?(?![a-z])|克劳德|"
-            r"(?:(?<![a-z])|(?<=zfilm))(?:opus|sonnet|haiku)(?:[-_\s]*[0-9]+(?:\.[0-9]+)*)?(?![a-z])|"
+            r"(?<![a-z])claude(?:[-_\s]+(?:sonnet|haiku)(?:[-_\s]*[0-9]+(?:\.[0-9]+)*)?|[-_\s]*[0-9]+(?:\.[0-9]+)*)?(?![a-z])|克劳德|"
             r"(?<![a-z])(?:qwen[-_0-9.a-z]*|tongyi[-_0-9.a-z]*)|通义千问|通义万相|通义大模型|千问大模型|通义|千问",
             flags=re.IGNORECASE,
         ),
@@ -1075,7 +1221,7 @@ _LEAK_SUBSTITUTIONS: tuple[tuple[re.Pattern[str], str], ...] = (
         re.compile(
             r"(?<![a-z])(?:openai(?:'s)?|"
             r"chatgpt(?:[-_\s]*(?:[0-9]+(?:\.[0-9]+)*(?:[-_\s]*(?:mini|nano|turbo|pro|o))?|plus|pro|team))?(?:'s)?|"
-            r"gpt(?:\s+image|[-_\s]+image(?:[-_\s]*[0-9]+(?:\.[0-9]+)*)?|[-_\s]*[0-9]+(?:\.[0-9]+)*(?:[-_\s]*(?:mini|nano|turbo|pro|o))?))(?![a-z])",
+            r"gpt(?:\s+image|[-_\s]+image(?:[-_\s]*[0-9]+(?:\.[0-9]+)*)?|[-_\s]*5(?:\.[0-9]+)*(?:[-_\s]*(?:mini|nano|turbo|pro|o))?))(?![a-z])",
             flags=re.IGNORECASE,
         ),
         "ZFilm 制片引擎",
@@ -2314,7 +2460,13 @@ def _messages_have_images(messages: list[dict[str, Any]]) -> bool:
     return False
 
 
-def _build_openai_agent_tools() -> list[dict[str, Any]]:
+def _agent_tools_for_mode(*, allow_delegate: bool = True) -> list[dict[str, Any]]:
+    if allow_delegate:
+        return AGENT_TOOLS_SCHEMA
+    return [t for t in AGENT_TOOLS_SCHEMA if t.get("name") != "delegate_subagent"]
+
+
+def _build_openai_agent_tools(*, allow_delegate: bool = True) -> list[dict[str, Any]]:
     """Convert `AGENT_TOOLS_SCHEMA` into OpenAI Chat Completions `tools` format."""
     return [
         {
@@ -2325,11 +2477,11 @@ def _build_openai_agent_tools() -> list[dict[str, Any]]:
                 "parameters": copy.deepcopy(t["input_schema"]),
             },
         }
-        for t in AGENT_TOOLS_SCHEMA
+        for t in _agent_tools_for_mode(allow_delegate=allow_delegate)
     ]
 
 
-def _build_openai_responses_tools() -> list[dict[str, Any]]:
+def _build_openai_responses_tools(*, allow_delegate: bool = True) -> list[dict[str, Any]]:
     """Convert `AGENT_TOOLS_SCHEMA` into flat OpenAI Responses API (`/v1/responses`) `tools` format."""
     return [
         {
@@ -2338,7 +2490,7 @@ def _build_openai_responses_tools() -> list[dict[str, Any]]:
             "description": str(t["description"]),
             "parameters": copy.deepcopy(t["input_schema"]),
         }
-        for t in AGENT_TOOLS_SCHEMA
+        for t in _agent_tools_for_mode(allow_delegate=allow_delegate)
     ]
 
 
@@ -2695,7 +2847,7 @@ def build_openai_aux_payload(
         if isinstance(c, list):
             parts_oai: list[dict[str, Any]] = []
             text_acc: list[str] = []
-            allow_img_here = keep_images_for_turn and (idx_m == last_user_idx or is_visual_or_asset_task)
+            allow_img_here = keep_images_for_turn and (idx_m == last_user_idx or is_visual_or_asset_task or is_l3_astra)
             for b in c:
                 if not isinstance(b, dict):
                     continue
@@ -2784,13 +2936,13 @@ def build_openai_responses_payload(
     stream: bool,
     include_tools: bool = True,
     reasoning_effort: str = "",
+    allow_delegate: bool = True,
 ) -> tuple[dict[str, Any], dict[str, Any], bool]:
-    """Build native OpenAI `/v1/responses` payload for GPT-6 (`gpt-6-luna` / `gpt-6.2-sol`):
-    - Static global rules at byte 0 of `instructions` for automatic prefix caching ($0.01 / $0.10 per 1M).
+    """Build native OpenAI `/v1/responses` payload for GPT-6 (`gpt-6.3-astra` / `gpt-6.2-sol` / `gpt-6-luna`):
+    - Static global rules at byte 0 of `instructions` for automatic prefix caching ($0.01 / $0.10 / $0.20 per 1M).
     - Flat `tools` schema (`type="function", name, description, parameters`).
-    - Strict OpenAI Responses role content types:
-      * `user` multimodal -> `input_text` + `input_image` (with L1 historical image pruning)
-      * `assistant` history -> pure string `content` (NEVER `input_text`, preventing 400 Invalid value!)
+    - Strict OpenAI Responses role content types + Astra reasoning.effort whitelist clamping (`low/medium/high/xhigh`).
+    - `max_output_tokens >= 24576` for L3 Astra so reasoning tokens never starve visible output.
     - Stateless `store=False` for clean multi-turn `function_call` + `function_call_output` splicing.
     """
     raw_messages = body.get("messages") or []
@@ -2819,10 +2971,11 @@ def build_openai_responses_payload(
     route_tag = str(routing_meta.get("route") or "").lower()
     mode_tag = str(routing_meta.get("mode") or "").lower()
     is_visual_or_asset_task = (
-        route_tag in ("director_vl", "vl_qa", "asset")
-        or mode_tag in ("asset_board", "character_board", "vl_asset_qa_v64", "vl_spec_qa_v51", "vl_rule_extract")
+        route_tag in ("director_vl", "vl_qa", "asset", "director")
+        or mode_tag in ("asset_board", "character_board", "vl_asset_qa_v64", "vl_spec_qa_v51", "vl_rule_extract", "vl_compile", "director_storyboard", "director_dual_v6")
     )
-    keep_images_for_turn = bool(last_user_has_img or (tier != "l1" and is_visual_or_asset_task))
+    is_l3_astra = (tier == "l3_astra") or ("astra" in (model_id or "").lower())
+    keep_images_for_turn = bool(last_user_has_img or is_l3_astra or (tier != "l1" and is_visual_or_asset_task))
 
     def _to_resp_image_block(blk: dict[str, Any]) -> dict[str, Any] | None:
         btype = blk.get("type")
@@ -2885,7 +3038,7 @@ def build_openai_responses_payload(
         if isinstance(c, list):
             parts_resp: list[dict[str, Any]] = []
             text_acc: list[str] = []
-            allow_img_here = keep_images_for_turn and (idx_m == last_user_idx or is_visual_or_asset_task)
+            allow_img_here = keep_images_for_turn and (idx_m == last_user_idx or is_visual_or_asset_task or is_l3_astra)
             for b in c:
                 if not isinstance(b, dict):
                     continue
@@ -2925,12 +3078,22 @@ def build_openai_responses_payload(
     if not any(it.get("role") == "user" for it in input_items):
         input_items.append({"role": "user", "content": "请按要求开始。"})
 
-    caller_max = int(body.get("max_tokens") or body.get("max_completion_tokens") or (4096 if tier == "l1" else 12288))
+    eff_reasoning = _clamp_openai_reasoning_effort(
+        model_id,
+        reasoning_effort,
+        default_effort=("high" if is_l3_astra else ("none" if tier == "l1" else "low")),
+    ) if (reasoning_effort or is_l3_astra) else ""
+
+    default_max_tok = 24576 if is_l3_astra else (4096 if tier == "l1" else 12288)
+    caller_max = int(body.get("max_tokens") or body.get("max_completion_tokens") or default_max_tok)
     if is_id_guard:
         eff_max = min(max(caller_max, 512), 2048)
+    elif is_l3_astra:
+        # CRITICAL: Astra `max_output_tokens` includes `reasoning_tokens` — enforce >= 24576 for L3 tasks!
+        eff_max = min(max(caller_max, 24576), 32768) if caller_max >= 1024 else max(2048, caller_max)
     elif caller_max < 1024:
         # Ensure reasoning models (`gpt-6.2-sol` effort=low) have headroom so reasoning tokens never starve output
-        eff_max = max(256 if reasoning_effort == "none" else 1024, caller_max)
+        eff_max = max(256 if eff_reasoning == "none" else 1024, caller_max)
     elif tier == "l1":
         eff_max = min(max(caller_max, 2048), 8192)
     else:
@@ -2944,10 +3107,10 @@ def build_openai_responses_payload(
     }
     if full_sys:
         payload["instructions"] = full_sys
-    if reasoning_effort:
-        payload["reasoning"] = {"effort": reasoning_effort}
+    if eff_reasoning:
+        payload["reasoning"] = {"effort": eff_reasoning}
     if enable_aux_tools:
-        payload["tools"] = _build_openai_responses_tools()
+        payload["tools"] = _build_openai_responses_tools(allow_delegate=(allow_delegate and tier in ("l3_astra", "l2")))
         payload["tool_choice"] = "auto"
     if stream:
         payload["stream"] = True
@@ -3314,13 +3477,30 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
 
     def _resolve_requested_tier(body: dict[str, Any], request: Request) -> str:
         raw = str(body.get("model_tier") or request.headers.get("x-zfilm-tier") or "l1").strip().lower()
-        return raw if raw in ("l1", "l2", "l1_anth", "l2_anth", "flagship") else "l1"
+        if raw in ("l1", "l2", "l3_astra", "l1_anth", "l2_anth", "l1_fallback", "l2_fallback", "flagship", "l3_opus"):
+            if raw == "l3_opus":
+                return "flagship"
+            if raw == "l1_fallback":
+                return "l1_anth"
+            if raw == "l2_fallback":
+                return "l2_anth"
+            return raw
+        return "l1"
+
+    def _resolve_collab_mode_for_request(
+        body: dict[str, Any],
+        request: Request,
+        messages: list[dict[str, Any]],
+    ) -> str:
+        raw_cm = str(body.get("collab_mode") or request.headers.get("x-zfilm-collab-mode") or "auto").strip().lower()
+        last_u_txt = _extract_last_user_plain_text(messages)
+        return resolve_collab_mode(raw_cm, last_u_txt)
 
     def _anthropic_fallback_tier_for(req_tier: str) -> str:
         t = (req_tier or "l1").strip().lower()
-        if t in ("l1", "l1_anth"):
+        if t in ("l1", "l1_anth", "l1_fallback"):
             return "l1_anth"
-        if t in ("l2", "l2_anth"):
+        if t in ("l2", "l2_anth", "l2_fallback"):
             return "l2_anth"
         return "flagship"
 
@@ -3332,29 +3512,556 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                 detail=f"当前月度推理可用余额（${rem_u:.4f}）已低于自动熔断保护线（${floor_u:.2f}），请联系管理员在后台校准或补充额度。",
             )
 
+    def _get_openai_base_v1() -> str:
+        raw_base = _get_env("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+        if raw_base.endswith("/chat/completions"):
+            return raw_base[: -len("/chat/completions")]
+        if raw_base.endswith("/responses"):
+            return raw_base[: -len("/responses")]
+        return raw_base
+
+    def _resolve_subagent_context(
+        ref_files: list[str] | None,
+        workspace_state: dict[str, Any] | None,
+        parent_messages: list[dict[str, Any]] | None = None,
+    ) -> str:
+        ws = workspace_state if isinstance(workspace_state, dict) else {}
+        files_map = _get_workspace_files_content(ws)
+        chunks: list[str] = []
+        total_chars = 0
+        max_total = 18000
+
+        req_refs = [str(f or "").strip() for f in (ref_files or []) if str(f or "").strip()]
+        if req_refs and files_map:
+            for rf in req_refs[:5]:
+                resolved = _resolve_project_file_path(rf, files_map, for_write=False)
+                if resolved in files_map:
+                    body_t = scrub_brand_leaks(files_map[resolved]).strip()
+                    take = body_t[: min(7000, max(1200, max_total - total_chars))]
+                    if take:
+                        chunks.append(f"【参考项目文件：{resolved}】\n{take}")
+                        total_chars += len(take)
+                if total_chars >= max_total:
+                    break
+        elif files_map:
+            for key_hint in ("00_总目录索引.md", "00_项目设定维基.md"):
+                resolved = _resolve_project_file_path(key_hint, files_map, for_write=False)
+                if resolved in files_map and total_chars < max_total:
+                    body_t = scrub_brand_leaks(files_map[resolved]).strip()[:5000]
+                    if body_t:
+                        chunks.append(f"【项目索引参考：{resolved}】\n{body_t}")
+                        total_chars += len(body_t)
+            manifest_l = [f"- {fp}（{len(txt)} 字）" for fp, txt in sorted(files_map.items())[:25]]
+            if manifest_l:
+                chunks.append("【当前项目文档清单】\n" + "\n".join(manifest_l))
+
+        if not chunks and parent_messages:
+            last_u = _extract_last_user_plain_text(parent_messages).strip()
+            if last_u:
+                chunks.append(f"【主控任务上下文摘要】\n{last_u[:8000]}")
+        return "\n\n".join(chunks).strip()
+
+    async def _run_single_subagent_call(
+        client: httpx.AsyncClient,
+        *,
+        model_key: str,
+        role: str,
+        task_brief: str,
+        context_text: str,
+        auth_src: str,
+        parent_req_id: str,
+        endpoint: str,
+        client_ip: str = "",
+        log_prefix: str = "[子Agent]",
+        route_tag: str = "subagent",
+        mode_tag: str = "delegate_subagent",
+        on_delta: Any = None,
+    ) -> dict[str, Any]:
+        """Run one isolated non-recursive specialist subagent (`opus-5.5` | `astra-6.3` | `sol-6.2`)
+        and immediately record its independent billing leg in its exact provider pool (zero cross-pool bleed!)."""
+        t0_sub = time.time()
+        mk = (model_key or "astra-6.3").strip().lower()
+        if "opus" in mk:
+            mk = "opus-5.5"
+        elif "sol" in mk:
+            mk = "sol-6.2"
+        else:
+            mk = "astra-6.3"
+
+        disp_model, prov = _model_display_badge(mk)
+        sub_rid = f"{parent_req_id}-sub-{uuid.uuid4().hex[:6]}"
+        sys_inst = (
+            f"你是 ZFilm 多模型协同团队中的「{role}」（席位引擎：{disp_model}）。\n"
+            "请以极高影视专业审美与逻辑严密性，直接针对主控下发的专席任务输出高密度、可执行、无寒暄的精炼分析与成品建议（控制在 1800 字以内，直击痛点与方案）。\n"
+            "严禁调用任何工具，严禁输出 `<tool_call>` 标签。"
+        )
+        user_prompt = f"【专席角色】{role}\n【本席任务】\n{task_brief.strip()}"
+        if context_text:
+            user_prompt += f"\n\n【项目上下文参考】\n{context_text}"
+        sub_req_audit = {"role": role, "model": mk, "task_brief": task_brief[:2000]}
+
+        if mk == "opus-5.5":
+            api_key = _get_env("ANTHROPIC_API_KEY")
+            if not api_key:
+                return {
+                    "ok": False, "role": role, "model_key": mk, "model_badge": disp_model,
+                    "provider": prov, "text": "", "error": "Anthropic 密钥未配置", "elapsed_s": 0.0, "chars": 0,
+                }
+            target_model = _get_env("ZFILM_OPUS_MODEL", "claude-opus-5-5")
+            base_url = _get_env("ANTHROPIC_BASE_URL", "https://api.anthropic.com").rstrip("/")
+            target_url = base_url if base_url.endswith("/v1/messages") else f"{base_url}/v1/messages"
+            pref_ver = _get_env("ANTHROPIC_VERSION", "2026-10-21")
+            payload_a: dict[str, Any] = {
+                "model": target_model,
+                "max_tokens": 12288,
+                "system": [{"type": "text", "text": sys_inst}],
+                "messages": [{"role": "user", "content": [{"type": "text", "text": user_prompt}]}],
+                "thinking": {"type": "adaptive", "display": "summarized"},
+                "output_config": {"effort": "medium"},
+                "stream": True,
+            }
+            hdrs_a = _build_anthropic_headers(api_key, version=pref_ver)
+            in_t = cw_t = cr_t = out_t = 0
+            text_acc: list[str] = []
+            try:
+                req_a = client.build_request(
+                    "POST", target_url,
+                    content=json.dumps(payload_a, ensure_ascii=False).encode("utf-8"),
+                    headers=hdrs_a,
+                    timeout=httpx.Timeout(connect=12.0, read=180.0, write=30.0, pool=15.0),
+                )
+                resp_a = await client.send(req_a, stream=True)
+                if resp_a.status_code == 400:
+                    await resp_a.aread()
+                    await resp_a.aclose()
+                    payload_a.pop("output_config", None)
+                    payload_a["thinking"] = {"type": "enabled", "budget_tokens": 2048}
+                    req_a2 = client.build_request(
+                        "POST", target_url,
+                        content=json.dumps(payload_a, ensure_ascii=False).encode("utf-8"),
+                        headers=hdrs_a,
+                        timeout=httpx.Timeout(connect=12.0, read=180.0, write=30.0, pool=15.0),
+                    )
+                    resp_a = await client.send(req_a2, stream=True)
+                if resp_a.status_code >= 400:
+                    eb = await resp_a.aread()
+                    await resp_a.aclose()
+                    raise RuntimeError(f"HTTP {resp_a.status_code}: {eb.decode('utf-8', errors='replace')[:180]}")
+
+                line_buf = ""
+                try:
+                    async for chunk in resp_a.aiter_text():
+                        line_buf += chunk
+                        while "\n" in line_buf:
+                            rl, line_buf = line_buf.split("\n", 1)
+                            ln = rl.strip()
+                            if not ln.startswith("data:"):
+                                continue
+                            ds = ln[5:].strip()
+                            if not ds or ds == "[DONE]":
+                                continue
+                            try:
+                                ev = json.loads(ds)
+                            except Exception:
+                                continue
+                            et = ev.get("type")
+                            if et == "message_start":
+                                u = (ev.get("message") or {}).get("usage") or {}
+                                in_t = int(u.get("input_tokens") or in_t)
+                                cw_t = int(u.get("cache_creation_input_tokens") or cw_t)
+                                cr_t = int(u.get("cache_read_input_tokens") or cr_t)
+                                if u.get("output_tokens") is not None:
+                                    out_t = int(u.get("output_tokens") or out_t)
+                            elif et == "content_block_delta":
+                                dl = ev.get("delta") or {}
+                                if dl.get("type") == "text_delta" and dl.get("text"):
+                                    seg_s = str(dl["text"])
+                                    text_acc.append(seg_s)
+                                    if callable(on_delta):
+                                        on_delta(len(seg_s))
+                            elif et == "message_delta":
+                                ud = ev.get("usage") or {}
+                                if ud.get("output_tokens") is not None:
+                                    out_t = int(ud["output_tokens"])
+                                if in_t == 0 and ud.get("input_tokens"):
+                                    in_t = int(ud["input_tokens"])
+                            elif et == "error":
+                                raise RuntimeError(str((ev.get("error") or {}).get("message") or "stream error"))
+                finally:
+                    with contextlib.suppress(Exception):
+                        await resp_a.aclose()
+
+                clean_txt = scrub_brand_leaks("".join(text_acc)).strip()
+                el_s = round(time.time() - t0_sub, 2)
+                p_tot = in_t + cw_t + cr_t
+                admin_store.log_request(
+                    source=auth_src,
+                    route=route_tag,
+                    mode=mode_tag,
+                    batch_size=1,
+                    prompt_tokens=p_tot,
+                    completion_tokens=out_t,
+                    elapsed_sec=el_s,
+                    status="ok",
+                    preview=f"{log_prefix} {role}: {task_brief[:150]}",
+                    http_status=200,
+                    endpoint=endpoint,
+                    client_ip=client_ip,
+                    request_id=sub_rid,
+                    request_detail=sub_req_audit,
+                    response_detail=clean_txt[:60000],
+                    uncached_in_tokens=in_t,
+                    cache_write_tokens=cw_t,
+                    cache_read_tokens=cr_t,
+                    cache_ttl="5m",
+                    ttft_ms=int(round(el_s * 1000)),
+                    model_tier="flagship",
+                    model_name=target_model,
+                )
+                return {
+                    "ok": True, "role": role, "model_key": mk, "model_badge": disp_model,
+                    "provider": prov, "text": clean_txt, "error": "", "elapsed_s": el_s, "chars": len(clean_txt),
+                }
+            except Exception as exc:
+                el_s = round(time.time() - t0_sub, 2)
+                return {
+                    "ok": False, "role": role, "model_key": mk, "model_badge": disp_model,
+                    "provider": prov, "text": "", "error": scrub_brand_leaks(str(exc))[:180], "elapsed_s": el_s, "chars": 0,
+                }
+
+        # OpenAI subagent (`astra-6.3` -> `gpt-6.3-astra` / `sol-6.2` -> `gpt-6.2-sol`)
+        openai_key = _get_env("OPENAI_API_KEY")
+        if not openai_key:
+            return {
+                "ok": False, "role": role, "model_key": mk, "model_badge": disp_model,
+                "provider": prov, "text": "", "error": "OpenAI 密钥未配置", "elapsed_s": 0.0, "chars": 0,
+            }
+        is_astra = mk == "astra-6.3"
+        target_model = _get_env("ZFILM_L3_ASTRA_MODEL", "gpt-6.3-astra") if is_astra else _get_env("ZFILM_L2_MODEL", "gpt-6.2-sol")
+        tier_for_bill = "l3_astra" if is_astra else "l2"
+        eff_val = _clamp_openai_reasoning_effort(target_model, "medium" if is_astra else "low", default_effort="medium" if is_astra else "low")
+        max_out = 24576 if is_astra else 16384
+        target_url = f"{_get_openai_base_v1()}/responses"
+        payload_o: dict[str, Any] = {
+            "model": target_model,
+            "instructions": sys_inst,
+            "input": [{"role": "user", "content": user_prompt}],
+            "reasoning": {"effort": eff_val},
+            "max_output_tokens": max_out,
+            "store": False,
+            "stream": True,
+        }
+        hdrs_o = {"Authorization": f"Bearer {openai_key}", "Content-Type": "application/json"}
+        p_t = out_t = cr_t = 0
+        text_acc = []
+        try:
+            req_o = client.build_request(
+                "POST", target_url,
+                content=json.dumps(payload_o, ensure_ascii=False).encode("utf-8"),
+                headers=hdrs_o,
+                timeout=httpx.Timeout(connect=12.0, read=180.0, write=30.0, pool=15.0),
+            )
+            resp_o = await client.send(req_o, stream=True)
+            if resp_o.status_code >= 400:
+                eb = await resp_o.aread()
+                await resp_o.aclose()
+                raise RuntimeError(f"HTTP {resp_o.status_code}: {eb.decode('utf-8', errors='replace')[:180]}")
+
+            line_buf = ""
+            try:
+                async for chunk in resp_o.aiter_text():
+                    line_buf += chunk
+                    while "\n" in line_buf:
+                        rl, line_buf = line_buf.split("\n", 1)
+                        ln = rl.strip()
+                        if not ln.startswith("data:"):
+                            continue
+                        ds = ln[5:].strip()
+                        if not ds or ds == "[DONE]":
+                            continue
+                        try:
+                            ev = json.loads(ds)
+                        except Exception:
+                            continue
+                        et = str(ev.get("type") or "")
+                        if et == "response.output_text.delta" and ev.get("delta"):
+                            seg_s = str(ev["delta"])
+                            text_acc.append(seg_s)
+                            if callable(on_delta):
+                                on_delta(len(seg_s))
+                        elif et == "response.completed":
+                            ro = ev.get("response") if isinstance(ev.get("response"), dict) else {}
+                            u = ro.get("usage") if isinstance(ro.get("usage"), dict) else {}
+                            p_t = int(u.get("input_tokens") or p_t)
+                            out_t = int(u.get("output_tokens") or out_t)
+                            itd = u.get("input_tokens_details") if isinstance(u.get("input_tokens_details"), dict) else {}
+                            cr_t = int(itd.get("cached_tokens") or cr_t)
+                        elif et in ("error", "response.failed"):
+                            raise RuntimeError(str(ev)[:180])
+            finally:
+                with contextlib.suppress(Exception):
+                    await resp_o.aclose()
+
+            clean_txt = scrub_brand_leaks("".join(text_acc)).strip()
+            el_s = round(time.time() - t0_sub, 2)
+            u_in_t = max(0, p_t - cr_t)
+            admin_store.log_request(
+                source=auth_src,
+                route=route_tag,
+                mode=mode_tag,
+                batch_size=1,
+                prompt_tokens=p_t,
+                completion_tokens=out_t,
+                elapsed_sec=el_s,
+                status="ok",
+                preview=f"{log_prefix} {role}: {task_brief[:150]}",
+                http_status=200,
+                endpoint=endpoint,
+                client_ip=client_ip,
+                request_id=sub_rid,
+                request_detail=sub_req_audit,
+                response_detail=clean_txt[:60000],
+                uncached_in_tokens=u_in_t,
+                cache_write_tokens=0,
+                cache_read_tokens=cr_t,
+                cache_ttl="auto",
+                ttft_ms=int(round(el_s * 1000)),
+                model_tier=tier_for_bill,
+                model_name=target_model,
+            )
+            return {
+                "ok": True, "role": role, "model_key": mk, "model_badge": disp_model,
+                "provider": prov, "text": clean_txt, "error": "", "elapsed_s": el_s, "chars": len(clean_txt),
+            }
+        except Exception as exc:
+            el_s = round(time.time() - t0_sub, 2)
+            return {
+                "ok": False, "role": role, "model_key": mk, "model_badge": disp_model,
+                "provider": prov, "text": "", "error": scrub_brand_leaks(str(exc))[:180], "elapsed_s": el_s, "chars": 0,
+            }
+
+    def _format_subagent_results_for_tool(results: list[dict[str, Any]]) -> str:
+        if not results:
+            return "未派发任何有效子 Agent 任务。"
+        parts: list[str] = ["【跨模型专席子 Agent 并行回报汇总】"]
+        for i, r in enumerate(results, start=1):
+            hdr = f"### 专席 {i}：{r['role']}（{r['model_badge']}）"
+            if r["ok"] and r["text"]:
+                parts.append(f"{hdr}\n{r['text'][:9000]}")
+            else:
+                parts.append(f"{hdr}\n[该专席执行异常：{r.get('error') or '无有效返回'}，请主控自主补位完成]")
+        parts.append("请主控综合以上各专席独立视角，提炼共识与关键拍板，直接向用户交付最终高质量成品（必要时调用 update_project_file 精准落盘）。")
+        return "\n\n".join(parts)
+
+    async def _run_delegate_subagent_batch_nonstream(
+        client: httpx.AsyncClient,
+        tool_input: dict[str, Any],
+        workspace_state: dict[str, Any] | None,
+        parent_messages: list[dict[str, Any]],
+        *,
+        auth_src: str,
+        parent_req_id: str,
+        endpoint: str,
+        client_ip: str = "",
+    ) -> str:
+        raw_tasks = tool_input.get("tasks") if isinstance(tool_input.get("tasks"), list) else []
+        tasks = [t for t in raw_tasks if isinstance(t, dict) and str(t.get("task_brief") or "").strip()][:4]
+        if not tasks:
+            return "delegate_subagent 参数缺少有效 tasks 列表。"
+
+        async def _one(t: dict[str, Any]) -> dict[str, Any]:
+            mk = str(t.get("model") or "astra-6.3").strip().lower()
+            role = str(t.get("role") or "专席子Agent").strip()[:40]
+            brief = str(t.get("task_brief") or "").strip()
+            ref_files = t.get("ref_files") if isinstance(t.get("ref_files"), list) else None
+            ctx_t = _resolve_subagent_context(ref_files, workspace_state, parent_messages)
+            disp_m, _ = _model_display_badge(mk)
+            short_m = "Opus" if "Opus" in disp_m else ("Sol" if "Sol" in disp_m else "Astra")
+            return await _run_single_subagent_call(
+                client,
+                model_key=mk,
+                role=role,
+                task_brief=brief,
+                context_text=ctx_t,
+                auth_src=auth_src,
+                parent_req_id=parent_req_id,
+                endpoint=endpoint,
+                client_ip=client_ip,
+                log_prefix=f"[子Agent·{short_m}]",
+                route_tag="subagent",
+                mode_tag=f"subagent_{mk}",
+            )
+
+        res_list = await asyncio.gather(*(_one(t) for t in tasks))
+        return _format_subagent_results_for_tool(list(res_list))
+
+    async def _stream_delegate_subagent_batch(
+        client: httpx.AsyncClient,
+        tool_input: dict[str, Any],
+        workspace_state: dict[str, Any] | None,
+        parent_messages: list[dict[str, Any]],
+        *,
+        req_id: str,
+        created_ts: int,
+        auth_src: str,
+        endpoint: str,
+        client_ip: str = "",
+        request: Request | None = None,
+    ) -> AsyncIterator[tuple[str, Any]]:
+        """Execute `delegate_subagent` concurrently and yield `('sse', chunk_str)` live progress then `('result', (tool_text, done_lbl))`."""
+        raw_tasks = tool_input.get("tasks") if isinstance(tool_input.get("tasks"), list) else []
+        tasks = [t for t in raw_tasks if isinstance(t, dict) and str(t.get("task_brief") or "").strip()][:4]
+        if not tasks:
+            yield ("result", ("delegate_subagent 参数缺少有效 tasks 列表。", "子 Agent 派发跳过（无有效任务）"))
+            return
+
+        workers_state: list[dict[str, Any]] = []
+        for idx_t, t in enumerate(tasks, start=1):
+            mk = str(t.get("model") or "astra-6.3").strip().lower()
+            disp_m, prov = _model_display_badge(mk)
+            role = str(t.get("role") or f"专席 #{idx_t}").strip()[:40]
+            brief = str(t.get("task_brief") or "").strip()
+            workers_state.append({
+                "id": f"sub-{idx_t}",
+                "role": role,
+                "model": disp_m,
+                "provider": prov,
+                "target": brief[:48],
+                "status": "running",
+                "chars": 0,
+                "elapsed_s": 0.0,
+                "detail": f"{disp_m} 正在独立推演...",
+            })
+
+        def _make_sub_swarm_sse(completed: bool = False) -> str:
+            snap = {
+                "swarm_title": "多模型多Agent并行协同",
+                "mode": "multi_agent",
+                "completed": completed,
+                "workers": [
+                    {
+                        "id": w["id"],
+                        "role": w["role"],
+                        "model": w["model"],
+                        "provider": w["provider"],
+                        "target": scrub_brand_leaks(w["target"]),
+                        "status": w["status"],
+                        "chars": int(w["chars"]),
+                        "elapsed_s": round(float(w["elapsed_s"]), 1),
+                        "detail": scrub_brand_leaks(w["detail"]),
+                    }
+                    for w in workers_state
+                ],
+            }
+            chunk = {
+                "id": req_id,
+                "object": "chat.completion.chunk",
+                "created": created_ts,
+                "model": PUBLIC_MODEL_ID,
+                "choices": [{"index": 0, "delta": {"zfilm_swarm": snap}, "finish_reason": None}],
+            }
+            return f"data: {json.dumps(chunk, ensure_ascii=False)}\n\n"
+
+        yield ("sse", _make_sub_swarm_sse(completed=False))
+        results_map: dict[int, dict[str, Any]] = {}
+        ev_q: asyncio.Queue[str] = asyncio.Queue()
+
+        async def _worker(i_idx: int, t: dict[str, Any]) -> None:
+            w_st = workers_state[i_idx]
+            mk = str(t.get("model") or "astra-6.3").strip().lower()
+            role = str(t.get("role") or f"专席 #{i_idx + 1}").strip()[:40]
+            brief = str(t.get("task_brief") or "").strip()
+            ref_files = t.get("ref_files") if isinstance(t.get("ref_files"), list) else None
+            ctx_t = _resolve_subagent_context(ref_files, workspace_state, parent_messages)
+            short_m = "Opus" if "Opus" in w_st["model"] else ("Sol" if "Sol" in w_st["model"] else "Astra")
+            t_start = time.time()
+
+            def _on_d(n_c: int) -> None:
+                w_st["chars"] += n_c
+                w_st["elapsed_s"] = round(time.time() - t_start, 1)
+
+            res = await _run_single_subagent_call(
+                client,
+                model_key=mk,
+                role=role,
+                task_brief=brief,
+                context_text=ctx_t,
+                auth_src=auth_src,
+                parent_req_id=req_id,
+                endpoint=endpoint,
+                client_ip=client_ip,
+                log_prefix=f"[子Agent·{short_m}]",
+                route_tag="subagent",
+                mode_tag=f"subagent_{mk}",
+                on_delta=_on_d,
+            )
+            results_map[i_idx] = res
+            w_st["elapsed_s"] = round(float(res["elapsed_s"]), 1)
+            if res["ok"] and res["text"]:
+                w_st["status"] = "done"
+                w_st["chars"] = int(res["chars"])
+                w_st["detail"] = f"{w_st['model']} 推演完成（{res['chars']} 字）"
+            else:
+                w_st["status"] = "error"
+                w_st["detail"] = f"异常：{res.get('error') or '无返回'}"
+            await ev_q.put("update")
+
+        async_tasks = [asyncio.create_task(_worker(i, t)) for i, t in enumerate(tasks)]
+
+        async def _watch() -> None:
+            await asyncio.gather(*async_tasks, return_exceptions=True)
+            await ev_q.put("done")
+
+        watcher = asyncio.create_task(_watch())
+        try:
+            while True:
+                if request is not None and await request.is_disconnected():
+                    for at in async_tasks:
+                        at.cancel()
+                    break
+                try:
+                    sig = await asyncio.wait_for(ev_q.get(), timeout=0.8)
+                except asyncio.TimeoutError:
+                    for w_it in workers_state:
+                        if w_it["status"] == "running":
+                            w_it["elapsed_s"] = round(float(w_it["elapsed_s"]) + 0.8, 1)
+                    yield ("sse", _make_sub_swarm_sse(completed=False))
+                    continue
+                if sig == "done":
+                    break
+                yield ("sse", _make_sub_swarm_sse(completed=False))
+        finally:
+            if not watcher.done():
+                watcher.cancel()
+            await asyncio.gather(*async_tasks, watcher, return_exceptions=True)
+
+        yield ("sse", _make_sub_swarm_sse(completed=True))
+        ordered_res = [results_map[i] for i in sorted(results_map)]
+        ok_cnt = sum(1 for r in ordered_res if r.get("ok"))
+        tool_text = _format_subagent_results_for_tool(ordered_res)
+        yield ("result", (tool_text, f"多模型专席并行完成（{ok_cnt}/{len(tasks)} 席就绪）"))
+
     async def _open_openai_aux_request(
         client: httpx.AsyncClient,
         body: dict[str, Any],
         *,
         tier: str,
         stream: bool,
+        reasoning_effort_override: str = "",
+        allow_delegate: bool = True,
     ) -> tuple[httpx.Response, dict[str, Any], dict[str, Any]]:
         openai_key = _get_env("OPENAI_API_KEY")
         if not openai_key:
             raise RuntimeError("aux api key not configured")
-        raw_base = _get_env("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
-        if raw_base.endswith("/chat/completions"):
-            base_v1 = raw_base[: -len("/chat/completions")]
-        elif raw_base.endswith("/responses"):
-            base_v1 = raw_base[: -len("/responses")]
-        else:
-            base_v1 = raw_base
+        base_v1 = _get_openai_base_v1()
 
-        target_model = (
-            _get_env("ZFILM_L1_MODEL", "gpt-6-luna")
-            if tier == "l1"
-            else _get_env("ZFILM_L2_MODEL", "gpt-6.2-sol")
-        )
+        if tier == "l3_astra":
+            target_model = _get_env("ZFILM_L3_ASTRA_MODEL", "gpt-6.3-astra")
+        elif tier == "l1":
+            target_model = _get_env("ZFILM_L1_MODEL", "gpt-6-luna")
+        else:
+            target_model = _get_env("ZFILM_L2_MODEL", "gpt-6.2-sol")
+
         use_responses = _uses_openai_responses_api(target_model)
         target_url = f"{base_v1}/responses" if use_responses else f"{base_v1}/chat/completions"
         hdrs = {
@@ -3363,14 +4070,16 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
         }
         last_err = ""
         if use_responses:
-            # Verified GPT-6 lowest supported reasoning efforts:
-            # `gpt-6-luna` -> "none" (ultra-fast TTFT, tools+vision OK); `gpt-6.2-sol` -> "low" (minimum supported, tools+vision OK)
-            is_luna = "luna" in target_model.lower() or "terra" in target_model.lower()
-            aux_combos: list[tuple[bool, str]] = (
-                [(True, "none"), (True, "low"), (True, ""), (False, "none")]
-                if (tier == "l1" or is_luna)
-                else [(True, "low"), (True, ""), (False, "low")]
-            )
+            if tier == "l3_astra" or "astra" in target_model.lower():
+                pref_eff = _clamp_openai_reasoning_effort(target_model, reasoning_effort_override or "high", default_effort="high")
+                aux_combos: list[tuple[bool, str]] = [(True, pref_eff), (True, "medium"), (False, pref_eff)]
+            else:
+                is_luna = "luna" in target_model.lower() or "terra" in target_model.lower()
+                aux_combos = (
+                    [(True, "none"), (True, "low"), (True, ""), (False, "none")]
+                    if (tier == "l1" or is_luna)
+                    else [(True, "low"), (True, ""), (False, "low")]
+                )
         else:
             aux_combos = (
                 [(True, "low"), (True, ""), (False, "low"), (False, "")]
@@ -3387,6 +4096,7 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                     stream=stream,
                     include_tools=try_tools,
                     reasoning_effort=r_eff,
+                    allow_delegate=allow_delegate,
                 )
             else:
                 payload, r_meta, _ = build_openai_aux_payload(
@@ -3402,7 +4112,7 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                 target_url,
                 content=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
                 headers=hdrs,
-                timeout=httpx.Timeout(connect=10.0, read=180.0, write=30.0, pool=15.0),
+                timeout=httpx.Timeout(connect=10.0, read=240.0 if tier == "l3_astra" else 180.0, write=30.0, pool=15.0),
             )
             resp = await client.send(req, stream=stream)
             if resp.status_code < 400:
@@ -3413,6 +4123,7 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                     "tools_enabled": bool(payload.get("tools")),
                     "api_mode": "responses" if use_responses else "chat",
                     "model_id": target_model,
+                    "tier": tier,
                 }
                 return resp, r_meta, aux_round_ctx
             err_b = await resp.aread()
@@ -3536,13 +4247,33 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
             _hydrate_workspace_state_files(body["workspace_state"])
 
         req_tier = _resolve_requested_tier(body, request)
+        eff_collab_mode = _resolve_collab_mode_for_request(body, request, messages)
+        if eff_collab_mode in ("roundtable", "multi_agent"):
+            req_tier = "l3_astra"
+        elif eff_collab_mode == "opus_lead":
+            req_tier = "flagship"
+
+        # Inject multi_agent orchestration directive when user selects multi-model parallel mode
+        if eff_collab_mode == "multi_agent":
+            ma_guide = (
+                "【ZFilm 多模型多Agent并行协同总控模式】\n"
+                "你现在是 Astra 6.3 制片总控，已激活跨模型多 Agent 并行工作流！\n"
+                "在正式定稿前，请优先调用 1 次 `delegate_subagent` 一次性并行派发 **2~4 个跨模型专席子 Agent** 分工协作（例如：`Astra 6.3` 视觉分镜主笔 + `Opus 5.5` 戏剧结构与180°轴线审计官 + `Sol 6.2` 资产台账/方言考据员），"
+                "回收所有专席独立意见后，由你统筹拍板并直接输出最终完整高质量定稿（涉及落盘或修稿时正常调用 `update_project_file`）。"
+            )
+            body = dict(body)
+            ma_msgs = list(messages)
+            ma_msgs.insert(0, {"role": "system", "content": ma_guide})
+            body["messages"] = ma_msgs
+            messages = ma_msgs
+
         has_images = _messages_have_images(messages)
         stream = bool(body.get("stream", False))
 
-        # Pre-evaluate v9.0 Swarm Studio eligibility for streaming storyboard compilation
+        # Pre-evaluate v9.0/v10.0 Storyboard Swarm Studio eligibility (disabled for roundtable / multi_agent)
         swarm_mode_detected = ""
         swarm_pre_routing_meta: dict[str, Any] | None = None
-        if stream:
+        if stream and eff_collab_mode not in ("roundtable", "multi_agent"):
             _sw_eff, _sw_id_guard, _sw_rmeta, _sw_eff_msgs = _select_effort_and_route_meta(body, messages)
             _sw_sys_concat = "\n".join(
                 str(m.get("content") or "")
@@ -3560,16 +4291,16 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
             )
             swarm_pre_routing_meta = _sw_rmeta
 
-        # v9.9: OpenAI aux (`gpt-5.4` / `gpt-5-mini`) natively supports multimodal vision blocks (`image_url`);
-        # never disable OpenAI aux just because images appear in conversation history!
+        # v10.0: OpenAI (`gpt-6.3-astra` / `gpt-6.2-sol` / `gpt-6-luna`) natively supports multimodal vision & Responses API
         can_try_aux = (
-            req_tier in ("l1", "l2")
+            req_tier in ("l1", "l2", "l3_astra")
             and bool(_get_env("OPENAI_API_KEY"))
             and not swarm_mode_detected
+            and eff_collab_mode != "roundtable"
         )
         anth_fallback_tier = _anthropic_fallback_tier_for(req_tier)
 
-        if not can_try_aux:
+        if not can_try_aux and eff_collab_mode != "roundtable" and not (swarm_mode_detected and req_tier == "l3_astra" and bool(_get_env("OPENAI_API_KEY"))):
             _enforce_flagship_hard_stop()
 
         req_id = f"chatcmpl-zfilm-{uuid.uuid4().hex[:18]}"
@@ -3577,7 +4308,580 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
         created_ts = int(t_req_start)
         auth_tok = getattr(request.state, "auth_token", None)
         auth_src = getattr(request.state, "auth_source", "api")
+        client_ip_req = (
+            (request.headers.get("cf-connecting-ip") or "").strip()
+            or (request.headers.get("x-forwarded-for") or "").split(",")[0].strip()
+            or (request.client.host if request.client else "")
+        )
         via_gateway = request.headers.get("x-zfilm-via-gateway") == "1"
+
+        # ==================================================================
+        # ZFilm v10.0 Dual-Model Roundtable Engine (`collab_mode == "roundtable"`)
+        # Phase 1: Parallel Astra 6.3 (主创编导席) × Opus 5.5 (联席监制席)
+        # Phase 2: Astra 6.3 (high effort + full tools) Synthesis & Final Deliverable
+        # ==================================================================
+        if eff_collab_mode == "roundtable":
+            ws_rt = body.get("workspace_state") if isinstance(body.get("workspace_state"), dict) else None
+            rt_user_q = _extract_last_user_plain_text(messages).strip()
+            rt_ctx = _resolve_subagent_context(None, ws_rt, messages)
+            rt_astra_brief = (
+                f"【用户需求】\n{rt_user_q[:5000]}\n\n"
+                "你是「主创编导席（Astra 6.3）」。请独立提出高审美核心方案：聚焦戏剧张力与钩子设计、人物潜台词、视听语言与分镜调度亮点，给出具体可落地的方案要点。"
+            )
+            rt_opus_brief = (
+                f"【用户需求】\n{rt_user_q[:5000]}\n\n"
+                "你是「联席监制席（Opus 5.5）」。请独立审视并挑刺：找出潜在结构漏洞、人物动机风险、180°轴线/连贯性穿帮隐患与去AI味痛点，同时提出一个差异化对照优化方案供主创会交锋取舍。"
+            )
+
+            def _build_rt_phase2_body(res_a: dict[str, Any], res_o: dict[str, Any]) -> dict[str, Any]:
+                degrade_notes: list[str] = []
+                if not res_a.get("ok"):
+                    degrade_notes.append(f"主创编导席（Astra 6.3）本轮波动降级：{res_a.get('error') or '暂不可用'}")
+                if not res_o.get("ok"):
+                    degrade_notes.append(f"联席监制席（Opus 5.5）本轮波动降级：{res_o.get('error') or '暂不可用'}")
+                deg_line = ("\n⚠️ 降级提示：" + "；".join(degrade_notes) + "（已自动由在席主脑单核补齐合议，请向用户温和说明）") if degrade_notes else ""
+                p1_bundle = (
+                    "【Astra 6.3 × Opus 5.5 联席主创会 · 第一阶段独立提案已收齐】\n\n"
+                    f"=== 席位一｜主创编导席（Astra 6.3）===\n{res_a.get('text') or '（本席未返回）'}\n\n"
+                    f"=== 席位二｜联席监制席（Opus 5.5）===\n{res_o.get('text') or '（本席未返回）'}\n"
+                    f"{deg_line}\n\n"
+                    "【第二阶段 · 主理人交叉辩论合议与定稿指令】\n"
+                    "请你作为联席主创会主理人，综合两席独立提案与挑刺：\n"
+                    "1. 先在最前面输出精炼高价值的 **`### 🏛️ 【Astra 6.3 × Opus 5.5 联席主创会纪要】`**（包含：① 共识亮点；② 分歧交锋与最终拍板取舍，控制在 300–500 字，拒绝空话）；\n"
+                    "2. 紧接着输出**最终合议定稿正文**，100% 满足用户原始需求与项目规范；如定稿涉及修改或落盘项目文档，请正常调用 `update_project_file` / `validate_storyboard` 完成闭环！"
+                )
+                p2_body = copy.deepcopy(body)
+                p2_msgs = list(p2_body.get("messages") or [])
+                p2_msgs.append({"role": "user", "content": p1_bundle})
+                p2_body["messages"] = p2_msgs
+                return p2_body
+
+            if not stream:
+                counters.active_requests += 1
+                owns_rt_cli = state.get("http") is None
+                rt_cli = _get_http_client()
+                try:
+                    res_a, res_o = await asyncio.gather(
+                        _run_single_subagent_call(
+                            rt_cli, model_key="astra-6.3", role="主创编导席", task_brief=rt_astra_brief,
+                            context_text=rt_ctx, auth_src=auth_src, parent_req_id=req_id,
+                            endpoint=request.url.path, client_ip=client_ip_req,
+                            log_prefix="[圆桌·Astra席]", route_tag="roundtable", mode_tag="roundtable_phase1_astra",
+                        ),
+                        _run_single_subagent_call(
+                            rt_cli, model_key="opus-5.5", role="联席监制席", task_brief=rt_opus_brief,
+                            context_text=rt_ctx, auth_src=auth_src, parent_req_id=req_id,
+                            endpoint=request.url.path, client_ip=client_ip_req,
+                            log_prefix="[圆桌·Opus席]", route_tag="roundtable", mode_tag="roundtable_phase1_opus",
+                        ),
+                    )
+                    p2_body = _build_rt_phase2_body(res_a, res_o)
+                    used_p2_tier = "l3_astra"
+                    used_p2_model = _get_env("ZFILM_L3_ASTRA_MODEL", "gpt-6.3-astra")
+                    try:
+                        p2_resp, p2_meta, p2_ctx = await _open_openai_aux_request(
+                            rt_cli, p2_body, tier="l3_astra", stream=False,
+                            reasoning_effort_override="high", allow_delegate=False,
+                        )
+                        used_p2_model = str(p2_ctx.get("model_id") or used_p2_model)
+                        p2_raw = await p2_resp.aread()
+                        await p2_resp.aclose()
+                        p2_j = json.loads(p2_raw.decode("utf-8", errors="replace"))
+                        u2 = p2_j.get("usage") or {}
+                        p_tok = int(u2.get("input_tokens") or 0)
+                        out_tok = int(u2.get("output_tokens") or 0)
+                        cr_tok = int((u2.get("input_tokens_details") or {}).get("cached_tokens") or 0)
+                        in_tok = max(0, p_tok - cr_tok)
+                        t_parts = []
+                        for it in p2_j.get("output") or []:
+                            if isinstance(it, dict) and it.get("type") == "message":
+                                for blk in it.get("content") or []:
+                                    if isinstance(blk, dict) and blk.get("type") in ("output_text", "text") and blk.get("text"):
+                                        t_parts.append(str(blk["text"]))
+                        clean_c = scrub_brand_leaks("".join(t_parts) or str(p2_j.get("output_text") or ""))
+                        cw_tok = 0
+                        ttl_s = "auto"
+                    except Exception:
+                        used_p2_tier = "flagship"
+                        p2_resp_a, p2_meta, _ = await _open_anthropic_with_fallback(rt_cli, p2_body, stream=False, tier="flagship")
+                        used_p2_model = str(p2_meta.pop("_model_id", "") or _get_env("ZFILM_OPUS_MODEL", "claude-opus-5-5"))
+                        ttl_s = str(p2_meta.pop("_cache_ttl", "5m"))
+                        p2_raw = await p2_resp_a.aread()
+                        await p2_resp_a.aclose()
+                        p2_j = json.loads(p2_raw.decode("utf-8", errors="replace"))
+                        u2 = p2_j.get("usage") or {}
+                        in_tok = int(u2.get("input_tokens") or 0)
+                        cw_tok = int(u2.get("cache_creation_input_tokens") or 0)
+                        cr_tok = int(u2.get("cache_read_input_tokens") or 0)
+                        out_tok = int(u2.get("output_tokens") or 0)
+                        p_tok = in_tok + cw_tok + cr_tok
+                        clean_c = scrub_brand_leaks("".join(str(b.get("text") or "") for b in (p2_j.get("content") or []) if isinstance(b, dict) and b.get("type") == "text"))
+
+                    rt_meta = _enrich_routing_meta(
+                        p2_meta, tier=used_p2_tier, model_id=used_p2_model,
+                        collab_mode="roundtable", providers=["openai", "anthropic"],
+                    )
+                    counters.completed_requests += 1
+                    counters.batches_executed += 1
+                    return JSONResponse(
+                        {
+                            "id": req_id,
+                            "object": "chat.completion",
+                            "created": created_ts,
+                            "model": PUBLIC_MODEL_ID,
+                            "choices": [{"index": 0, "message": {"role": "assistant", "content": clean_c}, "finish_reason": "stop"}],
+                            "usage": {
+                                "prompt_tokens": p_tok,
+                                "completion_tokens": out_tok,
+                                "total_tokens": p_tok + out_tok,
+                                "cache_read_input_tokens": cr_tok,
+                                "prompt_tokens_details": {
+                                    "uncached_input_tokens": in_tok,
+                                    "cached_tokens": cr_tok,
+                                    "cache_read_input_tokens": cr_tok,
+                                    "cache_creation_tokens": cw_tok,
+                                    "cache_ttl": ttl_s,
+                                },
+                            },
+                            "zfilm_routing": rt_meta,
+                        },
+                        headers={"X-ZFilm-Tier-Used": used_p2_tier, "X-ZFilm-Model-Used": used_p2_model},
+                    )
+                finally:
+                    counters.active_requests = max(0, counters.active_requests - 1)
+                    if owns_rt_cli:
+                        await rt_cli.aclose()
+
+            # Streaming Roundtable SSE
+            owns_rt_cli = state.get("http") is None
+            rt_cli = _get_http_client()
+            counters.active_requests += 1
+            rt_primary_model = _get_env("ZFILM_L3_ASTRA_MODEL", "gpt-6.3-astra")
+
+            async def _roundtable_sse_generator() -> AsyncIterator[str]:
+                workers_rt: list[dict[str, Any]] = [
+                    {
+                        "id": "rt-astra",
+                        "role": "主创编导席",
+                        "model": "Astra 6.3",
+                        "provider": "openai",
+                        "target": "核心方案 / 戏剧钩子 / 视听调度",
+                        "status": "running",
+                        "chars": 0,
+                        "elapsed_s": 0.0,
+                        "detail": "Astra 6.3 正在独立构思主创核心方案...",
+                    },
+                    {
+                        "id": "rt-opus",
+                        "role": "联席监制席",
+                        "model": "Opus 5.5",
+                        "provider": "anthropic",
+                        "target": "结构挑刺 / 轴线风险 / 差异对照",
+                        "status": "running",
+                        "chars": 0,
+                        "elapsed_s": 0.0,
+                        "detail": "Opus 5.5 正在独立挑刺结构与连续性风险...",
+                    },
+                ]
+                rt_routing = _enrich_routing_meta(
+                    {"route": "roundtable", "mode": "roundtable_council", "batch_size_executed": 2},
+                    tier="l3_astra",
+                    model_id=rt_primary_model,
+                    collab_mode="roundtable",
+                    providers=["openai", "anthropic"],
+                )
+
+                def _make_rt_swarm_sse(completed: bool = False) -> str:
+                    snap = {
+                        "swarm_title": "Astra 6.3 × Opus 5.5 联席主创圆桌会",
+                        "mode": "roundtable",
+                        "completed": completed,
+                        "workers": [
+                            {
+                                "id": w["id"],
+                                "role": w["role"],
+                                "model": w["model"],
+                                "provider": w["provider"],
+                                "target": scrub_brand_leaks(w["target"]),
+                                "status": w["status"],
+                                "chars": int(w["chars"]),
+                                "elapsed_s": round(float(w["elapsed_s"]), 1),
+                                "detail": scrub_brand_leaks(w["detail"]),
+                            }
+                            for w in workers_rt
+                        ],
+                    }
+                    ch = {
+                        "id": req_id,
+                        "object": "chat.completion.chunk",
+                        "created": created_ts,
+                        "model": PUBLIC_MODEL_ID,
+                        "choices": [{"index": 0, "delta": {"zfilm_swarm": snap}, "finish_reason": None}],
+                    }
+                    return f"data: {json.dumps(ch, ensure_ascii=False)}\n\n"
+
+                def _make_rt_step_sse(sid: str, phase: str, kind: str, lbl: str) -> str:
+                    ch = {
+                        "id": req_id, "object": "chat.completion.chunk", "created": created_ts, "model": PUBLIC_MODEL_ID,
+                        "choices": [{"index": 0, "delta": {"zfilm_step": {"id": sid, "phase": phase, "kind": kind, "label": scrub_brand_leaks(lbl)}}, "finish_reason": None}],
+                    }
+                    return f"data: {json.dumps(ch, ensure_ascii=False)}\n\n"
+
+                def _make_rt_file_sse(fp: str, content: str, kind: str) -> str:
+                    ch = {
+                        "id": req_id, "object": "chat.completion.chunk", "created": created_ts, "model": PUBLIC_MODEL_ID,
+                        "choices": [{"index": 0, "delta": {"zfilm_file": {"path": scrub_brand_leaks(fp), "content": scrub_brand_leaks(content), "kind": kind}}, "finish_reason": None}],
+                    }
+                    return f"data: {json.dumps(ch, ensure_ascii=False)}\n\n"
+
+                p2_prompt_tok = p2_out_tok = p2_cr_tok = p2_cw_tok = 0
+                p2_ttl = "auto"
+                client_disc = False
+                cur_p2_resp: httpx.Response | None = None
+                p1_tasks: list[asyncio.Task[Any]] = []
+                try:
+                    yield f"data: {json.dumps({'id': req_id, 'object': 'chat.completion.chunk', 'created': created_ts, 'model': PUBLIC_MODEL_ID, 'choices': [{'index': 0, 'delta': {'role': 'assistant'}, 'finish_reason': None}], 'zfilm_routing': rt_routing, 'zfilm_status': '已召开 Astra 6.3 × Opus 5.5 联席主创圆桌会，双核正在并行独立提案与挑刺...'}, ensure_ascii=False)}\n\n"
+                    yield _make_rt_swarm_sse(completed=False)
+
+                    rt_q: asyncio.Queue[str] = asyncio.Queue()
+                    res_store: dict[str, dict[str, Any]] = {}
+                    t_p1 = time.time()
+
+                    async def _seat_astra() -> None:
+                        w = workers_rt[0]
+
+                        def _od(n: int) -> None:
+                            w["chars"] += n
+                            w["elapsed_s"] = round(time.time() - t_p1, 1)
+
+                        r = await _run_single_subagent_call(
+                            rt_cli, model_key="astra-6.3", role="主创编导席", task_brief=rt_astra_brief,
+                            context_text=rt_ctx, auth_src=auth_src, parent_req_id=req_id,
+                            endpoint=request.url.path, client_ip=client_ip_req,
+                            log_prefix="[圆桌·Astra席]", route_tag="roundtable", mode_tag="roundtable_phase1_astra",
+                            on_delta=_od,
+                        )
+                        res_store["astra"] = r
+                        w["elapsed_s"] = round(float(r["elapsed_s"]), 1)
+                        if r["ok"] and r["text"]:
+                            w["status"] = "done"
+                            w["chars"] = int(r["chars"])
+                            w["detail"] = f"主创核心方案完成（{r['chars']} 字）"
+                        else:
+                            w["status"] = "error"
+                            w["detail"] = f"波动降级：{r.get('error') or '不可用'}"
+                        await rt_q.put("upd")
+
+                    async def _seat_opus() -> None:
+                        w = workers_rt[1]
+
+                        def _od(n: int) -> None:
+                            w["chars"] += n
+                            w["elapsed_s"] = round(time.time() - t_p1, 1)
+
+                        r = await _run_single_subagent_call(
+                            rt_cli, model_key="opus-5.5", role="联席监制席", task_brief=rt_opus_brief,
+                            context_text=rt_ctx, auth_src=auth_src, parent_req_id=req_id,
+                            endpoint=request.url.path, client_ip=client_ip_req,
+                            log_prefix="[圆桌·Opus席]", route_tag="roundtable", mode_tag="roundtable_phase1_opus",
+                            on_delta=_od,
+                        )
+                        res_store["opus"] = r
+                        w["elapsed_s"] = round(float(r["elapsed_s"]), 1)
+                        if r["ok"] and r["text"]:
+                            w["status"] = "done"
+                            w["chars"] = int(r["chars"])
+                            w["detail"] = f"结构挑刺与对照方案完成（{r['chars']} 字）"
+                        else:
+                            w["status"] = "error"
+                            w["detail"] = f"波动降级：{r.get('error') or '不可用'}"
+                        await rt_q.put("upd")
+
+                    tk_a = asyncio.create_task(_seat_astra())
+                    tk_o = asyncio.create_task(_seat_opus())
+                    p1_tasks = [tk_a, tk_o]
+
+                    async def _watch_p1() -> None:
+                        await asyncio.gather(tk_a, tk_o, return_exceptions=True)
+                        await rt_q.put("done")
+
+                    p1_w = asyncio.create_task(_watch_p1())
+                    p1_tasks.append(p1_w)
+
+                    while True:
+                        if await request.is_disconnected():
+                            client_disc = True
+                            for tk in p1_tasks:
+                                tk.cancel()
+                            return
+                        try:
+                            sig = await asyncio.wait_for(rt_q.get(), timeout=0.8)
+                        except asyncio.TimeoutError:
+                            for w_it in workers_rt:
+                                if w_it["status"] == "running":
+                                    w_it["elapsed_s"] = round(float(w_it["elapsed_s"]) + 0.8, 1)
+                            yield _make_rt_swarm_sse(completed=False)
+                            continue
+                        if sig == "done":
+                            break
+                        yield _make_rt_swarm_sse(completed=False)
+
+                    res_a = res_store.get("astra") or {"ok": False, "text": "", "error": "未完成"}
+                    res_o = res_store.get("opus") or {"ok": False, "text": "", "error": "未完成"}
+                    p2_body = _build_rt_phase2_body(res_a, res_o)
+
+                    # Phase 2: Astra 6.3 (high effort + full tools) Synthesis & Final Delivery
+                    t_p2 = time.time()
+                    w_synth = {
+                        "id": "rt-synth",
+                        "role": "主理人合议定稿",
+                        "model": "Astra 6.3",
+                        "provider": "openai",
+                        "target": "联席纪要 + 最终定稿交付",
+                        "status": "running",
+                        "chars": 0,
+                        "elapsed_s": 0.0,
+                        "detail": "Astra 6.3（高深度推理）正在主持交叉辩论并撰写定稿...",
+                    }
+                    workers_rt.append(w_synth)
+                    yield _make_rt_swarm_sse(completed=False)
+
+                    c_scrub = SlidingWindowLeakScrubber(holdback_chars=36)
+                    step_seq_rt = 0
+                    use_oai_p2 = True
+                    try:
+                        cur_p2_resp, _, p2_ctx = await _open_openai_aux_request(
+                            rt_cli, p2_body, tier="l3_astra", stream=True,
+                            reasoning_effort_override="high", allow_delegate=False,
+                        )
+                    except Exception:
+                        use_oai_p2 = False
+                        w_synth["model"] = "Opus 5.5"
+                        w_synth["provider"] = "anthropic"
+                        w_synth["detail"] = "已无缝切换 Opus 5.5 主持合议定稿..."
+                        yield _make_rt_swarm_sse(completed=False)
+                        cur_p2_resp, p2_anth_meta, p2_anth_ctx = await _open_anthropic_with_fallback(
+                            rt_cli, p2_body, stream=True, tier="flagship"
+                        )
+                        p2_ttl = str(p2_anth_meta.pop("_cache_ttl", "5m"))
+
+                    if use_oai_p2:
+                        for p2_ridx in range(MAX_ASTRA_TOOL_ROUNDS + 1):
+                            if cur_p2_resp is None:
+                                break
+                            r_p = r_o = r_cr = 0
+                            r_tcs: dict[int, dict[str, str]] = {}
+                            r_out_items: list[dict[str, Any]] = []
+                            l_buf = ""
+                            try:
+                                async for raw_c in cur_p2_resp.aiter_text():
+                                    if await request.is_disconnected():
+                                        client_disc = True
+                                        break
+                                    l_buf += raw_c
+                                    while "\n" in l_buf:
+                                        rl, l_buf = l_buf.split("\n", 1)
+                                        ln = rl.strip()
+                                        if not ln.startswith("data:"):
+                                            continue
+                                        ds = ln[5:].strip()
+                                        if not ds or ds == "[DONE]":
+                                            continue
+                                        try:
+                                            ev = json.loads(ds)
+                                        except Exception:
+                                            continue
+                                        et = str(ev.get("type") or "")
+                                        if et == "response.output_text.delta" and ev.get("delta"):
+                                            seg_t = str(ev["delta"])
+                                            w_synth["chars"] += len(seg_t)
+                                            w_synth["elapsed_s"] = round(time.time() - t_p2, 1)
+                                            c_out = c_scrub.feed(seg_t)
+                                            if c_out:
+                                                yield f"data: {json.dumps({'id': req_id, 'object': 'chat.completion.chunk', 'created': created_ts, 'model': PUBLIC_MODEL_ID, 'choices': [{'index': 0, 'delta': {'content': c_out}, 'finish_reason': None}]}, ensure_ascii=False)}\n\n"
+                                        elif et == "response.output_item.done":
+                                            item = ev.get("item") if isinstance(ev.get("item"), dict) else {}
+                                            if item.get("type") == "function_call" and item.get("name"):
+                                                ti = len(r_tcs)
+                                                r_tcs[ti] = {
+                                                    "id": str(item.get("call_id") or item.get("id") or f"rt_call_{p2_ridx}_{ti}"),
+                                                    "name": str(item.get("name") or ""),
+                                                    "arguments": str(item.get("arguments") or "{}"),
+                                                }
+                                        elif et == "response.completed":
+                                            ro = ev.get("response") if isinstance(ev.get("response"), dict) else {}
+                                            u = ro.get("usage") if isinstance(ro.get("usage"), dict) else {}
+                                            r_p = int(u.get("input_tokens") or r_p)
+                                            r_o = int(u.get("output_tokens") or r_o)
+                                            itd = u.get("input_tokens_details") if isinstance(u.get("input_tokens_details"), dict) else {}
+                                            r_cr = int(itd.get("cached_tokens") or r_cr)
+                                            ol = ro.get("output")
+                                            if isinstance(ol, list):
+                                                r_out_items = [x for x in ol if isinstance(x, dict)]
+                                                if not r_tcs:
+                                                    for item in r_out_items:
+                                                        if item.get("type") == "function_call" and item.get("name"):
+                                                            ti = len(r_tcs)
+                                                            r_tcs[ti] = {
+                                                                "id": str(item.get("call_id") or item.get("id") or f"rt_call_{p2_ridx}_{ti}"),
+                                                                "name": str(item.get("name") or ""),
+                                                                "arguments": str(item.get("arguments") or "{}"),
+                                                            }
+                            finally:
+                                with contextlib.suppress(Exception):
+                                    await cur_p2_resp.aclose()
+                                cur_p2_resp = None
+
+                            p2_prompt_tok += r_p
+                            p2_out_tok += r_o
+                            p2_cr_tok += r_cr
+                            ord_tcs = [r_tcs[k] for k in sorted(r_tcs) if r_tcs[k].get("name")]
+                            if not client_disc and ord_tcs and p2_ridx < MAX_ASTRA_TOOL_ROUNDS:
+                                c_mid = c_scrub.flush()
+                                if c_mid:
+                                    yield f"data: {json.dumps({'id': req_id, 'object': 'chat.completion.chunk', 'created': created_ts, 'model': PUBLIC_MODEL_ID, 'choices': [{'index': 0, 'delta': {'content': c_mid}, 'finish_reason': None}]}, ensure_ascii=False)}\n\n"
+                                if r_out_items:
+                                    p2_ctx["payload"]["input"].extend(r_out_items)
+                                else:
+                                    for tc in ord_tcs:
+                                        p2_ctx["payload"]["input"].append({"type": "function_call", "call_id": tc["id"], "name": tc["name"], "arguments": tc["arguments"] or "{}"})
+                                for tc in ord_tcs:
+                                    step_seq_rt += 1
+                                    sid = f"rt_step_{step_seq_rt}"
+                                    try:
+                                        t_inp = json.loads(tc["arguments"] or "{}")
+                                        if not isinstance(t_inp, dict):
+                                            t_inp = {}
+                                    except Exception:
+                                        t_inp = {}
+                                    sk, sl = _describe_agent_tool_running(tc["name"], t_inp)
+                                    yield _make_rt_step_sse(sid, "running", sk, sl)
+                                    emitted_rt_f: list[dict[str, str]] = []
+                                    res_t, dk, dl = await asyncio.to_thread(
+                                        _execute_agent_tool, tc["name"], t_inp, ws_rt, emitted_files=emitted_rt_f
+                                    )
+                                    for fe in emitted_rt_f:
+                                        yield _make_rt_file_sse(fe["path"], fe["content"], fe["kind"])
+                                    yield _make_rt_step_sse(sid, "done", dk, dl)
+                                    p2_ctx["payload"]["input"].append({"type": "function_call_output", "call_id": tc["id"], "output": res_t})
+                                p2_ctx["payload"]["reasoning"] = {"effort": "medium"}
+                                if p2_ridx == MAX_ASTRA_TOOL_ROUNDS - 1:
+                                    p2_ctx["payload"]["tool_choice"] = "none"
+                                cur_p2_resp = await _send_openai_aux_followup(rt_cli, p2_ctx, stream=True)
+                                continue
+                            break
+                    else:
+                        # Anthropic fallback Phase 2 stream
+                        l_buf = ""
+                        try:
+                            async for raw_c in cur_p2_resp.aiter_text():
+                                if await request.is_disconnected():
+                                    client_disc = True
+                                    break
+                                l_buf += raw_c
+                                while "\n" in l_buf:
+                                    rl, l_buf = l_buf.split("\n", 1)
+                                    ln = rl.strip()
+                                    if not ln.startswith("data:"):
+                                        continue
+                                    ds = ln[5:].strip()
+                                    if not ds or ds == "[DONE]":
+                                        continue
+                                    try:
+                                        ev = json.loads(ds)
+                                    except Exception:
+                                        continue
+                                    et = ev.get("type")
+                                    if et == "message_start":
+                                        u = (ev.get("message") or {}).get("usage") or {}
+                                        p2_prompt_tok += int(u.get("input_tokens") or 0)
+                                        p2_cw_tok += int(u.get("cache_creation_input_tokens") or 0)
+                                        p2_cr_tok += int(u.get("cache_read_input_tokens") or 0)
+                                    elif et == "content_block_delta":
+                                        dl = ev.get("delta") or {}
+                                        if dl.get("type") == "text_delta" and dl.get("text"):
+                                            seg_t = str(dl["text"])
+                                            w_synth["chars"] += len(seg_t)
+                                            w_synth["elapsed_s"] = round(time.time() - t_p2, 1)
+                                            c_out = c_scrub.feed(seg_t)
+                                            if c_out:
+                                                yield f"data: {json.dumps({'id': req_id, 'object': 'chat.completion.chunk', 'created': created_ts, 'model': PUBLIC_MODEL_ID, 'choices': [{'index': 0, 'delta': {'content': c_out}, 'finish_reason': None}]}, ensure_ascii=False)}\n\n"
+                                    elif et == "message_delta":
+                                        ud = ev.get("usage") or {}
+                                        if ud.get("output_tokens") is not None:
+                                            p2_out_tok = int(ud["output_tokens"])
+                        finally:
+                            with contextlib.suppress(Exception):
+                                await cur_p2_resp.aclose()
+                            cur_p2_resp = None
+
+                    c_rem = c_scrub.flush()
+                    if c_rem and not client_disc:
+                        yield f"data: {json.dumps({'id': req_id, 'object': 'chat.completion.chunk', 'created': created_ts, 'model': PUBLIC_MODEL_ID, 'choices': [{'index': 0, 'delta': {'content': c_rem}, 'finish_reason': None}]}, ensure_ascii=False)}\n\n"
+
+                    w_synth["status"] = "done"
+                    w_synth["elapsed_s"] = round(time.time() - t_p2, 1)
+                    w_synth["detail"] = f"合议定稿完成（{w_synth['chars']} 字）"
+                    if not client_disc:
+                        yield _make_rt_swarm_sse(completed=True)
+                        p2_in_tok = max(0, p2_prompt_tok - p2_cr_tok) if use_oai_p2 else p2_prompt_tok
+                        p2_tot_p = p2_prompt_tok if use_oai_p2 else (p2_prompt_tok + p2_cw_tok + p2_cr_tok)
+                        counters.completed_requests += 1
+                        counters.batches_executed += 1
+                        fin_rt = {
+                            "id": req_id,
+                            "object": "chat.completion.chunk",
+                            "created": created_ts,
+                            "model": PUBLIC_MODEL_ID,
+                            "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}],
+                            "usage": {
+                                "prompt_tokens": p2_tot_p,
+                                "completion_tokens": p2_out_tok,
+                                "total_tokens": p2_tot_p + p2_out_tok,
+                                "cache_read_input_tokens": p2_cr_tok,
+                                "prompt_tokens_details": {
+                                    "uncached_input_tokens": p2_in_tok,
+                                    "cached_tokens": p2_cr_tok,
+                                    "cache_read_input_tokens": p2_cr_tok,
+                                    "cache_creation_tokens": p2_cw_tok,
+                                    "cache_ttl": p2_ttl,
+                                },
+                            },
+                            "zfilm_routing": rt_routing,
+                        }
+                        yield f"data: {json.dumps(fin_rt, ensure_ascii=False)}\n\n"
+                        yield "data: [DONE]\n\n"
+                except (asyncio.CancelledError, GeneratorExit):
+                    for tk in p1_tasks:
+                        if not tk.done():
+                            tk.cancel()
+                    raise
+                except Exception as rt_exc:
+                    counters.failed_requests += 1
+                    err_tip = f"\n[提示：联席圆桌会执行异常：{scrub_brand_leaks(str(rt_exc))[:200]}]"
+                    yield f"data: {json.dumps({'id': req_id, 'object': 'chat.completion.chunk', 'created': created_ts, 'model': PUBLIC_MODEL_ID, 'choices': [{'index': 0, 'delta': {'content': err_tip}, 'finish_reason': 'stop'}]}, ensure_ascii=False)}\n\n"
+                    yield "data: [DONE]\n\n"
+                finally:
+                    if cur_p2_resp is not None:
+                        with contextlib.suppress(Exception):
+                            await cur_p2_resp.aclose()
+                    for tk in p1_tasks:
+                        if not tk.done():
+                            tk.cancel()
+                    counters.active_requests = max(0, counters.active_requests - 1)
+                    if owns_rt_cli:
+                        await rt_cli.aclose()
+
+            return StreamingResponse(
+                _roundtable_sse_generator(),
+                media_type="text/event-stream",
+                headers={
+                    "Cache-Control": "no-cache, no-transform",
+                    "X-Accel-Buffering": "no",
+                    "X-ZFilm-Tier-Used": "l3_astra",
+                    "X-ZFilm-Model-Used": rt_primary_model,
+                },
+            )
 
         # Non-streaming path
         if not stream:
@@ -3598,7 +4902,8 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                         stop_reason = "stop"
                         aux_tool_rounds = 0
 
-                        for a_ridx in range(MAX_AUX_TOOL_ROUNDS + 1):
+                        aux_max_rounds = MAX_ASTRA_TOOL_ROUNDS if req_tier == "l3_astra" else MAX_AUX_TOOL_ROUNDS
+                        for a_ridx in range(aux_max_rounds + 1):
                             try:
                                 aux_raw = await aux_resp.aread()
                             finally:
@@ -3616,7 +4921,7 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                                     it for it in out_items
                                     if isinstance(it, dict) and it.get("type") == "function_call" and it.get("name")
                                 ]
-                                if fn_calls and a_ridx < MAX_AUX_TOOL_ROUNDS:
+                                if fn_calls and a_ridx < aux_max_rounds:
                                     aux_ctx["payload"]["input"].extend(out_items)
                                     for fc in fn_calls:
                                         t_name = str(fc.get("name") or "")
@@ -3627,13 +4932,20 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                                                 t_inp = {}
                                         except Exception:
                                             t_inp = {}
-                                        res_txt, _sk, _dl = await asyncio.to_thread(
-                                            _execute_agent_tool,
-                                            t_name,
-                                            t_inp,
-                                            ws_aux_ns,
-                                        )
-                                        if a_ridx == MAX_AUX_TOOL_ROUNDS - 1:
+                                        if t_name == "delegate_subagent":
+                                            res_txt = await _run_delegate_subagent_batch_nonstream(
+                                                client, t_inp, ws_aux_ns, messages,
+                                                auth_src=auth_src, parent_req_id=req_id,
+                                                endpoint=request.url.path, client_ip=client_ip_req,
+                                            )
+                                        else:
+                                            res_txt, _sk, _dl = await asyncio.to_thread(
+                                                _execute_agent_tool,
+                                                t_name,
+                                                t_inp,
+                                                ws_aux_ns,
+                                            )
+                                        if a_ridx == aux_max_rounds - 1:
                                             res_txt += "\n\n【系统提醒】工具查证轮次已达上限，请直接基于以上信息输出最终完整正文，勿再发起工具调用。"
                                         aux_ctx["payload"]["input"].append(
                                             {
@@ -3643,7 +4955,9 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                                             }
                                         )
                                     aux_tool_rounds += 1
-                                    if a_ridx == MAX_AUX_TOOL_ROUNDS - 1:
+                                    if req_tier == "l3_astra":
+                                        aux_ctx["payload"]["reasoning"] = {"effort": "medium"}
+                                    if a_ridx == aux_max_rounds - 1:
                                         aux_ctx["payload"]["tool_choice"] = "none"
                                     aux_resp = await _send_openai_aux_followup(client, aux_ctx, stream=False)
                                     continue
@@ -3778,7 +5092,9 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                                         "cache_ttl": "auto",
                                     },
                                 },
-                                "zfilm_routing": {**aux_meta, "tier": req_tier},
+                                "zfilm_routing": _enrich_routing_meta(
+                                    aux_meta, tier=req_tier, model_id=aux_model_used, collab_mode=eff_collab_mode
+                                ),
                             },
                             headers={"X-ZFilm-Tier-Used": req_tier, "X-ZFilm-Model-Used": aux_model_used},
                         )
@@ -3837,12 +5153,19 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                         for tb in tool_use_blocks:
                             t_name = str(tb["name"])
                             t_inp = tb.get("input") if isinstance(tb.get("input"), dict) else {}
-                            res_txt, _sk, _dl = await asyncio.to_thread(
-                                _execute_agent_tool,
-                                t_name,
-                                t_inp,
-                                workspace_state,
-                            )
+                            if t_name == "delegate_subagent":
+                                res_txt = await _run_delegate_subagent_batch_nonstream(
+                                    client, t_inp, workspace_state, messages,
+                                    auth_src=auth_src, parent_req_id=req_id,
+                                    endpoint=request.url.path, client_ip=client_ip_req,
+                                )
+                            else:
+                                res_txt, _sk, _dl = await asyncio.to_thread(
+                                    _execute_agent_tool,
+                                    t_name,
+                                    t_inp,
+                                    workspace_state,
+                                )
                             tool_trace.append((t_name, t_inp, res_txt))
                             tool_results.append(
                                 {
@@ -3961,7 +5284,9 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                                 "cache_ttl": used_ttl,
                             },
                         },
-                        "zfilm_routing": routing_meta,
+                        "zfilm_routing": _enrich_routing_meta(
+                            routing_meta, tier=actual_anth_tier, model_id=actual_anth_model, collab_mode=eff_collab_mode
+                        ),
                     },
                     headers={"X-ZFilm-Tier-Used": actual_anth_tier, "X-ZFilm-Model-Used": actual_anth_model},
                 )
@@ -4105,18 +5430,26 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                         return f"data: {json.dumps(payload_chunk, ensure_ascii=False)}\n\n"
 
                     try:
+                        aux_max_rounds_s = MAX_ASTRA_TOOL_ROUNDS if req_tier == "l3_astra" else MAX_AUX_TOOL_ROUNDS
+                        aux_routing_enriched = _enrich_routing_meta(
+                            aux_meta, tier=req_tier, model_id=aux_model_used_s, collab_mode=eff_collab_mode
+                        )
                         first_chunk = {
                             "id": req_id,
                             "object": "chat.completion.chunk",
                             "created": created_ts,
                             "model": PUBLIC_MODEL_ID,
                             "choices": [{"index": 0, "delta": {"role": "assistant"}, "finish_reason": None}],
-                            "zfilm_routing": {**aux_meta, "tier": req_tier},
-                            "zfilm_status": "已接入云端高速引擎，正在查阅项目上下文并生成回应...",
+                            "zfilm_routing": aux_routing_enriched,
+                            "zfilm_status": (
+                                "已接入 Astra 6.3 旗舰编导引擎，正在深度读取上下文并推演..."
+                                if req_tier == "l3_astra"
+                                else "已接入云端高速引擎，正在查阅项目上下文并生成回应..."
+                            ),
                         }
                         yield f"data: {json.dumps(first_chunk, ensure_ascii=False)}\n\n"
 
-                        for a_ridx in range(MAX_AUX_TOOL_ROUNDS + 1):
+                        for a_ridx in range(aux_max_rounds_s + 1):
                             if cur_aux_resp is None:
                                 break
                             r_p = r_o = r_cr = 0
@@ -4286,7 +5619,7 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                                 not client_disconnected
                                 and ordered_tcs
                                 and (round_finish == "tool_calls" or not round_text_acc)
-                                and a_ridx < MAX_AUX_TOOL_ROUNDS
+                                and a_ridx < aux_max_rounds_s
                             ):
                                 r_mid = r_scrubber.flush()
                                 c_mid = c_scrubber.flush()
@@ -4340,19 +5673,35 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                                     s_kind, s_lbl = _describe_agent_tool_running(tc["name"], t_inp)
                                     yield _make_aux_step_sse(sid, "running", s_kind, s_lbl)
 
-                                    emitted_files_aux: list[dict[str, str]] = []
-                                    res_txt, done_kind, done_lbl = await asyncio.to_thread(
-                                        _execute_agent_tool,
-                                        tc["name"],
-                                        t_inp,
-                                        ws_aux_s,
-                                        emitted_files=emitted_files_aux,
-                                    )
-                                    for f_ev in emitted_files_aux:
-                                        yield _make_aux_file_sse(f_ev["path"], f_ev["content"], f_ev["kind"])
-                                    yield _make_aux_step_sse(sid, "done", done_kind, done_lbl)
+                                    if tc["name"] == "delegate_subagent":
+                                        res_txt = ""
+                                        done_kind = "swarm"
+                                        done_lbl = "跨模型专席并行协同完成"
+                                        async for sub_ev_k, sub_ev_v in _stream_delegate_subagent_batch(
+                                            client, t_inp, ws_aux_s, messages,
+                                            req_id=req_id, created_ts=created_ts,
+                                            auth_src=auth_src, endpoint=request.url.path,
+                                            client_ip=client_ip_req, request=request,
+                                        ):
+                                            if sub_ev_k == "sse":
+                                                yield str(sub_ev_v)
+                                            elif sub_ev_k == "result":
+                                                res_txt, done_lbl = sub_ev_v
+                                        yield _make_aux_step_sse(sid, "done", done_kind, done_lbl)
+                                    else:
+                                        emitted_files_aux: list[dict[str, str]] = []
+                                        res_txt, done_kind, done_lbl = await asyncio.to_thread(
+                                            _execute_agent_tool,
+                                            tc["name"],
+                                            t_inp,
+                                            ws_aux_s,
+                                            emitted_files=emitted_files_aux,
+                                        )
+                                        for f_ev in emitted_files_aux:
+                                            yield _make_aux_file_sse(f_ev["path"], f_ev["content"], f_ev["kind"])
+                                        yield _make_aux_step_sse(sid, "done", done_kind, done_lbl)
 
-                                    if a_ridx == MAX_AUX_TOOL_ROUNDS - 1:
+                                    if a_ridx == aux_max_rounds_s - 1:
                                         res_txt += "\n\n【系统提醒】本轮为最后一次工具查证，请立即基于以上信息输出最终完整回复，勿再发起工具调用。"
                                     if aux_api_mode_s == "responses":
                                         aux_ctx_s["payload"]["input"].append(
@@ -4372,7 +5721,9 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                                         )
 
                                 aux_tool_rounds += 1
-                                if a_ridx == MAX_AUX_TOOL_ROUNDS - 1:
+                                if req_tier == "l3_astra" and aux_api_mode_s == "responses":
+                                    aux_ctx_s["payload"]["reasoning"] = {"effort": "medium"}
+                                if a_ridx == aux_max_rounds_s - 1:
                                     aux_ctx_s["payload"]["tool_choice"] = "none"
                                 try:
                                     cur_aux_resp = await _send_openai_aux_followup(client, aux_ctx_s, stream=True)
@@ -4421,7 +5772,9 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                                         "cache_ttl": "auto",
                                     },
                                 },
-                                "zfilm_routing": {**aux_meta, "tier": req_tier},
+                                "zfilm_routing": _enrich_routing_meta(
+                                    aux_meta, tier=req_tier, model_id=aux_model_used_s, collab_mode=eff_collab_mode
+                                ),
                             }
                             yield f"data: {json.dumps(final_chunk, ensure_ascii=False)}\n\n"
                             yield "data: [DONE]\n\n"
@@ -4467,20 +5820,29 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
         workspace_state_s = body.get("workspace_state") if isinstance(body.get("workspace_state"), dict) else None
 
         # ==================================================================
-        # ZFilm v9.0 Native Swarm Studio Engine (`batch_2` | `all_waves`)
+        # ZFilm v10.0 Native Swarm Studio Engine (`batch_2` | `all_waves`)
+        # Defaults to `gpt-6.3-astra` (`l3_astra`) unless `opus_lead` or OpenAI unavailable
         # ==================================================================
         if swarm_mode_detected in ("batch_2", "all_waves"):
+            sw_use_astra = bool(
+                eff_collab_mode != "opus_lead"
+                and req_tier != "flagship"
+                and bool(_get_env("OPENAI_API_KEY"))
+            )
             api_key_sw = _get_env("ANTHROPIC_API_KEY")
-            if not api_key_sw:
+            if not sw_use_astra and not api_key_sw:
                 counters.failed_requests += 1
                 counters.active_requests = max(0, counters.active_requests - 1)
                 if owns_temp_client:
                     await client.aclose()
                 raise HTTPException(status_code=503, detail="云端推理引擎密钥尚未配置，请联系管理员")
 
+            sw_astra_model_id = _get_env("ZFILM_L3_ASTRA_MODEL", "gpt-6.3-astra")
             sw_base_url = _get_env("ANTHROPIC_BASE_URL", "https://api.anthropic.com").rstrip("/")
             sw_target_url = sw_base_url if sw_base_url.endswith("/v1/messages") else f"{sw_base_url}/v1/messages"
-            sw_model_id = _get_env("ZFILM_OPUS_MODEL", "claude-opus-5-5")
+            sw_model_id = sw_astra_model_id if sw_use_astra else _get_env("ZFILM_OPUS_MODEL", "claude-opus-5-5")
+            sw_tier_used = "l3_astra" if sw_use_astra else "flagship"
+            sw_worker_badge, sw_worker_prov = _model_display_badge(sw_model_id)
             sw_pref_ver = _get_env("ANTHROPIC_VERSION", "2026-10-21")
             sw_raw_cfg = admin_store.get_settings()
             sw_cfg_eff = str(
@@ -4490,7 +5852,7 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
             sw_pref_1h = _default_use_1h_cache_ttl()
             base_sw_payload, sw_routing_meta = build_anthropic_payload(
                 body,
-                model_id=sw_model_id,
+                model_id=_get_env("ZFILM_OPUS_MODEL", "claude-opus-5-5"),
                 effort_override=sw_cfg_eff,
                 use_1h_ttl=sw_pref_1h,
                 include_thinking_display=True,
@@ -4498,18 +5860,19 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                 include_tools=False,
                 max_tokens_cap=32000,
             )
-            sw_routing_meta = {
-                **(swarm_pre_routing_meta or {}),
-                **sw_routing_meta,
-                "tier": "flagship",
-                "swarm_mode": swarm_mode_detected,
-            }
+            sw_routing_meta = _enrich_routing_meta(
+                {**(swarm_pre_routing_meta or {}), **sw_routing_meta, "swarm_mode": swarm_mode_detected},
+                tier=sw_tier_used,
+                model_id=sw_model_id,
+                collab_mode=eff_collab_mode,
+                providers=[sw_worker_prov],
+            )
             sw_routing_meta.pop("_local_swarm_mode", None)
             sw_routing_meta.pop("_cache_ttl", None)
 
             async def _swarm_sse_generator() -> AsyncIterator[str]:
                 in_tok = cw_tok = cr_tok = out_tok = 0
-                used_ttl_sw = "1h" if sw_pref_1h else "5m"
+                used_ttl_sw = "auto" if sw_use_astra else ("1h" if sw_pref_1h else "5m")
                 max_cap_sw = 32000
                 verified_schema: dict[str, Any] = {
                     "ver": sw_pref_ver,
@@ -4541,6 +5904,8 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                             {
                                 "id": w["id"],
                                 "role": w["role"],
+                                "model": str(w.get("model") or sw_worker_badge),
+                                "provider": str(w.get("provider") or sw_worker_prov),
                                 "target": scrub_brand_leaks(w["target"]),
                                 "status": w["status"],
                                 "chars": int(w["chars"]),
@@ -4621,8 +5986,107 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                             cache_read_tokens=cr_tok if charge_usage else 0,
                             cache_ttl=used_ttl_sw,
                             ttft_ms=ttft_ms,
+                            model_tier=sw_tier_used,
+                            model_name=sw_model_id,
                         )
                     return in_tok, cw_tok, cr_tok, out_tok, prompt_tok_val
+
+                async def _run_swarm_astra_call(
+                    dyn_prompt: str,
+                    *,
+                    max_out_tokens: int = 24576,
+                    effort: str = "medium",
+                    on_start: Any = None,
+                    on_delta: Any = None,
+                ) -> dict[str, Any]:
+                    """Run one Swarm worker against OpenAI `gpt-6.3-astra` `/v1/responses` with byte-identical static prefix."""
+                    nonlocal in_tok, cr_tok, out_tok, first_token_ts, saw_real_output
+                    openai_key_sw = _get_env("OPENAI_API_KEY")
+                    target_url_sw = f"{_get_openai_base_v1()}/responses"
+                    w_body = copy.deepcopy(body)
+                    w_body["disable_tools"] = True
+                    w_body["max_tokens"] = max(24576, int(max_out_tokens))
+                    w_msgs = list(w_body.get("messages") or [])
+                    w_msgs.append({"role": "user", "content": dyn_prompt})
+                    w_body["messages"] = w_msgs
+                    p_oai, _, _ = build_openai_responses_payload(
+                        w_body,
+                        model_id=sw_astra_model_id,
+                        tier="l3_astra",
+                        stream=True,
+                        include_tools=False,
+                        reasoning_effort=_clamp_openai_reasoning_effort(sw_astra_model_id, effort, default_effort="medium"),
+                        allow_delegate=False,
+                    )
+                    hdrs_sw = {"Authorization": f"Bearer {openai_key_sw}", "Content-Type": "application/json"}
+                    req_sw = client.build_request(
+                        "POST", target_url_sw,
+                        content=json.dumps(p_oai, ensure_ascii=False).encode("utf-8"),
+                        headers=hdrs_sw,
+                        timeout=httpx.Timeout(connect=12.0, read=240.0, write=30.0, pool=15.0),
+                    )
+                    resp_sw = await client.send(req_sw, stream=True)
+                    if resp_sw.status_code >= 400:
+                        eb = await resp_sw.aread()
+                        await resp_sw.aclose()
+                        raise RuntimeError(f"HTTP {resp_sw.status_code}: {eb.decode('utf-8', errors='replace')[:200]}")
+
+                    r_p = r_cr = r_out = 0
+                    text_acc: list[str] = []
+                    stop_r = ""
+                    l_buf = ""
+                    started_fired = False
+                    try:
+                        async for raw_c in resp_sw.aiter_text():
+                            l_buf += raw_c
+                            while "\n" in l_buf:
+                                rl, l_buf = l_buf.split("\n", 1)
+                                ln = rl.strip()
+                                if not ln.startswith("data:"):
+                                    continue
+                                ds = ln[5:].strip()
+                                if not ds or ds == "[DONE]":
+                                    continue
+                                try:
+                                    ev = json.loads(ds)
+                                except Exception:
+                                    continue
+                                et = str(ev.get("type") or "")
+                                if et == "response.created" and not started_fired:
+                                    started_fired = True
+                                    if callable(on_start):
+                                        on_start()
+                                elif et == "response.output_text.delta" and ev.get("delta"):
+                                    seg_t = str(ev["delta"])
+                                    text_acc.append(seg_t)
+                                    saw_real_output = True
+                                    if first_token_ts is None:
+                                        first_token_ts = time.time()
+                                    if not started_fired:
+                                        started_fired = True
+                                        if callable(on_start):
+                                            on_start()
+                                    if callable(on_delta):
+                                        on_delta(len(seg_t))
+                                elif et == "response.completed":
+                                    ro = ev.get("response") if isinstance(ev.get("response"), dict) else {}
+                                    u = ro.get("usage") if isinstance(ro.get("usage"), dict) else {}
+                                    r_p = int(u.get("input_tokens") or r_p)
+                                    r_out = int(u.get("output_tokens") or r_out)
+                                    itd = u.get("input_tokens_details") if isinstance(u.get("input_tokens_details"), dict) else {}
+                                    r_cr = int(itd.get("cached_tokens") or r_cr)
+                                    if str(ro.get("status") or "") == "incomplete":
+                                        stop_r = "max_tokens"
+                                elif et in ("error", "response.failed"):
+                                    raise RuntimeError(str(ev)[:200])
+                    finally:
+                        r_in_uncached = max(0, r_p - r_cr)
+                        in_tok += r_in_uncached
+                        cr_tok += r_cr
+                        out_tok += r_out
+                        with contextlib.suppress(Exception):
+                            await resp_sw.aclose()
+                    return {"text": "".join(text_acc), "stop_reason": stop_r, "in_tok": max(0, r_p - r_cr), "cw_tok": 0, "cr_tok": r_cr, "out_tok": r_out}
 
                 async def _open_swarm_anthropic(payload_in: dict[str, Any]) -> httpx.Response:
                     nonlocal used_ttl_sw, max_cap_sw
@@ -4814,6 +6278,8 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                             {
                                 "id": "master-index",
                                 "role": "总控导演·总目录索引",
+                                "model": sw_worker_badge,
+                                "provider": sw_worker_prov,
                                 "target": "00_总目录索引.md",
                                 "status": "done",
                                 "chars": len(index_md),
@@ -4826,11 +6292,13 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                         w_idx = {
                             "id": "master-index",
                             "role": "总控导演·总目录索引",
+                            "model": sw_worker_badge,
+                            "provider": sw_worker_prov,
                             "target": "00_总目录索引.md",
                             "status": "running",
                             "chars": 0,
                             "elapsed_s": 0.0,
-                            "detail": "正在构建全局分段蓝图并预热 1h 共享缓存...",
+                            "detail": "正在构建全局分段蓝图并预热共享前缀缓存...",
                         }
                         workers_state.append(w_idx)
                         yield _make_swarm_sse(completed=False)
@@ -4846,13 +6314,17 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                         t_p0 = time.time()
 
                         async def _run_phase0() -> str:
-                            resp_p0 = await _open_swarm_anthropic(p0_payload)
-
                             def _on_p0_delta(n_ch: int) -> None:
                                 w_idx["chars"] += n_ch
                                 w_idx["elapsed_s"] = round(time.time() - t_p0, 1)
 
-                            res_p0 = await _consume_swarm_stream(resp_p0, on_delta=_on_p0_delta)
+                            if sw_use_astra:
+                                res_p0 = await _run_swarm_astra_call(
+                                    p0_prompt, max_out_tokens=24576, effort="low", on_delta=_on_p0_delta
+                                )
+                            else:
+                                resp_p0 = await _open_swarm_anthropic(p0_payload)
+                                res_p0 = await _consume_swarm_stream(resp_p0, on_delta=_on_p0_delta)
                             return scrub_brand_leaks(res_p0["text"]).strip()
 
                         p0_task = asyncio.create_task(_run_phase0())
@@ -4980,6 +6452,8 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                         w_entry = {
                             "id": f"seg-{s_num:02d}",
                             "role": f"分镜子代理 #{w_i}",
+                            "model": sw_worker_badge,
+                            "provider": sw_worker_prov,
                             "target": f"第{s_num:02d}段 · {str(seg.get('title') or '')[:18]}",
                             "status": "queued",
                             "chars": 0,
@@ -5022,8 +6496,6 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                                 stream=True,
                             )
                             try:
-                                resp_w = await _open_swarm_anthropic(w_payload)
-
                                 def _on_w_start() -> None:
                                     if order_idx == 0:
                                         first_worker_warmed.set()
@@ -5032,7 +6504,14 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                                     w_st["chars"] += n_ch
                                     w_st["elapsed_s"] = round(time.time() - t_w0, 1)
 
-                                res_w = await _consume_swarm_stream(resp_w, on_start=_on_w_start, on_delta=_on_w_delta)
+                                if sw_use_astra:
+                                    res_w = await _run_swarm_astra_call(
+                                        dyn_prompt, max_out_tokens=24576, effort="high",
+                                        on_start=_on_w_start, on_delta=_on_w_delta,
+                                    )
+                                else:
+                                    resp_w = await _open_swarm_anthropic(w_payload)
+                                    res_w = await _consume_swarm_stream(resp_w, on_start=_on_w_start, on_delta=_on_w_delta)
                                 if order_idx == 0:
                                     first_worker_warmed.set()
                                 clean_seg = scrub_brand_leaks(res_w["text"]).strip()
@@ -5045,15 +6524,20 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                                         dyn_prompt
                                         + "\n\n【系统收敛提醒】请将内部思考压至极简，立即直接输出本段完整五栏分镜正文。"
                                     )
-                                    rec_payload = _build_swarm_worker_payload(
-                                        prefix_bundle,
-                                        rec_prompt,
-                                        max_tokens=8192,
-                                        effort="low",
-                                        stream=True,
-                                    )
-                                    resp_rec = await _open_swarm_anthropic(rec_payload)
-                                    res_rec = await _consume_swarm_stream(resp_rec, on_delta=_on_w_delta)
+                                    if sw_use_astra:
+                                        res_rec = await _run_swarm_astra_call(
+                                            rec_prompt, max_out_tokens=24576, effort="low", on_delta=_on_w_delta
+                                        )
+                                    else:
+                                        rec_payload = _build_swarm_worker_payload(
+                                            prefix_bundle,
+                                            rec_prompt,
+                                            max_tokens=8192,
+                                            effort="low",
+                                            stream=True,
+                                        )
+                                        resp_rec = await _open_swarm_anthropic(rec_payload)
+                                        res_rec = await _consume_swarm_stream(resp_rec, on_delta=_on_w_delta)
                                     clean_seg = scrub_brand_leaks(res_rec["text"]).strip()
 
                                 if not clean_seg:
@@ -5270,7 +6754,8 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                 headers={
                     "Cache-Control": "no-cache, no-transform",
                     "X-Accel-Buffering": "no",
-                    "X-ZFilm-Tier-Used": "flagship",
+                    "X-ZFilm-Tier-Used": sw_tier_used,
+                    "X-ZFilm-Model-Used": sw_model_id,
                 },
             )
         try:
@@ -5280,8 +6765,71 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
             used_ttl_s = str(routing_meta.pop("_cache_ttl", "5m"))
             actual_anth_tier_s = str(routing_meta.pop("_actual_tier", anth_fallback_tier))
             actual_anth_model_s = str(routing_meta.pop("_model_id", "") or _get_env("ZFILM_OPUS_MODEL", "claude-opus-5-5"))
-            routing_meta["tier"] = actual_anth_tier_s
+            routing_meta = _enrich_routing_meta(
+                routing_meta, tier=actual_anth_tier_s, model_id=actual_anth_model_s, collab_mode=eff_collab_mode
+            )
         except Exception:
+            # Graceful reverse fallback: if `opus_lead` Anthropic fails & OpenAI is available, fall back to Astra 6.3!
+            if eff_collab_mode == "opus_lead" and bool(_get_env("OPENAI_API_KEY")):
+                try:
+                    fb_resp, fb_meta, fb_ctx = await _open_openai_aux_request(client, body, tier="l3_astra", stream=True)
+                    fb_model = str(fb_ctx.get("model_id") or _get_env("ZFILM_L3_ASTRA_MODEL", "gpt-6.3-astra"))
+                    fb_routing = _enrich_routing_meta(fb_meta, tier="l3_astra", model_id=fb_model, collab_mode="auto")
+
+                    async def _opus_to_astra_fallback_sse() -> AsyncIterator[str]:
+                        c_sc = SlidingWindowLeakScrubber(holdback_chars=36)
+                        p_t = o_t = cr_t = 0
+                        l_buf = ""
+                        try:
+                            yield f"data: {json.dumps({'id': req_id, 'object': 'chat.completion.chunk', 'created': created_ts, 'model': PUBLIC_MODEL_ID, 'choices': [{'index': 0, 'delta': {'role': 'assistant'}, 'finish_reason': None}], 'zfilm_routing': fb_routing, 'zfilm_status': 'Opus 专席瞬时波动，已无缝切换 Astra 6.3 旗舰引擎继续...'}, ensure_ascii=False)}\n\n"
+                            async for rc in fb_resp.aiter_text():
+                                l_buf += rc
+                                while "\n" in l_buf:
+                                    rl, l_buf = l_buf.split("\n", 1)
+                                    ln = rl.strip()
+                                    if not ln.startswith("data:"):
+                                        continue
+                                    ds = ln[5:].strip()
+                                    if not ds or ds == "[DONE]":
+                                        continue
+                                    try:
+                                        ev = json.loads(ds)
+                                    except Exception:
+                                        continue
+                                    et = str(ev.get("type") or "")
+                                    if et == "response.output_text.delta" and ev.get("delta"):
+                                        co = c_sc.feed(str(ev["delta"]))
+                                        if co:
+                                            yield f"data: {json.dumps({'id': req_id, 'object': 'chat.completion.chunk', 'created': created_ts, 'model': PUBLIC_MODEL_ID, 'choices': [{'index': 0, 'delta': {'content': co}, 'finish_reason': None}]}, ensure_ascii=False)}\n\n"
+                                    elif et == "response.completed":
+                                        u = (ev.get("response") or {}).get("usage") or {}
+                                        p_t = int(u.get("input_tokens") or p_t)
+                                        o_t = int(u.get("output_tokens") or o_t)
+                                        cr_t = int((u.get("input_tokens_details") or {}).get("cached_tokens") or cr_t)
+                            crem = c_sc.flush()
+                            if crem:
+                                yield f"data: {json.dumps({'id': req_id, 'object': 'chat.completion.chunk', 'created': created_ts, 'model': PUBLIC_MODEL_ID, 'choices': [{'index': 0, 'delta': {'content': crem}, 'finish_reason': None}]}, ensure_ascii=False)}\n\n"
+                            yield f"data: {json.dumps({'id': req_id, 'object': 'chat.completion.chunk', 'created': created_ts, 'model': PUBLIC_MODEL_ID, 'choices': [{'index': 0, 'delta': {}, 'finish_reason': 'stop'}], 'usage': {'prompt_tokens': p_t, 'completion_tokens': o_t, 'total_tokens': p_t + o_t, 'cache_read_input_tokens': cr_t, 'prompt_tokens_details': {'uncached_input_tokens': max(0, p_t - cr_t), 'cached_tokens': cr_t, 'cache_read_input_tokens': cr_t, 'cache_creation_tokens': 0, 'cache_ttl': 'auto'}}, 'zfilm_routing': fb_routing}, ensure_ascii=False)}\n\n"
+                            yield "data: [DONE]\n\n"
+                        finally:
+                            with contextlib.suppress(Exception):
+                                await fb_resp.aclose()
+                            counters.active_requests = max(0, counters.active_requests - 1)
+                            if owns_temp_client:
+                                await client.aclose()
+
+                    return StreamingResponse(
+                        _opus_to_astra_fallback_sse(),
+                        media_type="text/event-stream",
+                        headers={
+                            "Cache-Control": "no-cache, no-transform",
+                            "X-Accel-Buffering": "no",
+                            "X-ZFilm-Tier-Used": "l3_astra",
+                            "X-ZFilm-Model-Used": fb_model,
+                        },
+                    )
+                except Exception:
+                    pass
             counters.failed_requests += 1
             counters.active_requests = max(0, counters.active_requests - 1)
             if owns_temp_client:
@@ -5695,17 +7243,33 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                                 orig_blk["_running_emitted"] = True
                                 yield _make_step_sse(sid, "running", s_kind, s_lbl)
 
-                            emitted_files_step: list[dict[str, str]] = []
-                            res_txt, done_kind, done_lbl = await asyncio.to_thread(
-                                _execute_agent_tool,
-                                tu_clean["name"],
-                                tu_clean["input"],
-                                workspace_state_s,
-                                emitted_files=emitted_files_step,
-                            )
-                            for f_ev in emitted_files_step:
-                                yield _make_file_sse(f_ev["path"], f_ev["content"], f_ev["kind"])
-                            yield _make_step_sse(sid, "done", done_kind, done_lbl)
+                            if tu_clean["name"] == "delegate_subagent":
+                                res_txt = ""
+                                done_kind = "swarm"
+                                done_lbl = "跨模型专席并行协同完成"
+                                async for sub_ev_k, sub_ev_v in _stream_delegate_subagent_batch(
+                                    client, tu_clean["input"], workspace_state_s, messages,
+                                    req_id=req_id, created_ts=created_ts,
+                                    auth_src=auth_src, endpoint=request.url.path,
+                                    client_ip=client_ip_req, request=request,
+                                ):
+                                    if sub_ev_k == "sse":
+                                        yield str(sub_ev_v)
+                                    elif sub_ev_k == "result":
+                                        res_txt, done_lbl = sub_ev_v
+                                yield _make_step_sse(sid, "done", done_kind, done_lbl)
+                            else:
+                                emitted_files_step: list[dict[str, str]] = []
+                                res_txt, done_kind, done_lbl = await asyncio.to_thread(
+                                    _execute_agent_tool,
+                                    tu_clean["name"],
+                                    tu_clean["input"],
+                                    workspace_state_s,
+                                    emitted_files=emitted_files_step,
+                                )
+                                for f_ev in emitted_files_step:
+                                    yield _make_file_sse(f_ev["path"], f_ev["content"], f_ev["kind"])
+                                yield _make_step_sse(sid, "done", done_kind, done_lbl)
                             tool_trace_s.append((tu_clean["name"], tu_clean["input"], res_txt))
                             tool_results.append(
                                 {

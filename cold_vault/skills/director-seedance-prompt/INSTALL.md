@@ -1,6 +1,6 @@
 # 安装：独立版
 
-版本：2026-11-13-v25
+版本：2026-12-11-v42
 
 1. 校对随包 `.sha256` 后解压，得到完整的 `director-seedance-prompt/` 文件夹。
 2. 放入当前宿主技能目录。Claude Code 的目录为 `~/.claude/skills/`，其他宿主按其说明。
@@ -11,14 +11,8 @@
 
 作者：MARIOZHAOFAN｜微信：MARIOZHAOFAN｜抖音：晚上睡不赵
 
-角色、场景和道具资产方法及视频规则反推功能已经内置。实际生图仍使用宿主工具或用户授权接口；缺少工具时按 [能力降级](knowledge/02G_IMAGE_CAPABILITY_FALLBACK.md)执行。用户确认无生图后交付所需资产的生图提示词并继续文生，不虚构已生成图片。
+角色、场景和道具资产方法、视频规则反推和翻唱演唱三项功能已经内置。实际生图仍使用宿主工具或用户授权接口；缺少工具时按 [能力降级](knowledge/02G_IMAGE_CAPABILITY_FALLBACK.md)执行。用户确认无生图后交付所需资产的生图提示词并继续文生，不虚构已生成图片。
 
-通用提示词检查需要 Python 3.10+，只使用标准库；媒体取证需要实际可访问的视频、音轨和相应环境，具体见 [媒体运行说明](capabilities/reference-rule-extraction/RUNTIME.md)。安装包不带外部程序、模型或私密凭据。
+通用提示词检查需要 Python 3.10+，只使用标准库；角色板盖头脚本 `scripts/mask_front_head.py` 另需 Pillow，没有时按资产预制规则手动用背景色盖掉正面全身的头部；媒体取证需要实际可访问的视频、音轨和相应环境，具体见 [媒体运行说明](capabilities/reference-rule-extraction/RUNTIME.md)。安装包不带外部程序、模型或私密凭据。
 
-可在安装目录运行：
-
-```text
-python -B -m unittest discover -s scripts -p "test_*.py"
-```
-
-运行测试不等于实际生图、生成视频或取得用户验收。完整能力索引见 [README.md](README.md)，文件完整性见 `package-manifest.json`，版权与使用限制见 [LICENSE](LICENSE)。
+完整能力索引见 [README.md](README.md)，文件完整性见 `package-manifest.json`，版权与使用限制见 [LICENSE](LICENSE)。

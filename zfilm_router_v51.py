@@ -98,6 +98,7 @@ def build_asset_preproduction_skill_bundle(web_studio: bool = True) -> str:
             "   - **中格与右格（右侧并排两个竖向全身格）**：中格**正面全身**、右格**背面全身**，均从头顶到鞋底完整入画并上下留边，自然直立，衣服前后轮廓、双手与双脚鞋履清楚；正面全身照常画出完整头部（严禁写成无头人像）。\n"
             "   - **绝对零文字与零杂栏红线**：画面内**严禁出现任何中英文文字、字幕、姓名标签、人物简介栏、身高/年龄/属性参数栏、色卡标号、水印、底部道具拆解小图或第四分格**！提示词正文严禁出现“人物卡 / 属性栏 / 资料栏 / 姓名牌 / 文字标注 / 道具条 / 设定表”等诱导生图模型画文字与额外分栏的词！\n"
             "   - **干净中性灰底与 04A 真实肤质**：干净中性浅灰/纯白背景、柔和均匀中性光、真实皮肤血色与纹理；不加电影滤镜或极浅景深。\n"
+            "   - **v42 静态资产预制补充铁律**：① 主角、反复出现的重要配角与关键道具在外观未定且无参考图时，先用文字给 **3–5 个差别明显的设计方向**（轮廓、配色、材质与最显眼特征，每项 1–2 句）供用户选定或混搭后再出图（外观已明确或已有参考图则直接输出生图提示词；一次性小配角/普通物件跳过此步）；② 大头特写采用自然 70–100mm 证件照级肖像透视；③ 人物与动物（宠物/灵宠/坐骑）的不对称配饰、花纹、疤痕或特征一律按**“人物/动物自身左右”**书写（如“角色左肩”“它自己的左耳缺一角”），防止背面视图镜像反左右；④ 场景图有正反两向时，单段视频最多只绑定一张与本段主要镜头朝向一致的场景图；空间复杂多轮摆错时可补一张无字无人的简单俯视布局线稿图；按栏返修仅动出错的单个视图，其余已验收视图冻结不变。\n"
             "5. **严禁终端命令、假路径与提前脑补验收（Web 环境无 bash 工具！）**：\n"
             "   - **绝对禁止**输出任何 ```` ```bash ```` / ```` ```sh ```` / ```` ```python ```` 代码块、命令指令、`/tmp/...` 或 `/home/...` 虚构文件路径，也严禁输出 `<tool_call>` 标签！\n"
             "   - **绝对禁止**在用户未点击生图并回传真实图片之前，脑补或伪造「资产验收通过」「画面清晰无误」等假验收结论！\n"
@@ -114,7 +115,7 @@ def build_asset_preproduction_skill_bundle(web_studio: bool = True) -> str:
 
 
 def build_screenwriter_skill_bundle(sub_mode: str = "draft") -> str:
-    """100% verbatim viral-screenwriter modules routed by task (`brainstorm` | `diagnose` | `draft`)."""
+    """100% verbatim viral-screenwriter v21 modules routed by task (`brainstorm` | `evaluate` | `diagnose` | `draft`)."""
     sk_md = _skill_ref("viral-screenwriter", "SKILL.md", 7500)
     cb_md = _skill_ref("viral-screenwriter", "references/coffee-break-method.md", 4000)
     sq_md = _skill_ref("viral-screenwriter", "references/soul-questioning.md", 4000)
@@ -123,31 +124,60 @@ def build_screenwriter_skill_bundle(sub_mode: str = "draft") -> str:
     nat_md = _skill_ref("viral-screenwriter", "references/dialogue-naturalness.md", 6500)
     hoff_md = _skill_ref("viral-screenwriter", "references/director-handoff.md", 4000)
     dir_01a = _skill_ref("director-seedance-prompt", "knowledge/01A_SCREENWRITER_HANDOFF.md", 3500)
+    eval_md = _skill_ref("viral-screenwriter", "references/project-evaluation.md", 6500)
+    craft_prem = _skill_ref("viral-screenwriter", "references/library/craft-premise.md", 3600)
+    craft_struct = _skill_ref("viral-screenwriter", "references/library/craft-structure.md", 3200)
+    craft_cast = _skill_ref("viral-screenwriter", "references/library/craft-cast.md", 3200)
+    craft_scene = _skill_ref("viral-screenwriter", "references/library/craft-scene.md", 3600)
+
+    v21_rules_tail = (
+        "【viral-screenwriter v21 同步硬规】① 剧名、集号、场头不加 `#` Markdown 标题符；"
+        "② 台词遵守落点句词序（把真正扎心/反转/定调的核心信息落在句尾，避免句首摊平）；"
+        "③ 维护项目《接续.md》时同步记录「已否定方向及理由」，防止返工重走回头路；"
+        "④ 严禁输出 `<tool_call>` 或 `write_file` 标签。"
+    )
+
+    if sub_mode == "evaluate":
+        return "\n\n".join(filter(None, [
+            "【已加载原版 Skill：viral-screenwriter v21 · 九维只评不改项目评估协议】",
+            sk_md,
+            eval_md,
+            craft_prem,
+            craft_struct,
+            craft_cast,
+            craft_scene,
+            "【执行提醒（九维只评不改）】当前处于项目评估阶段：严格只评不改，严禁擅自重写剧本正文！逐维给出客观诊断、具体场次/句段依据、硬伤优先级与可执行改法方向；涉及未实测的平台/市场数据时显式标明为假设，不伪造播放量预测。" + v21_rules_tail,
+        ]))
 
     if sub_mode == "brainstorm":
         return "\n\n".join(filter(None, [
-            "【已加载原版 Skill：viral-screenwriter · Coffee Break 创意发散与共创协议】",
+            "【已加载原版 Skill：viral-screenwriter v21 · Coffee Break 创意发散与共创协议】",
             sk_md,
             cb_md,
             sq_md,
-            "【执行提醒】内部完成『人物×处境反差九格』与『同一前提三种类型化走法』筛选后，向用户交付有实质行动与后果差异的推荐方案与备选方案（具体写清谁在什么处境做什么、对方如何反制、导致什么后果与取舍），停笔等待用户选定方向，绝不提前跳入分镜拆解或输出代码标签！",
+            craft_prem,
+            "【执行提醒】内部完成『人物×处境反差九格』与『同一前提三种类型化走法』筛选后，向用户交付有实质行动与后果差异的推荐方案与备选方案（具体写清谁在什么处境做什么、对方如何反制、导致什么后果与取舍），停笔等待用户选定方向，绝不提前跳入分镜拆解！" + v21_rules_tail,
         ]))
     if sub_mode == "diagnose":
         return "\n\n".join(filter(None, [
-            "【已加载原版 Skill：viral-screenwriter · notes-only 剧本诊断与台词自然化排查】",
+            "【已加载原版 Skill：viral-screenwriter v21 · notes-only 剧本诊断与台词自然化排查】",
             sk_md,
+            eval_md,
             hoff_md,
             dir_01a,
             nat_md,
-            "【执行提醒（先诊断对齐 → 等用户确认 → 再按授权范围窄修）】当前处于 `notes-only` 诊断阶段：绝不一上来重写整部剧本！逐项定位集-场位置/原句、具体问题（人物动机/因果漏洞/信息差缺失/10类作者腔AI味台词）、影响与最小改法示范，停笔请用户确认修改哪些条目及先改哪几集/哪几场。",
+            craft_scene,
+            "【执行提醒（先诊断对齐 → 等用户确认 → 再按授权范围窄修）】当前处于 `notes-only` 诊断阶段：绝不一上来重写整部剧本！逐项定位集-场位置/原句、具体问题（人物动机/因果漏洞/信息差缺失/10类作者腔AI味台词/落点句词序问题）、影响与最小改法示范，区分已核实事实与假设，停笔请用户确认修改哪些条目及先改哪几集/哪几场。" + v21_rules_tail,
         ]))
     return "\n\n".join(filter(None, [
-        "【已加载原版 Skill：viral-screenwriter · 标准五项项目资料 + 分批剧本成稿合同 + 台词自然化】",
+        "【已加载原版 Skill：viral-screenwriter v21 · 标准五项项目资料 + 分批剧本成稿合同 + 台词自然化】",
         sk_md,
         fmt_md,
         deliv_md,
         nat_md,
-        "【执行提醒】严格遵守交付合同：① 默认完整稿按『《剧名》 → **项目类型：** → **一句话介绍：** → **项目梗概：** → **人物小传：**（含行为原则、能力与缺点平衡、伏笔细节，禁交空泛登记表） → 当前批正文（每次最多2集！场头 `1-1地点 夜 外`，每集首场将剧情简介、剧集记忆锚点与本集钩子自然融入首幅可见画面与行动，`△` 动作独立成段 + 去AI味真人口语逐字对白） → **后续故事情节节奏：**』完整写出，绝不用几句片段敷衍，也绝不在标准剧本阶段擅自输出 `CUT`、时码或分镜表！② 严禁输出 `<tool_call>` 或 `write_file` 标签。",
+        craft_cast,
+        craft_scene,
+        "【执行提醒】严格遵守交付合同：① 默认完整稿按『《剧名》 → **项目类型：** → **一句话介绍：** → **项目梗概：** → **人物小传：**（含行为原则、能力与缺点平衡、伏笔细节，禁交空泛登记表） → 当前批正文（每次最多2集！场头 `1-1地点 夜 外`，不加 `#` 标题符；每集首场将剧情简介、剧集记忆锚点与本集钩子自然融入首幅可见画面与行动，`△` 动作独立成段 + 去AI味真人口语逐字对白与落点句词序） → **后续故事情节节奏：**』完整写出，绝不用几句片段敷衍，也绝不在标准剧本阶段擅自输出 `CUT`、时码或分镜表！" + v21_rules_tail,
     ]))
 
 
@@ -166,12 +196,41 @@ _MASTER_INDEX_TEMPLATE_SPEC = (
 )
 
 
+_RE_REGIONAL_ACCENT_CUE = re.compile(
+    r"方言|口音|川渝|四川话|重庆话|粤语|广东话|东北话|东北腔|陕西话|陕北|闽南|台腔|港普|吴语|沪语|上海话|"
+    r"河南话|山东话|天津话|北京腔|京片子|胡同|武汉话|长沙话|湘语|赣语|客家|贵州话|云南话|乡音|土话|dialect|accent",
+    flags=re.IGNORECASE,
+)
+_RE_CHILD_PET_CUE = re.compile(
+    r"萌宝|萌宠|婴儿|幼童|小孩|儿童|宝宝|娃娃|小女孩|小男孩|小猫|小狗|猫咪|狗狗|橘猫|布偶|狸花|金毛|柯基|柴犬|哈士奇|灵宠|宠物|小动物|puppy|kitten|toddler",
+    flags=re.IGNORECASE,
+)
+_RE_FOLK_FANTASY_CUE = re.compile(
+    r"民俗|志怪|中式奇幻|山海|狐仙|古村|道观|祠堂|阴阳|民间传说|聊斋|奇谭|傩戏|纸人|扎纸|赶尸|鬼市|长生|隐士|神仙",
+    flags=re.IGNORECASE,
+)
+
+_DIRECTOR_V42_WEB_HARD_RULES = (
+    "\n【director-seedance-prompt v42 Web 工作台同步硬规】\n"
+    "1. **默认直编 Seedance 2.5（`Tmax=30s`，默认 `20–30s`）**：除非用户显式指定其他视频模型或版本，直接按 Seedance 2.5 编译，**绝不再反问视频版本**（仅在光影运镜规则尚未确定时合并确认规则来源）。\n"
+    "2. **Web 工作台强制 `canvas_mode=none`**：当前为网页制片工作台，**严禁按 `02M_CANVAS_EXECUTION.md` 向网页用户反问是否接入本地画布 CLI 或要求运行本地命令行**。\n"
+    "3. **v42 核心绑定与 M38–M43 防错硬规**：\n"
+    "   - 人物 `@图片N` 必须严格按**本段首次出场先后顺序**编号，严禁跳号/乱序；支持深度视频参考；\n"
+    "   - 同一道具不双挂多张状态图，只露一角的物体不挂完整参考图；\n"
+    "   - 对白 CUT 同框不说话者必须明确写明 **`不说话时闭口`**（防口型串扰）；\n"
+    "   - 已绑定场景参考图且段内光照不变时，**不逐镜重复写光**；\n"
+    "   - 严禁重抄台词原字描述语气或卡反应（M38）、严禁视觉描述写文学比喻（M42）或把情绪写成眼睛发光等特效（M43）、`【画面限制】` 严禁堆砌过多补丁句（M41）；\n"
+    "   - 工程模式每段在五栏提示词框**外**（如速览表后）附简明「本段导演新增」清单（仅列本段导演补充的剧本未明写细节，绝不写入五栏提示词正文）。"
+)
+
+
 def build_director_skill_bundle(
     sub_mode: str = "compile_25",
     style_pack: str = "auto",
     wants_over_30s: bool = False,
+    user_text: str = "",
 ) -> str:
-    """100% verbatim director-seedance-prompt core cards, standard example & selected style pack."""
+    """100% verbatim director-seedance-prompt v42 core cards, standard example, on-demand 05I/05H & selected style pack."""
     sk_md = _skill_ref("director-seedance-prompt", "SKILL.md", 9500)
     c00 = _skill_ref("director-seedance-prompt", "knowledge/00_CORE_CARD.md", 4500)
     ex_std = _skill_ref("director-seedance-prompt", "examples/seedance_25_standard.md", 3000)
@@ -181,7 +240,7 @@ def build_director_skill_bundle(
         re_md = _skill_ref("director-seedance-prompt", "capabilities/reference-rule-extraction/REFERENCE_RULE_EXTRACTION.md", 6000)
         wc_md = _skill_ref("director-seedance-prompt", "capabilities/reference-rule-extraction/references/writing-contract.md", 6000)
         return "\n\n".join(filter(None, [
-            "【已加载原版 Skill：director-seedance-prompt · 光影运镜表演规则反推】",
+            "【已加载原版 Skill：director-seedance-prompt v42 · 光影运镜表演规则反推】",
             sr, re_md, wc_md,
         ]))
 
@@ -190,14 +249,15 @@ def build_director_skill_bundle(
         sr = _skill_ref("director-seedance-prompt", "knowledge/styles/STYLE_ROUTER.md", 3200)
         beat_spec = (
             "【ZFilm 分场节拍拆段与《00_总目录索引.md》规划规范（本轮仅做整集拆段规划，严禁提前展开五栏提示词！）】\n"
-            "1. **通盘扫描整集剧本**：按戏剧因果拐点、情绪递进与空间连续性，将整集剧本科学切分为若干个单段时长严格 `≤ 30 秒`（建议 `15–30 秒/段`）的连续段落（如 `第01段（建议25秒）`、`第02段（建议28秒）`…）。\n"
+            "1. **通盘扫描整集剧本**：按戏剧因果拐点、情绪递进与空间连续性，将整集剧本科学切分为若干个单段时长严格 `≤ 30 秒`（建议 `20–30 秒/段`）的连续段落（如 `第01段（建议25秒）`、`第02段（建议28秒）`…）。\n"
             "2. **必须输出标准《00_总目录索引》全局分段索引表**：\n"
             + _MASTER_INDEX_TEMPLATE_SPEC
             + "\n   （在索引表下方可补充各段起止场次、戏剧节拍拐点、主导景别焦段递进与主辅光色温反差说明。）\n"
             "3. **停步衔接铁律**：规划表与总目录索引输出完毕后**立即停笔**，礼貌提示用户确认拆段节奏（确认后可直接点击下方按钮启动蜂群并线生成首 2 段（第 01 ∥ 02 段）五栏导演分镜，或按总索引分波并线跑完本集），本轮**不要输出** `【运镜与时间轴】` 五栏正文！"
+            + _DIRECTOR_V42_WEB_HARD_RULES
         )
         return "\n\n".join(filter(None, [
-            "【已加载原版 Skill：director-seedance-prompt · 分场节拍拆段与视听调度规划】",
+            "【已加载原版 Skill：director-seedance-prompt v42 · 分场节拍拆段与视听调度规划】",
             c00,
             wf_02a,
             sr,
@@ -211,9 +271,10 @@ def build_director_skill_bundle(
             "1. **先输出《改动核销清单》**：开头用 2–4 行简明列出本次修改的段落号/CUT镜号、具体改动维度与依据（如承接审片修正意见或用户指定镜头微调）。\n"
             "2. **未点名部分 100% 物理冻结**：严格保持未提及的镜头、时码分配、人物身份绑定（`@图片N`）、台词、轴线方向与基础光影风格一字不改！\n"
             "3. **最小有界交付**：若用户仅改某一段中的个别镜头，只输出**修订后的该段完整纯五栏提示词**（便于用户直接复制替换投产，段末可附 `#### 📊 第0X段镜头速览表`），**严禁把未修改的其他段落重刷一遍，也严禁在窄修模式下擅自追加无关资产盘点表**！"
+            + _DIRECTOR_V42_WEB_HARD_RULES
         )
         return "\n\n".join(filter(None, [
-            "【已加载原版 Skill：director-seedance-prompt · 02K 局部冻结窄修协议】",
+            "【已加载原版 Skill：director-seedance-prompt v42 · 02K 局部冻结窄修协议】",
             c00,
             c02k,
             SYS_DELTA_EDIT_V51,
@@ -223,7 +284,7 @@ def build_director_skill_bundle(
     realname_lock_rule = (
         "\n【第⑤步实名资产对号入座 & 全篇缺图一次性补齐铁律（最高优先级，严禁张冠李戴与挤牙膏补图！）】\n"
         "1. **实名台账唯一绑定 & 严禁未命名旧图冒充抵扣（零错绑、零借脸！）**：\n"
-        "   - 必须严格核对上下文中的《已归档视觉资产实名台账》或参考图实名标签（如 `@图片4 = 沈青`、`@图片5 = 阿萝`、`@图片6 = 青禾便利店`），按**精确编号与真实身份一一对应**写入 `【角色/场景/素材锁定】`；**绝对禁止张冠李戴，绝对禁止把未在台账中的配角、路人或特写道具强绑到已有 `@图片N` 上**！\n"
+        "   - 必须严格核对上下文中的《已归档视觉资产实名台账》或参考图实名标签（如 `@图片4 = 沈青`、`@图片5 = 阿萝`、`@图片6 = 青禾便利店`），按**精确编号与真实身份一一对应**写入 `【角色/场景/素材锁定】`（人物按本段首次出场先后顺序排列）；**绝对禁止张冠李戴，绝对禁止把未在台账中的配角、路人或特写道具强绑到已有 `@图片N` 上**！\n"
         "   - **未命名废图隔离铁律**：台账中凡名称含 `未命名资产`（如 `未命名资产 #1`、`视觉资产 #2` 等历史无名图）的条目，**一律视为无效废旧图，绝对禁止脑补冒充或抵扣任何尚未实名建档的角色、配角、场景或道具**（除非用户在本轮指令中明确点名指定绑定该编号）！\n"
         "2. **未生图角色与关键道具的文字锁定**：凡在台账中没有明确实名条目匹配的角色、配角或关键特写道具，在五栏 `【角色/场景/素材锁定】` 中**一律不写任何 `@图片N`**，必须单独成行改写为 `【文字锁定】<名称>：<纯中文外貌/服饰/材质/可读文字细节>`（有台词的配角同步注明五维声音身份）。\n"
         "3. **通盘扫描整集全部段落、一次性补齐全部缺图（严禁 2 张 2 张挤牙膏补图！）**：\n"
@@ -238,8 +299,8 @@ def build_director_skill_bundle(
         cov_md = _skill_ref("director-seedance-prompt", "capabilities/cover-performance/COVER_PERFORMANCE.md", 6500)
         c02 = _skill_ref("director-seedance-prompt", "knowledge/02_REFERENCE_ROUTER_AND_LOCKS.md", 9000)
         return "\n\n".join(filter(None, [
-            "【已加载原版 Skill：director-seedance-prompt · 02I 演唱与口型同步编译】",
-            sk_md, c00, c02i, cov_md, c02, ex_std, realname_lock_rule,
+            "【已加载原版 Skill：director-seedance-prompt v42 · 02I 演唱与口型同步编译】",
+            sk_md, c00, c02i, cov_md, c02, ex_std, _DIRECTOR_V42_WEB_HARD_RULES, realname_lock_rule,
         ]))
 
     c01 = _skill_ref("director-seedance-prompt", "knowledge/01_CORE_EXECUTION_CONTRACT.md", 6800)
@@ -247,6 +308,14 @@ def build_director_skill_bundle(
     c04a = _skill_ref("director-seedance-prompt", "knowledge/04A_LIVE_ACTION_TEXTURE.md", 3000)
     c08 = _skill_ref("director-seedance-prompt", "knowledge/08_FAST_PREFLIGHT.md", 4800)
     sr = _skill_ref("director-seedance-prompt", "knowledge/styles/STYLE_ROUTER.md", 3200)
+
+    # On-demand v42 specialty cards (`05I` Regional Accents, `05H` Child & Pet, `folk-fantasy-realism`)
+    c05i = _skill_ref("director-seedance-prompt", "knowledge/05I_REGIONAL_ACCENTS.md", 4500) if (user_text and _RE_REGIONAL_ACCENT_CUE.search(user_text)) else ""
+    c05h = _skill_ref("director-seedance-prompt", "knowledge/05H_CHILD_PET_PERFORMANCE.md", 4000) if (user_text and _RE_CHILD_PET_CUE.search(user_text)) else ""
+
+    eff_style_pack = style_pack
+    if (not eff_style_pack or eff_style_pack == "auto") and user_text and _RE_FOLK_FANTASY_CUE.search(user_text):
+        eff_style_pack = "folk-fantasy-realism"
 
     style_md = ""
     valid_packs = {
@@ -257,8 +326,8 @@ def build_director_skill_bundle(
         "phone-vlog",
         "folk-fantasy-realism",
     }
-    if style_pack in valid_packs:
-        style_md = _skill_ref("director-seedance-prompt", f"knowledge/styles/{style_pack}/{style_pack}.md", 5000)
+    if eff_style_pack in valid_packs:
+        style_md = _skill_ref("director-seedance-prompt", f"knowledge/styles/{eff_style_pack}/{eff_style_pack}.md", 5000)
 
     base_craft_spec = (
         "每个具名角色在 `【角色/场景/素材锁定】` 主行必须包含紧凑五维声音身份（地域语境、口音、音色/共鸣、说话习惯、当前生理状态）；"
@@ -269,13 +338,13 @@ def build_director_skill_bundle(
         "**必须另起独立小节标题 `#### 📊 第0X段镜头速览表`** 再放置『镜头｜画面内容｜作用』表格（严禁将速览表混入五栏内部，确保前端可一键纯净复制五栏正文）！"
     )
     over30_rule = (
-        "\n【全集连续编译模式（仅在用户明确要求一次性出完全集不用停时启用）】Seedance 2.5 单段硬上限为 `Tmax = 30秒`（单段 15–30 秒，严禁写出『建议60秒』的单段），"
+        "\n【全集连续编译模式（仅在用户明确要求一次性出完全集不用停时启用）】Seedance 2.5 单段硬上限为 `Tmax = 30秒`（单段 20–30 秒，严禁写出『建议60秒』的单段），"
         "按剧情时序依次完整输出目标段落的标准五栏与 `#### 📊 第0X段镜头速览表`。\n"
         + base_craft_spec
         if wants_over_30s
         else (
             "\n【Skill 每批严格 2 段交付铁律（单段 <= 30 秒，严禁一口气输出全集或超 2 段！）】"
-            "Seedance 2.5 单段硬上限为 `Tmax = 30秒`（建议 `15–30 秒/段`，严禁写出超 30 秒的单段）。"
+            "Seedance 2.5 单段硬上限为 `Tmax = 30秒`（建议 `20–30 秒/段`，严禁写出超 30 秒的单段）。"
             "无论本轮是首次编译还是用户指令「继续 / 下一步 / 往下写 / 生成后续 2 段」：\n"
             "- **首次进入分镜编译**：先给出简明整集分段节拍规划概览，随后**严格仅交付首 2 段（如 `第01段`、`第02段`）完整标准五栏与各自 `#### 📊 第0X段镜头速览表` 即主动停笔确认**；\n"
             "- **承接上文五栏续写**：严格紧接上一轮末尾段落顺延编译**下一批最多 2 段（如 `第03段`、`第04段`，绝不重复已写段落，也绝不把剩余全部段落一次性写完）即主动停笔确认**，邀请用户审阅表演、运镜与节奏后再续写下一批！\n"
@@ -284,17 +353,20 @@ def build_director_skill_bundle(
     )
 
     return "\n\n".join(filter(None, [
-        "【已加载原版 Skill：director-seedance-prompt · Seedance 2.5 完整编译核心包】",
+        "【已加载原版 Skill：director-seedance-prompt v42 · Seedance 2.5 完整编译核心包】",
         sk_md,
         c00,
         ex_std,
         c01,
         c02,
         c04a,
+        c05i,
+        c05h,
         sr,
         style_md,
         c08,
         over30_rule,
+        _DIRECTOR_V42_WEB_HARD_RULES,
         realname_lock_rule,
     ]))
 
@@ -1008,6 +1080,10 @@ SYS_SVG_KINEMATIC_CRAFT_V61 = (
     "3. **自行车车架与鹈鹕解剖美感**：标准钻石双三角车架连接后轴、五通、座管、头管与前叉前轴；鹈鹕坐在车座上，翅膀自然前伸握住车把，具备标志性长喙与橙黄色大喉囊、灵动眼神、尾羽微颤、车身轻盈起伏、车轮辐条旋转与路面速度线视差。"
 )
 
+RE_SCRIPT_EVALUATE_V21 = re.compile(
+    r"九维评估|项目评估|剧本评估|只评不改|打分评估|九个维度|评估(?:一下|下)?(?:这个|当前|本)?(?:剧本|项目|故事|大纲)",
+    flags=re.IGNORECASE,
+)
 RE_SCRIPT_DIAGNOSE_OR_EDIT_INTENT = re.compile(
     r"检查.*剧本|看看.*剧本|剧本.*问题|诊断|评估.*剧本|改剧本|剧本改稿|改稿|润色.*剧本|去\s*ai\s*味|台词.*ai|哪里不合理|不合理的地方|"
     r"这个剧本有问题|修改剧本|改一下剧本|"
@@ -1200,7 +1276,41 @@ def repair_json_if_needed(text: str) -> str:
         return s
 
 
-# v9.9 Whitelist Flagship patterns: ONLY concrete director storyboard creation/revision & concrete screenwriter content!
+# v10.0 Multi-Model Collab Mode Natural Language Auto-Detection
+VALID_COLLAB_MODES = frozenset({"auto", "roundtable", "multi_agent", "opus_lead"})
+_RE_COLLAB_ROUNDTABLE = re.compile(
+    r"让他俩(?:开会|讨论|商量|聊)|让两个模型|双模(?:开会|讨论|圆桌|商量|联席)|双核(?:开会|讨论|圆桌)|"
+    r"astra\s*(?:和|与|跟|×|x|\+)\s*opus|opus\s*(?:和|与|跟|×|x|\+)\s*astra|"
+    r"圆桌(?:开会|讨论|会议|联席)|联席(?:主创会|开会|讨论)|开个?会(?:商量|讨论)|互相挑刺",
+    flags=re.IGNORECASE,
+)
+_RE_COLLAB_MULTI_AGENT = re.compile(
+    r"多模型并行|多\s*agent\s*(?:分工|并行|协同|一起)|多专席(?:并行|协同)|派发子\s*agent|并行分工|多模型协同",
+    flags=re.IGNORECASE,
+)
+_RE_COLLAB_OPUS_LEAD = re.compile(
+    r"让\s*opus\s*(?:5\.5\s*)?(?:主写|主刀|主创|来写|操刀|负责|来编|主导)|"
+    r"切(?:换)?到?\s*opus|指定\s*opus|用\s*opus\s*(?:5\.5\s*)?(?:主写|来写|写|编|做)",
+    flags=re.IGNORECASE,
+)
+
+
+def resolve_collab_mode(explicit_mode: str | None, user_text: str) -> str:
+    """Resolve effective collab_mode (`auto` | `roundtable` | `multi_agent` | `opus_lead`) with NL auto-upgrade."""
+    exp = str(explicit_mode or "auto").strip().lower()
+    if exp in ("roundtable", "multi_agent", "opus_lead"):
+        return exp
+    norm = normalize_to_simplified(user_text or "")
+    if _RE_COLLAB_ROUNDTABLE.search(norm):
+        return "roundtable"
+    if _RE_COLLAB_MULTI_AGENT.search(norm):
+        return "multi_agent"
+    if _RE_COLLAB_OPUS_LEAD.search(norm):
+        return "opus_lead"
+    return "auto"
+
+
+# v10.0 Whitelist Flagship patterns: concrete director storyboards/revisions, asset boards, screenwriter & 9-dim eval!
 _RE_DIRECTOR_CORE_FLAGSHIP = re.compile(
     r"五栏分镜|导演分镜|五栏(?:视频)?提示词|(?:写|出|生成|编译|拆|改|重写|返修|重做)[^\n]{0,12}(?:分镜|镜头|Seedance|五栏|CUT\s*\d+)|"
     r"分镜(?:表|稿|返修|重写|精修|v2)|CUT\s*\d+|镜号|蜂群并线|并线生成|分波并线|按总索引|"
@@ -1212,7 +1322,7 @@ _RE_L2_02K_OR_FORMAT_CHECK = re.compile(
     re.IGNORECASE,
 )
 _RE_L2_PERIPHERAL_FILE = re.compile(
-    r"(?:^|[/\\])(?:00_|03_)|总目录|索引|巡检|冲突|资产|角色板|场景图|道具|台账|wiki",
+    r"(?:^|[/\\])(?:00_|03_)|总目录|索引|巡检|冲突|台账|wiki",
     re.IGNORECASE,
 )
 
@@ -1223,11 +1333,15 @@ def _determine_model_tier(
     last_user_has_images: bool,
     effective_last_norm: str,
     workspace_state: dict[str, Any] | None = None,
+    collab_mode: str = "auto",
 ) -> str:
-    """Assign v9.9 3-tier execution engine (`flagship` | `l2` | `l1`):
-    - `flagship` (Opus 5.5): STRICT whitelist — ONLY concrete director storyboards/revisions & concrete screenwriter content.
-    - `l2` (OpenAI gpt-5.4 -> Anthropic Sonnet 5.5): ALL peripheral workflows (asset_board, vl_qa, beat_split, 02K, wiki_audit/qa, current-turn image QA).
-    - `l1` (OpenAI gpt-5-mini -> Anthropic Haiku 5.5): DEFAULT for ALL general questions (any length, including plain follow-ups after historical images!).
+    """Assign v10.0 3-tier execution engine (`l3_astra` | `flagship` | `l2` | `l1`):
+    - `l3_astra` (`gpt-6.3-astra` -> fallback `claude-opus-5-5`): DEFAULT L3 Flagship for concrete director storyboards,
+      core screenwriting, character/scene asset preproduction (`asset_board`/`character_board`), 9-dim evaluation,
+      `roundtable`, and `multi_agent`.
+    - `flagship` (`claude-opus-5-5` -> fallback `gpt-6.3-astra`): L3 when `collab_mode == 'opus_lead'`.
+    - `l2` (`gpt-6.2-sol` -> fallback `claude-sonnet-5-5`): peripheral workflows (vl_qa, beat_split, 02K, wiki_audit/qa, ledger_repair, current-turn image QA).
+    - `l1` (`gpt-6-luna` -> fallback `claude-haiku-5-5`): DEFAULT for general questions & light chat.
     """
     exp_adp = str(plan.get("expert_adapter") or "").strip().lower()
     pub_lbl = plan.get("public_label")
@@ -1237,12 +1351,24 @@ def _determine_model_tier(
     if "direct_reply" in plan:
         return "l1"
 
-    # 1. Explicit L2 peripheral workflows (NEVER burn Opus 5.5 on these!)
+    cm = str(collab_mode or "auto").strip().lower()
+    l3_default = "flagship" if cm == "opus_lead" else "l3_astra"
+
+    # Collaborative modes (`roundtable` / `multi_agent`) ALWAYS elevate to Astra 6.3 L3 orchestration
+    if cm in ("roundtable", "multi_agent"):
+        return "l3_astra"
+    # Explicit `opus_lead` elevates to Opus 5.5 flagship
+    if cm == "opus_lead":
+        return "flagship"
+
+    # 1. Explicit L3 Asset Boards / Character Boards & 9-Dim Project Evaluation -> ALWAYS L3 Flagship (NEVER L2!)
+    if pub_mode in ("asset_board", "character_board", "project_evaluation"):
+        return l3_default
+
+    # 2. Explicit L2 peripheral workflows
     if pub_route in ("wiki_audit", "wiki_qa", "wiki_compile", "asset") or pub_mode in (
         "wiki_conflict_audit_v92",
         "project_wiki_qa_v92",
-        "asset_board",
-        "character_board",
         "ledger_repair",
         "beat_split_v51",
         "vl_asset_qa_v64",
@@ -1259,22 +1385,22 @@ def _determine_model_tier(
     if req_m == "zfilm-vl" and pub_mode not in ("vl_compile", "cover_performance", "director_storyboard", "director_dual_v6"):
         return "l2"
 
-    # 2. L3 Flagship STRICT WHITELIST:
+    # 3. L3 Flagship WHITELIST (`l3_astra` default):
     # (a) Concrete director storyboard creation & aesthetic revision
     if pub_mode in ("director_storyboard", "director_dual_v6", "vl_compile", "cover_performance"):
-        return "flagship"
+        return l3_default
     if pub_mode == "director_repair":
         ws_tf = str((workspace_state or {}).get("target_file") or "").strip() if isinstance(workspace_state, dict) else ""
         if ws_tf and _RE_L2_PERIPHERAL_FILE.search(ws_tf):
             return "l2"
-        return "flagship"
+        return l3_default
     if req_m in ("zfilm-director", "zfilm-hybrid"):
-        return "flagship"
+        return l3_default
 
-    # (b) Concrete screenwriter content creation & script revision (Flagship default; admin may opt-in downgrade via `allow_l2_writer`)
+    # (b) Concrete screenwriter content creation & script revision
     if pub_route == "screenwriter" or req_m == "zfilm-writer":
         plan["writer_downgradable"] = True
-        return "flagship"
+        return l3_default
 
     # (c) Direct storyboard/director prompt creation without a prior QA match
     _has_gen_cmd = bool(
@@ -1287,14 +1413,14 @@ def _determine_model_tier(
     )
     is_pure_qa = bool(RE_PURE_QA_QUESTION.search(effective_last_norm)) and not _has_gen_cmd
     if (not is_pure_qa) and (exp_adp in ("director_hybrid", "director") or _RE_DIRECTOR_CORE_FLAGSHIP.search(effective_last_norm)):
-        return "flagship"
+        return l3_default
 
-    # 3. Current-turn image attached (non-storyboard visual analysis/QA) -> L2 (`gpt-5.4` vision -> Sonnet 5.5)
-    if last_user_has_images or exp_adp == "director_vl" or pub_route == "director_vl":
-        return "l2"
-
-    # 4. Explicit asset preproduction keywords not caught above -> L2
+    # (d) Explicit asset preproduction keywords not caught above -> L3 Flagship
     if RE_ASSET_V51.search(effective_last_norm) and not is_pure_qa:
+        return l3_default
+
+    # 4. Current-turn image attached (non-storyboard visual analysis/QA) -> L2 (`gpt-6.2-sol` vision -> Sonnet 5.5)
+    if last_user_has_images or exp_adp == "director_vl" or pub_route == "director_vl":
         return "l2"
 
     # 5. L1 DEFAULT: ALL general questions (short or long, creative chat, rule QA, progress checks, plain follow-ups)
@@ -1307,8 +1433,9 @@ def classify_v51_intent(
     workflow_stage: str | None = None,
     style_pack: str = "auto",
     workspace_state: dict[str, Any] | None = None,
+    collab_mode: str | None = None,
 ) -> dict[str, Any]:
-    """Return enriched v9.9 routing override with 3-tier `model_tier` (`flagship` | `l2` | `l1`) & workspace asset gate."""
+    """Return enriched v10.0 routing override with `model_tier` (`l3_astra` | `flagship` | `l2` | `l1`), `collab_mode` & workspace asset gate."""
     plan = _classify_v51_intent_core(
         requested_model,
         messages,
@@ -1334,12 +1461,17 @@ def classify_v51_intent(
     effective_user_raw = (_eff_m.group(1).strip() or last_user_raw) if _eff_m else last_user_raw
     effective_last_norm = normalize_to_simplified(effective_user_raw)
 
+    eff_collab = resolve_collab_mode(collab_mode, effective_last_norm)
+    plan["collab_mode"] = eff_collab
+    l3_default = "flagship" if eff_collab == "opus_lead" else "l3_astra"
+
     tier = _determine_model_tier(
         plan,
         req_m,
         last_user_has_images,
         effective_last_norm,
         workspace_state=workspace_state,
+        collab_mode=eff_collab,
     )
     plan["model_tier"] = tier
     plan["last_user_has_images"] = last_user_has_images
@@ -1365,16 +1497,16 @@ def classify_v51_intent(
     plan["segment_intent"] = seg_intent["intent"]
 
     if seg_intent["intent"] == "targeted_compile" and seg_intent["target_segments"] and "direct_reply" not in plan:
-        plan["model_tier"] = "flagship"
-        plan["swarm_mode"] = "all_waves" if len(seg_intent["target_segments"]) > 2 else "batch_2"
+        plan["model_tier"] = l3_default
+        plan["swarm_mode"] = "" if eff_collab in ("roundtable", "multi_agent") else ("all_waves" if len(seg_intent["target_segments"]) > 2 else "batch_2")
     elif is_targeted_rework and "direct_reply" not in plan:
         plan["swarm_mode"] = ""
         if plan["model_tier"] == "l1":
-            # Elevate peripheral/asset/wiki file edits to L2; concrete storyboard/script edits to flagship
+            # Elevate peripheral/asset/wiki file edits to L2; concrete storyboard/script edits to L3 flagship
             if ws_target_file and _RE_L2_PERIPHERAL_FILE.search(ws_target_file):
                 plan["model_tier"] = "l2"
             elif seg_intent["target_segments"] or (ws_target_file and re.search(r"分镜|剧本|大纲|01_|02_|04_", ws_target_file)):
-                plan["model_tier"] = "flagship"
+                plan["model_tier"] = l3_default
             else:
                 plan["model_tier"] = "l2"
         rag_note = SYS_TARGETED_REWORK_RAG_V90
@@ -1924,13 +2056,15 @@ def _classify_v51_intent_core(
         need_doc_guard = bool(RE_SCRIPT_DIAGNOSE_OR_EDIT_INTENT.search(effective_last_norm)) and not confirmed_rewrite
         if "实战剧本医生两阶段共创铁律" in sys_raw and not prev_was_script_diagnosis and not confirmed_rewrite and bool(re.search(r"检查|诊断|问题|改剧本|改稿|去\s*ai\s*味|不合理|评估|看看", effective_last_norm, re.I)):
             need_doc_guard = True
-        is_open_pitch = bool(re.search(r"改编|什么.*方向|几个方向|构思|创意|点子", effective_last_norm)) and not need_doc_guard and not confirmed_rewrite
+        is_eval_req = bool(RE_SCRIPT_EVALUATE_V21.search(effective_last_norm)) and not confirmed_rewrite
+        is_open_pitch = bool(re.search(r"改编|什么.*方向|几个方向|构思|创意|点子", effective_last_norm)) and not need_doc_guard and not is_eval_req and not confirmed_rewrite
         w_bundle = ""
         if is_web_studio_or_bare and not caller_already_has_full_writer_spec:
-            w_bundle = build_screenwriter_skill_bundle("diagnose" if need_doc_guard else ("brainstorm" if is_open_pitch else "draft"))
+            w_sub = "evaluate" if is_eval_req else ("diagnose" if need_doc_guard else ("brainstorm" if is_open_pitch else "draft"))
+            w_bundle = build_screenwriter_skill_bundle(w_sub)
         return {
             "expert_adapter": "general",
-            "public_label": ("screenwriter", "screenwriter_flagship_v6"),
+            "public_label": ("screenwriter", "project_evaluation" if is_eval_req else "screenwriter_flagship_v6"),
             "inject_sys": w_bundle,
             "extra_sys": SYS_FLAGSHIP_WRITER_CRAFT_V62 + ip_note + script_note,
             "expects_json": expects_json,
@@ -1966,7 +2100,7 @@ def _classify_v51_intent_core(
         d_sub = "cover_25" if is_cover else ("rule_extract" if is_rule_ext else "compile_25")
         d_bundle = ""
         if is_web_studio_or_bare and not caller_already_has_full_dir_spec and not expects_json and not RE_CUSTOM_COMPACT_TABLE.search(effective_last_norm):
-            d_bundle = build_director_skill_bundle(d_sub, sp, wants_over_30s=wants_full_ep_compile)
+            d_bundle = build_director_skill_bundle(d_sub, sp, wants_over_30s=wants_full_ep_compile, user_text=last_user_raw)
         pub_lbl = "cover_performance" if is_cover else ("vl_rule_extract" if is_rule_ext else "director_storyboard")
         is_std_storyboard = bool(
             is_web_studio_or_bare
@@ -2035,7 +2169,7 @@ def _classify_v51_intent_core(
             return {
                 "expert_adapter": "director_vl",
                 "public_label": ("director_vl", "cover_performance" if is_cover_vl else "vl_compile"),
-                "inject_sys": build_director_skill_bundle("cover_25" if is_cover_vl else "compile_25", sp, wants_over_30s=wants_full_ep_compile),
+                "inject_sys": build_director_skill_bundle("cover_25" if is_cover_vl else "compile_25", sp, wants_over_30s=wants_full_ep_compile, user_text=last_user_raw),
                 "extra_sys": ip_note + script_note,
                 "expects_json": expects_json,
                 "swarm_mode": "" if is_cover_vl else swarm_compile_mode,
@@ -2122,7 +2256,7 @@ def _classify_v51_intent_core(
             return {
                 "expert_adapter": "director_vl",
                 "public_label": ("director_vl", "cover_performance" if is_cover_vl else "vl_compile"),
-                "inject_sys": build_director_skill_bundle("cover_25" if is_cover_vl else "compile_25", sp, wants_over_30s=wants_full_ep_compile),
+                "inject_sys": build_director_skill_bundle("cover_25" if is_cover_vl else "compile_25", sp, wants_over_30s=wants_full_ep_compile, user_text=last_user_raw),
                 "extra_sys": ip_note + script_note,
                 "expects_json": expects_json,
                 "swarm_mode": "" if is_cover_vl else swarm_compile_mode,
@@ -2192,7 +2326,7 @@ def _classify_v51_intent_core(
         return {
             "expert_adapter": "director_hybrid",
             "public_label": ("director", "director_storyboard"),
-            "inject_sys": build_director_skill_bundle("compile_25", sp, wants_over_30s=wants_full_ep_compile),
+            "inject_sys": build_director_skill_bundle("compile_25", sp, wants_over_30s=wants_full_ep_compile, user_text=last_user_raw),
             "extra_sys": ip_note + script_note,
             "expects_json": expects_json,
             "swarm_mode": "all_waves" if len(seg_intent["target_segments"]) > 2 else "batch_2",
@@ -2217,16 +2351,26 @@ def _classify_v51_intent_core(
                 "expert_adapter": "director_hybrid",
                 "public_label": ("director", "director_dual_v6"),
                 "inject_sys": (
-                    SYS_DIRECTOR_BEAT_SPLIT_V51 + "\n\n" + build_director_skill_bundle("compile_25", sp, wants_over_30s=True)
+                    SYS_DIRECTOR_BEAT_SPLIT_V51 + "\n\n" + build_director_skill_bundle("compile_25", sp, wants_over_30s=True, user_text=last_user_raw)
                     if wants_full_ep_compile
-                    else build_director_skill_bundle("compile_25", sp, wants_over_30s=False)
+                    else build_director_skill_bundle("compile_25", sp, wants_over_30s=False, user_text=last_user_raw)
                 ),
                 "extra_sys": ip_note + script_note,
                 "expects_json": expects_json,
                 "swarm_mode": swarm_compile_mode,
             }
 
-    # Explicit Script Problem / Script Revision -> Full 27B (`general`) + Verbatim `viral-screenwriter` (`notes-only` vs `draft`)!
+    # Explicit 9-dim Project Evaluation (notes-only, no unauthorized rewrite) -> L3 Flagship!
+    if RE_SCRIPT_EVALUATE_V21.search(effective_last_norm) and not RE_DIRECTOR_V51.search(effective_last_norm):
+        return {
+            "expert_adapter": "general",
+            "public_label": ("screenwriter", "project_evaluation"),
+            "inject_sys": build_screenwriter_skill_bundle("evaluate"),
+            "extra_sys": SYS_FLAGSHIP_WRITER_CRAFT_V62 + ip_note + script_note,
+            "expects_json": expects_json,
+        }
+
+    # Explicit Script Problem / Script Revision -> Full Flagship + Verbatim `viral-screenwriter` (`notes-only` vs `draft`)!
     confirmed_auto_rewrite = bool(RE_CONFIRMED_REWRITE_NOW.search(effective_last_norm)) or (
         is_targeted_script_rework
         and not re.search(r"检查|诊断|评估|哪里不合理|问题清单", effective_last_norm)
@@ -2310,7 +2454,7 @@ def _classify_v51_intent_core(
     if explicit_step5_compile or RE_DIRECTOR_V51.search(effective_last_norm) or RE_VISUAL_SPATIAL_FREE.search(effective_last_norm) or (re.search(r"^\s*\d+-\d+\s+\S+", effective_last_norm) and "△" in effective_last_norm and re.search(r"分镜|镜头|编译|五栏", effective_last_norm)):
         wants_free_vis = bool(RE_VISUAL_SPATIAL_FREE.search(effective_last_norm)) and not bool(re.search(r"五栏|seedance", effective_last_norm, re.I))
         is_cov = bool(re.search(r"翻唱|唱词|对.*口型|02I", effective_last_norm, re.I))
-        d_inj = "" if wants_free_vis else build_director_skill_bundle("cover_25" if is_cov else "compile_25", sp, wants_over_30s=wants_full_ep_compile)
+        d_inj = "" if wants_free_vis else build_director_skill_bundle("cover_25" if is_cov else "compile_25", sp, wants_over_30s=wants_full_ep_compile, user_text=last_user_raw)
         if wants_full_ep_compile and not wants_free_vis and not is_cov:
             d_inj = SYS_DIRECTOR_BEAT_SPLIT_V51 + "\n\n" + d_inj
         return {

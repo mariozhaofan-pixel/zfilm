@@ -3384,6 +3384,101 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .zsw-role-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    flex: 1;
+  }
+  .zsw-model-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1px 6px;
+    border-radius: 99px;
+    font-family: var(--font-mono);
+    font-size: 9.8px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    flex-shrink: 0;
+    white-space: nowrap;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-panel);
+    color: var(--ink-secondary);
+  }
+  .zsw-model-badge.is-astra {
+    color: #0369A1;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(14, 165, 233, 0.16));
+    border-color: rgba(14, 165, 233, 0.34);
+  }
+  .zsw-model-badge.is-opus {
+    color: #92400E;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(217, 119, 6, 0.14));
+    border-color: rgba(217, 119, 6, 0.34);
+  }
+  .zsw-model-badge.is-sol {
+    color: #4338CA;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(139, 92, 246, 0.15));
+    border-color: rgba(99, 102, 241, 0.32);
+  }
+  .zfilm-swarm-box.is-roundtable {
+    border-color: rgba(217, 119, 6, 0.24);
+  }
+  .zfilm-swarm-box.is-multi-agent {
+    border-color: rgba(14, 165, 233, 0.26);
+  }
+  .collab-dd-btn {
+    border-color: rgba(14, 165, 233, 0.24);
+    background: linear-gradient(135deg, rgba(240, 249, 255, 0.72), rgba(236, 253, 245, 0.65));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .collab-dd-btn.is-roundtable {
+    border-color: rgba(217, 119, 6, 0.36);
+    background: linear-gradient(135deg, rgba(255, 251, 235, 0.86), rgba(254, 243, 199, 0.68));
+    color: #92400E;
+  }
+  .collab-dd-btn.is-multi-agent {
+    border-color: rgba(99, 102, 241, 0.34);
+    background: linear-gradient(135deg, rgba(238, 242, 255, 0.84), rgba(224, 242, 254, 0.74));
+    color: #3730A3;
+  }
+  .collab-dd-btn.is-opus-lead {
+    border-color: rgba(180, 83, 9, 0.34);
+    background: linear-gradient(135deg, rgba(254, 243, 199, 0.78), rgba(255, 247, 237, 0.84));
+    color: #9A3412;
+  }
+  .routing-model-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1.5px 8px;
+    border-radius: 99px;
+    font-size: 10.6px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border: 1px solid rgba(14, 165, 233, 0.28);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.10), rgba(14, 165, 233, 0.12));
+    color: #0369A1;
+    margin-left: 6px;
+    white-space: nowrap;
+  }
+  .routing-model-pill.is-roundtable {
+    border-color: rgba(217, 119, 6, 0.32);
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(14, 165, 233, 0.10));
+    color: #92400E;
+  }
+  .routing-model-pill.is-multi-agent {
+    border-color: rgba(99, 102, 241, 0.32);
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(14, 165, 233, 0.12));
+    color: #3730A3;
+  }
+  .routing-model-pill.is-opus {
+    border-color: rgba(217, 119, 6, 0.32);
+    background: rgba(254, 243, 199, 0.72);
+    color: #92400E;
+  }
   .zsw-pill {
     display: inline-flex;
     align-items: center;
@@ -6481,6 +6576,30 @@
                 </button>
               </div>
             </div>
+            <div class="mode-dd-wrap" id="composerCollabWrap">
+              <button type="button" id="composerCollabBtn" class="mode-dd-btn collab-dd-btn" aria-haspopup="menu" aria-expanded="false" title="切换多模型协同引擎（Astra 6.3 / Opus 5.5 / 多Agent蜂群）">
+                <span id="composerCollabBtnLabel">⚡ Astra 6.3 智能主创</span>
+                <span style="font-size:10px;opacity:0.75;">▾</span>
+              </button>
+              <div id="composerCollabMenu" class="mode-dd-menu" role="menu">
+                <button type="button" class="mode-dd-item active" data-collab="auto" role="menuitem">
+                  <span><span class="mode-dd-item-title">⚡ Astra 6.3 智能主创</span><span class="mode-dd-item-desc">OpenAI Astra 6.3 主操刀编剧与导演，按需自动调派子 Agent</span></span>
+                  <span class="mode-dd-check">✓</span>
+                </button>
+                <button type="button" class="mode-dd-item" data-collab="roundtable" role="menuitem">
+                  <span><span class="mode-dd-item-title">🏛️ 双模圆桌开会 (Astra × Opus)</span><span class="mode-dd-item-desc">Astra 6.3 与 Opus 5.5 并行提案挑刺、交叉辩论合议定稿</span></span>
+                  <span class="mode-dd-check"></span>
+                </button>
+                <button type="button" class="mode-dd-item" data-collab="multi_agent" role="menuitem">
+                  <span><span class="mode-dd-item-title">🐝 多模多Agent蜂群</span><span class="mode-dd-item-desc">Astra 6.3 总控并行派发 Opus 5.5 / Sol 6.2 多专席协同</span></span>
+                  <span class="mode-dd-check"></span>
+                </button>
+                <button type="button" class="mode-dd-item" data-collab="opus_lead" role="menuitem">
+                  <span><span class="mode-dd-item-title">🎭 Opus 5.5 专席</span><span class="mode-dd-item-desc">指定 Claude Opus 5.5 主操刀核心创作</span></span>
+                  <span class="mode-dd-check"></span>
+                </button>
+              </div>
+            </div>
             <span id="scriptCtxPill" class="ctx-indicator" style="display:none;" title="点击查看右侧项目交付物文件">
               <svg class="ico-sm"><use href="#ico-file"/></svg><span id="scriptCtxPillText">项目文档已记住</span>
             </span>
@@ -9201,17 +9320,36 @@
     const dlBanner = $("officialSkillDownloadBanner");
     const dlBtnsBox = $("officialSkillDownloadBtns");
     const dlSlugSet = PUBLIC_OFFICIAL_SKILL_SLUGS;
+    const OFFICIAL_SKILL_META_DEFAULTS = {
+      "director-seedance-prompt": {
+        label: "导演分镜与资产包",
+        version: "v42",
+        release_date: "2026-12-11-v42",
+        highlights: "Seedance 2.5 直编、方言口音 05I、萌宝萌宠 05H、角色板与深度视频参考锁、M1–M43 全检规"
+      },
+      "viral-screenwriter": {
+        label: "爆款编剧包",
+        version: "v21",
+        release_date: "2026-12-10-v21",
+        highlights: "九维项目只评不改 project-evaluation、30+ 剧作方法卡 craft-*、分集共创与导演无损交接"
+      }
+    };
     if (dlBanner && dlBtnsBox) {
       if (allowOfficialSkillDownload) {
         dlBanner.style.display = "flex";
         const pkgs = (officialDownloadPackages.length ? officialDownloadPackages : [
-          { slug: "director-seedance-prompt", label: "导演分镜与资产包", version: "v34" },
-          { slug: "viral-screenwriter", label: "爆款编剧包", version: "v20" }
+          { slug: "director-seedance-prompt", label: "导演分镜与资产包", version: "v42" },
+          { slug: "viral-screenwriter", label: "爆款编剧包", version: "v21" }
         ]).filter((pk) => pk && pk.slug && dlSlugSet.has(pk.slug));
         dlBtnsBox.innerHTML = pkgs.map((pk) => {
+          const defMeta = OFFICIAL_SKILL_META_DEFAULTS[pk.slug] || {};
+          const rm = (pk.release_meta && typeof pk.release_meta === "object") ? pk.release_meta : {};
+          const ver = String(rm.version || pk.version || defMeta.version || "").trim();
+          const verTag = ver ? ` · ${ver}` : "";
           const kb = pk.size_bytes ? ` · ${Math.round(pk.size_bytes / 1024)}KB` : "";
-          const tip = `SHA256: ${pk.sha256 || ""}（解压至本地宿主 skills/ 目录即可安装）`;
-          return `<button type="button" class="mini-act-btn ink-solid" data-dl-official-skill="${esc(pk.slug)}" title="${esc(tip)}" style="padding:4px 10px;">⬇ 下载 ${esc(pk.slug)}.zip${esc(kb)}</button>`;
+          const hl = String(rm.highlights || pk.highlights || defMeta.highlights || "").trim();
+          const tip = `${defMeta.label || pk.label || pk.slug} (${rm.release_id || ver || defMeta.release_date || ""})${hl ? `\n亮点：${hl}` : ""}\nSHA256: ${pk.sha256 || ""}（解压至本地 Claude Code / Antigravity / Cursor skills/ 目录即可安装）`;
+          return `<button type="button" class="mini-act-btn ink-solid" data-dl-official-skill="${esc(pk.slug)}" title="${esc(tip)}" style="padding:4px 10px;">⬇ 下载 ${esc(pk.slug)}.zip${esc(verTag)}${esc(kb)}</button>`;
         }).join("");
         dlBtnsBox.querySelectorAll("[data-dl-official-skill]").forEach((btn) => {
           btn.onclick = (e) => {
@@ -10430,6 +10568,54 @@
     return null;
   }
 
+  function formatWorkerModelBadge(modelRaw, providerRaw) {
+    const m = String(modelRaw || "").trim();
+    const p = String(providerRaw || "").trim().toLowerCase();
+    if (!m && !p) return "";
+    const low = `${m} ${p}`.toLowerCase();
+    if (low.includes("astra") || low.includes("6.3")) {
+      return `<span class="zsw-model-badge is-astra" title="${esc(m || "gpt-6.3-astra")}">Astra 6.3</span>`;
+    }
+    if (low.includes("opus")) {
+      return `<span class="zsw-model-badge is-opus" title="${esc(m || "claude-opus-5-5")}">Opus 5.5</span>`;
+    }
+    if (low.includes("sol") || low.includes("6.2")) {
+      return `<span class="zsw-model-badge is-sol" title="${esc(m || "gpt-6.2-sol")}">Sol 6.2</span>`;
+    }
+    if (low.includes("sonnet")) {
+      return `<span class="zsw-model-badge is-sol" title="${esc(m)}">Sonnet 5.5</span>`;
+    }
+    if (low.includes("luna")) {
+      return `<span class="zsw-model-badge is-astra" title="${esc(m)}">Luna</span>`;
+    }
+    const shortLabel = m.replace(/^openai\//i, "").replace(/^anthropic\//i, "").slice(0, 18);
+    return `<span class="zsw-model-badge" title="${esc(m)}">${esc(shortLabel)}</span>`;
+  }
+
+  function formatRoutingBadgeMeta(routingInfo) {
+    if (!routingInfo || typeof routingInfo !== "object") return null;
+    const cm = String(routingInfo.collab_mode || "").trim().toLowerCase();
+    const tier = String(routingInfo.tier || "").trim().toLowerCase();
+    const model = String(routingInfo.model || "").trim().toLowerCase();
+    const explicitLabel = String(routingInfo.label || "").trim();
+    if (cm === "roundtable" || tier.includes("roundtable")) {
+      return { text: explicitLabel || "🏛️ Astra 6.3 × Opus 5.5 联席圆桌", cls: "is-roundtable" };
+    }
+    if (cm === "multi_agent" || tier.includes("multi_agent") || tier.includes("swarm")) {
+      return { text: explicitLabel || "🐝 多模多Agent蜂群", cls: "is-multi-agent" };
+    }
+    if (cm === "opus_lead" || (model.includes("opus") && !model.includes("astra"))) {
+      return { text: explicitLabel || "🎭 Opus 5.5 专席", cls: "is-opus" };
+    }
+    if (tier === "l3_astra" || model.includes("astra") || model.includes("6.3")) {
+      return { text: explicitLabel || "⚡ Astra 6.3 旗舰编导", cls: "" };
+    }
+    if (explicitLabel) {
+      return { text: explicitLabel, cls: "" };
+    }
+    return null;
+  }
+
   function renderSwarmBoxHTML(swarmState, isLive = false, userExpandedOverride = null) {
     if (!swarmState || typeof swarmState !== "object") return "";
     const workers = Array.isArray(swarmState.workers) ? swarmState.workers : [];
@@ -10438,43 +10624,61 @@
     const normStatus = (st) => {
       const s = String(st || "queued").toLowerCase();
       if (/done|complete|success|ok|finished/.test(s)) return "done";
-      if (/run|compil|work|active|stream/.test(s)) return "running";
+      if (/run|compil|work|active|stream|debat|review/.test(s)) return "running";
       if (/err|fail|cancel|abort/.test(s)) return "error";
       return "queued";
     };
+    const swMode = String(swarmState.mode || "").trim().toLowerCase();
+    const isRoundtable = swMode === "roundtable";
+    const isMultiAgent = swMode === "multi_agent";
     const statusLabels = {
       queued: "排队中",
-      running: "并线编译中",
+      running: isRoundtable ? "联席辩论中" : (isMultiAgent ? "专席协同中" : "并线编译中"),
       done: "✓ 已完成",
       error: "异常"
     };
 
     const doneCount = workers.filter((w) => normStatus(w.status) === "done").length;
     const runningCount = workers.filter((w) => normStatus(w.status) === "running").length;
-    const allDone = doneCount === workers.length;
+    const allDone = Boolean(swarmState.completed) || (doneCount === workers.length);
     const effectiveLive = Boolean(isLive && !allDone);
     const shouldCollapse = userExpandedOverride !== null ? !userExpandedOverride : !effectiveLive;
-    const title = String(swarmState.swarm_title || "制片蜂群并线引擎").trim();
-    const modeTag = swarmState.mode === "all_waves" ? "全集分波并线" : "2 路并线";
+    const iconLead = isRoundtable ? "🏛️" : (isMultiAgent ? "🐝" : "⚡");
+    const defaultTitle = isRoundtable
+      ? "双模圆桌联席合议 (Astra 6.3 × Opus 5.5)"
+      : (isMultiAgent ? "多模多Agent蜂群协同" : "制片蜂群并线引擎");
+    const title = String(swarmState.swarm_title || defaultTitle).trim();
+    const modeTag = isRoundtable
+      ? "双模圆桌联席"
+      : (isMultiAgent ? "多模多Agent" : (swMode === "all_waves" ? "全集分波并线" : "2 路并线"));
     const headerText = effectiveLive
-      ? `⚡ ${title} · ${doneCount}/${workers.length} 工位完成${runningCount ? `（${runningCount} 路并线编译中）` : ""}`
-      : `⚡ 制片蜂群已完成 ${workers.length} 路并线编译（点击展开工位明细）`;
+      ? `${iconLead} ${title} · ${doneCount}/${workers.length} 工位完成${runningCount ? `（${runningCount} 路${isRoundtable ? "辩论中" : "并行中"}）` : ""}`
+      : (isRoundtable
+          ? `${iconLead} ${title} · 已完成 ${workers.length} 席合议（点击展开明细）`
+          : (isMultiAgent
+              ? `${iconLead} ${title} · 已完成 ${workers.length} 席多模协同（点击展开明细）`
+              : `⚡ 制片蜂群已完成 ${workers.length} 路并线编译（点击展开工位明细）`));
 
     const workersHtml = workers.map((w) => {
       const st = normStatus(w.status);
       const role = String(w.role || w.id || "分镜子代理");
       const target = String(w.target || w.detail || "");
+      const detail = (w.detail && w.target && w.detail !== w.target) ? String(w.detail) : "";
+      const modelBadgeHtml = formatWorkerModelBadge(w.model, w.provider);
       const chars = Number(w.chars || 0);
       const elapsed = w.elapsed_s !== undefined && w.elapsed_s !== null ? Number(w.elapsed_s) : 0;
       const elapsedTxt = elapsed > 0 ? `${elapsed.toFixed(1)}s` : (st === "queued" ? "等待中" : "0.0s");
-      const charsTxt = chars > 0 ? `${chars.toLocaleString()} 字` : (st === "done" ? "已归档" : "准备中");
+      const charsTxt = chars > 0 ? `${chars.toLocaleString()} 字` : (st === "done" ? "已交付" : "准备中");
       return `
         <div class="zfilm-swarm-worker is-${st}">
           <div class="zsw-top">
-            <span class="zsw-role" title="${esc(role)}">${esc(role)}</span>
+            <span class="zsw-role-wrap">
+              <span class="zsw-role" title="${esc(role)}">${esc(role)}</span>
+              ${modelBadgeHtml}
+            </span>
             <span class="zsw-pill">${st === "running" ? '<span class="trace-spinner"></span>' : ""}${statusLabels[st]}</span>
           </div>
-          ${target ? `<div class="zsw-target" title="${esc(target)}">${esc(target)}</div>` : ""}
+          ${target ? `<div class="zsw-target" title="${esc(detail ? `${target} · ${detail}` : target)}">${esc(target)}</div>` : ""}
           <div class="zsw-meta">
             <span>${esc(charsTxt)}</span>
             <span>${esc(elapsedTxt)}</span>
@@ -10482,8 +10686,9 @@
         </div>`;
     }).join("");
 
+    const boxModeCls = isRoundtable ? "is-roundtable" : (isMultiAgent ? "is-multi-agent" : "");
     return `
-      <div class="zfilm-swarm-box ${shouldCollapse ? "collapsed" : ""} js-zfilm-swarm-box">
+      <div class="zfilm-swarm-box ${boxModeCls} ${shouldCollapse ? "collapsed" : ""} js-zfilm-swarm-box">
         <button type="button" class="zfilm-swarm-toggle js-zfilm-swarm-toggle">
           <span class="zfilm-swarm-toggle-left">
             <span class="zfilm-swarm-chevron">▸</span>
@@ -14820,6 +15025,10 @@
       </div>` : "";
 
     const badgeText = ROUTE_LABELS[m.mode] || (m.genImages && m.genImages.length ? "ZFILM · STUDIO · 视觉资产" : "ZFILM · DIRECTOR");
+    const routingMeta = formatRoutingBadgeMeta(m.routingInfo);
+    const routingPillHtml = routingMeta
+      ? `<span class="routing-model-pill ${routingMeta.cls} js-routing-pill">${esc(routingMeta.text)}</span>`
+      : `<span class="routing-model-pill js-routing-pill" style="display:none;"></span>`;
 
     const stoppedHtml = m.stopped ? `
       <div class="stopped-banner">
@@ -14985,6 +15194,7 @@
       <div class="assistant-card">
         <div class="ac-top">
           <span class="skill-badge js-badge">${esc(badgeText)}</span>
+          ${routingPillHtml}
         </div>
         <div class="live-status-bar js-live-status" style="display:none;">
           <span class="live-status-dot"></span>
@@ -16066,13 +16276,15 @@
     return parts.filter(Boolean).join("\n\n---\n\n");
   }
 
-  async function streamSingleChatStep({ reqModel, stylePack, workspaceState, swarmMode, apiMsgs, signal, onMode, onStatus, onStep, onSwarm, onFile, onReasoning, onContent }) {
+  async function streamSingleChatStep({ reqModel, stylePack, workspaceState, swarmMode, collabMode, apiMsgs, signal, onMode, onStatus, onStep, onSwarm, onFile, onReasoning, onContent }) {
+    const effectiveCollabMode = String(collabMode || currentCollabMode || "auto").trim() || "auto";
     const resp = await fetch("/web-api/chat", {
       method: "POST",
       headers: buildAuthHeaders({ "Content-Type": "application/json" }),
       credentials: "include",
       body: JSON.stringify({
         model: reqModel,
+        collab_mode: effectiveCollabMode,
         style_pack: (stylePack && stylePack !== "auto") ? stylePack : undefined,
         workspace_state: workspaceState || undefined,
         swarm_mode: swarmMode || undefined,
@@ -16104,8 +16316,8 @@
         if (!pay || pay === "[DONE]") continue;
         let evt;
         try { evt = JSON.parse(pay); } catch { continue; }
-        if (evt.zfilm_routing && evt.zfilm_routing.mode && onMode) {
-          onMode(evt.zfilm_routing.mode);
+        if (evt.zfilm_routing && typeof evt.zfilm_routing === "object" && onMode) {
+          onMode(evt.zfilm_routing.mode || "", evt.zfilm_routing);
         }
         if (evt.zfilm_status && onStatus) {
           onStatus(evt.zfilm_status);
@@ -16660,11 +16872,24 @@
           stylePack: p.stylePack,
           workspaceState: syncedWsState,
           swarmMode: turnSwarmMode,
+          collabMode: currentCollabMode,
           apiMsgs: governedMsgs,
           signal: abortCtrl.signal,
-          onMode: (mode) => {
-            asst.mode = mode;
-            badgeEl.textContent = ROUTE_LABELS[asst.mode] || "ZFILM · DIRECTOR";
+          onMode: (mode, routingObj) => {
+            if (mode) {
+              asst.mode = mode;
+              badgeEl.textContent = ROUTE_LABELS[asst.mode] || "ZFILM · DIRECTOR";
+            }
+            if (routingObj && typeof routingObj === "object") {
+              asst.routingInfo = routingObj;
+              const rMeta = formatRoutingBadgeMeta(routingObj);
+              const rPill = liveRow.querySelector(".js-routing-pill");
+              if (rPill && rMeta) {
+                rPill.textContent = rMeta.text;
+                rPill.className = `routing-model-pill ${rMeta.cls} js-routing-pill`;
+                rPill.style.display = "inline-flex";
+              }
+            }
           },
           onStatus: (stMsg) => {
             curStatusBase = stMsg;
@@ -17342,10 +17567,76 @@
     }
   });
 
+  // Multi-Model Collab Mode Selector (v10: Astra 6.3 / Roundtable / Multi-Agent / Opus Lead)
+  const COLLAB_MODE_STORAGE_KEY = "zfilm_collab_mode_v10";
+  const COLLAB_MODE_META = {
+    auto: { label: "⚡ Astra 6.3 智能主创", btnCls: "" },
+    roundtable: { label: "🏛️ 双模圆桌开会", btnCls: "is-roundtable" },
+    multi_agent: { label: "🐝 多模多Agent蜂群", btnCls: "is-multi-agent" },
+    opus_lead: { label: "🎭 Opus 5.5 专席", btnCls: "is-opus-lead" }
+  };
+  let currentCollabMode = (() => {
+    try {
+      const saved = String(localStorage.getItem(COLLAB_MODE_STORAGE_KEY) || "auto").trim();
+      return COLLAB_MODE_META[saved] ? saved : "auto";
+    } catch {
+      return "auto";
+    }
+  })();
+
+  function applyCollabModeUI(mode) {
+    const next = COLLAB_MODE_META[mode] ? mode : "auto";
+    currentCollabMode = next;
+    try { localStorage.setItem(COLLAB_MODE_STORAGE_KEY, next); } catch {}
+    const meta = COLLAB_MODE_META[next];
+    const btn = $("composerCollabBtn");
+    const lbl = $("composerCollabBtnLabel");
+    if (lbl) lbl.textContent = meta.label;
+    if (btn) {
+      btn.classList.remove("is-roundtable", "is-multi-agent", "is-opus-lead");
+      if (meta.btnCls) btn.classList.add(meta.btnCls);
+      btn.setAttribute("aria-expanded", "false");
+    }
+    if ($("composerCollabMenu")) {
+      $("composerCollabMenu").classList.remove("open");
+      $("composerCollabMenu").querySelectorAll(".mode-dd-item").forEach((it) => {
+        const isAct = it.dataset.collab === next;
+        it.classList.toggle("active", isAct);
+        const chk = it.querySelector(".mode-dd-check");
+        if (chk) chk.textContent = isAct ? "✓" : "";
+      });
+    }
+  }
+
+  if ($("composerCollabBtn") && $("composerCollabMenu")) {
+    applyCollabModeUI(currentCollabMode);
+    $("composerCollabBtn").onclick = (e) => {
+      e.stopPropagation();
+      if ($("composerModeMenu")) $("composerModeMenu").classList.remove("open");
+      if ($("composerModeBtn")) $("composerModeBtn").setAttribute("aria-expanded", "false");
+      const isOpen = $("composerCollabMenu").classList.toggle("open");
+      $("composerCollabBtn").setAttribute("aria-expanded", isOpen ? "true" : "false");
+    };
+    document.querySelectorAll("#composerCollabMenu .mode-dd-item").forEach((item) => {
+      item.onclick = (e) => {
+        e.stopPropagation();
+        applyCollabModeUI(item.dataset.collab);
+      };
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#composerCollabWrap")) {
+        $("composerCollabMenu").classList.remove("open");
+        $("composerCollabBtn").setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
   // Bind Minimalist Composer Mode Dropdown & Composer Events (v7.0)
   if ($("composerModeBtn") && $("composerModeMenu")) {
     $("composerModeBtn").onclick = (e) => {
       e.stopPropagation();
+      if ($("composerCollabMenu")) $("composerCollabMenu").classList.remove("open");
+      if ($("composerCollabBtn")) $("composerCollabBtn").setAttribute("aria-expanded", "false");
       const isOpen = $("composerModeMenu").classList.toggle("open");
       $("composerModeBtn").setAttribute("aria-expanded", isOpen ? "true" : "false");
     };

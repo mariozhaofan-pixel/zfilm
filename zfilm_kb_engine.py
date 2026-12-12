@@ -160,7 +160,7 @@ def infer_kb_domain(text: str, route: str = "") -> str | None:
         t = text or ""
         if re.search(r"角色板|身份板|三视图|资产预制|02F|02B|定妆|空镜基准|道具图", t, re.I):
             return "asset"
-        if re.search(r"光影|影调|色温|焦段|镜头质感|写实|风格规则|style|lighting", t, re.I):
+        if re.search(r"光影|影调|色温|焦段|镜头质感|写实|风格规则|民俗写实奇幻|folk-fantasy-realism|style|lighting", t, re.I):
             return "style"
         if re.search(r"验收|审片|校验|穿帮|反轴|核查|质检|validator", t, re.I):
             return "qc"
@@ -169,11 +169,11 @@ def infer_kb_domain(text: str, route: str = "") -> str | None:
     t = text or ""
     if re.search(r"角色板|身份板|三视图|资产预制|02F|02B|定妆|静态资产|道具图", t, re.I):
         return "asset"
-    if re.search(r"Seedance|五栏|运镜与时间轴|分镜|CUT\s*\d+|机位|轴线|视听拆戏", t, re.I):
+    if re.search(r"Seedance|五栏|运镜与时间轴|分镜|CUT\s*\d+|机位|轴线|视听拆戏|方言|口音|萌宝|萌宠|画布执行|05I|05H|02M", t, re.I):
         return "director"
-    if re.search(r"剧本|编剧|对白|台词|潜台词|人设|梗概|大纲|短剧|改稿|诊断|Coffee\s*Break", t, re.I):
+    if re.search(r"剧本|编剧|对白|台词|潜台词|人设|梗概|大纲|短剧|改稿|诊断|九维评估|剧作方法卡|project-evaluation|craft-|Coffee\s*Break", t, re.I):
         return "screenwriter"
-    if re.search(r"光影|色温|影调|氛围|视觉风格|胶片|实拍质感", t, re.I):
+    if re.search(r"光影|色温|影调|氛围|视觉风格|胶片|实拍质感|民俗写实奇幻|folk-fantasy-realism", t, re.I):
         return "style"
     if re.search(r"验收|审片|校验|穿帮|合规|质检|扣分", t, re.I):
         return "qc"
@@ -229,15 +229,17 @@ def _classify_skill_domain(skill_name: str, rel_path: str, title: str, content: 
         return "screenwriter"
     if any(k in low_path for k in ("asset-preproduction", "02b_character", "02f_", "character_board", "prop", "scene_board")):
         return "asset"
-    if any(k in low_path for k in ("style", "lighting", "04a_", "texture", "camera", "look")):
+    if any(k in low_path for k in ("style", "lighting", "04a_", "texture", "camera", "look", "folk-fantasy-realism")):
         return "style"
     if any(k in low_path for k in ("qc", "validator", "audit", "checklist", "qa", "review", "02k_")):
         return "qc"
+    if any(k in low_path for k in ("05i_regional_accents", "05h_child_pet_performance", "02m_canvas_execution")):
+        return "director"
     if re.search(r"角色板|身份板|三视图|资产预制|盖头|02F|02B", title + " " + content[:240], re.I):
         return "asset"
     if re.search(r"验收|质检|校验|核查|穿帮|自检|红线清单", low_title, re.I):
         return "qc"
-    if re.search(r"光影|色温|影调|实拍质感|风格", low_title, re.I):
+    if re.search(r"光影|色温|影调|实拍质感|风格|民俗写实奇幻", low_title, re.I):
         return "style"
     if skill_name == "director-seedance-prompt":
         return "director"
@@ -247,10 +249,26 @@ def _classify_skill_domain(skill_name: str, rel_path: str, title: str, content: 
 def _extract_tags(domain: str, rel_path: str, title: str, content: str) -> str:
     tags: list[str] = [domain]
     stem = Path(rel_path).stem if rel_path else ""
+    low_rel = (rel_path or "").lower()
     if stem and stem.lower() not in ("skill", "readme", "index"):
         tags.append(sanitize_kb_text(stem)[:32])
+    path_tag_rules: tuple[tuple[str, tuple[str, ...]], ...] = (
+        ("05i_regional_accents", ("05I", "方言", "口音")),
+        ("05h_child_pet_performance", ("05H", "萌宝", "萌宠")),
+        ("02m_canvas_execution", ("02M", "画布执行")),
+        ("folk-fantasy-realism", ("民俗写实奇幻", "folk-fantasy-realism")),
+        ("project-evaluation", ("九维评估", "project-evaluation")),
+        ("craft-", ("剧作方法卡", "craft")),
+    )
+    for needle, extra_tags in path_tag_rules:
+        if needle in low_rel:
+            for tg in extra_tags:
+                if tg not in tags and len(tags) < 8:
+                    tags.append(tg)
     for kw in (
-        "Seedance", "02F", "02B", "02K", "02I", "04A", "五栏", "轴线", "分镜", "运镜",
+        "Seedance", "02F", "02B", "02K", "02I", "02M", "04A", "05H", "05I",
+        "五栏", "轴线", "分镜", "运镜", "画布执行", "方言", "口音", "萌宝", "萌宠",
+        "民俗写实奇幻", "九维评估", "剧作方法卡",
         "角色身份板", "资产预制", "三视图", "对白", "潜台词", "剧本诊断", "短剧", "反轴",
         "光影", "声音设计", "微表演", "翻唱", "口型同步", "节拍", "局部窄修",
     ):

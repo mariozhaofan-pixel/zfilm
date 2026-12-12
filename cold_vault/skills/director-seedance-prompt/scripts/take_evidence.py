@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -27,14 +28,29 @@ def run(cmd: list[str]) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
 
 
+def parse_rate(value: object) -> float | None:
+    """ffprobe rate string ("24000/1001", "0/0", "N/A") -> positive float, or None."""
+    num, _, den = str(value or "").partition("/")
+    try:
+        rate = float(num) / float(den or 1)
+    except (ValueError, ZeroDivisionError):
+        return None
+    return rate if rate > 0 else None
+
+
+def stream_fps(stream: dict) -> float:
+    """Average rate first: some generators tag a nominal 60 fps on ~24 fps files, and frame
+    indexes converted with the nominal rate put the tail clip seconds in the wrong place."""
+    return parse_rate(stream.get("avg_frame_rate")) or parse_rate(stream.get("r_frame_rate")) or 24.0
+
+
 def probe(video: Path) -> dict:
     result = run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames",
-                  "-show_entries", "stream=nb_read_frames,r_frame_rate,width,height:format=duration",
+                  "-show_entries", "stream=nb_read_frames,avg_frame_rate,r_frame_rate,width,height:format=duration",
                   "-of", "json", str(video)])
     data = json.loads(result.stdout or "{}")
     stream = (data.get("streams") or [{}])[0]
-    num, _, den = str(stream.get("r_frame_rate", "24/1")).partition("/")
-    fps = float(num) / float(den or 1) if num else 24.0
+    fps = stream_fps(stream)
     return {
         "duration": float(data.get("format", {}).get("duration", 0) or 0),
         "frames": int(stream.get("nb_read_frames", 0) or 0),
@@ -211,14 +227,23 @@ def main(argv: list[str] | None = None) -> int:
     columns, _, rows = args.grid.partition("x")
     args.out.mkdir(parents=True, exist_ok=True)
     info = probe(args.video)
+    if not info["width"] or info["duration"] <= 0:
+        print(f"ERROR: no readable video stream in {args.video}", file=sys.stderr)
+        return 2
     cuts = detect_cuts(args.video, args.scene_threshold)
-    contact_sheet(args.video, args.out, int(columns), int(rows or columns))
+    columns_n = int(columns)
+    # One cell per second: add rows so the sheet reaches the last second of the take.
+    rows_n = max(int(rows or columns), math.ceil(info["duration"] / columns_n))
+    if not contact_sheet(args.video, args.out, columns_n, rows_n).is_file():
+        print("ERROR: ffmpeg did not write contact_sheet.png", file=sys.stderr)
+        return 2
     transcript = transcribe(args.video) if args.transcribe else None
     record = record_range(info, cuts, args.record_seconds) if args.record_seconds else None
     plan = record_clip_plan(record, args.min_frames) if record else None
     tail = tail_range(info, args.tail_frames, record_start=record["start_frame"] if record else None)
-    if record:
-        record_clip(args.video, args.out, record, plan, total_frames(info)[0])
+    if record and not record_clip(args.video, args.out, record, plan, total_frames(info)[0]).is_file():
+        print("ERROR: ffmpeg did not write staging_record.mp4", file=sys.stderr)
+        return 2
     (args.out / "evidence.json").write_text(json.dumps(
         {"video": str(args.video), "info": info, "cuts": cuts, "tail": tail, "record": record,
          "record_clip": plan, "transcript": transcript},
