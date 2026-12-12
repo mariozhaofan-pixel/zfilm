@@ -1438,8 +1438,8 @@ class ZFilmAdminStore:
         default_st: dict[str, Any] = {
             "enabled": True,
             "allow_l2_writer": False,
-            "budget_usd": 80.56,
-            "calibrated_remaining_usd": 80.56,
+            "budget_usd": 100.0,
+            "calibrated_remaining_usd": 100.0,
             "baseline_log_id": cur_max_id,
             "key_never_expires": True,
             "auto_renew_day": 13,
@@ -1476,7 +1476,7 @@ class ZFilmAdminStore:
             st = self._get_aux_billing_state_unlocked(conn)
             enabled = bool(st.get("enabled", True))
             allow_l2 = bool(st.get("allow_l2_writer", False))
-            budget_usd = max(0.01, float(st.get("budget_usd", 80.56)))
+            budget_usd = max(0.01, float(st.get("budget_usd", 100.0)))
             key_never_expires = bool(st.get("key_never_expires", True))
             auto_renew_day = int(st.get("auto_renew_day", 13) or 0)
             floor_usd = max(0.0, float(st.get("hard_stop_floor_usd", 0.30)))
@@ -1642,7 +1642,7 @@ class ZFilmAdminStore:
                 if bud_raw is not None and str(bud_raw).strip() != "":
                     st["budget_usd"] = round(max(0.01, float(bud_raw)), 4)
                 else:
-                    st["budget_usd"] = round(max(rem_f, float(st.get("budget_usd", 80.56))), 4)
+                    st["budget_usd"] = round(max(rem_f, float(st.get("budget_usd", 100.0))), 4)
                 if "key_never_expires" in payload:
                     st["key_never_expires"] = bool(payload["key_never_expires"])
                 if payload.get("auto_renew_day") is not None and str(payload.get("auto_renew_day")).strip() != "":

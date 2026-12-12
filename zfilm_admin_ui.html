@@ -3389,7 +3389,7 @@
     const ab = data.aux_billing || {};
     const enabled = ab.enabled !== false;
     const allowL2 = Boolean(ab.allow_l2_writer);
-    const budgetUsd = pickNum(ab, ["budget_usd"], 80.56);
+    const budgetUsd = pickNum(ab, ["budget_usd"], 100.0);
     const remUsd = Math.max(0, pickNum(ab, ["remaining_usd"], budgetUsd));
     const spentUsd = Math.max(0, pickNum(ab, ["spent_usd"], 0));
     const todaySpentUsd = Math.max(0, pickNum(ab, ["today_spent_usd"], 0));
@@ -5771,7 +5771,7 @@
     const rawExp = $("auxCalibExpiresInput").value.trim();
     const remVal = Number(rawRem);
     if (rawRem === "" || Number.isNaN(remVal) || remVal < 0) {
-      showToast("请输入有效的非负剩余赠金金额（如 80.56）", true);
+      showToast("请输入有效的非负剩余赠金金额（如 100.00）", true);
       return;
     }
     const budVal = rawBud !== "" ? Number(rawBud) : remVal;
