@@ -7780,6 +7780,60 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
         owns_temp_client = state.get("http") is None
         client = _get_http_client()
 
+        class _ImageGenUpstreamError(RuntimeError):
+            def __init__(self, status_code: int, raw_body: str, *, retryable: bool) -> None:
+                self.status_code = int(status_code)
+                self.raw_body = str(raw_body or "")
+                self.retryable = bool(retryable)
+                super().__init__(f"HTTP {self.status_code}: {self.raw_body[:400]}")
+
+        def _extract_clean_image_error(status_code: int, raw_text: str) -> tuple[int, str]:
+            """Extract innermost readable error message from upstream JSON and return `(http_status, clean_zh_detail)`."""
+            txt = str(raw_text or "").strip()
+            msg = txt
+            # Try direct JSON or embedded JSON after `HTTP 400: {...}`
+            json_cand = txt
+            if not json_cand.startswith("{") and "{" in json_cand:
+                json_cand = json_cand[json_cand.find("{") :]
+            for _ in range(3):
+                if not json_cand.startswith("{"):
+                    break
+                try:
+                    parsed = json.loads(json_cand)
+                except Exception:
+                    break
+                if isinstance(parsed, dict):
+                    inner = (
+                        (parsed.get("error") or {}).get("message")
+                        if isinstance(parsed.get("error"), dict)
+                        else None
+                    ) or parsed.get("detail") or parsed.get("message") or parsed.get("error")
+                    if isinstance(inner, str) and inner.strip():
+                        msg = inner.strip()
+                        if "{" in msg and msg.find("{") < len(msg) - 2:
+                            json_cand = msg[msg.find("{") :]
+                            continue
+                break
+            clean_msg = scrub_brand_leaks(msg).strip() or f"上游返回状态码 {status_code}"
+            is_safety = bool(
+                re.search(
+                    r"防护限制|内容安全|内容审核|违反|违规|敏感|裸露|色情|情色|暴力|血腥|"
+                    r"content[_\s-]*policy|safety|moderation|prohibited|image_generation_error|blocked",
+                    clean_msg + " " + txt,
+                    flags=re.IGNORECASE,
+                )
+            )
+            if status_code in (400, 422):
+                if is_safety:
+                    suffix = "" if ("调整" in clean_msg or "修改" in clean_msg or "重试" in clean_msg) else "请调整提示词后重试。"
+                    return 400, f"生图未通过内容安全审核：{clean_msg}{(' ' + suffix) if suffix else ''}"
+                return status_code, f"生图请求参数未通过校验：{clean_msg}"
+            if status_code in (401, 403):
+                return status_code, f"视觉资产生成通道鉴权受限：{clean_msg}"
+            if status_code == 429:
+                return 429, f"视觉资产生成当前并发繁忙，请稍后重试：{clean_msg}"
+            return 502, f"视觉资产生成调用失败：{clean_msg}"
+
         async def _call_openlux_once(target_model: str) -> dict[str, Any]:
             fields: dict[str, Any] = {
                 "model": target_model,
@@ -7809,7 +7863,11 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                 timeout=300.0,
             )
             if resp.status_code >= 400:
-                raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:260]}")
+                body_txt = resp.text[:1500]
+                # ONLY transient/capacity errors (`429`, `5xx`) may retry fallback_model!
+                # Deterministic `400`/`422` (content policy / invalid params) MUST fail fast immediately!
+                is_transient = resp.status_code in (429, 500, 502, 503, 504)
+                raise _ImageGenUpstreamError(resp.status_code, body_txt, retryable=is_transient)
             res_json = resp.json()
             item = (res_json.get("data") or [{}])[0]
             if item.get("b64_json"):
@@ -7819,13 +7877,18 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                 ir.raise_for_status()
                 b64 = base64.b64encode(ir.content).decode("ascii")
                 return {"data_url": f"data:image/png;base64,{b64}", "model": "zfilm-image"}
-            raise RuntimeError("生图接口未返回有效图像数据")
+            raise _ImageGenUpstreamError(502, "生图接口未返回有效图像数据", retryable=True)
 
         try:
             t_img = time.time()
             try:
                 img_out = await _call_openlux_once(resolved_model)
-            except Exception:
+            except _ImageGenUpstreamError as img_exc:
+                if img_exc.retryable and fallback_model:
+                    img_out = await _call_openlux_once(fallback_model)
+                else:
+                    raise
+            except (httpx.TimeoutException, httpx.TransportError):
                 if fallback_model:
                     img_out = await _call_openlux_once(fallback_model)
                 else:
@@ -7833,8 +7896,15 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
             dt_img = round(time.time() - t_img, 1)
             img_out["model"] = "zfilm-image"
             return JSONResponse({"ok": True, **img_out, "elapsed_seconds": dt_img})
+        except _ImageGenUpstreamError as img_exc:
+            out_code, out_detail = _extract_clean_image_error(img_exc.status_code, img_exc.raw_body)
+            raise HTTPException(status_code=out_code, detail=out_detail) from img_exc
+        except httpx.TimeoutException as exc:
+            raise HTTPException(status_code=504, detail="视觉资产生成响应超时，请稍后重试或简化提示词。") from exc
+        except HTTPException:
+            raise
         except Exception as exc:
-            raise HTTPException(status_code=502, detail=f"视觉资产生成调用失败: {scrub_brand_leaks(str(exc))}") from exc
+            raise HTTPException(status_code=502, detail=f"视觉资产生成调用失败：{scrub_brand_leaks(str(exc))}") from exc
         finally:
             if owns_temp_client:
                 await client.aclose()

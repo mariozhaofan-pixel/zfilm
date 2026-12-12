@@ -14279,6 +14279,87 @@
     return wrap;
   }
 
+  function extractReadableErrorMessage(rawInput, statusCode = 0, context = "") {
+    const isImg = context === "image";
+    const statusNum = Number(statusCode || 0);
+    const rawStr = String(rawInput || "").trim();
+    if (!rawStr) {
+      if (statusNum === 502 || statusNum === 504 || statusNum === 524) {
+        return isImg
+          ? `生图请求超时或网关连接中断（HTTP ${statusNum}），请点击重试或简化提示词`
+          : `请求超时或网关连接中断（HTTP ${statusNum}），请稍后重试`;
+      }
+      return isImg ? "生图失败，请稍后重试" : "请求失败，请稍后重试";
+    }
+    if (/^\s*<(?:!doctype|html|head|body|title)\b/i.test(rawStr)) {
+      const codeTxt = statusNum || 502;
+      return isImg
+        ? `生图请求超时或网关连接中断（HTTP ${codeTxt}），请点击重试或简化提示词`
+        : `请求超时或网关连接中断（HTTP ${codeTxt}），请稍后重试`;
+    }
+
+    const unwrapObj = (obj, depth = 0) => {
+      if (!obj || depth > 5) return "";
+      if (typeof obj === "string") return obj.trim();
+      if (typeof obj !== "object") return String(obj);
+      if (obj.error && typeof obj.error === "object") {
+        const inner = unwrapObj(obj.error.message || obj.error.detail || obj.error, depth + 1);
+        if (inner) return inner;
+      }
+      for (const k of ["message", "detail", "error", "msg"]) {
+        if (obj[k] !== undefined && obj[k] !== null && obj[k] !== "") {
+          const inner = unwrapObj(obj[k], depth + 1);
+          if (inner) return inner;
+        }
+      }
+      return "";
+    };
+
+    let cur = rawStr;
+    for (let i = 0; i < 4; i++) {
+      let parsed = null;
+      if (cur.startsWith("{") && cur.endsWith("}")) {
+        try { parsed = JSON.parse(cur); } catch {}
+      } else {
+        const braceIdx = cur.indexOf("{");
+        const lastBrace = cur.lastIndexOf("}");
+        if (braceIdx >= 0 && lastBrace > braceIdx) {
+          try { parsed = JSON.parse(cur.slice(braceIdx, lastBrace + 1)); } catch {}
+        }
+      }
+      if (!parsed) break;
+      const extracted = unwrapObj(parsed);
+      if (!extracted || extracted === cur) break;
+      cur = extracted;
+    }
+
+    if ((statusNum === 502 || statusNum === 504 || statusNum === 524) && /bad gateway|gateway time-?out|cloudflare/i.test(cur)) {
+      return isImg
+        ? `生图请求超时或网关连接中断（HTTP ${statusNum}），请点击重试或简化提示词`
+        : `请求超时或网关连接中断（HTTP ${statusNum}），请稍后重试`;
+    }
+    return cur.replace(/^视觉资产生成调用失败[:：]\s*/i, "").replace(/^HTTP\s+\d{3}[:：]\s*/i, "").trim() || rawStr;
+  }
+
+  async function parseApiErrorResponse(r, context = "") {
+    let rawText = "";
+    try { rawText = await r.text(); } catch {}
+    return extractReadableErrorMessage(rawText, r ? r.status : 0, context);
+  }
+
+  async function parseJsonSafeOrThrow(r, context = "") {
+    let rawText = "";
+    try { rawText = await r.text(); } catch {}
+    if (!r.ok) {
+      throw new Error(extractReadableErrorMessage(rawText, r.status, context));
+    }
+    try {
+      return JSON.parse(rawText);
+    } catch {
+      throw new Error(extractReadableErrorMessage(rawText, r.status, context));
+    }
+  }
+
   async function triggerInlineImageGen(promptText, modelAlias, sizeStr, msgObj, containerEl, optMeta = null) {
     const p = curProj();
     const allAssets = normalizeProjectAssetImages(p);
@@ -14307,11 +14388,18 @@
       containerEl.appendChild(statusDiv);
     }
 
+    const imgCtrl = new AbortController();
+    let imgTimedOut = false;
+    const imgTimer = setTimeout(() => {
+      imgTimedOut = true;
+      try { imgCtrl.abort(); } catch {}
+    }, 135000);
     try {
       const r = await fetch("/web-api/generate-image", {
         method: "POST",
         headers: buildAuthHeaders({ "Content-Type": "application/json" }),
         credentials: "include",
+        signal: imgCtrl.signal,
         body: JSON.stringify({
           prompt: promptText,
           model: modelAlias || "image2.6",
@@ -14322,8 +14410,7 @@
         })
       });
       if (r.status === 401) { handleUnauthorized401(); throw new Error("请先登录账号"); }
-      const d = await r.json();
-      if (!r.ok) throw new Error(d.detail || "生图失败");
+      const d = await parseJsonSafeOrThrow(r, "image");
 
       p.assetImages = normalizeProjectAssetImages(p);
       msgObj.genImages = msgObj.genImages || [];
@@ -14382,17 +14469,23 @@
       notifyChatNewContent({ isNewMessage: true });
       return rec;
     } catch (err) {
+      const cleanErr = imgTimedOut
+        ? "生图请求超时（超过 135 秒），上游响应过慢，请点击重试或简化提示词"
+        : extractReadableErrorMessage(err && err.message ? err.message : "生图失败", 0, "image");
       if (hasCardIdx && msgObj) {
         msgObj._cardErrors = msgObj._cardErrors || {};
-        msgObj._cardErrors[optMeta.candIdx] = err.message || "生图失败";
+        msgObj._cardErrors[optMeta.candIdx] = cleanErr;
+        saveProjects();
       } else if (statusDiv) {
-        statusDiv.style.color = "var(--err-ink)";
-        statusDiv.textContent = `生图失败：${err.message}`;
+        statusDiv.style.cssText = "font-size:12.2px;color:var(--err-ink);background:var(--err-bg,#FEF2F2);border:1px solid var(--err-border,#FECACA);border-radius:8px;padding:7px 10px;margin-top:8px;";
+        statusDiv.textContent = `⚠️ 视觉资产生成未完成：${cleanErr}`;
       }
       return null;
     } finally {
+      clearTimeout(imgTimer);
       if (hasCardIdx && msgObj && msgObj._busyCards) {
         delete msgObj._busyCards[optMeta.candIdx];
+        saveProjects();
         renderConversation();
       }
     }
@@ -15994,6 +16087,22 @@
       renderChatOutlinePanel();
       return;
     }
+    if (!isChatStreaming && p && Array.isArray(p.messages) && p.messages.length) {
+      let healedStuckImg = false;
+      for (const m of p.messages) {
+        if (
+          m &&
+          m.role === "assistant" &&
+          m.mode === "inline_asset_gen" &&
+          (!Array.isArray(m.genImages) || !m.genImages.length) &&
+          /^正在直接根据提示词生成视觉资产/.test(String(m.content || "").trim())
+        ) {
+          m.content = "⚠️ **上次视觉资产生成请求已结束或未返回图像**（可能触发上游内容限制或连接超时），请修改提示词或点击「重试」。";
+          healedStuckImg = true;
+        }
+      }
+      if (healedStuckImg) saveProjects();
+    }
     const isFirstOrSwitchedProj = Boolean(p && p.id && _lastRenderedConvProjId !== p.id);
     if (snap && p.messages.length > 2) {
       chatInner.appendChild(makeUndoBannerEl());
@@ -16472,16 +16581,24 @@
       renderConversation();
       scrollChatToBottom(false, true);
 
-      const lastCard = chatInner.lastElementChild?.querySelector(".assistant-card");
       $("sendGenBtn").disabled = true;
+      $("sendGenBtn").style.display = "none";
+      if ($("stopGenBtn")) $("stopGenBtn").style.display = "inline-flex";
       isChatStreaming = true;
       setStreamingLiveVisual(true);
       updateScrollToBottomBtn();
+      abortCtrl = new AbortController();
+      let inlineImgTimedOut = false;
+      const inlineImgTimer = setTimeout(() => {
+        inlineImgTimedOut = true;
+        try { if (abortCtrl) abortCtrl.abort(); } catch {}
+      }, 135000);
       try {
         const r = await fetch("/web-api/generate-image", {
           method: "POST",
           headers: buildAuthHeaders({ "Content-Type": "application/json" }),
           credentials: "include",
+          signal: abortCtrl.signal,
           body: JSON.stringify({
             prompt: userTxt,
             model: mdl,
@@ -16492,8 +16609,7 @@
           })
         });
         if (r.status === 401) { handleUnauthorized401(); throw new Error("请先登录账号"); }
-        const d = await r.json();
-        if (!r.ok) throw new Error(d.detail || "生图失败");
+        const d = await parseJsonSafeOrThrow(r, "image");
         const visionUrl = await compressDataUrlForVision(d.data_url);
         p.assetImages = normalizeProjectAssetImages(p);
         p.assetImages.push({
@@ -16534,12 +16650,26 @@
         isChatStreaming = false;
         notifyChatNewContent({ isNewMessage: true });
       } catch (err) {
-        asst.content = `项目内生图失败：${err.message}`;
-        if (lastCard) renderConversation();
+        if (err && err.name === "AbortError" && !inlineImgTimedOut) {
+          asst.stopped = true;
+          asst.content = "⏹ **已手动停止本次视觉资产生成**\n\n*提示：可修改提示词或点击下方「重试」重新生成。*";
+        } else {
+          const cleanMsg = inlineImgTimedOut
+            ? "生图请求超时（超过 135 秒），上游响应过慢，请点击重试或简化提示词"
+            : extractReadableErrorMessage(err && err.message ? err.message : "生图失败", 0, "image");
+          asst.content = `⚠️ **视觉资产生成未完成**\n\n> ${cleanMsg}\n\n*提示：可修改提示词或点击下方「重试」重新生成。*`;
+        }
+        isChatStreaming = false;
+        saveProjects();
+        renderConversation();
       } finally {
+        clearTimeout(inlineImgTimer);
+        abortCtrl = null;
         isChatStreaming = false;
         setStreamingLiveVisual(false);
         updateScrollToBottomBtn();
+        if ($("stopGenBtn")) $("stopGenBtn").style.display = "none";
+        $("sendGenBtn").style.display = "inline-flex";
         $("sendGenBtn").disabled = false;
       }
       return;
@@ -17034,7 +17164,9 @@
       if (autoArchivedRel) {
         requestAnimationFrame(() => {
           const allCards = Array.from(chatInner.querySelectorAll('.deliverable-file-card[data-deliv-rel]'));
-          const cardEl = allCards.reverse().find((el) => el.dataset.delivRel === autoArchivedRel) || chatInner.lastElementChild;
+          const asstCards = chatInner.querySelectorAll(".assistant-card");
+          const fallbackLastCard = asstCards.length ? asstCards[asstCards.length - 1] : null;
+          const cardEl = allCards.reverse().find((el) => el.dataset.delivRel === autoArchivedRel) || fallbackLastCard;
           if (cardEl && cardEl.classList && cardEl.classList.contains("deliverable-file-card")) {
             cardEl.classList.add("zf-card-sheen-in");
             setTimeout(() => cardEl.classList.remove("zf-card-sheen-in"), 1100);

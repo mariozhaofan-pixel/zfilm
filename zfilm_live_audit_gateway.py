@@ -2207,6 +2207,21 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
         if up_r.status_code != 200:
             dt_err = round(time.time() - t0, 2)
             raw_err_txt = _scrub_public_text(up_r.content.decode("utf-8", errors="replace"))
+            # Always emit clean structured JSON with readable Chinese detail & exact status_code (e.g. 400 vs 502)
+            clean_err_detail = raw_err_txt.strip()[:600]
+            try:
+                parsed_err = json.loads(raw_err_txt)
+                if isinstance(parsed_err, dict):
+                    err_obj = parsed_err.get("error")
+                    det_cand = (
+                        parsed_err.get("detail")
+                        or (err_obj.get("message") if isinstance(err_obj, dict) else err_obj)
+                        or parsed_err.get("message")
+                    )
+                    if isinstance(det_cand, str) and det_cand.strip():
+                        clean_err_detail = _scrub_public_text(det_cand.strip())
+            except Exception:
+                pass
             store.log_request(
                 source=caller_src,
                 route="visual_asset_gen",
@@ -2221,9 +2236,9 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
                 endpoint="/web-api/generate-image",
                 client_ip=client_ip,
                 request_detail=sanitize_payload_for_audit(up_payload),
-                error_detail=raw_err_txt[:4000],
+                error_detail=clean_err_detail[:4000],
             )
-            return Response(content=raw_err_txt.encode("utf-8"), status_code=up_r.status_code, media_type="application/json")
+            return JSONResponse({"ok": False, "detail": clean_err_detail}, status_code=up_r.status_code)
 
         res_data = up_r.json()
         data_url = str(res_data.get("data_url") or "")
