@@ -2,9 +2,10 @@
 
 本目录只索引，不另定义路由或优先级；运行决策由根SKILL入口维护。按其触发条件读取下列模块。
 
-- [00_CORE_CARD](00_CORE_CARD.md)：常规编译必读的执行卡：重载与优先级、每段九步、十四条硬规则、世界坐标到画面投影的翻译
+- [00_CORE_CARD](00_CORE_CARD.md)：常规编译必读的执行卡：重载与优先级、每段九步、十五条硬规则、世界坐标到画面投影的翻译
 - [01_CORE_EXECUTION_CONTRACT](01_CORE_EXECUTION_CONTRACT.md)：执行合同：输入画像与修改范围、五栏与 2.5 五行合同、导演扩展边界、切镜与续写总则
 - [01A_SCREENWRITER_HANDOFF](01A_SCREENWRITER_HANDOFF.md)：与viral-screenwriter协作的格式整理、修改意见与授权修稿接口
+- [01B_PICTURE_WRITING](01B_PICTURE_WRITING.md)：成稿写法：正文只写画面、整部作品一段画面底子、构图默认、逐镜写法、切在动作中间、镜头数、要害前置
 - [02_REFERENCE_ROUTER_AND_LOCKS](02_REFERENCE_ROUTER_AND_LOCKS.md)：参考素材路由：每个素材的用途与控制维度、实体主描述行、锁定名
 - [02A_PROJECT_WORKFLOW](02A_PROJECT_WORKFLOW.md)：工程流程：目录与索引、资产盘点、场景出图判断、每批两段交付
 - [02B_CHARACTER_BOARD](02B_CHARACTER_BOARD.md)：单人角色板、多人半身资产的交接、成员登记与视频绑定
@@ -13,7 +14,7 @@
 - [02E_MEDIA_EVIDENCE](02E_MEDIA_EVIDENCE.md)：媒体取证：用户给的视频、图片作为剧情、身份或尾态证据时的处理
 - [02F_HIGGSFIELD_ASSET_PREPRODUCTION](02F_HIGGSFIELD_ASSET_PREPRODUCTION.md)：静态资产预制入口，路由到内置资产预制功能
 - [02G_IMAGE_CAPABILITY_FALLBACK](02G_IMAGE_CAPABILITY_FALLBACK.md)：生图能力检查（默认宿主或用户提供的最高规格图像模型）与已确认无生图模式的资产提示词、文生交付
-
+- [02H_FEISHU_ASSET_WORKSPACE](02H_FEISHU_ASSET_WORKSPACE.md)：可选飞书协作入口、资产查重复用、本地制作与云端增量同步；仅选择飞书时加载
 - [02J_SHOT_CARD](02J_SHOT_CARD.md)：每段编译卡：取证结尾、衔接、世界拓扑与逐CUT画面投影、出场资产、动作状态
 - [02K_PROJECT_SLOT](02K_PROJECT_SLOT.md)：项目层插槽：项目规则、lint补充、事故日志、编译卡
 - [02L_PLATFORM_PROFILES](02L_PLATFORM_PROFILES.md)：目标平台硬限制（段长、素材数、宽高比、参考图分辨率与格式）和 2.5 的几种素材用法
@@ -48,7 +49,7 @@
 
 普通快速检查用08_FAST；08_MODEL只用于已触发的扩展诊断/冷审。风格目录选一个包。02F路由到内置[静态资产预制](../capabilities/asset-preproduction/ASSET_PREPRODUCTION.md)；STYLE_ROUTER路由到内置[光影运镜表演规则反推](../capabilities/reference-rule-extraction/REFERENCE_RULE_EXTRACTION.md)。02I路由到内置[翻唱演唱](../capabilities/cover-performance/COVER_PERFORMANCE.md)。三项完整功能在capabilities中按需加载，细则不在本目录重复维护。
 
-本地项目目录、资产盘点与分批交付由02A维护；规则来源的首轮询问只由根入口定义，索引不另设启动门槛。
+飞书模式经02H按需读取[部署与授权](../references/FEISHU_WORKSPACE_SETUP.md)、[四表布局与附件协议](../references/FEISHU_BASE_LAYOUT.md)、[剧本同步合同](../references/FEISHU_SCREENPLAY_SYNC.md)及[建表蓝图](../assets/feishu-base-blueprint.json)；准备本地同步计划时使用[plan_feishu_sync.py](../scripts/plan_feishu_sync.py)。本地模式不加载这些文件、不检查飞书环境。首轮工作模式和规则来源的合并询问只由根入口定义，索引不另设启动门槛。
 
 ## 演唱翻唱
 

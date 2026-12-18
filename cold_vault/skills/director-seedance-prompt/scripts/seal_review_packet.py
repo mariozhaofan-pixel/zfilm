@@ -50,6 +50,7 @@ from typing import Any, Iterator
 from validate_prompt import (
     AUDIT_SEPARATOR_RE,
     CUT_LABEL_RE,
+    DEFAULT_DURATION_LIMIT,
     LINE_BREAK_RE,
     SECTIONS,
     SEGMENT_HEADING_RE,
@@ -532,6 +533,11 @@ def review_schema(newline: str) -> str:
     )
 
 
+def duration_policy_checksum(duration: str, limit: str, candidate_hash: str) -> str:
+    """Detect accidental edits before start freezes the full packet. This is not a signature."""
+    return text_sha256(f"{duration}\n{limit}\n{candidate_hash}")
+
+
 def build_packet(
     template: str,
     candidate: str,
@@ -542,13 +548,14 @@ def build_packet(
     args: argparse.Namespace,
 ) -> str:
     newline = choose_newline(template, candidate)
+    candidate_hash = text_sha256(candidate)
     metadata = [
         "# SEALED COLD REVIEW PACKET",
         f"PACKET_FORMAT={PACKET_FORMAT}",
         f"REVIEW_ROUND={round_number}",
         "EXACT_MATCH=True",
         "MECHANICAL_PASS=True",
-        f"CANDIDATE_TEXT_SHA256={text_sha256(candidate)}",
+        f"CANDIDATE_TEXT_SHA256={candidate_hash}",
         f"CANDIDATE_CHARS={len(candidate)}",
         f"CONTRACT_APPLIED={'True' if contract_applied else 'False'}",
         f"VALIDATOR_VERSION={args.version}",
@@ -559,6 +566,11 @@ def build_packet(
         f"TIMESTAMP_POLICY={args.timestamp_policy}",
         f"REFERENCE_HANDLE_POLICY={args.reference_handle_policy}",
     ]
+    if args.duration_limit != DEFAULT_DURATION_LIMIT:
+        limit = format_decimal(args.duration_limit)
+        checksum = duration_policy_checksum(str(args.duration), limit, candidate_hash)
+        metadata.append(f"VALIDATOR_DURATION_LIMIT={limit}")
+        metadata.append(f"DURATION_POLICY_SHA256={checksum}")
     if contract_hash is not None:
         metadata.append(f"CONTRACT_SHA256={contract_hash}")
     return (
@@ -602,6 +614,12 @@ def validate_sealed_packet(packet: str, expected_round: int) -> str:
     hash_value = metadata_value(packet, "CANDIDATE_TEXT_SHA256")
     if SHA256_RE.fullmatch(hash_value) is None:
         raise GateError("sealed snapshot has invalid CANDIDATE_TEXT_SHA256 metadata")
+    if re.search(r"(?m)^(?:VALIDATOR_DURATION_LIMIT|DURATION_POLICY_SHA256)=", packet):
+        duration = metadata_value(packet, "VALIDATOR_DURATION")
+        limit = metadata_value(packet, "VALIDATOR_DURATION_LIMIT")
+        checksum = metadata_value(packet, "DURATION_POLICY_SHA256")
+        if checksum != duration_policy_checksum(duration, limit, hash_value):
+            raise GateError("sealed snapshot duration policy checksum mismatch")
     chars_value = metadata_value(packet, "CANDIDATE_CHARS")
     try:
         candidate_chars = int(chars_value)

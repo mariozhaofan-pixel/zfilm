@@ -115,13 +115,15 @@ def build_asset_preproduction_skill_bundle(web_studio: bool = True) -> str:
 
 
 def build_screenwriter_skill_bundle(sub_mode: str = "draft") -> str:
-    """100% verbatim viral-screenwriter v21 modules routed by task (`brainstorm` | `evaluate` | `diagnose` | `draft`)."""
+    """100% verbatim viral-screenwriter v24 modules routed by task (`brainstorm` | `evaluate` | `diagnose` | `rewrite` | `draft`)."""
     sk_md = _skill_ref("viral-screenwriter", "SKILL.md", 7500)
     cb_md = _skill_ref("viral-screenwriter", "references/coffee-break-method.md", 4000)
     sq_md = _skill_ref("viral-screenwriter", "references/soul-questioning.md", 4000)
     fmt_md = _skill_ref("viral-screenwriter", "references/screenplay-format.md", 6500)
     deliv_md = _skill_ref("viral-screenwriter", "references/project-delivery.md", 5500)
     nat_md = _skill_ref("viral-screenwriter", "references/dialogue-naturalness.md", 6500)
+    perf_md = _skill_ref("viral-screenwriter", "references/scene-performance.md", 5500)
+    tex_md = _skill_ref("viral-screenwriter", "references/scene-texture.md", 4500)
     hoff_md = _skill_ref("viral-screenwriter", "references/director-handoff.md", 4000)
     dir_01a = _skill_ref("director-seedance-prompt", "knowledge/01A_SCREENWRITER_HANDOFF.md", 3500)
     eval_md = _skill_ref("viral-screenwriter", "references/project-evaluation.md", 6500)
@@ -130,54 +132,60 @@ def build_screenwriter_skill_bundle(sub_mode: str = "draft") -> str:
     craft_cast = _skill_ref("viral-screenwriter", "references/library/craft-cast.md", 3200)
     craft_scene = _skill_ref("viral-screenwriter", "references/library/craft-scene.md", 3600)
 
-    v21_rules_tail = (
-        "【viral-screenwriter v21 同步硬规】① 剧名、集号、场头不加 `#` Markdown 标题符；"
+    v24_rules_tail = (
+        "【viral-screenwriter v24 Web 工作台同步硬规】① 剧名、集号、场头不加 `#` Markdown 标题符；"
         "② 台词遵守落点句词序（把真正扎心/反转/定调的核心信息落在句尾，避免句首摊平）；"
-        "③ 维护项目《接续.md》时同步记录「已否定方向及理由」，防止返工重走回头路；"
-        "④ 严禁输出 `<tool_call>` 或 `write_file` 标签。"
+        "③ 严格落实场面调度与可演对手戏（`scene-performance.md`）及场景质感细节到空气为止（`scene-texture.md`）；"
+        "④ 维护项目《接续.md》时同步记录「已否定方向及理由」，防止返工重走回头路；"
+        "⑤ **Web 工作台强制本地托管模式**：严禁按 `references/feishu-workspace.md` 向网页用户反问配置飞书工作区或飞书多维表；"
+        "⑥ 严禁输出 `<tool_call>` 或 `write_file` 标签。"
     )
 
     if sub_mode == "evaluate":
         return "\n\n".join(filter(None, [
-            "【已加载原版 Skill：viral-screenwriter v21 · 九维只评不改项目评估协议】",
+            "【已加载原版 Skill：viral-screenwriter v24 · 九维只评不改项目评估协议】",
             sk_md,
             eval_md,
             craft_prem,
             craft_struct,
             craft_cast,
             craft_scene,
-            "【执行提醒（九维只评不改）】当前处于项目评估阶段：严格只评不改，严禁擅自重写剧本正文！逐维给出客观诊断、具体场次/句段依据、硬伤优先级与可执行改法方向；涉及未实测的平台/市场数据时显式标明为假设，不伪造播放量预测。" + v21_rules_tail,
+            "【执行提醒（九维只评不改）】当前处于项目评估阶段：严格只评不改，严禁擅自重写剧本正文！逐维给出客观诊断、具体场次/句段依据、硬伤优先级与可执行改法方向；涉及未实测的平台/市场数据时显式标明为假设，不伪造播放量预测。" + v24_rules_tail,
         ]))
 
     if sub_mode == "brainstorm":
         return "\n\n".join(filter(None, [
-            "【已加载原版 Skill：viral-screenwriter v21 · Coffee Break 创意发散与共创协议】",
+            "【已加载原版 Skill：viral-screenwriter v24 · Coffee Break 创意发散与共创协议】",
             sk_md,
             cb_md,
             sq_md,
             craft_prem,
-            "【执行提醒】内部完成『人物×处境反差九格』与『同一前提三种类型化走法』筛选后，向用户交付有实质行动与后果差异的推荐方案与备选方案（具体写清谁在什么处境做什么、对方如何反制、导致什么后果与取舍），停笔等待用户选定方向，绝不提前跳入分镜拆解！" + v21_rules_tail,
+            "【执行提醒】内部完成『人物×处境反差九格』与『同一前提三种类型化走法』筛选后，向用户交付有实质行动与后果差异的推荐方案与备选方案（具体写清谁在什么处境做什么、对方如何反制、导致什么后果与取舍），停笔等待用户选定方向，绝不提前跳入分镜拆解！" + v24_rules_tail,
         ]))
     if sub_mode == "diagnose":
         return "\n\n".join(filter(None, [
-            "【已加载原版 Skill：viral-screenwriter v21 · notes-only 剧本诊断与台词自然化排查】",
+            "【已加载原版 Skill：viral-screenwriter v24 · notes-only 剧本诊断与场面可演性排查】",
             sk_md,
             eval_md,
             hoff_md,
             dir_01a,
             nat_md,
+            perf_md,
+            tex_md,
             craft_scene,
-            "【执行提醒（先诊断对齐 → 等用户确认 → 再按授权范围窄修）】当前处于 `notes-only` 诊断阶段：绝不一上来重写整部剧本！逐项定位集-场位置/原句、具体问题（人物动机/因果漏洞/信息差缺失/10类作者腔AI味台词/落点句词序问题）、影响与最小改法示范，区分已核实事实与假设，停笔请用户确认修改哪些条目及先改哪几集/哪几场。" + v21_rules_tail,
+            "【执行提醒（先诊断对齐 → 等用户确认 → 再按授权范围窄修）】当前处于 `notes-only` 诊断阶段：绝不一上来重写整部剧本！逐项定位集-场位置/原句、具体问题（人物动机/因果漏洞/信息差缺失/场面调度与对手戏可演性/场景质感边界/10类作者腔AI味台词/落点句词序问题）、影响与最小改法示范，区分已核实事实与假设，停笔请用户确认修改哪些条目及先改哪几集/哪几场。" + v24_rules_tail,
         ]))
     return "\n\n".join(filter(None, [
-        "【已加载原版 Skill：viral-screenwriter v21 · 标准五项项目资料 + 分批剧本成稿合同 + 台词自然化】",
+        "【已加载原版 Skill：viral-screenwriter v24 · 标准五项项目资料 + 分批剧本成稿合同 + 场面可演与场景质感】",
         sk_md,
         fmt_md,
         deliv_md,
         nat_md,
+        perf_md,
+        tex_md,
         craft_cast,
         craft_scene,
-        "【执行提醒】严格遵守交付合同：① 默认完整稿按『《剧名》 → **项目类型：** → **一句话介绍：** → **项目梗概：** → **人物小传：**（含行为原则、能力与缺点平衡、伏笔细节，禁交空泛登记表） → 当前批正文（每次最多2集！场头 `1-1地点 夜 外`，不加 `#` 标题符；每集首场将剧情简介、剧集记忆锚点与本集钩子自然融入首幅可见画面与行动，`△` 动作独立成段 + 去AI味真人口语逐字对白与落点句词序） → **后续故事情节节奏：**』完整写出，绝不用几句片段敷衍，也绝不在标准剧本阶段擅自输出 `CUT`、时码或分镜表！" + v21_rules_tail,
+        "【执行提醒】严格遵守交付合同：① 默认完整稿按『《剧名》 → **项目类型：** → **一句话介绍：** → **项目梗概：** → **人物小传：**（含行为原则、能力与缺点平衡、伏笔细节，禁交空泛登记表） → 当前批正文（每次最多2集！场头 `1-1地点 夜 外`，不加 `#` 标题符；每集首场将剧情简介、剧集记忆锚点与本集钩子自然融入首幅可见画面与行动，`△` 动作独立成段写出真实场面调度与空气级场景质感 + 去AI味真人口语逐字对白与落点句词序） → **后续故事情节节奏：**』完整写出，绝不用几句片段敷衍，也绝不在标准剧本阶段擅自输出 `CUT`、时码或分镜表！" + v24_rules_tail,
     ]))
 
 
@@ -209,19 +217,28 @@ _RE_FOLK_FANTASY_CUE = re.compile(
     r"民俗|志怪|中式奇幻|山海|狐仙|古村|道观|祠堂|阴阳|民间传说|聊斋|奇谭|傩戏|纸人|扎纸|赶尸|鬼市|长生|隐士|神仙",
     flags=re.IGNORECASE,
 )
+_RE_ACTION_COMBAT_CUE = re.compile(
+    r"武戏|打戏|打斗|格斗|搏斗|过招|近身|枪战|追逐|追车|飙车|拳脚|刀剑|动作戏|搏杀|破门|翻滚|交手|combat|action\s*scene|fight|chase",
+    flags=re.IGNORECASE,
+)
 
-_DIRECTOR_V42_WEB_HARD_RULES = (
-    "\n【director-seedance-prompt v42 Web 工作台同步硬规】\n"
+_DIRECTOR_V44_WEB_HARD_RULES = (
+    "\n【director-seedance-prompt v44 Web 工作台同步硬规】\n"
     "1. **默认直编 Seedance 2.5（`Tmax=30s`，默认 `20–30s`）**：除非用户显式指定其他视频模型或版本，直接按 Seedance 2.5 编译，**绝不再反问视频版本**（仅在光影运镜规则尚未确定时合并确认规则来源）。\n"
-    "2. **Web 工作台强制 `canvas_mode=none`**：当前为网页制片工作台，**严禁按 `02M_CANVAS_EXECUTION.md` 向网页用户反问是否接入本地画布 CLI 或要求运行本地命令行**。\n"
-    "3. **v42 核心绑定与 M38–M43 防错硬规**：\n"
-    "   - 人物 `@图片N` 必须严格按**本段首次出场先后顺序**编号，严禁跳号/乱序；支持深度视频参考；\n"
+    "2. **Web 工作台强制 `canvas_mode=none` + `workspace_mode=local`**：当前为网页制片工作台，**严禁按 `02M_CANVAS_EXECUTION.md` 反问接入本地画布 CLI，也严禁按 `02H_FEISHU_ASSET_WORKSPACE.md` 向网页用户反问配置飞书工作区或飞书多维表同步**。\n"
+    "3. **v43–v44 画面写作（`01B`）与关键场预排演铁律**：\n"
+    "   - **01B 最高优画面写作**：空间与方位推算留在编译卡里，成稿正文只写摄影机前**可见可听的画面与声音**；同一时刻发生的事写**并发动作**，严禁把单镜写成 `先…再…然后…` 流水账（M46）；开篇先把六项「画面底子」落稳；\n"
+    "   - **关键场预排演与开拍前制作风险提示（v43）**：发现剧本、分镜或素材存在影响观众理解、情绪落点或造成成批返工的实质风险时，先简明点出风险与取舍选项，再推进受影响的编译；\n"
+    "4. **v42–v44 核心绑定与 M38–M46 防错硬规**：\n"
+    "   - 人物 `@图片N` 必须严格按**本段首次出场先后顺序**编号，且时间轴里出现的每个 `@图片N` 句柄必须在 `【角色/场景/素材锁定】` 单独声明（M45）；支持深度视频参考；\n"
+    "   - 时间轴正文严禁泄露内部规划术语（如 `CUT预算`/`节拍规划`/`编译卡` 等，M44）；\n"
     "   - 同一道具不双挂多张状态图，只露一角的物体不挂完整参考图；\n"
     "   - 对白 CUT 同框不说话者必须明确写明 **`不说话时闭口`**（防口型串扰）；\n"
     "   - 已绑定场景参考图且段内光照不变时，**不逐镜重复写光**；\n"
     "   - 严禁重抄台词原字描述语气或卡反应（M38）、严禁视觉描述写文学比喻（M42）或把情绪写成眼睛发光等特效（M43）、`【画面限制】` 严禁堆砌过多补丁句（M41）；\n"
     "   - 工程模式每段在五栏提示词框**外**（如速览表后）附简明「本段导演新增」清单（仅列本段导演补充的剧本未明写细节，绝不写入五栏提示词正文）。"
 )
+_DIRECTOR_V42_WEB_HARD_RULES = _DIRECTOR_V44_WEB_HARD_RULES
 
 
 def build_director_skill_bundle(
@@ -230,9 +247,10 @@ def build_director_skill_bundle(
     wants_over_30s: bool = False,
     user_text: str = "",
 ) -> str:
-    """100% verbatim director-seedance-prompt v42 core cards, standard example, on-demand 05I/05H & selected style pack."""
+    """100% verbatim director-seedance-prompt v44 core cards, 01B picture writing, standard/action examples, on-demand 05I/05H & style pack."""
     sk_md = _skill_ref("director-seedance-prompt", "SKILL.md", 9500)
     c00 = _skill_ref("director-seedance-prompt", "knowledge/00_CORE_CARD.md", 4500)
+    c01b = _skill_ref("director-seedance-prompt", "knowledge/01B_PICTURE_WRITING.md", 6800)
     ex_std = _skill_ref("director-seedance-prompt", "examples/seedance_25_standard.md", 3000)
 
     if sub_mode == "rule_extract":
@@ -309,9 +327,10 @@ def build_director_skill_bundle(
     c08 = _skill_ref("director-seedance-prompt", "knowledge/08_FAST_PREFLIGHT.md", 4800)
     sr = _skill_ref("director-seedance-prompt", "knowledge/styles/STYLE_ROUTER.md", 3200)
 
-    # On-demand v42 specialty cards (`05I` Regional Accents, `05H` Child & Pet, `folk-fantasy-realism`)
+    # On-demand v42–v44 specialty cards (`05I` Regional Accents, `05H` Child & Pet, `seedance_25_action`, `folk-fantasy-realism`)
     c05i = _skill_ref("director-seedance-prompt", "knowledge/05I_REGIONAL_ACCENTS.md", 4500) if (user_text and _RE_REGIONAL_ACCENT_CUE.search(user_text)) else ""
     c05h = _skill_ref("director-seedance-prompt", "knowledge/05H_CHILD_PET_PERFORMANCE.md", 4000) if (user_text and _RE_CHILD_PET_CUE.search(user_text)) else ""
+    ex_act = _skill_ref("director-seedance-prompt", "examples/seedance_25_action.md", 4500) if (user_text and _RE_ACTION_COMBAT_CUE.search(user_text)) else ""
 
     eff_style_pack = style_pack
     if (not eff_style_pack or eff_style_pack == "auto") and user_text and _RE_FOLK_FANTASY_CUE.search(user_text):
@@ -353,10 +372,12 @@ def build_director_skill_bundle(
     )
 
     return "\n\n".join(filter(None, [
-        "【已加载原版 Skill：director-seedance-prompt v42 · Seedance 2.5 完整编译核心包】",
+        "【已加载原版 Skill：director-seedance-prompt v44 · Seedance 2.5 完整编译核心包（含 01B 画面写作最高优铁律）】",
         sk_md,
         c00,
+        c01b,
         ex_std,
+        ex_act,
         c01,
         c02,
         c04a,
@@ -366,7 +387,7 @@ def build_director_skill_bundle(
         style_md,
         c08,
         over30_rule,
-        _DIRECTOR_V42_WEB_HARD_RULES,
+        _DIRECTOR_V44_WEB_HARD_RULES,
         realname_lock_rule,
     ]))
 
@@ -1335,13 +1356,15 @@ def _determine_model_tier(
     workspace_state: dict[str, Any] | None = None,
     collab_mode: str = "auto",
 ) -> str:
-    """Assign v10.0 3-tier execution engine (`l3_astra` | `flagship` | `l2` | `l1`):
-    - `l3_astra` (`gpt-6.3-astra` -> fallback `claude-opus-5-5`): DEFAULT L3 Flagship for concrete director storyboards,
+    """Assign v10.1 3-tier execution engine (`l3_astra` | `flagship` | `l2` | `l1`):
+    - `l3_astra` (`gpt-6.3-astra` LOCKED -> fallback `claude-opus-5-5`): DEFAULT L3 Flagship for concrete director storyboards,
       core screenwriting, character/scene asset preproduction (`asset_board`/`character_board`), 9-dim evaluation,
-      `roundtable`, and `multi_agent`.
+      `roundtable`, and `multi_agent`. Never downgraded to daily free tier.
     - `flagship` (`claude-opus-5-5` -> fallback `gpt-6.3-astra`): L3 when `collab_mode == 'opus_lead'`.
-    - `l2` (`gpt-6.2-sol` -> fallback `claude-sonnet-5-5`): peripheral workflows (vl_qa, beat_split, 02K, wiki_audit/qa, ledger_repair, current-turn image QA).
-    - `l1` (`gpt-6-luna` -> fallback `claude-haiku-5-5`): DEFAULT for general questions & light chat.
+    - `l2` (`gpt-5.4` daily free pool <950k UTC tokens -> auto-slide `gpt-6.2-sol` -> fallback `claude-sonnet-5-5`):
+      peripheral workflows (`wiki_compile`, `wiki_audit/qa`, `beat_split`, `vl_qa`, `02K`, `ledger_repair`, current-turn image QA).
+    - `l1` (`gpt-5.4-mini` daily free pool <9.8M UTC tokens -> auto-slide `gpt-6-luna` -> fallback `claude-haiku-5-5`):
+      DEFAULT for general questions & light chat.
     """
     exp_adp = str(plan.get("expert_adapter") or "").strip().lower()
     pub_lbl = plan.get("public_label")
@@ -1419,7 +1442,7 @@ def _determine_model_tier(
     if RE_ASSET_V51.search(effective_last_norm) and not is_pure_qa:
         return l3_default
 
-    # 4. Current-turn image attached (non-storyboard visual analysis/QA) -> L2 (`gpt-6.2-sol` vision -> Sonnet 5.5)
+    # 4. Current-turn image attached (non-storyboard visual analysis/QA) -> L2 (`gpt-5.4` daily free -> `gpt-6.2-sol` -> Sonnet 5.5)
     if last_user_has_images or exp_adp == "director_vl" or pub_route == "director_vl":
         return "l2"
 

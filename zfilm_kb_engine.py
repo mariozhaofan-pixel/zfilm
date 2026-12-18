@@ -169,9 +169,9 @@ def infer_kb_domain(text: str, route: str = "") -> str | None:
     t = text or ""
     if re.search(r"角色板|身份板|三视图|资产预制|02F|02B|定妆|静态资产|道具图", t, re.I):
         return "asset"
-    if re.search(r"Seedance|五栏|运镜与时间轴|分镜|CUT\s*\d+|机位|轴线|视听拆戏|方言|口音|萌宝|萌宠|画布执行|05I|05H|02M", t, re.I):
+    if re.search(r"Seedance|五栏|运镜与时间轴|分镜|CUT\s*\d+|机位|轴线|视听拆戏|画面写作|01B|方言|口音|萌宝|萌宠|画布执行|05I|05H|02M", t, re.I):
         return "director"
-    if re.search(r"剧本|编剧|对白|台词|潜台词|人设|梗概|大纲|短剧|改稿|诊断|九维评估|剧作方法卡|project-evaluation|craft-|Coffee\s*Break", t, re.I):
+    if re.search(r"剧本|编剧|对白|台词|潜台词|人设|梗概|大纲|短剧|改稿|诊断|场面调度|可演对手戏|场景质感|scene-performance|scene-texture|九维评估|剧作方法卡|project-evaluation|craft-|Coffee\s*Break", t, re.I):
         return "screenwriter"
     if re.search(r"光影|色温|影调|氛围|视觉风格|胶片|实拍质感|民俗写实奇幻|folk-fantasy-realism", t, re.I):
         return "style"
@@ -233,7 +233,7 @@ def _classify_skill_domain(skill_name: str, rel_path: str, title: str, content: 
         return "style"
     if any(k in low_path for k in ("qc", "validator", "audit", "checklist", "qa", "review", "02k_")):
         return "qc"
-    if any(k in low_path for k in ("05i_regional_accents", "05h_child_pet_performance", "02m_canvas_execution")):
+    if any(k in low_path for k in ("01b_picture_writing", "05i_regional_accents", "05h_child_pet_performance", "02m_canvas_execution", "seedance_25_action")):
         return "director"
     if re.search(r"角色板|身份板|三视图|资产预制|盖头|02F|02B", title + " " + content[:240], re.I):
         return "asset"
@@ -253,6 +253,10 @@ def _extract_tags(domain: str, rel_path: str, title: str, content: str) -> str:
     if stem and stem.lower() not in ("skill", "readme", "index"):
         tags.append(sanitize_kb_text(stem)[:32])
     path_tag_rules: tuple[tuple[str, tuple[str, ...]], ...] = (
+        ("01b_picture_writing", ("01B", "画面写作", "并发动作")),
+        ("seedance_25_action", ("动作样例", "武戏")),
+        ("scene-performance", ("scene-performance", "场面调度", "可演对手戏")),
+        ("scene-texture", ("scene-texture", "场景质感")),
         ("05i_regional_accents", ("05I", "方言", "口音")),
         ("05h_child_pet_performance", ("05H", "萌宝", "萌宠")),
         ("02m_canvas_execution", ("02M", "画布执行")),
@@ -266,7 +270,8 @@ def _extract_tags(domain: str, rel_path: str, title: str, content: str) -> str:
                 if tg not in tags and len(tags) < 8:
                     tags.append(tg)
     for kw in (
-        "Seedance", "02F", "02B", "02K", "02I", "02M", "04A", "05H", "05I",
+        "Seedance", "01B", "02F", "02B", "02K", "02I", "02M", "04A", "05H", "05I",
+        "画面写作", "场面调度", "可演对手戏", "场景质感",
         "五栏", "轴线", "分镜", "运镜", "画布执行", "方言", "口音", "萌宝", "萌宠",
         "民俗写实奇幻", "九维评估", "剧作方法卡",
         "角色身份板", "资产预制", "三视图", "对白", "潜台词", "剧本诊断", "短剧", "反轴",

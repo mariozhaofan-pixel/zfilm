@@ -1676,6 +1676,99 @@
     background: rgba(245, 158, 11, 0.12);
     border: 1px solid rgba(217, 119, 6, 0.28);
   }
+  .tier-badge-54-mini {
+    color: #047857;
+    background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+    border: 1px solid rgba(16, 185, 129, 0.34);
+  }
+  .tier-badge-54 {
+    color: #0369A1;
+    background: linear-gradient(135deg, #ECFEFF, #E0F2FE);
+    border: 1px solid rgba(14, 165, 233, 0.34);
+  }
+  .tier-badge-free-zero {
+    color: #065F46;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(52, 211, 153, 0.14));
+    border: 1px solid rgba(5, 150, 105, 0.36);
+    padding: 1px 6px;
+    font-size: 10px;
+  }
+  .daily-free-panel {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 11px;
+    border: 1px solid rgba(16, 185, 129, 0.24);
+    background: linear-gradient(135deg, rgba(236, 253, 245, 0.64), rgba(240, 249, 255, 0.72));
+  }
+  .daily-free-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 9px;
+  }
+  .daily-free-title {
+    font-size: 12.6px;
+    font-weight: 700;
+    color: #065F46;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .daily-free-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+  }
+  .daily-free-item {
+    background: rgba(255, 255, 255, 0.84);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 9px;
+    padding: 9px 11px;
+  }
+  .daily-free-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .daily-free-bar-track {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+    margin: 5px 0 6px;
+  }
+  .daily-free-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.28s ease;
+  }
+  .daily-free-bar-fill.is-free {
+    background: linear-gradient(90deg, #10B981, #06B6D4);
+  }
+  .daily-free-bar-fill.is-cap {
+    background: linear-gradient(90deg, #F59E0B, #EA580C);
+  }
+  .daily-free-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11.2px;
+    color: var(--ink-secondary);
+    font-family: var(--mono);
+  }
+  .daily-free-foot {
+    margin-top: 8px;
+    font-size: 11.2px;
+    color: var(--ink-secondary);
+  }
 </style>
 </head>
 <body class="admin-auth-locked">
@@ -2124,6 +2217,45 @@
             <span class="tok-bd-v" id="auxTierMcp">0 次</span>
           </div>
         </div>
+      </div>
+
+      <div id="dailyFreeTierPanel" class="daily-free-panel" style="display:none;">
+        <div class="daily-free-head">
+          <span class="daily-free-title">✨ 今日 UTC 共享日免额度池（1,100 万 tokens/日）</span>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="pill-ok" id="dftTotalSavedBadge" style="font-size:10.8px;">今日白嫖省 $0.0000</span>
+            <span class="pill-neutral" id="dftUtcDateBadge" style="font-size:10.8px;font-family:var(--mono);">UTC --</span>
+          </div>
+        </div>
+        <div class="daily-free-grid">
+          <div class="daily-free-item">
+            <div class="daily-free-item-top">
+              <span>💎 L2 · gpt-5.4 高阶日免池</span>
+              <span class="pill-ok" id="dftHighStatusPill" style="font-size:10.5px;padding:1px 7px;">日免 $0 直通中</span>
+            </div>
+            <div class="daily-free-bar-track">
+              <div id="dftHighBarFill" class="daily-free-bar-fill is-free" style="width:0%;"></div>
+            </div>
+            <div class="daily-free-meta">
+              <span id="dftHighUsageText">已用 0.00 万 / 100 万 tokens</span>
+              <span id="dftHighSavedText" style="color:#047857;font-weight:700;">省 $0.0000</span>
+            </div>
+          </div>
+          <div class="daily-free-item">
+            <div class="daily-free-item-top">
+              <span>🌿 L1 · gpt-5.4-mini 速答日免池</span>
+              <span class="pill-ok" id="dftMiniStatusPill" style="font-size:10.5px;padding:1px 7px;">日免 $0 直通中</span>
+            </div>
+            <div class="daily-free-bar-track">
+              <div id="dftMiniBarFill" class="daily-free-bar-fill is-free" style="width:0%;"></div>
+            </div>
+            <div class="daily-free-meta">
+              <span id="dftMiniUsageText">已用 0.00 万 / 1,000 万 tokens</span>
+              <span id="dftMiniSavedText" style="color:#047857;font-weight:700;">省 $0.0000</span>
+            </div>
+          </div>
+        </div>
+        <div class="daily-free-foot">UTC 每日 00:00（北京时间 08:00）自动满血重置 · $100 月度额度专供 L3 Astra 6.3 核心编导</div>
       </div>
 
       <div class="routing-tier-grid" id="v99RoutingTierMatrix">
@@ -3518,6 +3650,57 @@
     $("auxTierL1").title = `OpenAI ${l1ModelName}: ${l1MainCnt} 次 · Anthropic claude-haiku-5-5 备援: ${l1HaikuCnt} 次`;
     $("auxTierMcp").textContent = `${Number(tc.mcp || 0).toLocaleString()} 次`;
 
+    // Render Daily UTC Shared Free-Tier Pools (1M gpt-5.4 + 10M gpt-5.4-mini)
+    const dftPanel = $("dailyFreeTierPanel");
+    const dft = ab.daily_free_tier;
+    if (dftPanel) {
+      if (dft && dft.enabled) {
+        dftPanel.style.display = "block";
+        const hp = dft.high_pool || {};
+        const mp = dft.mini_pool || {};
+        const hUsed = Number(hp.used_tokens || 0);
+        const hLim = Math.max(1, Number(hp.limit_tokens || 1000000));
+        const hSoft = Number(hp.soft_cap_tokens || 950000);
+        const hFree = hp.active_free !== undefined ? Boolean(hp.active_free) : (hUsed < hSoft);
+        const hSaved = Number(hp.saved_usd_today || 0);
+        const hPct = Math.min(100, Math.max(0, (hUsed / hLim) * 100));
+
+        const mUsed = Number(mp.used_tokens || 0);
+        const mLim = Math.max(1, Number(mp.limit_tokens || 10000000));
+        const mSoft = Number(mp.soft_cap_tokens || 9800000);
+        const mFree = mp.active_free !== undefined ? Boolean(mp.active_free) : (mUsed < mSoft);
+        const mSaved = Number(mp.saved_usd_today || 0);
+        const mPct = Math.min(100, Math.max(0, (mUsed / mLim) * 100));
+
+        if ($("dftUtcDateBadge")) $("dftUtcDateBadge").textContent = `UTC ${dft.utc_date || "--"}`;
+        if ($("dftTotalSavedBadge")) $("dftTotalSavedBadge").textContent = `今日白嫖省 ${fmtUsd4(hSaved + mSaved)}`;
+
+        if ($("dftHighUsageText")) $("dftHighUsageText").textContent = `已用 ${(hUsed / 10000).toFixed(2)} 万 / ${(hLim / 10000).toLocaleString()} 万 tokens`;
+        if ($("dftHighSavedText")) $("dftHighSavedText").textContent = `省 ${fmtUsd4(hSaved)}`;
+        if ($("dftHighBarFill")) {
+          $("dftHighBarFill").style.width = `${hPct.toFixed(1)}%`;
+          $("dftHighBarFill").className = `daily-free-bar-fill ${hFree ? "is-free" : "is-cap"}`;
+        }
+        if ($("dftHighStatusPill")) {
+          $("dftHighStatusPill").className = hFree ? "pill-ok" : "pill-warn";
+          $("dftHighStatusPill").textContent = hFree ? "日免 $0 直通中" : "已满额滑回 Sol 6.2";
+        }
+
+        if ($("dftMiniUsageText")) $("dftMiniUsageText").textContent = `已用 ${(mUsed / 10000).toFixed(2)} 万 / ${(mLim / 10000).toLocaleString()} 万 tokens`;
+        if ($("dftMiniSavedText")) $("dftMiniSavedText").textContent = `省 ${fmtUsd4(mSaved)}`;
+        if ($("dftMiniBarFill")) {
+          $("dftMiniBarFill").style.width = `${mPct.toFixed(1)}%`;
+          $("dftMiniBarFill").className = `daily-free-bar-fill ${mFree ? "is-free" : "is-cap"}`;
+        }
+        if ($("dftMiniStatusPill")) {
+          $("dftMiniStatusPill").className = mFree ? "pill-ok" : "pill-warn";
+          $("dftMiniStatusPill").textContent = mFree ? "日免 $0 直通中" : "已满额滑回 Luna";
+        }
+      } else {
+        dftPanel.style.display = "none";
+      }
+    }
+
     $("auxEnabledChk").checked = enabled;
     $("auxAllowL2Chk").checked = allowL2;
     if (document.activeElement !== $("auxFloorInput")) {
@@ -3580,9 +3763,14 @@
 
     const isRoundtable = reqSnip.includes("[圆桌") || combined.includes("roundtable");
     const isSubAgent = reqSnip.includes("[子agent") || reqSnip.includes("[子Agent") || combined.includes("subagent") || combined.includes("multi_agent");
+    const rowCostVal = Number(lg?.cost_usd);
+    const rowHasToks = (Number(lg?.prompt_tokens || 0) + Number(lg?.completion_tokens || 0)) > 0;
+    const isFreeZero = lg?.cost_usd !== undefined && lg?.cost_usd !== null && Number.isFinite(rowCostVal) && rowCostVal === 0 && rowHasToks;
+    const freeZeroTag = isFreeZero ? `<span class="tier-badge tier-badge-free-zero" title="命中每日 UTC 共享免费额度，本单 $0.00 零扣费">日免$0</span>` : "";
 
     let mainBadge = "";
     let poolTag = "";
+    let showFreeZero = false;
 
     // 0. OpenAI L3 Astra 6.3 flagship
     if (tier === "l3_astra" || combined.includes("gpt-6.3-astra") || combined.includes("6.3-astra")) {
@@ -3598,7 +3786,18 @@
       mainBadge = `<span class="tier-badge tier-badge-sonnet" title="Anthropic 轻量主力备援 (claude-sonnet-5-5)">✨ L2备援 · Sonnet 5.5</span>`;
       poolTag = `<span class="tier-badge tier-badge-pool-anth" title="Anthropic 池扣费腿">Anth池</span>`;
     }
-    // 2. Explicit GPT-6 family model names
+    // 2. OpenAI Daily Free-Tier GPT-5.4-Mini & GPT-5.4 (check before GPT-6 / legacy)
+    else if (combined.includes("gpt-5.4-mini") || combined.includes("5.4-mini")) {
+      mainBadge = `<span class="tier-badge tier-badge-54-mini" title="OpenAI 速答日免池 (gpt-5.4-mini · 10M/日免)">🌿 L1 · GPT-5.4-Mini</span>`;
+      poolTag = `<span class="tier-badge tier-badge-pool-openai" title="OpenAI 池">OpenAI池</span>`;
+      showFreeZero = true;
+    }
+    else if (combined.includes("gpt-5.4") && !combined.includes("nano") && !combined.includes("pro")) {
+      mainBadge = `<span class="tier-badge tier-badge-54" title="OpenAI 高阶工作流日免池 (gpt-5.4 · 1M/日免)">💎 L2 · GPT-5.4</span>`;
+      poolTag = `<span class="tier-badge tier-badge-pool-openai" title="OpenAI 池">OpenAI池</span>`;
+      showFreeZero = true;
+    }
+    // 3. Explicit GPT-6 family model names
     else if (combined.includes("gpt-6-luna") || combined.includes("6-luna") || tier === "l1_gpt6") {
       mainBadge = `<span class="tier-badge tier-badge-l1" title="OpenAI GPT-6 普通问答优先池 (gpt-6-luna)">⚡ L1 · GPT-6-luna</span>`;
       poolTag = `<span class="tier-badge tier-badge-pool-openai" title="OpenAI 池扣费腿">OpenAI池</span>`;
@@ -3620,12 +3819,10 @@
     else if (combined.includes("gpt-6-sol")) {
       mainBadge = `<span class="tier-badge tier-badge-l2" title="OpenAI GPT-6-sol">🧠 L2 · GPT-6-sol</span>`;
     }
-    // 3. Explicit legacy GPT-5 / GPT-4 model names (backward-compatible historical invoices)
-    else if (combined.includes("gpt-5.4-mini")) {
-      mainBadge = `<span class="tier-badge tier-badge-l1" title="OpenAI 历史模型 (gpt-5.4-mini)">⚡ L1 · GPT-5.4-mini</span>`;
-    }
+    // 4. Explicit legacy GPT-5 / GPT-4 model names (backward-compatible historical invoices)
     else if (combined.includes("gpt-5.4-nano")) {
-      mainBadge = `<span class="tier-badge tier-badge-l1" title="OpenAI 历史模型 (gpt-5.4-nano)">⚡ L1 · GPT-5.4-nano</span>`;
+      mainBadge = `<span class="tier-badge tier-badge-54-mini" title="OpenAI 轻轨模型 (gpt-5.4-nano)">🌿 L1 · GPT-5.4-nano</span>`;
+      showFreeZero = true;
     }
     else if (combined.includes("gpt-5-mini") || combined.includes("gpt-4o-mini") || combined.includes("gpt-4.1-mini")) {
       mainBadge = `<span class="tier-badge tier-badge-l1" title="OpenAI 历史模型 (gpt-5-mini)">⚡ L1 · GPT-5-mini</span>`;
@@ -3633,11 +3830,11 @@
     else if (combined.includes("gpt-5.5")) {
       mainBadge = `<span class="tier-badge tier-badge-l2" title="OpenAI gpt-5.5">🧠 L2 · GPT-5.5</span>`;
     }
-    else if (combined.includes("gpt-5.4") || combined.includes("gpt-5.2") || combined.includes("gpt-5") || combined.includes("gpt-4.1")) {
+    else if (combined.includes("gpt-5.2") || combined.includes("gpt-5") || combined.includes("gpt-4.1")) {
       const mLabel = combined.includes("4.1") ? "GPT-4.1" : "GPT-5.4";
       mainBadge = `<span class="tier-badge tier-badge-l2" title="OpenAI 历史模型 (${mLabel})">🧠 L2 · ${mLabel}</span>`;
     }
-    // 4. Bare tier fallbacks
+    // 5. Bare tier fallbacks
     else if (tier === "l1") {
       mainBadge = `<span class="tier-badge tier-badge-l1" title="OpenAI 历史 L1 模型 (gpt-5-mini)">⚡ L1 · GPT-5-mini</span>`;
     }
@@ -3654,7 +3851,7 @@
       : (isSubAgent ? `<span class="tier-badge tier-badge-roundtable" title="多模多Agent专席子单">🐝 子Agent</span>` : "");
 
     if (!mainBadge && !collabTag) return "";
-    return `${mainBadge}${collabTag}${(isRoundtable || isSubAgent) ? poolTag : ""}`;
+    return `${mainBadge}${showFreeZero ? freeZeroTag : ""}${collabTag}${(isRoundtable || isSubAgent) ? poolTag : ""}`;
   }
 
   async function loadLogsOnly() {

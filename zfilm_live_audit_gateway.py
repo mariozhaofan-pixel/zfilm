@@ -1981,28 +1981,25 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
 
     @app.api_route("/web-api/download-skill/{skill_slug}", methods=["GET", "HEAD"])
     async def download_official_skill_zip(skill_slug: str, request: Request) -> Response:
-        auth_info = _resolve_request_auth(store, request)
-        if not auth_info["ok"]:
-            return JSONResponse({"ok": False, "detail": auth_info.get("error") or "未授权访问"}, status_code=401)
-        caller_src = auth_info["caller_src"]
-
+        """Smoothly 302-redirect legacy `/web-api/download-skill/{slug}` links to the official public GitHub repos."""
         stg = store.get_settings()
         if stg.get("enable_skill_download") is False:
             return JSONResponse(
-                {"ok": False, "detail": "管理员当前已关闭 Skill 安装包下载通道（网页端已默认内置生效，无需下载即可直接在网页创作）"},
+                {"ok": False, "detail": "管理员当前已关闭 Skill 外部获取通道（网页端已默认内置最新版，无需下载即可直接在网页创作）"},
                 status_code=403,
             )
 
-        allowed_slugs = {"director-seedance-prompt", "viral-screenwriter"}
+        official_github_repos = {
+            "director-seedance-prompt": "https://github.com/mariozhaofan-pixel/director-seedance-prompt",
+            "viral-screenwriter": "https://github.com/mariozhaofan-pixel/screenplay-generator-skill",
+        }
         clean_slug = skill_slug.strip().replace(".zip", "")
-        if clean_slug not in allowed_slugs:
-            raise HTTPException(status_code=404, detail="未找到对应的官方 Skill 安装包")
+        target_repo_url = official_github_repos.get(clean_slug)
+        if not target_repo_url:
+            raise HTTPException(status_code=404, detail="未找到对应的官方 Skill 仓库")
 
-        zip_file = HERE / "skill_releases" / f"{clean_slug}.zip"
-        if not zip_file.is_file():
-            raise HTTPException(status_code=404, detail="安装包文件尚未就绪")
-
-        raw_zip = zip_file.read_bytes()
+        auth_info = _resolve_request_auth(store, request)
+        caller_src = auth_info["caller_src"]
         is_head = request.method.upper() == "HEAD"
         if not is_head:
             client_ip = (
@@ -2012,29 +2009,28 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
             store.log_request(
                 source=caller_src,
                 route="skill_download",
-                mode=f"{clean_slug}.zip",
+                mode=f"{clean_slug}_github_302",
                 batch_size=1,
                 prompt_tokens=0,
-                completion_tokens=len(raw_zip) // 1024,
-                elapsed_sec=0.02,
+                completion_tokens=0,
+                elapsed_sec=0.01,
                 status="ok",
-                preview=f"[下载官方 Skill 安装包] {clean_slug}.zip ({len(raw_zip) // 1024} KB)",
-                http_status=200,
+                preview=f"[302 跳转 GitHub 官方 Skill 仓库] {clean_slug} -> {target_repo_url}",
+                http_status=302,
                 endpoint=f"/web-api/download-skill/{clean_slug}",
                 client_ip=client_ip,
                 request_id=f"skilldl-{uuid.uuid4().hex[:14]}",
                 request_detail={
                     "skill": clean_slug,
+                    "redirect_url": target_repo_url,
                     "method": request.method,
-                    "query": dict(request.query_params),
                 },
             )
         return Response(
-            content=b"" if is_head else raw_zip,
-            media_type="application/zip",
+            content=b"",
+            status_code=302,
             headers={
-                "Content-Length": str(len(raw_zip)),
-                "Content-Disposition": f'attachment; filename="{clean_slug}.zip"',
+                "Location": target_repo_url,
                 "Cache-Control": "no-store",
             },
         )

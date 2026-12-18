@@ -6121,7 +6121,7 @@
     <div class="privacy-note" style="flex-direction:column;align-items:stretch;gap:7px;">
       <div><strong>网页端已默认内置生效，直接在网页创作无需下载安装！</strong>此外也支持选择本地 <code>skills/</code> 目录或导入自定义 <code>.skill / .zip</code> 扩展包协同编排（私有存储，零云端上传）。</div>
       <div id="officialSkillDownloadBanner" style="display:none;padding-top:7px;border-top:1px solid var(--border-hairline);align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-        <span style="font-size:11.8px;color:var(--ink);">📦 <strong>供本地兼容 Agent Skills 规范的桌面端/CLI 客户端安装</strong>（解压至宿主 <code>skills/</code> 目录即可）：</span>
+        <span style="font-size:11.8px;color:var(--ink);">📦 <strong>网页工作台已完整内置，以下 GitHub 公开仓库仅供本地客户端（Claude Code / Antigravity / Codex / Cursor）获取实时最新版安装：</strong></span>
         <div id="officialSkillDownloadBtns" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
       </div>
     </div>
@@ -6586,7 +6586,7 @@
               </button>
               <div id="composerCollabMenu" class="mode-dd-menu" role="menu">
                 <button type="button" class="mode-dd-item active" data-collab="auto" role="menuitem">
-                  <span><span class="mode-dd-item-title">⚡ Astra 6.3 智能主创</span><span class="mode-dd-item-desc">OpenAI Astra 6.3 主操刀编剧与导演，按需自动调派子 Agent</span></span>
+                  <span><span class="mode-dd-item-title">⚡ Astra 6.3 智能主创</span><span class="mode-dd-item-desc">Astra 6.3 主编导 · 外围免额加速，按需自动调派子 Agent</span></span>
                   <span class="mode-dd-check">✓</span>
                 </button>
                 <button type="button" class="mode-dd-item" data-collab="roundtable" role="menuitem">
@@ -7123,120 +7123,27 @@
     enterAuthGate("login", msg);
   }
 
-  async function downloadOfficialSkillPackage(slug, btnEl) {
+  const OFFICIAL_SKILL_GITHUB_REPOS = {
+    "director-seedance-prompt": {
+      label: "导演分镜 Skill",
+      repoUrl: "https://github.com/mariozhaofan-pixel/director-seedance-prompt"
+    },
+    "viral-screenwriter": {
+      label: "爆款编剧 Skill",
+      repoUrl: "https://github.com/mariozhaofan-pixel/screenplay-generator-skill"
+    }
+  };
+
+  async function downloadOfficialSkillPackage(slug) {
     const cleanSlug = String(slug || "").trim();
-    if (!cleanSlug || !PUBLIC_OFFICIAL_SKILL_SLUGS.has(cleanSlug)) return false;
-    if (btnEl && btnEl.disabled) return false;
-
-    if (!authUser) {
-      handleUnauthorized401("请先登录后再下载官方 Skill 安装包");
+    const meta = OFFICIAL_SKILL_GITHUB_REPOS[cleanSlug];
+    if (!cleanSlug || !PUBLIC_OFFICIAL_SKILL_SLUGS.has(cleanSlug) || !meta || !meta.repoUrl) return false;
+    if (!allowOfficialSkillDownload) {
+      showStudioToast("当前暂未开放官方 Skill 外部获取入口");
       return false;
     }
-
-    const origText = btnEl ? btnEl.textContent : "";
-    const restoreBtn = () => {
-      if (btnEl) {
-        btnEl.disabled = false;
-        btnEl.textContent = origText;
-      }
-    };
-    if (btnEl) {
-      btnEl.disabled = true;
-      btnEl.textContent = "⏳ 下载中...";
-    }
-
-    try {
-      const resp = await fetch(
-        "/web-api/download-skill/" + encodeURIComponent(cleanSlug),
-        {
-          method: "GET",
-          headers: buildAuthHeaders(),
-          credentials: "include"
-        }
-      );
-
-      if (resp.status === 401) {
-        restoreBtn();
-        handleUnauthorized401("登录状态已过期，请重新登录后下载");
-        return false;
-      }
-
-      if (resp.status === 403) {
-        let detail = "当前暂未开放官方 Skill 安装包下载";
-        try {
-          const d = await resp.json();
-          if (d && d.detail) detail = d.detail;
-        } catch {}
-        restoreBtn();
-        allowOfficialSkillDownload = false;
-        renderSkillUI();
-        showStudioToast(detail);
-        return false;
-      }
-
-      if (!resp.ok) {
-        let errMsg = `下载失败 (HTTP ${resp.status})`;
-        try {
-          const d = await resp.clone().json();
-          if (d && d.detail) errMsg = d.detail;
-        } catch {}
-        restoreBtn();
-        showStudioToast(errMsg);
-        return false;
-      }
-
-      const ctype = (resp.headers.get("content-type") || "").toLowerCase();
-      if (ctype.includes("json") || ctype.includes("text/html")) {
-        let errMsg = "下载响应异常，请重新登录后重试";
-        try {
-          const d = await resp.clone().json();
-          if (d && d.detail) errMsg = d.detail;
-        } catch {}
-        restoreBtn();
-        showStudioToast(errMsg);
-        return false;
-      }
-
-      const rawBlob = await resp.blob();
-      if (!rawBlob || rawBlob.size <= 1024) {
-        restoreBtn();
-        showStudioToast("安装包体积校验未通过，请稍后重试");
-        return false;
-      }
-      const magic = new Uint8Array(await rawBlob.slice(0, 2).arrayBuffer());
-      if (magic[0] !== 0x50 || magic[1] !== 0x4b) {
-        restoreBtn();
-        showStudioToast("安装包格式校验未通过，请刷新后重试");
-        return false;
-      }
-
-      const zipBlob = new Blob([rawBlob], { type: "application/zip" });
-      const blobUrl = URL.createObjectURL(zipBlob);
-      const a = document.createElement("a");
-      a.href = blobUrl;
-      a.download = `${cleanSlug}.zip`;
-      a.style.display = "none";
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => {
-        try { a.remove(); } catch {}
-        URL.revokeObjectURL(blobUrl);
-      }, 15000);
-
-      showStudioToast("已开始下载 " + cleanSlug + ".zip（网页已默认内置生效，解压至本地 skills/ 目录即可）");
-      if (btnEl) {
-        btnEl.textContent = "✓ 已下载";
-        setTimeout(() => {
-          btnEl.disabled = false;
-          btnEl.textContent = origText;
-        }, 1800);
-      }
-      return true;
-    } catch {
-      restoreBtn();
-      showStudioToast("网络波动导致安装包下载中断，请稍后重试");
-      return false;
-    }
+    window.open(meta.repoUrl, "_blank", "noopener,noreferrer");
+    return true;
   }
 
   /* ==================== 1. IndexedDB Persistence (`zfilm_workspace_db`) ==================== */
@@ -9319,48 +9226,21 @@
       $("modalSkillBatchBtns").style.display = totalCnt > 1 ? "inline-flex" : "none";
     }
 
-    // Official Skill ZIP Download Banner in Modal
+    // Official Skill GitHub Repo Direct Links in Modal (controlled by /admin allow_skill_download)
     const dlBanner = $("officialSkillDownloadBanner");
     const dlBtnsBox = $("officialSkillDownloadBtns");
     const dlSlugSet = PUBLIC_OFFICIAL_SKILL_SLUGS;
-    const OFFICIAL_SKILL_META_DEFAULTS = {
-      "director-seedance-prompt": {
-        label: "导演分镜与资产包",
-        version: "v42",
-        release_date: "2026-12-11-v42",
-        highlights: "Seedance 2.5 直编、方言口音 05I、萌宝萌宠 05H、角色板与深度视频参考锁、M1–M43 全检规"
-      },
-      "viral-screenwriter": {
-        label: "爆款编剧包",
-        version: "v21",
-        release_date: "2026-12-10-v21",
-        highlights: "九维项目只评不改 project-evaluation、30+ 剧作方法卡 craft-*、分集共创与导演无损交接"
-      }
-    };
     if (dlBanner && dlBtnsBox) {
       if (allowOfficialSkillDownload) {
         dlBanner.style.display = "flex";
-        const pkgs = (officialDownloadPackages.length ? officialDownloadPackages : [
-          { slug: "director-seedance-prompt", label: "导演分镜与资产包", version: "v42" },
-          { slug: "viral-screenwriter", label: "爆款编剧包", version: "v21" }
-        ]).filter((pk) => pk && pk.slug && dlSlugSet.has(pk.slug));
-        dlBtnsBox.innerHTML = pkgs.map((pk) => {
-          const defMeta = OFFICIAL_SKILL_META_DEFAULTS[pk.slug] || {};
-          const rm = (pk.release_meta && typeof pk.release_meta === "object") ? pk.release_meta : {};
-          const ver = String(rm.version || pk.version || defMeta.version || "").trim();
-          const verTag = ver ? ` · ${ver}` : "";
-          const kb = pk.size_bytes ? ` · ${Math.round(pk.size_bytes / 1024)}KB` : "";
-          const hl = String(rm.highlights || pk.highlights || defMeta.highlights || "").trim();
-          const tip = `${defMeta.label || pk.label || pk.slug} (${rm.release_id || ver || defMeta.release_date || ""})${hl ? `\n亮点：${hl}` : ""}\nSHA256: ${pk.sha256 || ""}（解压至本地 Claude Code / Antigravity / Cursor skills/ 目录即可安装）`;
-          return `<button type="button" class="mini-act-btn ink-solid" data-dl-official-skill="${esc(pk.slug)}" title="${esc(tip)}" style="padding:4px 10px;">⬇ 下载 ${esc(pk.slug)}.zip${esc(verTag)}${esc(kb)}</button>`;
+        const repoItems = [
+          { slug: "director-seedance-prompt", ...OFFICIAL_SKILL_GITHUB_REPOS["director-seedance-prompt"] },
+          { slug: "viral-screenwriter", ...OFFICIAL_SKILL_GITHUB_REPOS["viral-screenwriter"] }
+        ].filter((item) => item && item.slug && dlSlugSet.has(item.slug) && item.repoUrl);
+        dlBtnsBox.innerHTML = repoItems.map((item) => {
+          const tip = `${item.label}（${item.slug}）· GitHub 实时最新版\n网页工作台已完整内置，仅供本地客户端（Claude Code / Antigravity / Codex / Cursor）安装使用`;
+          return `<a class="mini-act-btn ink-solid" href="${esc(item.repoUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(tip)}" style="padding:4px 10px;text-decoration:none;">📦 ${esc(item.slug)} · 前往 GitHub 获取最新版 ↗</a>`;
         }).join("");
-        dlBtnsBox.querySelectorAll("[data-dl-official-skill]").forEach((btn) => {
-          btn.onclick = (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            downloadOfficialSkillPackage(btn.dataset.dlOfficialSkill, btn);
-          };
-        });
       } else {
         dlBanner.style.display = "none";
         dlBtnsBox.innerHTML = "";
@@ -9375,9 +9255,10 @@
       qList.innerHTML = mountedSkills.map((s) => {
         const refCnt = Object.keys(s.references || {}).length;
         const scrCnt = Object.keys(s.scripts || {}).length;
-        const canDlZip = allowOfficialSkillDownload && dlSlugSet.has(s.name);
-        const dlBtnHtml = canDlZip
-          ? `<button type="button" class="mini-act-btn" data-dl-official-skill="${esc(s.name)}" style="padding:1px 6px;font-size:10.6px;" title="网页端已默认内置生效，无需安装；点击下载标准 .zip 安装包供本地兼容 Agent Skills 的客户端使用">⬇ 安装包</button>`
+        const ghMeta = OFFICIAL_SKILL_GITHUB_REPOS[s.name];
+        const canOpenGh = allowOfficialSkillDownload && dlSlugSet.has(s.name) && ghMeta && ghMeta.repoUrl;
+        const dlBtnHtml = canOpenGh
+          ? `<a class="mini-act-btn" href="${esc(ghMeta.repoUrl)}" target="_blank" rel="noopener noreferrer" style="padding:1px 6px;font-size:10.6px;text-decoration:none;" title="网页工作台已完整内置；前往 GitHub 公开仓库获取实时最新版，仅供本地客户端（Claude Code / Antigravity / Codex / Cursor）安装">GitHub 最新版 ↗</a>`
           : "";
         return `
           <div class="skill-quick-row ${s.enabled ? "enabled" : ""}" title="${esc(s.description || s.name)}">
@@ -9392,14 +9273,6 @@
             </div>
           </div>`;
       }).join("");
-
-      qList.querySelectorAll("[data-dl-official-skill]").forEach((btn) => {
-        btn.onclick = (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          downloadOfficialSkillPackage(btn.dataset.dlOfficialSkill, btn);
-        };
-      });
 
       qList.querySelectorAll("[data-toggle-skill]").forEach((chk) => {
         chk.onchange = async () => {
@@ -9449,9 +9322,10 @@
     mList.innerHTML = filtered.map((s) => {
       const refKeys = Object.keys(s.references || {});
       const scrKeys = Object.keys(s.scripts || {});
-      const canDlZip = allowOfficialSkillDownload && dlSlugSet.has(s.name);
-      const modalDlBtn = canDlZip
-        ? `<button type="button" class="mini-act-btn" data-dl-official-skill="${esc(s.name)}" title="网页端已默认内置生效；下载标准 .zip 安装包供本地兼容 Agent Skills 的客户端使用">⬇ 下载 .zip</button>`
+      const ghMeta = OFFICIAL_SKILL_GITHUB_REPOS[s.name];
+      const canOpenGh = allowOfficialSkillDownload && dlSlugSet.has(s.name) && ghMeta && ghMeta.repoUrl;
+      const modalDlBtn = canOpenGh
+        ? `<a class="mini-act-btn" href="${esc(ghMeta.repoUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" title="网页工作台已完整内置；前往 GitHub 公开仓库获取实时最新版，仅供本地客户端（Claude Code / Antigravity / Codex / Cursor）安装">前往 GitHub 获取最新版 ↗</a>`
         : "";
       const scrBtns = scrKeys.slice(0, 6).map((sp) =>
         `<button type="button" class="mini-act-btn" data-test-skill="${esc(s.id)}" data-test-script="${esc(sp)}" title="在沙盒或本地桥试跑此脚本">运行 ${esc(sp.split("/").pop())}</button>`
@@ -9463,6 +9337,7 @@
               <input type="checkbox" data-modal-toggle-skill="${esc(s.id)}" ${s.enabled ? "checked" : ""} />
               <span>${esc(s.name)}</span>
               <span class="skill-tag-chip">${esc(s.source || "本地目录")}</span>
+              ${canOpenGh ? `<span class="skill-tag-chip" style="color:#0369A1;background:rgba(14,165,233,0.10);border-color:rgba(14,165,233,0.26);">GitHub 实时最新版</span>` : ""}
             </label>
             <div style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0;">
               ${modalDlBtn}
@@ -9479,14 +9354,6 @@
           ${scrBtns ? `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:3px;">${scrBtns}</div>` : ""}
         </div>`;
     }).join("");
-
-    mList.querySelectorAll("[data-dl-official-skill]").forEach((btn) => {
-      btn.onclick = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        downloadOfficialSkillPackage(btn.dataset.dlOfficialSkill, btn);
-      };
-    });
 
     mList.querySelectorAll("[data-modal-toggle-skill]").forEach((chk) => {
       chk.onchange = async () => {
@@ -10585,6 +10452,12 @@
     if (low.includes("sol") || low.includes("6.2")) {
       return `<span class="zsw-model-badge is-sol" title="${esc(m || "gpt-6.2-sol")}">Sol 6.2</span>`;
     }
+    if (low.includes("5.4-mini") || low.includes("gpt-5.4-mini")) {
+      return `<span class="zsw-model-badge is-astra" title="${esc(m || "gpt-5.4-mini")}">GPT-5.4-Mini</span>`;
+    }
+    if (low.includes("gpt-5.4")) {
+      return `<span class="zsw-model-badge is-sol" title="${esc(m || "gpt-5.4")}">GPT-5.4</span>`;
+    }
     if (low.includes("sonnet")) {
       return `<span class="zsw-model-badge is-sol" title="${esc(m)}">Sonnet 5.5</span>`;
     }
@@ -10612,6 +10485,12 @@
     }
     if (tier === "l3_astra" || model.includes("astra") || model.includes("6.3")) {
       return { text: explicitLabel || "⚡ Astra 6.3 旗舰编导", cls: "" };
+    }
+    if (model.includes("5.4-mini")) {
+      return { text: explicitLabel || "🌿 GPT-5.4-Mini", cls: "" };
+    }
+    if (model.includes("gpt-5.4")) {
+      return { text: explicitLabel || "💎 GPT-5.4", cls: "is-multi-agent" };
     }
     if (explicitLabel) {
       return { text: explicitLabel, cls: "" };

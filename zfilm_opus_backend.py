@@ -220,6 +220,26 @@ AGENT_TOOLS_SCHEMA: list[dict[str, Any]] = [
         },
     },
     {
+        "name": "validate_screenplay",
+        "description": "对默认格式完整剧本（full）或仅正文稿（body）执行只读格式与场头预检（检查五项项目资料、集号、标准场头、△动作/对白及模板残留，不评价创作质量）。仅在用户要求格式自检或剧本交接预检时按需调用。",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "screenplay_markdown": {
+                    "type": "string",
+                    "description": "待预检的标准中文剧本 Markdown 正文。",
+                },
+                "scope": {
+                    "type": "string",
+                    "enum": ["full", "body"],
+                    "description": "full=含五项项目资料的完整新稿，body=仅正文集稿（默认 full）。",
+                },
+            },
+            "required": ["screenplay_markdown"],
+            "additionalProperties": False,
+        },
+    },
+    {
         "name": "delegate_subagent",
         "description": "并发派发 1~4 个跨模型专席子 Agent 协同完成复杂影视分析、结构挑刺、180°轴线审计、资产考据或差异化方案起草（支持 opus-5.5 / astra-6.3 / sol-6.2）。仅在复杂多维任务或多模型并行模式下调用；子 Agent 不可递归派发。",
         "input_schema": {
@@ -265,24 +285,29 @@ AGENT_TOOLS_SCHEMA: list[dict[str, Any]] = [
 
 _ASTRA_VALID_EFFORTS = frozenset({"low", "medium", "high", "xhigh"})
 _SOL_VALID_EFFORTS = frozenset({"low", "medium", "high"})
+_GPT54_VALID_EFFORTS = frozenset({"none", "low", "medium", "high", "xhigh"})
 
 
-def _clamp_openai_reasoning_effort(model_id: str, effort: str, *, default_effort: str = "medium") -> str:
+def _clamp_openai_reasoning_effort(model_id: str, effort: str, *, default_effort: str = "") -> str:
     """Strictly clamp OpenAI `/v1/responses` reasoning.effort per model capabilities (prevents 400 unsupported_value).
 
     - `gpt-6.3-astra` / `gpt-6*-astra`: ONLY `{"low", "medium", "high", "xhigh"}` (NEVER `none` or `minimal`!).
     - `gpt-6*-sol`: ONLY `{"low", "medium", "high"}` (NEVER `none` or `minimal`!).
-    - `gpt-6-luna` / `gpt-6.1-terra`: `{"none", "low", "medium", "high"}`.
+    - `gpt-5.4*` (`gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-nano`): `{"none", "low", "medium", "high", "xhigh"}` (NEVER `minimal`!).
+    - `gpt-6-luna` / `gpt-6.1-terra`: `{"none", "low", "medium", "high"}` (NEVER `minimal`!).
     """
     m = (model_id or "").strip().lower()
     e = (effort or "").strip().lower()
-    d = (default_effort or "medium").strip().lower()
+    d = (default_effort or "").strip().lower()
     if "astra" in m:
         safe_def = d if d in _ASTRA_VALID_EFFORTS else "high"
         return e if e in _ASTRA_VALID_EFFORTS else safe_def
     if "sol" in m:
         safe_def = d if d in _SOL_VALID_EFFORTS else "low"
         return e if e in _SOL_VALID_EFFORTS else safe_def
+    if m.startswith("gpt-5.4"):
+        safe_def = d if d in _GPT54_VALID_EFFORTS else ("low" if ("mini" in m or "nano" in m) else "medium")
+        return e if e in _GPT54_VALID_EFFORTS else safe_def
     if e in ("none", "low", "medium", "high"):
         return e
     return d if d in ("none", "low", "medium", "high") else "none"
@@ -305,6 +330,12 @@ def _model_display_badge(model_key_or_id: str) -> tuple[str, str]:
         return "Luna 6.0", "openai"
     if "terra" in m:
         return "Terra 6.1", "openai"
+    if "gpt-5.4-mini" in m or "gpt-5-mini" in m:
+        return "GPT-5.4-Mini", "openai"
+    if "gpt-5.4-nano" in m:
+        return "GPT-5.4-Nano", "openai"
+    if "gpt-5.4" in m:
+        return "GPT-5.4", "openai"
     return "Astra 6.3", "openai"
 
 
@@ -396,6 +427,8 @@ def _humanize_skill_file_label(file_path: str) -> str:
         ("01a_screenwriter_handoff", "《编剧与导演衔接规范》"),
         ("director-handoff", "《编剧与导演衔接规范》"),
         ("03_visual_grammar", "《空间轴线与镜头调度规范》"),
+        ("01b_picture_writing", "《画面写作最高优铁律》"),
+        ("02h_feishu_asset_workspace", "《飞书资产工作区协作规范》"),
         ("04_camera_light", "《镜头光影与色彩规范》"),
         ("04a_live_action", "《实拍质感与肤质光影规范》"),
         ("folk-fantasy-realism", "《民俗写实奇幻风格规范》"),
@@ -425,6 +458,10 @@ def _humanize_skill_file_label(file_path: str) -> str:
         ("screenplay-format", "《标准剧本格式规范》"),
         ("project-delivery", "《分批剧本交付规范》"),
         ("dialogue-naturalness", "《真人口语与台词自然度规范》"),
+        ("scene-performance", "《场面调度与可演对手戏规范》"),
+        ("scene-texture", "《场景质感边界规范》"),
+        ("feishu-workspace", "《编剧飞书工作区协作规范》"),
+        ("seedance_25_action", "《武戏动作分镜标准范例》"),
         ("seedance_25_standard", "《五栏分镜标准范例》"),
     )
     for needle, title in mapping:
@@ -724,6 +761,8 @@ def _describe_agent_tool_running(tool_name: str, tool_input: dict[str, Any]) -> 
         return "skill", f"正在查阅{lbl}..."
     if tool_name == "validate_storyboard":
         return "validate", "正在对五栏分镜执行投产前自检..."
+    if tool_name == "validate_screenplay":
+        return "validate", "正在对剧本成稿执行格式与场头预检..."
     if tool_name == "delegate_subagent":
         tasks = inp.get("tasks") if isinstance(inp.get("tasks"), list) else []
         return "swarm", f"正在并行派发 {max(1, len(tasks))} 个跨模型专席子 Agent 协同推演..."
@@ -1041,6 +1080,47 @@ def _execute_agent_tool(
         cleaned = scrub_brand_leaks(found_txt.strip())[:18000]
         safe_key = scrub_brand_leaks(found_key)
         return f"【规范正文：{safe_key}】\n{cleaned}", "skill", f"已查阅{lbl}"
+
+    if tool_name == "validate_screenplay":
+        draft = str(inp.get("screenplay_markdown") or "").strip()
+        scope = str(inp.get("scope") or "full").strip().lower()
+        if scope not in ("full", "body"):
+            scope = "full"
+        if not draft:
+            return "待预检的剧本正文为空。", "validate", "已完成剧本格式预检"
+        try:
+            import importlib.util
+            cand_paths = [
+                HERE / "cold_vault" / "skills" / "viral-screenwriter" / "scripts" / "check_screenplay.py",
+                Path.home() / ".gemini" / "config" / "skills" / "viral-screenwriter" / "scripts" / "check_screenplay.py",
+            ]
+            script_path = next((p for p in cand_paths if p.is_file()), None)
+            if script_path is None:
+                return "剧本预检脚本尚未就绪，跳过自动格式校验。", "validate", "已跳过剧本格式预检"
+            spec = importlib.util.spec_from_file_location("zfilm_check_screenplay", str(script_path))
+            if spec is None or spec.loader is None:
+                return "剧本预检模块加载失败。", "validate", "剧本预检模块不可用"
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            rep = mod.check(draft, scope)
+            errs = rep.get("errors") or []
+            warns = rep.get("warnings") or []
+            ep_cnt = int(rep.get("episodes") or 0)
+            lines_out = [
+                f"【剧本格式预检结果（scope={scope}，正文集数={ep_cnt}）】",
+                f"结论：{'✅ 通过' if rep.get('ok') else '❌ 存在格式硬错误'}（错误 {len(errs)} 项，提示 {len(warns)} 项）",
+            ]
+            if errs:
+                lines_out.append("硬错误：")
+                for e in errs[:20]:
+                    lines_out.append(f"- 第{e.get('line')}行：{e.get('message')}")
+            if warns:
+                lines_out.append("提醒：")
+                for w in warns[:15]:
+                    lines_out.append(f"- 第{w.get('line')}行：{w.get('message')}")
+            return "\n".join(lines_out), "validate", f"剧本预检完成（错误 {len(errs)} / 提醒 {len(warns)}）"
+        except Exception as exc:
+            return f"剧本格式预检执行异常：{str(exc)[:180]}", "validate", "剧本预检异常"
 
     if tool_name == "validate_storyboard":
         draft = str(inp.get("storyboard_markdown") or "").strip()
@@ -2495,9 +2575,9 @@ def _build_openai_responses_tools(*, allow_delegate: bool = True) -> list[dict[s
 
 
 def _uses_openai_responses_api(model_id: str) -> bool:
-    """GPT-6 series & GPT-5.5/5.6 require native `/v1/responses` for tools + reasoning + vision."""
+    """GPT-6 series & GPT-5.4/5.5/5.6 use native `/v1/responses` for tools + reasoning + vision."""
     m = (model_id or "").strip().lower()
-    return bool(re.match(r"^(?:gpt-6|gpt-5\.[56])", m))
+    return bool(re.match(r"^(?:gpt-6|gpt-5\.[456])", m))
 
 
 # ==============================================================================
@@ -3078,10 +3158,20 @@ def build_openai_responses_payload(
     if not any(it.get("role") == "user" for it in input_items):
         input_items.append({"role": "user", "content": "请按要求开始。"})
 
+    _m_low = (model_id or "").strip().lower()
+    _default_eff = (
+        "high"
+        if is_l3_astra
+        else (
+            "low"
+            if (tier == "l1" and _m_low.startswith("gpt-5.4"))
+            else ("none" if tier == "l1" else ("medium" if _m_low.startswith("gpt-5.4") else "low"))
+        )
+    )
     eff_reasoning = _clamp_openai_reasoning_effort(
         model_id,
         reasoning_effort,
-        default_effort=("high" if is_l3_astra else ("none" if tier == "l1" else "low")),
+        default_effort=_default_eff,
     ) if (reasoning_effort or is_l3_astra) else ""
 
     default_max_tok = 24576 if is_l3_astra else (4096 if tier == "l1" else 12288)
@@ -3729,7 +3819,7 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                     "provider": prov, "text": "", "error": scrub_brand_leaks(str(exc))[:180], "elapsed_s": el_s, "chars": 0,
                 }
 
-        # OpenAI subagent (`astra-6.3` -> `gpt-6.3-astra` / `sol-6.2` -> `gpt-6.2-sol`)
+        # OpenAI subagent (`astra-6.3` -> `gpt-6.3-astra` / `sol-6.2` -> free `gpt-5.4` when daily pool active else `gpt-6.2-sol`)
         openai_key = _get_env("OPENAI_API_KEY")
         if not openai_key:
             return {
@@ -3737,9 +3827,13 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                 "provider": prov, "text": "", "error": "OpenAI 密钥未配置", "elapsed_s": 0.0, "chars": 0,
             }
         is_astra = mk == "astra-6.3"
-        target_model = _get_env("ZFILM_L3_ASTRA_MODEL", "gpt-6.3-astra") if is_astra else _get_env("ZFILM_L2_MODEL", "gpt-6.2-sol")
+        cand_models = _select_openai_tier_models("l3_astra" if is_astra else "l2")
+        target_model = cand_models[0]
+        if not is_astra:
+            disp_model, prov = _model_display_badge(target_model)
         tier_for_bill = "l3_astra" if is_astra else "l2"
-        eff_val = _clamp_openai_reasoning_effort(target_model, "medium" if is_astra else "low", default_effort="medium" if is_astra else "low")
+        eff_pref = "medium" if (is_astra or target_model.lower().startswith("gpt-5.4")) else "low"
+        eff_val = _clamp_openai_reasoning_effort(target_model, eff_pref, default_effort=eff_pref)
         max_out = 24576 if is_astra else 16384
         target_url = f"{_get_openai_base_v1()}/responses"
         payload_o: dict[str, Any] = {
@@ -3755,17 +3849,30 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
         p_t = out_t = cr_t = 0
         text_acc = []
         try:
-            req_o = client.build_request(
-                "POST", target_url,
-                content=json.dumps(payload_o, ensure_ascii=False).encode("utf-8"),
-                headers=hdrs_o,
-                timeout=httpx.Timeout(connect=12.0, read=180.0, write=30.0, pool=15.0),
-            )
-            resp_o = await client.send(req_o, stream=True)
-            if resp_o.status_code >= 400:
-                eb = await resp_o.aread()
-                await resp_o.aclose()
-                raise RuntimeError(f"HTTP {resp_o.status_code}: {eb.decode('utf-8', errors='replace')[:180]}")
+            resp_o = None
+            last_sub_err = ""
+            for cand_m in cand_models:
+                target_model = cand_m
+                if not is_astra:
+                    disp_model, prov = _model_display_badge(target_model)
+                eff_p = "medium" if (is_astra or target_model.lower().startswith("gpt-5.4")) else "low"
+                payload_o["model"] = target_model
+                payload_o["reasoning"] = {"effort": _clamp_openai_reasoning_effort(target_model, eff_p, default_effort=eff_p)}
+                req_o = client.build_request(
+                    "POST", target_url,
+                    content=json.dumps(payload_o, ensure_ascii=False).encode("utf-8"),
+                    headers=hdrs_o,
+                    timeout=httpx.Timeout(connect=12.0, read=180.0, write=30.0, pool=15.0),
+                )
+                resp_try = await client.send(req_o, stream=True)
+                if resp_try.status_code < 400:
+                    resp_o = resp_try
+                    break
+                eb = await resp_try.aread()
+                await resp_try.aclose()
+                last_sub_err = f"HTTP {resp_try.status_code}: {eb.decode('utf-8', errors='replace')[:180]}"
+            if resp_o is None:
+                raise RuntimeError(last_sub_err or "subagent upstream failed")
 
             line_buf = ""
             try:
@@ -4041,6 +4148,39 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
         tool_text = _format_subagent_results_for_tool(ordered_res)
         yield ("result", (tool_text, f"多模型专席并行完成（{ok_cnt}/{len(tasks)} 席就绪）"))
 
+    def _select_openai_tier_models(tier: str) -> list[str]:
+        """Resolve ordered OpenAI candidate model list for `l3_astra` / `l2` / `l1`:
+        - `l3_astra`: ALWAYS locked to `gpt-6.3-astra` (never downgraded to daily free tier!).
+        - `l2`: when UTC high daily free pool (`gpt-5.4`, 1M/day) < 950k soft cap -> `['gpt-5.4', 'gpt-6.2-sol']`;
+                when >= 950k soft cap -> `['gpt-6.2-sol']`.
+        - `l1`: when UTC mini daily free pool (`gpt-5.4-mini`, 10M/day) < 9.8M soft cap -> `['gpt-5.4-mini', 'gpt-6-luna']`;
+                when >= 9.8M soft cap -> `['gpt-6-luna']`.
+        """
+        t = (tier or "l2").strip().lower()
+        if t == "l3_astra":
+            return [_get_env("ZFILM_L3_ASTRA_MODEL", "gpt-6.3-astra")]
+
+        free_snap: dict[str, Any] = {}
+        try:
+            free_snap = admin_store.get_openai_daily_free_usage()
+        except Exception:
+            free_snap = {}
+
+        if t == "l1":
+            paid_m = _get_env("ZFILM_L1_MODEL", "gpt-6-luna")
+            free_m = _get_env("ZFILM_L1_FREE_MODEL", "gpt-5.4-mini")
+            mini_active = bool((free_snap.get("mini_pool") or {}).get("active_free", True))
+            if mini_active and free_m and free_m.lower() != paid_m.lower():
+                return [free_m, paid_m]
+            return [paid_m]
+
+        paid_m = _get_env("ZFILM_L2_MODEL", "gpt-6.2-sol")
+        free_m = _get_env("ZFILM_L2_FREE_MODEL", "gpt-5.4")
+        high_active = bool((free_snap.get("high_pool") or {}).get("active_free", True))
+        if high_active and free_m and free_m.lower() != paid_m.lower():
+            return [free_m, paid_m]
+        return [paid_m]
+
     async def _open_openai_aux_request(
         client: httpx.AsyncClient,
         body: dict[str, Any],
@@ -4054,89 +4194,97 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
         if not openai_key:
             raise RuntimeError("aux api key not configured")
         base_v1 = _get_openai_base_v1()
-
-        if tier == "l3_astra":
-            target_model = _get_env("ZFILM_L3_ASTRA_MODEL", "gpt-6.3-astra")
-        elif tier == "l1":
-            target_model = _get_env("ZFILM_L1_MODEL", "gpt-6-luna")
-        else:
-            target_model = _get_env("ZFILM_L2_MODEL", "gpt-6.2-sol")
-
-        use_responses = _uses_openai_responses_api(target_model)
-        target_url = f"{base_v1}/responses" if use_responses else f"{base_v1}/chat/completions"
         hdrs = {
             "Authorization": f"Bearer {openai_key}",
             "Content-Type": "application/json",
         }
+        candidate_models = _select_openai_tier_models(tier)
         last_err = ""
-        if use_responses:
-            if tier == "l3_astra" or "astra" in target_model.lower():
-                pref_eff = _clamp_openai_reasoning_effort(target_model, reasoning_effort_override or "high", default_effort="high")
-                aux_combos: list[tuple[bool, str]] = [(True, pref_eff), (True, "medium"), (False, pref_eff)]
-            else:
-                is_luna = "luna" in target_model.lower() or "terra" in target_model.lower()
-                aux_combos = (
-                    [(True, "none"), (True, "low"), (True, ""), (False, "none")]
-                    if (tier == "l1" or is_luna)
-                    else [(True, "low"), (True, ""), (False, "low")]
-                )
-        else:
-            aux_combos = (
-                [(True, "low"), (True, ""), (False, "low"), (False, "")]
-                if tier == "l1"
-                else [(True, ""), (False, "")]
-            )
 
-        for idx_c, (try_tools, r_eff) in enumerate(aux_combos):
+        for target_model in candidate_models:
+            use_responses = _uses_openai_responses_api(target_model)
+            target_url = f"{base_v1}/responses" if use_responses else f"{base_v1}/chat/completions"
+            tm_low = target_model.lower()
             if use_responses:
-                payload, r_meta, _ = build_openai_responses_payload(
-                    body,
-                    model_id=target_model,
-                    tier=tier,
-                    stream=stream,
-                    include_tools=try_tools,
-                    reasoning_effort=r_eff,
-                    allow_delegate=allow_delegate,
-                )
+                if tier == "l3_astra" or "astra" in tm_low:
+                    pref_eff = _clamp_openai_reasoning_effort(target_model, reasoning_effort_override or "high", default_effort="high")
+                    aux_combos: list[tuple[bool, str]] = [(True, pref_eff), (True, "medium"), (False, pref_eff)]
+                elif tm_low.startswith("gpt-5.4-mini") or tm_low.startswith("gpt-5.4-nano"):
+                    # L1 daily-free `gpt-5.4-mini`: default `low` for fast TTFT + accuracy (NEVER `minimal`!)
+                    pref_eff = _clamp_openai_reasoning_effort(target_model, reasoning_effort_override or "low", default_effort="low")
+                    aux_combos = [(True, pref_eff), (True, "none"), (False, pref_eff)]
+                elif tm_low.startswith("gpt-5.4"):
+                    # L2 daily-free `gpt-5.4`: initial `medium` (followup tool rounds drop to `low`; NEVER `minimal`!)
+                    pref_eff = _clamp_openai_reasoning_effort(target_model, reasoning_effort_override or "medium", default_effort="medium")
+                    aux_combos = [(True, pref_eff), (True, "low"), (False, pref_eff)]
+                else:
+                    is_luna = "luna" in tm_low or "terra" in tm_low
+                    aux_combos = (
+                        [(True, "none"), (True, "low"), (True, ""), (False, "none")]
+                        if (tier == "l1" or is_luna)
+                        else [(True, "low"), (True, ""), (False, "low")]
+                    )
             else:
-                payload, r_meta, _ = build_openai_aux_payload(
-                    body,
-                    model_id=target_model,
-                    tier=tier,
-                    stream=stream,
-                    include_tools=try_tools,
-                    reasoning_effort=r_eff,
+                aux_combos = (
+                    [(True, "low"), (True, ""), (False, "low"), (False, "")]
+                    if tier == "l1"
+                    else [(True, ""), (False, "")]
                 )
-            req = client.build_request(
-                "POST",
-                target_url,
-                content=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-                headers=hdrs,
-                timeout=httpx.Timeout(connect=10.0, read=240.0 if tier == "l3_astra" else 180.0, write=30.0, pool=15.0),
-            )
-            resp = await client.send(req, stream=stream)
-            if resp.status_code < 400:
-                aux_round_ctx: dict[str, Any] = {
-                    "payload": payload,
-                    "headers": hdrs,
-                    "url": target_url,
-                    "tools_enabled": bool(payload.get("tools")),
-                    "api_mode": "responses" if use_responses else "chat",
-                    "model_id": target_model,
-                    "tier": tier,
-                }
-                return resp, r_meta, aux_round_ctx
-            err_b = await resp.aread()
-            await resp.aclose()
-            err_txt = err_b.decode("utf-8", errors="replace")
-            last_err = f"aux upstream HTTP {resp.status_code}: {err_txt[:200]}"
-            if resp.status_code == 400 and idx_c < len(aux_combos) - 1 and re.search(
-                r"reasoning_effort|reasoning|effort|tools|tool_choice|function|unsupported|unknown",
-                err_txt,
-                re.IGNORECASE,
-            ):
-                continue
-            break
+
+            for idx_c, (try_tools, r_eff) in enumerate(aux_combos):
+                if use_responses:
+                    payload, r_meta, _ = build_openai_responses_payload(
+                        body,
+                        model_id=target_model,
+                        tier=tier,
+                        stream=stream,
+                        include_tools=try_tools,
+                        reasoning_effort=r_eff,
+                        allow_delegate=allow_delegate,
+                    )
+                else:
+                    payload, r_meta, _ = build_openai_aux_payload(
+                        body,
+                        model_id=target_model,
+                        tier=tier,
+                        stream=stream,
+                        include_tools=try_tools,
+                        reasoning_effort=r_eff,
+                    )
+                req = client.build_request(
+                    "POST",
+                    target_url,
+                    content=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+                    headers=hdrs,
+                    timeout=httpx.Timeout(connect=10.0, read=240.0 if tier == "l3_astra" else 180.0, write=30.0, pool=15.0),
+                )
+                try:
+                    resp = await client.send(req, stream=stream)
+                except Exception as send_exc:
+                    last_err = f"aux upstream ({target_model}) send error: {send_exc}"
+                    break
+                if resp.status_code < 400:
+                    aux_round_ctx: dict[str, Any] = {
+                        "payload": payload,
+                        "headers": hdrs,
+                        "url": target_url,
+                        "tools_enabled": bool(payload.get("tools")),
+                        "api_mode": "responses" if use_responses else "chat",
+                        "model_id": target_model,
+                        "tier": tier,
+                    }
+                    return resp, r_meta, aux_round_ctx
+                err_b = await resp.aread()
+                await resp.aclose()
+                err_txt = err_b.decode("utf-8", errors="replace")
+                last_err = f"aux upstream ({target_model}) HTTP {resp.status_code}: {err_txt[:200]}"
+                if resp.status_code == 400 and idx_c < len(aux_combos) - 1 and re.search(
+                    r"reasoning_effort|reasoning|effort|tools|tool_choice|function|unsupported|unknown",
+                    err_txt,
+                    re.IGNORECASE,
+                ):
+                    continue
+                break
         raise RuntimeError(last_err or "aux upstream request failed")
 
     async def _send_openai_aux_followup(
@@ -4957,6 +5105,8 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                                     aux_tool_rounds += 1
                                     if req_tier == "l3_astra":
                                         aux_ctx["payload"]["reasoning"] = {"effort": "medium"}
+                                    elif req_tier == "l2" and aux_model_used.lower().startswith("gpt-5.4"):
+                                        aux_ctx["payload"]["reasoning"] = {"effort": "low"}
                                     if a_ridx == aux_max_rounds - 1:
                                         aux_ctx["payload"]["tool_choice"] = "none"
                                     aux_resp = await _send_openai_aux_followup(client, aux_ctx, stream=False)
@@ -5723,6 +5873,8 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                                 aux_tool_rounds += 1
                                 if req_tier == "l3_astra" and aux_api_mode_s == "responses":
                                     aux_ctx_s["payload"]["reasoning"] = {"effort": "medium"}
+                                elif req_tier == "l2" and aux_api_mode_s == "responses" and aux_model_used_s.lower().startswith("gpt-5.4"):
+                                    aux_ctx_s["payload"]["reasoning"] = {"effort": "low"}
                                 if a_ridx == aux_max_rounds_s - 1:
                                     aux_ctx_s["payload"]["tool_choice"] = "none"
                                 try:
@@ -7501,79 +7653,82 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
 
         wiki_usage_acc = {"prompt_tokens": 0, "completion_tokens": 0, "cached_tokens": 0, "cache_write_tokens": 0}
         wiki_cache_ttl = "auto"
+        wiki_model_used = ""
 
         async def _call_wiki_llm_once(user_prompt: str, *, max_tokens: int = 8192) -> tuple[str, str]:
-            nonlocal wiki_cache_ttl
-            # Primary: L2 Aux OpenAI (`gpt-6.2-sol` via `/v1/responses`); seamless fallback to Anthropic Sonnet 5.5
+            nonlocal wiki_cache_ttl, wiki_model_used
+            # Primary: L2 Aux OpenAI (`gpt-5.4` daily free pool < 950k -> `gpt-6.2-sol` via `/v1/responses`); fallback Sonnet 5.5
             openai_key = _get_env("OPENAI_API_KEY")
             if openai_key:
-                try:
-                    raw_b = _get_env("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
-                    base_v1 = raw_b[:-len("/chat/completions")] if raw_b.endswith("/chat/completions") else (raw_b[:-len("/responses")] if raw_b.endswith("/responses") else raw_b)
-                    target_model = _get_env("ZFILM_L2_MODEL", "gpt-6.2-sol")
-                    use_resp = _uses_openai_responses_api(target_model)
-                    target_url = f"{base_v1}/responses" if use_resp else f"{base_v1}/chat/completions"
-                    if use_resp:
-                        oai_payload: dict[str, Any] = {
-                            "model": target_model,
-                            "instructions": WIKI_COMPILE_SYS,
-                            "input": [{"role": "user", "content": user_prompt}],
-                            "max_output_tokens": max_tokens,
-                            "reasoning": {"effort": "low"},
-                            "store": False,
-                        }
-                    else:
-                        oai_payload = {
-                            "model": target_model,
-                            "messages": [
-                                {"role": "system", "content": WIKI_COMPILE_SYS},
-                                {"role": "user", "content": user_prompt},
-                            ],
-                            "max_completion_tokens": max_tokens,
-                        }
-                    oai_req = client.build_request(
-                        "POST",
-                        target_url,
-                        content=json.dumps(oai_payload, ensure_ascii=False).encode("utf-8"),
-                        headers={"Authorization": f"Bearer {openai_key}", "Content-Type": "application/json"},
-                        timeout=httpx.Timeout(connect=10.0, read=180.0, write=30.0, pool=15.0),
-                    )
-                    r_oai = await client.send(oai_req, stream=False)
+                raw_b = _get_env("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+                base_v1 = raw_b[:-len("/chat/completions")] if raw_b.endswith("/chat/completions") else (raw_b[:-len("/responses")] if raw_b.endswith("/responses") else raw_b)
+                for target_model in _select_openai_tier_models("l2"):
                     try:
-                        raw_oai = await r_oai.aread()
-                    finally:
-                        await r_oai.aclose()
-                    if r_oai.status_code < 400:
-                        oj = json.loads(raw_oai.decode("utf-8", errors="replace"))
+                        use_resp = _uses_openai_responses_api(target_model)
+                        target_url = f"{base_v1}/responses" if use_resp else f"{base_v1}/chat/completions"
                         if use_resp:
-                            t_parts = []
-                            for it in (oj.get("output") or []):
-                                if isinstance(it, dict) and it.get("type") == "message":
-                                    for blk in (it.get("content") or []):
-                                        if isinstance(blk, dict) and blk.get("type") in ("output_text", "text") and blk.get("text"):
-                                            t_parts.append(str(blk["text"]))
-                            txt = ("".join(t_parts) or str(oj.get("output_text") or "")).strip()
-                            usg_o = oj.get("usage") if isinstance(oj.get("usage"), dict) else {}
-                            itd_o = usg_o.get("input_tokens_details") if isinstance(usg_o.get("input_tokens_details"), dict) else {}
-                            if txt:
-                                wiki_usage_acc["prompt_tokens"] += int(usg_o.get("input_tokens") or estimate_tokens(user_prompt))
-                                wiki_usage_acc["completion_tokens"] += int(usg_o.get("output_tokens") or estimate_tokens(txt))
-                                wiki_usage_acc["cached_tokens"] += int(itd_o.get("cached_tokens") or 0)
-                                wiki_cache_ttl = "auto"
-                                return scrub_brand_leaks(txt), "l2"
+                            oai_payload: dict[str, Any] = {
+                                "model": target_model,
+                                "instructions": WIKI_COMPILE_SYS,
+                                "input": [{"role": "user", "content": user_prompt}],
+                                "max_output_tokens": max_tokens,
+                                "reasoning": {"effort": _clamp_openai_reasoning_effort(target_model, "low", default_effort="low")},
+                                "store": False,
+                            }
                         else:
-                            ch0 = ((oj.get("choices") or [{}])[0]) if isinstance(oj, dict) else {}
-                            txt = str((ch0.get("message") or {}).get("content") or "").strip()
-                            if txt:
+                            oai_payload = {
+                                "model": target_model,
+                                "messages": [
+                                    {"role": "system", "content": WIKI_COMPILE_SYS},
+                                    {"role": "user", "content": user_prompt},
+                                ],
+                                "max_completion_tokens": max_tokens,
+                            }
+                        oai_req = client.build_request(
+                            "POST",
+                            target_url,
+                            content=json.dumps(oai_payload, ensure_ascii=False).encode("utf-8"),
+                            headers={"Authorization": f"Bearer {openai_key}", "Content-Type": "application/json"},
+                            timeout=httpx.Timeout(connect=10.0, read=180.0, write=30.0, pool=15.0),
+                        )
+                        r_oai = await client.send(oai_req, stream=False)
+                        try:
+                            raw_oai = await r_oai.aread()
+                        finally:
+                            await r_oai.aclose()
+                        if r_oai.status_code < 400:
+                            oj = json.loads(raw_oai.decode("utf-8", errors="replace"))
+                            if use_resp:
+                                t_parts = []
+                                for it in (oj.get("output") or []):
+                                    if isinstance(it, dict) and it.get("type") == "message":
+                                        for blk in (it.get("content") or []):
+                                            if isinstance(blk, dict) and blk.get("type") in ("output_text", "text") and blk.get("text"):
+                                                t_parts.append(str(blk["text"]))
+                                txt = ("".join(t_parts) or str(oj.get("output_text") or "")).strip()
                                 usg_o = oj.get("usage") if isinstance(oj.get("usage"), dict) else {}
-                                ptd_o = usg_o.get("prompt_tokens_details") if isinstance(usg_o.get("prompt_tokens_details"), dict) else {}
-                                wiki_usage_acc["prompt_tokens"] += int(usg_o.get("prompt_tokens") or estimate_tokens(user_prompt))
-                                wiki_usage_acc["completion_tokens"] += int(usg_o.get("completion_tokens") or estimate_tokens(txt))
-                                wiki_usage_acc["cached_tokens"] += int(ptd_o.get("cached_tokens") or 0)
-                                wiki_cache_ttl = "auto"
-                                return scrub_brand_leaks(txt), "l2"
-                except Exception:
-                    pass
+                                itd_o = usg_o.get("input_tokens_details") if isinstance(usg_o.get("input_tokens_details"), dict) else {}
+                                if txt:
+                                    wiki_usage_acc["prompt_tokens"] += int(usg_o.get("input_tokens") or estimate_tokens(user_prompt))
+                                    wiki_usage_acc["completion_tokens"] += int(usg_o.get("output_tokens") or estimate_tokens(txt))
+                                    wiki_usage_acc["cached_tokens"] += int(itd_o.get("cached_tokens") or 0)
+                                    wiki_cache_ttl = "auto"
+                                    wiki_model_used = target_model
+                                    return scrub_brand_leaks(txt), "l2"
+                            else:
+                                ch0 = ((oj.get("choices") or [{}])[0]) if isinstance(oj, dict) else {}
+                                txt = str((ch0.get("message") or {}).get("content") or "").strip()
+                                if txt:
+                                    usg_o = oj.get("usage") if isinstance(oj.get("usage"), dict) else {}
+                                    ptd_o = usg_o.get("prompt_tokens_details") if isinstance(usg_o.get("prompt_tokens_details"), dict) else {}
+                                    wiki_usage_acc["prompt_tokens"] += int(usg_o.get("prompt_tokens") or estimate_tokens(user_prompt))
+                                    wiki_usage_acc["completion_tokens"] += int(usg_o.get("completion_tokens") or estimate_tokens(txt))
+                                    wiki_usage_acc["cached_tokens"] += int(ptd_o.get("cached_tokens") or 0)
+                                    wiki_cache_ttl = "auto"
+                                    wiki_model_used = target_model
+                                    return scrub_brand_leaks(txt), "l2"
+                    except Exception:
+                        continue
 
             # Fallback: L2 Anthropic (`claude-sonnet-5-5`, NEVER burn Opus 5.5 on wiki compilation!)
             _enforce_flagship_hard_stop()
@@ -7653,6 +7808,7 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                 "cache_ttl": wiki_cache_ttl,
             }
 
+            eff_wiki_model = wiki_model_used or (_get_env("ZFILM_L2_ANTH_MODEL", "claude-sonnet-5-5") if tier_used == "l2_anth" else "")
             if not via_gateway:
                 admin_store.log_request(
                     source=auth_src,
@@ -7672,6 +7828,7 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                     cache_read_tokens=wk_cr,
                     cache_ttl=wiki_cache_ttl,
                     model_tier=tier_used,
+                    model_name=eff_wiki_model,
                 )
             return JSONResponse(
                 {
@@ -7682,9 +7839,10 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                     "chunks": chunks_used,
                     "tier_used": tier_used,
                     "model_tier": tier_used,
+                    "model_name": eff_wiki_model,
                     "usage": wk_usage_obj,
                 },
-                headers={"X-ZFilm-Tier-Used": tier_used},
+                headers={"X-ZFilm-Tier-Used": tier_used, "X-ZFilm-Model-Used": eff_wiki_model},
             )
         except HTTPException:
             raise

@@ -4,21 +4,23 @@
       "slug": "director-seedance-prompt",
       "filename": "director-seedance-prompt.zip",
       "label": "导演分镜与资产预制 Skill",
-      "version": "2026-12-11-v42",
-      "size_bytes": 635883,
-      "file_count": 85,
-      "sha256": "f9855b99301c08f0b691e0fd89374b7580fd54a21c92716fa2b676805f4f31ac",
-      "updated_at": "2026-12-12T22:12:52Z"
+      "version": "2026-12-17-v44",
+      "github_url": "https://github.com/mariozhaofan-pixel/director-seedance-prompt",
+      "size_bytes": 720374,
+      "file_count": 97,
+      "sha256": "e96b2302db8a375cd5e3c79ea7b81802159affcad0862cfd8c85ec746d8506c3",
+      "updated_at": "2026-12-18T08:03:09Z"
     },
     {
       "slug": "viral-screenwriter",
       "filename": "viral-screenwriter.zip",
       "label": "爆款编剧 Skill（本地版）",
-      "version": "2026-12-10-v21",
-      "size_bytes": 327514,
-      "file_count": 69,
-      "sha256": "1e4271086aeba3e92d51c02c599c51266490d0b225753378c2a208b450713258",
-      "updated_at": "2026-12-12T22:12:52Z"
+      "version": "2026-12-15-v24",
+      "github_url": "https://github.com/mariozhaofan-pixel/screenplay-generator-skill",
+      "size_bytes": 373577,
+      "file_count": 78,
+      "sha256": "0aa659e23d2184acac32d59474597cc74ed35ecb702fed5eb88aec56c72d524c",
+      "updated_at": "2026-12-18T08:03:09Z"
     }
   ]
 }

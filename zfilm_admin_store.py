@@ -64,6 +64,36 @@ _ANTHROPIC_POOL_SQL = (
 STANDALONE_CUTOVER_UTC = "2026-11-29 13:55:00"
 INITIAL_PROBE_SEED_USD = 0.000156
 
+# OpenAI UTC daily shared free-tier quotas (1M high-tier + 10M mini-tier per UTC calendar day)
+OPENAI_DAILY_FREE_HIGH_LIMIT = 1_000_000
+OPENAI_DAILY_FREE_HIGH_SOFT_CAP = 950_000
+OPENAI_DAILY_FREE_MINI_LIMIT = 10_000_000
+OPENAI_DAILY_FREE_MINI_SOFT_CAP = 9_800_000
+
+_DAILY_FREE_BILLABLE_ENDPOINTS = ("/v1/chat/completions", "/web-api/chat", "/mcp", "/web-api/wiki/compile")
+_DAILY_FREE_HIGH_SQL = (
+    "(LOWER(COALESCE(model_name, '')) LIKE 'gpt-5.4%' "
+    "AND LOWER(COALESCE(model_name, '')) NOT LIKE 'gpt-5.4-mini%' "
+    "AND LOWER(COALESCE(model_name, '')) NOT LIKE 'gpt-5.4-nano%' "
+    "AND LOWER(COALESCE(model_name, '')) NOT LIKE 'gpt-5.4-pro%')"
+)
+_DAILY_FREE_MINI_SQL = (
+    "(LOWER(COALESCE(model_name, '')) LIKE 'gpt-5.4-mini%' "
+    "OR LOWER(COALESCE(model_name, '')) LIKE 'gpt-5.4-nano%')"
+)
+
+
+def classify_openai_daily_free_pool(model_name: str) -> str | None:
+    """Return 'high' for gpt-5.4 (excluding mini/nano/pro), 'mini' for gpt-5.4-mini/nano, else None."""
+    m = (model_name or "").strip().lower()
+    if not m:
+        return None
+    if m.startswith("gpt-5.4-mini") or m.startswith("gpt-5.4-nano"):
+        return "mini"
+    if m.startswith("gpt-5.4") and ("-mini" not in m) and ("-nano" not in m) and ("-pro" not in m):
+        return "high"
+    return None
+
 
 def compute_turn_cost_and_savings(
     uncached_in: int,
@@ -101,6 +131,14 @@ def compute_turn_cost_and_savings(
     if "gpt-6-luna" in mname:
         cost = ((u_in + cw) * 0.10 + cr * 0.01 + out_t * 0.50) / 1_000_000.0
         saved = (cr * (0.10 - 0.01)) / 1_000_000.0
+        return round(cost, 8), round(saved, 8)
+    if "gpt-5.4-nano" in mname:
+        cost = ((u_in + cw) * 0.20 + cr * 0.02 + out_t * 1.25) / 1_000_000.0
+        saved = (cr * (0.20 - 0.02)) / 1_000_000.0
+        return round(cost, 8), round(saved, 8)
+    if "gpt-5.4-mini" in mname:
+        cost = ((u_in + cw) * 0.75 + cr * 0.075 + out_t * 4.50) / 1_000_000.0
+        saved = (cr * (0.75 - 0.075)) / 1_000_000.0
         return round(cost, 8), round(saved, 8)
     if "gpt-5.4" in mname:
         cost = ((u_in + cw) * 2.50 + cr * 0.25 + out_t * 10.00) / 1_000_000.0
@@ -1503,6 +1541,135 @@ class ZFilmAdminStore:
             (json.dumps(st, ensure_ascii=False),),
         )
 
+    def _get_openai_daily_free_usage_unlocked(
+        self,
+        conn: sqlite3.Connection,
+        *,
+        exclude_row_id: int = 0,
+    ) -> dict[str, Any]:
+        """Compute current UTC calendar-day usage & remaining headroom for the 1M (gpt-5.4) + 10M (gpt-5.4-mini) pools."""
+        now_utc = datetime.now(timezone.utc)
+        utc_today_str = now_utc.strftime("%Y-%m-%d")
+        utc_day_start = f"{utc_today_str} 00:00:00 UTC"
+        next_utc_day = (now_utc.date() + timedelta(days=1)).strftime("%Y-%m-%d")
+        ex_sql = "AND id != ?" if exclude_row_id > 0 else ""
+        ep_sql = "endpoint IN ('/v1/chat/completions', '/web-api/chat', '/mcp', '/web-api/wiki/compile')"
+
+        params_h: tuple[Any, ...] = (utc_day_start, exclude_row_id) if exclude_row_id > 0 else (utc_day_start,)
+        row_h = conn.execute(
+            f"""
+            SELECT
+                COALESCE(SUM(prompt_tokens + completion_tokens), 0) AS used_tok,
+                COALESCE(SUM(saved_usd), 0.0) AS saved_u
+            FROM request_logs
+            WHERE ts_utc >= ?
+              AND http_status < 400
+              AND {ep_sql}
+              AND {_DAILY_FREE_HIGH_SQL}
+              {ex_sql}
+            """,
+            params_h,
+        ).fetchone()
+        row_m = conn.execute(
+            f"""
+            SELECT
+                COALESCE(SUM(prompt_tokens + completion_tokens), 0) AS used_tok,
+                COALESCE(SUM(saved_usd), 0.0) AS saved_u
+            FROM request_logs
+            WHERE ts_utc >= ?
+              AND http_status < 400
+              AND {ep_sql}
+              AND {_DAILY_FREE_MINI_SQL}
+              {ex_sql}
+            """,
+            params_h,
+        ).fetchone()
+
+        high_used = max(0, int(row_h["used_tok"] if row_h else 0))
+        high_saved_usd = max(0.0, float(row_h["saved_u"] if row_h else 0.0))
+        mini_used = max(0, int(row_m["used_tok"] if row_m else 0))
+        mini_saved_usd = max(0.0, float(row_m["saved_u"] if row_m else 0.0))
+
+        return {
+            "enabled": True,
+            "utc_date": utc_today_str,
+            "reset_next_utc": f"{next_utc_day}T00:00:00Z",
+            "high_pool": {
+                "model": "gpt-5.4",
+                "used_tokens": high_used,
+                "limit_tokens": OPENAI_DAILY_FREE_HIGH_LIMIT,
+                "soft_cap_tokens": OPENAI_DAILY_FREE_HIGH_SOFT_CAP,
+                "remaining_tokens": max(0, OPENAI_DAILY_FREE_HIGH_LIMIT - high_used),
+                "saved_usd_today": round(high_saved_usd, 4),
+                "active_free": high_used < OPENAI_DAILY_FREE_HIGH_SOFT_CAP,
+            },
+            "mini_pool": {
+                "model": "gpt-5.4-mini",
+                "used_tokens": mini_used,
+                "limit_tokens": OPENAI_DAILY_FREE_MINI_LIMIT,
+                "soft_cap_tokens": OPENAI_DAILY_FREE_MINI_SOFT_CAP,
+                "remaining_tokens": max(0, OPENAI_DAILY_FREE_MINI_LIMIT - mini_used),
+                "saved_usd_today": round(mini_saved_usd, 4),
+                "active_free": mini_used < OPENAI_DAILY_FREE_MINI_SOFT_CAP,
+            },
+        }
+
+    def get_openai_daily_free_usage(self) -> dict[str, Any]:
+        """Thread-safe snapshot of today's UTC free-tier usage for gpt-5.4 (1M) & gpt-5.4-mini (10M)."""
+        with self._lock, self._connect() as conn:
+            return self._get_openai_daily_free_usage_unlocked(conn)
+
+    def _compute_cost_with_daily_free_unlocked(
+        self,
+        conn: sqlite3.Connection,
+        *,
+        clean_ep: str,
+        http_status: int,
+        p_tok: int,
+        c_tok: int,
+        u_in_tok: int,
+        cw_tok: int,
+        cr_tok: int,
+        cache_ttl: str,
+        model_tier: str,
+        model_name: str,
+        exclude_row_id: int = 0,
+    ) -> tuple[float, float]:
+        """Compute `(cost_usd, saved_usd)` applying UTC daily free-tier $0 offset for gpt-5.4 / gpt-5.4-mini."""
+        if clean_ep not in _DAILY_FREE_BILLABLE_ENDPOINTS or http_status >= 400 or (p_tok <= 0 and c_tok <= 0):
+            return 0.0, 0.0
+        base_cost, base_saved = compute_turn_cost_and_savings(
+            u_in_tok,
+            cw_tok,
+            cr_tok,
+            c_tok,
+            cache_ttl=cache_ttl,
+            model_tier=model_tier,
+            model_name=model_name,
+        )
+        pool_kind = classify_openai_daily_free_pool(model_name)
+        if not pool_kind:
+            return base_cost, base_saved
+
+        dft = self._get_openai_daily_free_usage_unlocked(conn, exclude_row_id=exclude_row_id)
+        pool_obj = dft["high_pool"] if pool_kind == "high" else dft["mini_pool"]
+        used_before = int(pool_obj["used_tokens"])
+        daily_limit = int(pool_obj["limit_tokens"])
+        turn_total = max(0, int(p_tok) + int(c_tok))
+        free_rem = max(0, daily_limit - used_before)
+
+        if turn_total <= 0 or free_rem <= 0:
+            return base_cost, base_saved
+        if turn_total <= free_rem:
+            # 100% covered by UTC daily free tier -> $0.00 cost, standard USD credited to saved_usd!
+            return 0.0, round(base_saved + base_cost, 8)
+        # Straddling daily free limit -> charge only the overage fraction beyond daily_limit
+        paid_ratio = float(turn_total - free_rem) / float(turn_total)
+        free_ratio = 1.0 - paid_ratio
+        adj_cost = round(base_cost * paid_ratio, 8)
+        adj_saved = round(base_saved + base_cost * free_ratio, 8)
+        return adj_cost, adj_saved
+
     def get_aux_billing_overview(self) -> dict[str, Any]:
         today_start_utc = self._utc8_day_start_utc_str()
         today_u8_date = (datetime.now(timezone.utc) + timedelta(hours=8)).date()
@@ -1577,6 +1744,7 @@ class ZFilmAdminStore:
                 """,
                 (STANDALONE_CUTOVER_UTC,),
             ).fetchone()
+            daily_free_tier = self._get_openai_daily_free_usage_unlocked(conn)
 
         delta_spent = float(delta_row["d_cost"] or 0.0)
         today_spent = float(today_row["td_cost"] or 0.0)
@@ -1630,6 +1798,7 @@ class ZFilmAdminStore:
                 "mcp": int(cnt_row["c_mcp"] or 0),
             },
             "calibrated_at": str(st.get("calibrated_at") or ""),
+            "daily_free_tier": daily_free_tier,
         }
 
     def resolve_effective_tier(self, requested_tier: str, *, is_writer_core: bool = False) -> str:
@@ -3505,14 +3674,21 @@ class ZFilmAdminStore:
         cr_tok = max(0, int(cache_read_tokens))
         u_in_tok = max(0, int(uncached_in_tokens)) if uncached_in_tokens is not None else max(0, p_tok - cw_tok - cr_tok)
 
-        cost_v = saved_v = 0.0
-        if clean_ep in ("/v1/chat/completions", "/web-api/chat", "/mcp", "/web-api/wiki/compile") and http_status < 400 and (p_tok > 0 or c_tok > 0):
-            cost_v, saved_v = compute_turn_cost_and_savings(
-                u_in_tok, cw_tok, cr_tok, c_tok, cache_ttl=cache_ttl, model_tier=norm_tier, model_name=clean_model_name
-            )
-
         now_ts_utc = _utc_now()
         with self._lock, self._connect() as conn:
+            cost_v, saved_v = self._compute_cost_with_daily_free_unlocked(
+                conn,
+                clean_ep=clean_ep,
+                http_status=int(http_status),
+                p_tok=p_tok,
+                c_tok=c_tok,
+                u_in_tok=u_in_tok,
+                cw_tok=cw_tok,
+                cr_tok=cr_tok,
+                cache_ttl=cache_ttl,
+                model_tier=norm_tier,
+                model_name=clean_model_name,
+            )
             cur = conn.execute(
                 """
                 INSERT INTO request_logs (
@@ -3614,18 +3790,12 @@ class ZFilmAdminStore:
         cr_tok = max(0, int(cache_read_tokens))
         u_in_tok = max(0, int(uncached_in_tokens)) if uncached_in_tokens is not None else max(0, p_tok - cw_tok - cr_tok)
 
-        cost_v = saved_v = 0.0
-        if clean_ep in ("/v1/chat/completions", "/web-api/chat", "/mcp", "/web-api/wiki/compile") and http_status < 400 and (p_tok > 0 or c_tok > 0):
-            cost_v, saved_v = compute_turn_cost_and_savings(
-                u_in_tok, cw_tok, cr_tok, c_tok, cache_ttl=cache_ttl, model_tier=norm_tier, model_name=clean_model_name
-            )
-
         with self._lock, self._connect() as conn:
             row = None
             if clean_rid:
                 row = conn.execute(
                     """
-                    SELECT id, source, route, mode, batch_size, prompt_tokens, completion_tokens
+                    SELECT id, source, route, mode, batch_size, prompt_tokens, completion_tokens, model_name, model_tier
                     FROM request_logs
                     WHERE request_id = ?
                     ORDER BY id DESC LIMIT 1
@@ -3635,7 +3805,7 @@ class ZFilmAdminStore:
             if row is None:
                 row = conn.execute(
                     """
-                    SELECT id, source, route, mode, batch_size, prompt_tokens, completion_tokens
+                    SELECT id, source, route, mode, batch_size, prompt_tokens, completion_tokens, model_name, model_tier
                     FROM request_logs
                     WHERE id > ?
                       AND endpoint = ?
@@ -3654,6 +3824,23 @@ class ZFilmAdminStore:
                 ).fetchone()
             if row is not None:
                 rid = int(row["id"])
+                eff_model_name = clean_model_name or str(row["model_name"] or "").strip()[:64]
+                eff_p_tok = int(row["prompt_tokens"] or 0) if int(row["prompt_tokens"] or 0) > 0 else p_tok
+                eff_c_tok = int(row["completion_tokens"] or 0) if int(row["completion_tokens"] or 0) > 0 else c_tok
+                cost_v, saved_v = self._compute_cost_with_daily_free_unlocked(
+                    conn,
+                    clean_ep=clean_ep,
+                    http_status=int(http_status),
+                    p_tok=eff_p_tok,
+                    c_tok=eff_c_tok,
+                    u_in_tok=u_in_tok,
+                    cw_tok=cw_tok,
+                    cr_tok=cr_tok,
+                    cache_ttl=cache_ttl,
+                    model_tier=norm_tier,
+                    model_name=eff_model_name,
+                    exclude_row_id=rid,
+                )
                 conn.execute(
                     """
                     UPDATE request_logs
