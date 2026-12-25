@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Mario Zhao Fan · 晚上睡不赵 — AIGC 导演 &amp; AI 影视工作流研发</title>
-<meta name="description" content="Mario Zhao Fan（晚上睡不赵）：AIGC 导演、Skill 架构师、ZFilm AI 影视创作台研发者。开源 19 个影视工作流与 Skill 仓库，将电影视听控制与多模态工程转化为可复现的生产管线。" />
+<title>赵立豪 · Mario Zhao Fan（晚上睡不赵）— AIGC 导演 · 影视制片人 &amp; AI 工作流研发</title>
+<meta name="description" content="赵立豪（Mario Zhao Fan / 晚上睡不赵）：AIGC 导演、实拍影视制片人（新片场 17 部商业代表作）、Skill 架构师、ZFilm AI 影视创作台研发者。开源 19 个影视工作流与 Skill 仓库。" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E3A8A'/%3E%3Cstop offset='55%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%236366F1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='url(%23g)'/%3E%3Cpath d='M24.6 8.8a11.4 11.4 0 1 0 7.1 17.9 9.2 9.2 0 0 1-7.1-17.9Z' fill='%23FFFFFF' fill-opacity='.18'/%3E%3Cpath d='M12.5 13.8h14.8L14.8 26.5h13.2' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='29.5' cy='11.8' r='1.5' fill='%23BFDBFE'/%3E%3C/svg%3E" />
 <link rel="preload" href="/assets/newsreader-latin.woff2?v=10.8" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/zfilm_optics_worker.js?v=10.8" as="script" />
@@ -504,24 +504,38 @@
   .hero-name {
     font-family: var(--font-serif);
     font-weight: 600;
-    font-size: clamp(34px, 4.1vw, 50px);
-    line-height: 1.07;
-    letter-spacing: -0.028em;
+    font-size: clamp(32px, 3.8vw, 46px);
+    line-height: 1.12;
+    letter-spacing: -0.024em;
     color: var(--ink);
     margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 12px;
   }
-  .hero-name .cn-alias {
+  .hero-name .en-name {
     font-weight: 500;
-    font-size: clamp(19px, 2.1vw, 26px);
-    color: var(--ink-secondary);
-    letter-spacing: -0.01em;
-    margin-left: 10px;
-    white-space: nowrap;
+    font-size: clamp(24px, 2.8vw, 36px);
+    color: #273042;
+    letter-spacing: -0.02em;
   }
-  .hero-name .cn-alias::before {
+  .hero-name .en-name::before {
     content: "·";
-    margin-right: 10px;
+    margin-right: 11px;
     color: rgba(37, 99, 235, 0.42);
+  }
+  .hero-name .alias-pill {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 560;
+    letter-spacing: 0.01em;
+    color: var(--accent-deep);
+    background: rgba(37, 99, 235, 0.08);
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    padding: 2.5px 10px;
+    border-radius: 999px;
+    transform: translateY(-3px);
   }
 
   .hero-statement {
@@ -1236,7 +1250,43 @@
     font-size: 13px;
   }
 
-  /* ==================== 04. Real Cover & Character Sheet Filmography Gallery + 4-Axiom Ribbon ==================== */
+  /* ==================== 04. Dual-Track Filmography (AIGC + Xinpianchang 17 Commercial Works) ==================== */
+  .works-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .xpc-credits-strip {
+    display: none;
+    margin-top: 10px;
+    padding: 9.5px 14px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.76);
+    border: 1px solid rgba(37, 99, 235, 0.13);
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--ink-secondary);
+  }
+  .xpc-credits-strip.show {
+    display: flex;
+    animation: zfRevealUp 0.24s var(--ease-out-expo) both;
+  }
+  .xpc-credits-tags {
+    display: flex;
+    align-items: center;
+    gap: 6px 12px;
+    flex-wrap: wrap;
+  }
+  .xpc-credit-link {
+    color: var(--ink-secondary);
+    transition: color 0.16s ease;
+  }
+  .xpc-credit-link:hover { color: var(--accent); }
+
   .works-gallery-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1738,6 +1788,10 @@
       <path d="M14 3v11.2a3.8 3.8 0 1 1-3.2-3.75" />
       <path d="M14 3c.7 2.6 2.7 4.5 5.3 4.9" />
     </symbol>
+    <symbol id="ico-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="2.2" />
+      <path d="M7 4v16M17 4v16M3 8h4M3 12h18M3 16h4M17 8h4M17 16h4" />
+    </symbol>
     <!-- Domain Icons -->
     <symbol id="ico-aperture" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="9" />
@@ -1786,8 +1840,8 @@
     <a href="#top" class="brand">
       <span class="brand-emblem"><svg><use href="#zfBrandLogo"/></svg></span>
       <span class="brand-text">
-        <span class="brand-cn">晚上睡不赵</span>
-        <span class="brand-en">Mario Zhao Fan</span>
+        <span class="brand-cn">赵立豪</span>
+        <span class="brand-en">Mario Zhao Fan · 晚上睡不赵</span>
       </span>
     </a>
 
@@ -1856,7 +1910,7 @@
           <span class="kicker-dot"></span>
           <div class="role-ticker-viewport" aria-label="核心定位">
             <div class="role-ticker-track" id="roleTickerTrack">
-              <div class="role-ticker-item">AIGC Film Director · 电影化视听导演</div>
+              <div class="role-ticker-item">AIGC Film Director &amp; Film Producer · 实拍制片 × AI 导演</div>
               <div class="role-ticker-item">Skill Compiler Architect · 19 个公开开源仓库</div>
               <div class="role-ticker-item">Multi-Agent Film Workflow · ZFilm 研发主理</div>
               <div class="role-ticker-item">Multimodal BF16 LoRA &amp; Procedural Shader R&amp;D</div>
@@ -1865,21 +1919,21 @@
         </div>
 
         <h1 class="hero-name">
-          Mario Zhao Fan<span class="cn-alias">晚上睡不赵</span>
+          <span>赵立豪</span><span class="en-name">Mario Zhao Fan</span><span class="alias-pill">晚上睡不赵</span>
         </h1>
 
         <p class="hero-statement">
-          以导演视听控制为尺度，把多模态生成模型与底层系统工程锻造为可复现、可局部返修的影视生产管线。
+          从商业实拍剧组现场到多模态系统工程，将电影视听控制力锻造为可复现、可局部返修的 AI 影视生产管线。
         </p>
 
         <p class="hero-prose">
-          独立 AIGC 影视创作者与 AI 制片工作流研发者。从真实剧集现场出发，贯通剧作潜台词、摄影轴线、角色一致性与声音叙事，同时自研开源 18 套专项 Skill 与创作工具、ZFilm 多模协同工作台、垂类多模态微调飞轮及程序化确定性音画渲染引擎。
+          2018 年起深耕商业广告、文旅宣传片与 MV 实拍制片现场（新片场实名认证制片人，主导及参与福建文旅、《和平精英》× 张远 MV、圣戈班、万科等 17 部商业影视作品）；进而将一线剧组视听调度与底层代码深度融合，自研开源 18 套专项 Skill 与创作工具、ZFilm 多模协同工作台、垂类微调飞轮及程序化音画渲染引擎。
         </p>
 
         <div class="hero-spec-chips">
           <span class="spec-chip">19 Public GitHub Repos</span>
-          <span class="spec-chip">Astra 6.3 × Opus 5.5 圆桌协同</span>
-          <span class="spec-chip">6-Layer CV 角色板防漂移</span>
+          <span class="spec-chip">17 部实拍商业代表作 (新片场)</span>
+          <span class="spec-chip">Astra 6.3 × Opus 5.5 圆桌</span>
           <span class="spec-chip">BF16 LoRA · WebGL2 / GLSL</span>
         </div>
 
@@ -1914,7 +1968,7 @@
     <div class="profile-glass-bar">
       <div class="meta-cell">
         <div class="meta-cell-k">Role &amp; Practice</div>
-        <div class="meta-cell-v">AIGC 导演 · Skill 架构 · 制片工具研发</div>
+        <div class="meta-cell-v">AIGC 导演 · 影视制片人 (2018–) · Skill 架构</div>
       </div>
       <div class="meta-cell">
         <div class="meta-cell-k">Studio &amp; Open Source</div>
@@ -2386,26 +2440,40 @@
     </div>
   </section>
 
-  <!-- ==================== 04. Real Cover & Character Sheet Filmography + 4-Axiom Ribbon + Contact Dock ==================== -->
+  <!-- ==================== 04. Dual-Track Filmography (AIGC Originals + Xinpianchang 17 Live-Action Credits) ==================== -->
   <section id="works" class="section reveal" style="padding-bottom:14px;">
     <div class="sec-bar">
       <div class="sec-bar-left">
-        <span class="sec-index">04 / Selected Original Works</span>
-        <h2 class="sec-heading">原创 AI 影视代表作与资产工程</h2>
-        <span class="sec-sub-inline">跨越 3D 电影动画、2D 手绘动画、多视图角色定妆板与写实青春摄影 · 点击剧照放大预览</span>
+        <span class="sec-index">04 / Selected Filmography</span>
+        <h2 class="sec-heading">影视代表作与实拍制片履历</h2>
+        <span class="sec-sub-inline">AIGC 原创剧集资产 × 2018 至今 17 部商业实拍制片现场</span>
       </div>
-      <a class="pill-btn nav-cta" data-magnetic href="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" target="_blank" rel="noopener noreferrer" title="访问抖音主页：@晚上睡不赵（抖音号 MARIOZHAOFAN）">
-        <svg class="ico" style="color:var(--accent);"><use href="#ico-douyin"/></svg>
-        <span>抖音主页 · @晚上睡不赵</span>
-        <svg class="ico arrow-diag"><use href="#ico-arrow-up-right"/></svg>
-      </a>
+
+      <div class="works-bar-right">
+        <div class="filter-rail" id="workTrackBar">
+          <div class="filter-glider" id="workTrackGlider"></div>
+          <button type="button" class="filter-tab active" data-wtrack="aigc"><span>AIGC 原创代表作</span><span class="filter-cnt">4</span></button>
+          <button type="button" class="filter-tab" data-wtrack="xpc"><span>实拍商业影视 · 新片场</span><span class="filter-cnt">17</span></button>
+        </div>
+        <a class="pill-btn nav-cta" data-magnetic href="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" target="_blank" rel="noopener noreferrer" title="访问抖音主页：@晚上睡不赵">
+          <svg class="ico" style="color:var(--accent);"><use href="#ico-douyin"/></svg>
+          <span>抖音 @晚上睡不赵</span>
+          <svg class="ico arrow-diag"><use href="#ico-arrow-up-right"/></svg>
+        </a>
+        <a class="pill-btn nav-cta" data-magnetic href="https://www.xinpianchang.com/u11257154" target="_blank" rel="noopener noreferrer" title="访问新片场实名创作者主页：赵立豪（17 部商业代表作）">
+          <svg class="ico" style="color:var(--accent);"><use href="#ico-film"/></svg>
+          <span>新片场 · 赵立豪</span>
+          <svg class="ico arrow-diag"><use href="#ico-arrow-up-right"/></svg>
+        </a>
+      </div>
     </div>
 
     <div class="works-gallery-grid" id="worksGallery">
-      <article class="work-card" data-work-idx="0" data-img="/assets/work_ahui_yayue.webp?v=10.8" data-title="《阿辉·哑月》（原创 AI 连续叙事剧集）" data-desc="独立贯通世界观剧作、角色毛发服饰定妆锁定、暗调大光比动作分镜调度与声画后期成片闭环。">
+      <!-- Track A: AIGC Original Works (4) -->
+      <article class="work-card" data-wtrack="aigc" data-img="/assets/work_ahui_yayue.webp?v=10.9" data-ext-url="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" data-ext-label="去抖音看成片" data-title="《阿辉·哑月》（原创 AI 连续叙事剧集）" data-desc="独立贯通世界观剧作、角色毛发服饰定妆锁定、暗调大光比动作分镜调度与声画后期成片闭环。">
         <div class="work-thumb">
           <span class="work-pill-top">3D CG Series · 完结篇</span>
-          <img src="/assets/work_ahui_yayue.webp?v=10.8" width="800" height="600" decoding="async" loading="lazy" alt="《阿辉·哑月》完结篇官方横版封面" />
+          <img src="/assets/work_ahui_yayue.webp?v=10.9" width="800" height="600" decoding="async" loading="lazy" alt="《阿辉·哑月》完结篇官方横版封面" />
           <span class="work-zoom-btn" aria-hidden="true"><svg class="ico" style="width:12px;height:12px;"><use href="#ico-expand"/></svg></span>
         </div>
         <div class="work-body">
@@ -2417,10 +2485,10 @@
         </div>
       </article>
 
-      <article class="work-card" data-work-idx="1" data-img="/assets/work_cat_soul.webp?v=10.8" data-title="《猫猫拯救灵魂》（宠物情感原创 AI 动画系列）" data-desc="已完成公开发表与作品版权登记，建立从双角色融合母图、跨集场景锚点、生成账本到双画幅封面的完整证据链。">
+      <article class="work-card" data-wtrack="aigc" data-img="/assets/work_cat_soul.webp?v=10.9" data-ext-url="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" data-ext-label="去抖音看成片" data-title="《猫猫拯救灵魂》（宠物情感原创 AI 动画系列）" data-desc="已完成公开发表与作品版权登记，建立从双角色融合母图、跨集场景锚点、生成账本到双画幅封面的完整证据链。">
         <div class="work-thumb">
           <span class="work-pill-top">2D Anime · 已版权登记</span>
-          <img src="/assets/work_cat_soul.webp?v=10.8" width="800" height="600" decoding="async" loading="lazy" alt="《猫猫拯救灵魂》官方横版封面" />
+          <img src="/assets/work_cat_soul.webp?v=10.9" width="800" height="600" decoding="async" loading="lazy" alt="《猫猫拯救灵魂》官方横版封面" />
           <span class="work-zoom-btn" aria-hidden="true"><svg class="ico" style="width:12px;height:12px;"><use href="#ico-expand"/></svg></span>
         </div>
         <div class="work-body">
@@ -2432,10 +2500,10 @@
         </div>
       </article>
 
-      <article class="work-card" data-work-idx="2" data-img="/assets/work_pubg_jasmine.webp?v=10.8" data-title="《哥哥带我吃鸡》· 贾思敏（Jasmine）高一致性四视图设定板" data-desc="围绕原创角色建立正侧颜骨相 + 正背面战术服饰标准身份板，作为跨场景连续动作与新一代视频模型横向实测基准。">
+      <article class="work-card" data-wtrack="aigc" data-img="/assets/work_pubg_jasmine.webp?v=10.9" data-ext-url="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" data-ext-label="去抖音看成片" data-title="《哥哥带我吃鸡》· 贾思敏（Jasmine）高一致性四视图设定板" data-desc="围绕原创角色建立正侧颜骨相 + 正背面战术服饰标准身份板，作为跨场景连续动作与新一代视频模型横向实测基准。">
         <div class="work-thumb">
           <span class="work-pill-top">4-View Identity Lock</span>
-          <img src="/assets/work_pubg_jasmine.webp?v=10.8" width="800" height="600" decoding="async" loading="lazy" alt="《哥哥带我吃鸡》原创角色贾思敏 Jasmine 四视图角色设定板" />
+          <img src="/assets/work_pubg_jasmine.webp?v=10.9" width="800" height="600" decoding="async" loading="lazy" alt="《哥哥带我吃鸡》原创角色贾思敏 Jasmine 四视图角色设定板" />
           <span class="work-zoom-btn" aria-hidden="true"><svg class="ico" style="width:12px;height:12px;"><use href="#ico-expand"/></svg></span>
         </div>
         <div class="work-body">
@@ -2447,10 +2515,10 @@
         </div>
       </article>
 
-      <article class="work-card" data-work-idx="3" data-img="/assets/work_wutang.webp?v=10.8" data-title="《无糖与擦肩》（写实青春叙事与空间深度探索）" data-desc="探索真实皮肤毛发摄影质感、无糖可乐关键道具动作衔接与前情视觉传达，并结合实片推进 WebGPU 深度估计实验。">
+      <article class="work-card" data-wtrack="aigc" data-img="/assets/work_wutang.webp?v=10.9" data-ext-url="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" data-ext-label="去抖音看成片" data-title="《无糖与擦肩》（写实青春叙事与空间深度探索）" data-desc="探索真实皮肤毛发摄影质感、无糖可乐关键道具动作衔接与前情视觉传达，并结合实片推进 WebGPU 深度估计实验。">
         <div class="work-thumb">
           <span class="work-pill-top">Live-Action · 写实光影</span>
-          <img src="/assets/work_wutang.webp?v=10.8" width="800" height="600" decoding="async" loading="lazy" alt="《无糖与擦肩》写实校园横版封面" />
+          <img src="/assets/work_wutang.webp?v=10.9" width="800" height="600" decoding="async" loading="lazy" alt="《无糖与擦肩》写实校园横版封面" />
           <span class="work-zoom-btn" aria-hidden="true"><svg class="ico" style="width:12px;height:12px;"><use href="#ico-expand"/></svg></span>
         </div>
         <div class="work-body">
@@ -2461,6 +2529,79 @@
           <p class="work-note">探索校园写实摄影质感、关键道具动作连续性与前情视觉传达，并结合实片推进浏览器 WebGPU 深度估计。</p>
         </div>
       </article>
+
+      <!-- Track B: Live-Action Commercial & MV Credits on Xinpianchang (赵立豪 · u11257154) -->
+      <article class="work-card" style="display:none;" data-wtrack="xpc" data-img="/assets/xpc_baihequan.webp?v=10.9" data-ext-url="https://www.xinpianchang.com/a12906749" data-ext-label="去新片场看正片" data-title="福建文旅 × 永春白鹤拳《街机大战白鹤拳》" data-desc="担任制片人 / 制片主任。省级文旅非遗创意形象片，统筹古建实景夜戏灯光、武术动作摄影与街机视觉包装。">
+        <div class="work-thumb">
+          <span class="work-pill-top">文旅形象片 · 永春白鹤拳</span>
+          <img src="/assets/xpc_baihequan.webp?v=10.9" width="800" height="600" decoding="async" loading="lazy" alt="福建文旅 × 永春白鹤拳《街机大战白鹤拳》剧照" />
+          <span class="work-zoom-btn" aria-hidden="true"><svg class="ico" style="width:12px;height:12px;"><use href="#ico-expand"/></svg></span>
+        </div>
+        <div class="work-body">
+          <div class="work-title-row">
+            <h3 class="work-name">《街机大战白鹤拳》</h3>
+            <span class="work-role-tag">福建文旅 · 制片人</span>
+          </div>
+          <p class="work-note">省级文旅非遗创意宣传片，统筹古建实景夜戏灯光、传统武术动作调度与街机视觉融合制作。</p>
+        </div>
+      </article>
+
+      <article class="work-card" style="display:none;" data-wtrack="xpc" data-img="/assets/xpc_heping_mv.webp?v=10.9" data-ext-url="https://www.xinpianchang.com/a12092916" data-ext-label="去新片场看正片" data-title="和平精英 × 张远：上海 NV 战队应援曲 MV《登顶》" data-desc="担任制片主任。统筹艺人棚拍、多屏赛博置景灯光与电竞战队实拍全流程制片执行。">
+        <div class="work-thumb">
+          <span class="work-pill-top">游戏电竞 MV · 和平精英</span>
+          <img src="/assets/xpc_heping_mv.webp?v=10.9" width="800" height="600" decoding="async" loading="lazy" alt="和平精英 × 张远 上海NV战队应援曲 MV《登顶》剧照" />
+          <span class="work-zoom-btn" aria-hidden="true"><svg class="ico" style="width:12px;height:12px;"><use href="#ico-expand"/></svg></span>
+        </div>
+        <div class="work-body">
+          <div class="work-title-row">
+            <h3 class="work-name">和平精英 × 张远 MV《登顶》</h3>
+            <span class="work-role-tag">制片主任</span>
+          </div>
+          <p class="work-note">上海 NV 战队官方应援曲 MV，统筹艺人档期拍摄、多阵列屏幕赛博暗调置景与全剧组现场执行。</p>
+        </div>
+      </article>
+
+      <article class="work-card" style="display:none;" data-wtrack="xpc" data-img="/assets/xpc_daminzui.webp?v=10.9" data-ext-url="https://www.xinpianchang.com/a11668935" data-ext-label="去新片场看正片" data-title="刘仪伟｜闽菜文化宣传片《HI! 大闽嘴》正餐篇 / 早餐篇" data-desc="担任制片主任。城市饮食人文系列商业宣传片，完成多地历史街区外景协调、嘉宾拍摄与美食微距摄制管理。">
+        <div class="work-thumb">
+          <span class="work-pill-top">城市人文 TVC · 刘仪伟</span>
+          <img src="/assets/xpc_daminzui.webp?v=10.9" width="800" height="600" decoding="async" loading="lazy" alt="刘仪伟 闽菜宣传片《HI!大闽嘴》剧照" />
+          <span class="work-zoom-btn" aria-hidden="true"><svg class="ico" style="width:12px;height:12px;"><use href="#ico-expand"/></svg></span>
+        </div>
+        <div class="work-body">
+          <div class="work-title-row">
+            <h3 class="work-name">刘仪伟《HI! 大闽嘴》系列</h3>
+            <span class="work-role-tag">制片主任</span>
+          </div>
+          <p class="work-note">闽菜城市文化系列宣传片（正餐篇/早餐篇），统筹多处历史街区实景、主持人拍摄与餐饮美术摄制。</p>
+        </div>
+      </article>
+
+      <article class="work-card" style="display:none;" data-wtrack="xpc" data-img="/assets/xpc_vanke_selected.webp?v=10.9" data-ext-url="https://www.xinpianchang.com/a11167930" data-ext-label="去新片场看正片" data-title="Vanke 万科《让生活更自在》（新片场官方分类精选）" data-desc="担任制片人（获新片场分类精选）。同期亦担任圣戈班汽车玻璃、万科紫台（兼美术指导）、盼盼食品（兼摄影）等商业片制片人。">
+        <div class="work-thumb">
+          <span class="work-pill-top">新片场分类精选 · 商业短片</span>
+          <img src="/assets/xpc_vanke_selected.webp?v=10.9" width="800" height="600" decoding="async" loading="lazy" alt="Vanke 万科《让生活更自在》新片场精选商业短片剧照" />
+          <span class="work-zoom-btn" aria-hidden="true"><svg class="ico" style="width:12px;height:12px;"><use href="#ico-expand"/></svg></span>
+        </div>
+        <div class="work-body">
+          <div class="work-title-row">
+            <h3 class="work-name">万科《让生活更自在》</h3>
+            <span class="work-role-tag">制片人 · 官方精选</span>
+          </div>
+          <p class="work-note">获新片场分类精选；同期亦主导圣戈班汽车玻璃、万科系列、盼盼食品及网龙《英魂之刃》等商业影视制作。</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- Additional Xinpianchang Verified Credits Strip (Shown in XPC Track) -->
+    <div class="xpc-credits-strip" id="xpcCreditsStrip">
+      <div class="xpc-credits-tags">
+        <strong style="color:var(--ink);">更多新片场实名收录作品：</strong>
+        <a class="xpc-credit-link" href="https://www.xinpianchang.com/a12905670" target="_blank" rel="noopener noreferrer">福建文旅×泉州蟳埔簪花《万物皆可簪》 ↗</a>
+        <a class="xpc-credit-link" href="https://www.xinpianchang.com/a12754262" target="_blank" rel="noopener noreferrer">圣戈班汽车玻璃商业片 ↗</a>
+        <a class="xpc-credit-link" href="https://www.xinpianchang.com/a11012664" target="_blank" rel="noopener noreferrer">盼盼食品创意广告系列（制片/摄影） ↗</a>
+        <a class="xpc-credit-link" href="https://www.xinpianchang.com/a10681792" target="_blank" rel="noopener noreferrer">网龙《英魂之刃》玩家纪录片 ↗</a>
+      </div>
+      <a href="https://www.xinpianchang.com/u11257154" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;white-space:nowrap;">查看全部 17 部实拍作品 ↗</a>
     </div>
 
     <!-- Geometrically Aligned 4-Column Delivery Axioms Ribbon -->
@@ -2509,8 +2650,16 @@
 
         <a class="dock-item" href="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" target="_blank" rel="noopener noreferrer">
           <div>
-            <span class="dock-k">Douyin · 原创成片</span>
+            <span class="dock-k">Douyin · AI成片</span>
             <span class="dock-v">@晚上睡不赵</span>
+          </div>
+          <svg class="ico" style="color:var(--accent);"><use href="#ico-arrow-up-right"/></svg>
+        </a>
+
+        <a class="dock-item" href="https://www.xinpianchang.com/u11257154" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="dock-k">新片场 · 17部实拍</span>
+            <span class="dock-v">赵立豪</span>
           </div>
           <svg class="ico" style="color:var(--accent);"><use href="#ico-arrow-up-right"/></svg>
         </a>
@@ -2526,10 +2675,11 @@
     </div>
 
     <footer class="foot">
-      <div>© 2026 Mario Zhao Fan · 晚上睡不赵 · ZFilm Studio</div>
+      <div>© 2026 赵立豪 · Mario Zhao Fan（晚上睡不赵）· ZFilm Studio</div>
       <div class="foot-links">
         <a href="/studio">ZFilm 创作台 (/studio)</a>
-        <a href="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" target="_blank" rel="noopener noreferrer">抖音主页 (@晚上睡不赵)</a>
+        <a href="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" target="_blank" rel="noopener noreferrer">抖音 (@晚上睡不赵)</a>
+        <a href="https://www.xinpianchang.com/u11257154" target="_blank" rel="noopener noreferrer">新片场 (赵立豪 · 17部作品)</a>
         <a href="https://github.com/mariozhaofan-pixel/zfilm" target="_blank" rel="noopener noreferrer">ZFilm 开源仓库</a>
         <a href="mailto:mariozhaofan@gmail.com">mariozhaofan@gmail.com</a>
       </div>
@@ -2560,9 +2710,8 @@
         <div class="lightbox-desc" id="workLightboxDesc"></div>
       </div>
       <div class="lightbox-nav">
-        <a class="pill-btn primary nav-cta" href="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" target="_blank" rel="noopener noreferrer">
-          <svg class="ico"><use href="#ico-douyin"/></svg>
-          <span>去抖音看成片</span>
+        <a class="pill-btn primary nav-cta" id="lbExtBtn" href="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" target="_blank" rel="noopener noreferrer">
+          <span id="lbExtLabel">去抖音看成片</span>
           <svg class="ico arrow-diag"><use href="#ico-arrow-up-right"/></svg>
         </a>
         <button type="button" class="pill-btn nav-cta" id="lbPrevBtn">← 上一部</button>
@@ -2848,30 +2997,84 @@
     inlineSearch.addEventListener("input", () => applySkillFilters(false));
   }
 
-  // 5. Interactive Cinema Work Lightbox (Click Any of the 4 Real Covers / Character Sheets + Arrow Key Nav)
-  const workCards = Array.from(document.querySelectorAll("#worksGallery .work-card"));
+  // 5. Dual-Track Filmography Switcher (AIGC Originals <-> Xinpianchang 17 Commercial Works) + Cinema Lightbox
+  const workTrackBar = $("workTrackBar");
+  const workTrackGlider = $("workTrackGlider");
+  const xpcStrip = $("xpcCreditsStrip");
+  const allWorkCards = Array.from(document.querySelectorAll("#worksGallery .work-card"));
+  let currentWorkTrack = "aigc";
+
+  function syncWorkGlider() {
+    if (!workTrackBar || !workTrackGlider) return;
+    const activeTab = workTrackBar.querySelector(".filter-tab.active");
+    if (!activeTab) return;
+    const barRect = workTrackBar.getBoundingClientRect();
+    const tabRect = activeTab.getBoundingClientRect();
+    if (barRect.width < 10 || tabRect.width < 10) return;
+    workTrackGlider.style.width = `${tabRect.width.toFixed(1)}px`;
+    workTrackGlider.style.transform = `translate3d(${(tabRect.left - barRect.left - 3.5).toFixed(1)}px, 0, 0)`;
+  }
+
+  function applyWorkTrack(track, animate) {
+    currentWorkTrack = track;
+    let delay = 0;
+    allWorkCards.forEach((c) => {
+      const match = c.getAttribute("data-wtrack") === track;
+      if (match) {
+        c.style.display = "flex";
+        if (animate) {
+          c.style.animation = `zfRevealUp 0.26s ${delay}ms var(--ease-out-expo) both`;
+          delay += 22;
+        }
+      } else {
+        c.style.display = "none";
+        c.style.animation = "";
+      }
+    });
+    if (xpcStrip) xpcStrip.classList.toggle("show", track === "xpc");
+    updateScrollProgress();
+  }
+
+  if (workTrackBar) {
+    workTrackBar.querySelectorAll(".filter-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tr = btn.getAttribute("data-wtrack") || "aigc";
+        workTrackBar.querySelectorAll(".filter-tab").forEach((b) => b.classList.toggle("active", b === btn));
+        syncWorkGlider();
+        applyWorkTrack(tr, true);
+      });
+    });
+    window.addEventListener("resize", syncWorkGlider, { passive: true });
+    requestAnimationFrame(syncWorkGlider);
+    setTimeout(syncWorkGlider, 150);
+  }
+
   const wLb = $("workLightbox");
   const wLbCard = $("workLightboxCard");
   const wLbImg = $("workLightboxImg");
   const wLbTitle = $("workLightboxTitle");
   const wLbDesc = $("workLightboxDesc");
+  const lbExtBtn = $("lbExtBtn");
+  const lbExtLabel = $("lbExtLabel");
   let activeWorkIdx = 0;
 
   function openWorkLightbox(idx) {
-    if (!wLb || !workCards.length) return;
-    activeWorkIdx = (idx + workCards.length) % workCards.length;
-    const c = workCards[activeWorkIdx];
+    if (!wLb || !allWorkCards.length) return;
+    activeWorkIdx = (idx + allWorkCards.length) % allWorkCards.length;
+    const c = allWorkCards[activeWorkIdx];
     if (wLbImg) {
       wLbImg.src = c.getAttribute("data-img") || "";
       wLbImg.alt = c.getAttribute("data-title") || "";
     }
     if (wLbTitle) wLbTitle.textContent = c.getAttribute("data-title") || "";
     if (wLbDesc) wLbDesc.textContent = c.getAttribute("data-desc") || "";
+    if (lbExtBtn) lbExtBtn.href = c.getAttribute("data-ext-url") || "https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU";
+    if (lbExtLabel) lbExtLabel.textContent = c.getAttribute("data-ext-label") || "观看原片";
     wLb.classList.add("open");
   }
   function closeWorkLightbox() { if (wLb) wLb.classList.remove("open"); }
 
-  workCards.forEach((card, i) => {
+  allWorkCards.forEach((card, i) => {
     card.addEventListener("click", () => openWorkLightbox(i));
   });
   if (wLb) wLb.addEventListener("click", (e) => { if (e.target === wLb) closeWorkLightbox(); });
@@ -2880,13 +3083,14 @@
   if ($("lbNextBtn")) $("lbNextBtn").addEventListener("click", () => openWorkLightbox(activeWorkIdx + 1));
   if ($("lbCloseBtn")) $("lbCloseBtn").addEventListener("click", closeWorkLightbox);
 
-  // 6. Cmd+K / Ctrl+K Quick Command Palette (All 19 Public Repos + 4 Works + Contacts)
+  // 6. Cmd+K / Ctrl+K Quick Command Palette (All 19 Public Repos + 8 Featured Works + Xinpianchang + Douyin + Contacts)
   const cmdkMask = $("cmdkMask");
   const cmdkInput = $("cmdkInput");
   const cmdkList = $("cmdkList");
   const CMD_ITEMS = [
     { label: "进入 ZFilm 影视创作台", sub: "/studio", run: () => $("navStudioBtn") && $("navStudioBtn").click() },
-    { label: "访问抖音主页 · 观看原创成片 (@晚上睡不赵)", sub: "douyin.com · MARIOZHAOFAN", run: () => window.open("https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU", "_blank") },
+    { label: "访问新片场主页 · 17 部实拍商业代表作 (赵立豪)", sub: "xinpianchang.com/u11257154", run: () => window.open("https://www.xinpianchang.com/u11257154", "_blank") },
+    { label: "访问抖音主页 · 观看 AIGC 原创成片 (@晚上睡不赵)", sub: "douyin.com · MARIOZHAOFAN", run: () => window.open("https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU", "_blank") },
     { label: "复制邮箱 mariozhaofan@gmail.com", sub: "Copy Email", run: () => copyText("mariozhaofan@gmail.com").then(() => showToast("已复制 mariozhaofan@gmail.com")) },
     { label: "复制微信 MARIOZHAOFAN", sub: "Copy WeChat", run: () => copyText("MARIOZHAOFAN").then(() => showToast("已复制 MARIOZHAOFAN")) },
     { label: "访问 GitHub 主页 (@mariozhaofan-pixel)", sub: "19 Public Repos", run: () => window.open("https://github.com/mariozhaofan-pixel?tab=repositories", "_blank") },
@@ -2896,9 +3100,9 @@
       sub: t.querySelector(".skill-slug")?.textContent || "Skill Repo",
       run: () => window.open(t.href, "_blank")
     })),
-    ...workCards.map((w, idx) => ({
-      label: `作品预览 · ${w.querySelector(".work-name")?.textContent || ""}`,
-      sub: w.querySelector(".work-role-tag")?.textContent || "Original Work",
+    ...allWorkCards.map((w, idx) => ({
+      label: `代表作 · ${w.querySelector(".work-name")?.textContent || ""}`,
+      sub: w.querySelector(".work-role-tag")?.textContent || "Selected Work",
       run: () => openWorkLightbox(idx)
     }))
   ];
