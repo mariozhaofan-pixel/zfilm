@@ -1410,7 +1410,7 @@
   /* ==================== 05. macOS Gaussian Proximity-Magnification Contact Dock & Footer ==================== */
   .connect-strip {
     margin-top: 14px;
-    padding: 17px 22px;
+    padding: 15px 20px;
     border-radius: 20px;
     background: rgba(255, 255, 255, 0.86);
     backdrop-filter: blur(26px) saturate(185%);
@@ -1420,25 +1420,25 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 18px;
+    gap: 14px;
     flex-wrap: wrap;
   }
   .connect-copy-title {
     font-family: var(--font-serif);
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 600;
     color: var(--ink);
     margin-bottom: 2px;
   }
   .connect-copy-sub {
-    font-size: 12.5px;
+    font-size: 12.2px;
     color: var(--ink-secondary);
   }
 
   .mag-dock {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     flex-wrap: wrap;
   }
   .dock-item {
@@ -1446,12 +1446,12 @@
     appearance: none;
     border: 1px solid rgba(15, 23, 42, 0.085);
     background: #FFFFFF;
-    border-radius: 13px;
-    padding: 8px 13px;
+    border-radius: 12px;
+    padding: 7px 11px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 7px;
     font-family: var(--font-sans);
     color: var(--ink);
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.042), inset 0 1px 0 #FFFFFF;
@@ -1733,6 +1733,10 @@
     </symbol>
     <symbol id="ico-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+    </symbol>
+    <symbol id="ico-douyin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 3v11.2a3.8 3.8 0 1 1-3.2-3.75" />
+      <path d="M14 3c.7 2.6 2.7 4.5 5.3 4.9" />
     </symbol>
     <!-- Domain Icons -->
     <symbol id="ico-aperture" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
@@ -2390,6 +2394,11 @@
         <h2 class="sec-heading">原创 AI 影视代表作与资产工程</h2>
         <span class="sec-sub-inline">跨越 3D 电影动画、2D 手绘动画、多视图角色定妆板与写实青春摄影 · 点击剧照放大预览</span>
       </div>
+      <a class="pill-btn nav-cta" data-magnetic href="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" target="_blank" rel="noopener noreferrer" title="访问抖音主页：@晚上睡不赵（抖音号 MARIOZHAOFAN）">
+        <svg class="ico" style="color:var(--accent);"><use href="#ico-douyin"/></svg>
+        <span>抖音主页 · @晚上睡不赵</span>
+        <svg class="ico arrow-diag"><use href="#ico-arrow-up-right"/></svg>
+      </a>
     </div>
 
     <div class="works-gallery-grid" id="worksGallery">
@@ -2478,7 +2487,7 @@
     <div id="contact" class="connect-strip">
       <div>
         <div class="connect-copy-title">开放技术交流、团队岗位沟通与项目合作</div>
-        <div class="connect-copy-sub">AIGC 导演 · AI 影视工作流研发 · Skill / Agent 工程师机会，以及原创联合制作与企业管线定制</div>
+        <div class="connect-copy-sub">AIGC 导演 · AI 影视工作流研发 · Skill / Agent 工程岗位与管线定制</div>
       </div>
 
       <div class="mag-dock" id="magDock">
@@ -2498,6 +2507,14 @@
           <svg class="ico" style="color:var(--accent);"><use href="#ico-copy"/></svg>
         </button>
 
+        <a class="dock-item" href="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="dock-k">Douyin · 原创成片</span>
+            <span class="dock-v">@晚上睡不赵</span>
+          </div>
+          <svg class="ico" style="color:var(--accent);"><use href="#ico-arrow-up-right"/></svg>
+        </a>
+
         <a class="dock-item" href="https://github.com/mariozhaofan-pixel" target="_blank" rel="noopener noreferrer">
           <div>
             <span class="dock-k">GitHub · 19 Repos</span>
@@ -2512,6 +2529,7 @@
       <div>© 2026 Mario Zhao Fan · 晚上睡不赵 · ZFilm Studio</div>
       <div class="foot-links">
         <a href="/studio">ZFilm 创作台 (/studio)</a>
+        <a href="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" target="_blank" rel="noopener noreferrer">抖音主页 (@晚上睡不赵)</a>
         <a href="https://github.com/mariozhaofan-pixel/zfilm" target="_blank" rel="noopener noreferrer">ZFilm 开源仓库</a>
         <a href="mailto:mariozhaofan@gmail.com">mariozhaofan@gmail.com</a>
       </div>
@@ -2542,6 +2560,11 @@
         <div class="lightbox-desc" id="workLightboxDesc"></div>
       </div>
       <div class="lightbox-nav">
+        <a class="pill-btn primary nav-cta" href="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" target="_blank" rel="noopener noreferrer">
+          <svg class="ico"><use href="#ico-douyin"/></svg>
+          <span>去抖音看成片</span>
+          <svg class="ico arrow-diag"><use href="#ico-arrow-up-right"/></svg>
+        </a>
         <button type="button" class="pill-btn nav-cta" id="lbPrevBtn">← 上一部</button>
         <button type="button" class="pill-btn nav-cta" id="lbNextBtn">下一部 →</button>
         <button type="button" class="pill-btn nav-cta" id="lbCloseBtn">关闭</button>
@@ -2863,6 +2886,7 @@
   const cmdkList = $("cmdkList");
   const CMD_ITEMS = [
     { label: "进入 ZFilm 影视创作台", sub: "/studio", run: () => $("navStudioBtn") && $("navStudioBtn").click() },
+    { label: "访问抖音主页 · 观看原创成片 (@晚上睡不赵)", sub: "douyin.com · MARIOZHAOFAN", run: () => window.open("https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU", "_blank") },
     { label: "复制邮箱 mariozhaofan@gmail.com", sub: "Copy Email", run: () => copyText("mariozhaofan@gmail.com").then(() => showToast("已复制 mariozhaofan@gmail.com")) },
     { label: "复制微信 MARIOZHAOFAN", sub: "Copy WeChat", run: () => copyText("MARIOZHAOFAN").then(() => showToast("已复制 MARIOZHAOFAN")) },
     { label: "访问 GitHub 主页 (@mariozhaofan-pixel)", sub: "19 Public Repos", run: () => window.open("https://github.com/mariozhaofan-pixel?tab=repositories", "_blank") },
