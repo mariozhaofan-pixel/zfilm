@@ -9,7 +9,7 @@
 <link rel="preload" href="/assets/newsreader-latin.woff2?v=10.8" as="font" type="font/woff2" crossorigin />
 <script defer src="/assets/zfilm_rb_v13_nav_dock.js?v=13.6"></script>
 <script defer src="/assets/zfilm_rb_v13_hero_deck.js?v=13.6"></script>
-<script defer src="/assets/zfilm_rb_v13_fde_resume.js?v=13.6"></script>
+<script defer src="/assets/zfilm_rb_v13_fde_resume.js?v=13.7"></script>
 <script defer src="/assets/zfilm_rb_v13_magic_bento.js?v=13.2"></script>
 <script defer src="/assets/zfilm_rb_v13_workbench_lab.js?v=13.2"></script>
 <script defer src="/assets/zfilm_rb_v13_skills_explorer.js?v=13.2"></script>
@@ -3947,7 +3947,7 @@
   const cmdkList = $("cmdkList");
   const CMD_ITEMS = [
     { label: "查看 FDE 个人履历、OpenAI Codex & Claude 四项官方认证与 120 分钟实训沙盘", sub: "#fde-resume · Dual Certified & FDE", run: () => document.getElementById("fde-resume")?.scrollIntoView({ behavior: "smooth" }) },
-    { label: "OpenAI 官方认证原件 · Build with AI - Codex Pathway (ID: 205319876)", sub: "OpenAI Academy · Mario Zhao Fan", run: () => { document.getElementById("fde-resume")?.scrollIntoView({ behavior: "smooth" }); if (typeof window.zfOpenCertModal === "function") window.zfOpenCertModal(0); } },
+    { label: "OpenAI 官方认证验真 · Build with AI - Codex Pathway (ID: 205319876)", sub: "oaiacademy.credential.net/2bcfa356...", run: () => window.open("https://oaiacademy.credential.net/2bcfa356-b3b2-476a-a63d-eb89cf4a7734#acc.rFEzXN2I", "_blank") },
     { label: "Claude 官方认证验真 · Claude Code in Action (Mario Zhao Fan)", sub: "academy.claude.com/verify/f7598940...", run: () => window.open("https://academy.claude.com/verify/f759894081001a31f1ee4216099b2050", "_blank") },
     { label: "Claude 官方认证验真 · AI Fluency for Builders (Mario Zhao Fan)", sub: "academy.claude.com/verify/717fc9cb...", run: () => window.open("https://academy.claude.com/verify/717fc9cb6a0b1489d878f99c3c3abe79", "_blank") },
     { label: "Claude 官方认证验真 · AI Fluency for Creative Work (Mario Zhao Fan)", sub: "academy.claude.com/verify/3968cd86...", run: () => window.open("https://academy.claude.com/verify/3968cd86c8a12ec877380b5e2b9d56b8", "_blank") },

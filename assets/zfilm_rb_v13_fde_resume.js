@@ -63,10 +63,10 @@
       fullTitle: 'OpenAI Academy · Pathway Completion Certificate: Build with AI - Codex',
       zhRole: 'Codex 全三阶课程高分认证 (≥80%)',
       img: '/assets/openai_cert_codex_pathway.webp?v=13.6',
-      verifyUrl: 'https://academy.openai.com',
-      verifyLabel: '编号 205319876',
-      copyId: '205319876',
-      modalCta: '前往 OpenAI Academy 官网 ↗',
+      verifyUrl: 'https://oaiacademy.credential.net/2bcfa356-b3b2-476a-a63d-eb89cf4a7734#acc.rFEzXN2I',
+      verifyLabel: '官网验真 ↗',
+      copyId: '',
+      modalCta: '前往 OpenAI Academy 官网验真 ↗',
       metaLine: 'Awarded to MARIO ZHAO FAN · Credential ID 205319876 · Issued Dec 25, 2026 (Valid thru Jun 25, 2027)'
     },
     {
