@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>赵立豪 · Mario Zhao Fan（晚上睡不赵）— AIGC 导演 · 影视制片人 &amp; AI 工作流研发</title>
-<meta name="description" content="赵立豪（Mario Zhao Fan / 晚上睡不赵）：AIGC 导演、实拍影视制片人（新片场 17 部商业代表作）、Skill 架构师、ZFilm AI 影视创作台研发者。开源 19 个影视工作流与 Skill 仓库。" />
+<title>赵立豪 · Mario Zhao Fan（晚上睡不赵）— AIGC 导演 · FDE 前沿部署与项目架构工程师 · 企业 AI 赋能</title>
+<meta name="description" content="赵立豪（Mario Zhao Fan / 晚上睡不赵）：福建师范大学数字媒体技术本科（精通软件工程与网络工程），福州市首张外籍青年创业居留许可获颁代表，AIGC 导演、FDE 前沿部署工程师、项目架构工程师、实拍制片人（福州蚍蜉片场一线实战与新片场 17 部商业代表作），开源 19 个影视 Skill 与 ZFilm 工作台，提供企业 AI 视频工业化管线与实训赋能。" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E3A8A'/%3E%3Cstop offset='55%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%236366F1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='url(%23g)'/%3E%3Cpath d='M24.6 8.8a11.4 11.4 0 1 0 7.1 17.9 9.2 9.2 0 0 1-7.1-17.9Z' fill='%23FFFFFF' fill-opacity='.18'/%3E%3Cpath d='M12.5 13.8h14.8L14.8 26.5h13.2' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='29.5' cy='11.8' r='1.5' fill='%23BFDBFE'/%3E%3C/svg%3E" />
 <link rel="preload" href="/assets/newsreader-latin.woff2?v=10.8" as="font" type="font/woff2" crossorigin />
-<script defer src="/assets/zfilm_rb_v13_nav_dock.js?v=13.0"></script>
-<script defer src="/assets/zfilm_rb_v13_hero_deck.js?v=13.0"></script>
-<script defer src="/assets/zfilm_rb_v13_magic_bento.js?v=13.0"></script>
-<script defer src="/assets/zfilm_rb_v13_workbench_lab.js?v=13.0"></script>
-<script defer src="/assets/zfilm_rb_v13_skills_explorer.js?v=13.0"></script>
-<script defer src="/assets/zfilm_rb_v13_works_axioms.js?v=13.0"></script>
+<script defer src="/assets/zfilm_rb_v13_nav_dock.js?v=13.2"></script>
+<script defer src="/assets/zfilm_rb_v13_hero_deck.js?v=13.2"></script>
+<script defer src="/assets/zfilm_rb_v13_fde_resume.js?v=13.2"></script>
+<script defer src="/assets/zfilm_rb_v13_magic_bento.js?v=13.2"></script>
+<script defer src="/assets/zfilm_rb_v13_workbench_lab.js?v=13.2"></script>
+<script defer src="/assets/zfilm_rb_v13_skills_explorer.js?v=13.2"></script>
+<script defer src="/assets/zfilm_rb_v13_works_axioms.js?v=13.2"></script>
 <style>
   @font-face {
     font-family: "Newsreader";
@@ -2596,6 +2597,7 @@
 
     <nav class="nav-links" id="mainNavLinks" aria-label="主导航">
       <span class="nav-active-pill" id="navActivePill" aria-hidden="true"></span>
+      <a href="#fde-resume" data-nav-sec="fde-resume">FDE与履历</a>
       <a href="#capabilities" data-nav-sec="capabilities">能力闭环</a>
       <a href="#workbench" data-nav-sec="workbench">ZFilm 沙盒</a>
       <a href="#skills" data-nav-sec="skills">18 开源 Skill</a>
@@ -2658,7 +2660,7 @@
       <div class="hero-copy-col">
         <div class="hero-overline">
           <span class="kicker-dot" aria-hidden="true"></span>
-          <span>AIGC Film Director · Commercial Producer · AI Systems</span>
+          <span>AIGC Film Director · Forward Deployed Engineer (FDE) · AI Systems Architect</span>
         </div>
 
         <h1 class="hero-name">
@@ -2666,13 +2668,13 @@
         </h1>
 
         <p class="hero-statement">
-          从商业实拍剧组现场到多模态系统工程，将电影视听控制力锻造为可复现、可局部返修的 AI 影视生产管线。
+          从实景片场制片、影视创业到多模态系统架构——以 FDE 驻场工程能力，将电影视听控制力锻造为企业可复制、可局部返修的 AI 影视工业管线。
         </p>
 
         <div id="zfHeroLensSegment" class="hero-lens-wrap" aria-label="创作与工程身份切换"></div>
 
         <p id="heroLensNote" class="hero-prose">
-          2018 年起深耕商业广告、文旅宣传片与 MV 实拍制片现场（新片场实名认证制片人，主导及参与福建文旅、《和平精英》× 张远 MV、圣戈班、万科等 17 部商业影视作品）；进而将一线剧组视听调度与底层代码深度融合，自研开源 18 套专项 Skill 与创作工具、ZFilm 多模协同工作台与垂类微调飞轮。
+          福建师范大学数字媒体技术本科（精通软件工程与网络工程），获颁福州市首张外籍青年创业居留许可；深耕福州蚍蜉片场及商业剧组一线（新片场实名制片 17 部），开源 18 套工业级影视 Skill 与 ZFilm 协同工作台，为企业团队提供从网络基建、多端部署到 120 分钟“两段式”实训量产的全链路 AI 赋能。
         </p>
 
         <div class="hero-metrics-grid" id="heroMetricsGrid" aria-label="核心实绩">
@@ -2726,6 +2728,18 @@
       <!-- ReactBits 3D Perspective CardSwap Studio Pass & Filmography Deck -->
       <div id="zfHeroDeckRoot" class="hero-deck-mount" aria-label="主理人身份凭证与代表作 3D 卡片组"></div>
     </div>
+  </section>
+
+  <!-- ==================== 00. Personal Pedigree, Verified Endorsements & FDE Enterprise AI Video Enablement Blueprint ==================== -->
+  <section id="fde-resume" class="section">
+    <div class="sec-bar" data-anim-content>
+      <div class="sec-bar-left">
+        <span class="sec-index">00 / FDE &amp; Executive Dossier</span>
+        <h2 class="sec-heading">个人履历背书 × FDE 企业 AI 视频工业化赋能</h2>
+        <span class="sec-sub-inline">福建师大数媒科班（软件工程 × 网络工程）· 福州首张外籍创业签与蚍蜉片场实战 · 120 分钟两段式企业驻场实训体系</span>
+      </div>
+    </div>
+    <div id="zfFdeResumeRoot"></div>
   </section>
 
   <!-- ==================== 01. ReactBits Asymmetric MagicBento (6 Live Interactive Film-Engineering Visuals) ==================== -->
@@ -3926,6 +3940,7 @@
   const cmdkInput = $("cmdkInput");
   const cmdkList = $("cmdkList");
   const CMD_ITEMS = [
+    { label: "查看 FDE 个人履历背书与 120 分钟企业 AI 实训架构沙盘", sub: "#fde-resume · FDE & Architect", run: () => document.getElementById("fde-resume")?.scrollIntoView({ behavior: "smooth" }) },
     { label: "进入 ZFilm 影视创作台", sub: "/studio", run: () => $("navStudioBtn") ? $("navStudioBtn").click() : (window.location.href = "/studio") },
     { label: "访问抖音主页 · 138.9万获赞 (@晚上睡不赵)", sub: "douyin.com · MARIOZHAOFAN", run: () => window.open("https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU", "_blank") },
     { label: "访问新片场主页 · 17 部实拍商业代表作 (赵立豪)", sub: "xinpianchang.com/u11257154", run: () => window.open("https://www.xinpianchang.com/u11257154", "_blank") },

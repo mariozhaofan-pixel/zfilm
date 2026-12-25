@@ -1255,13 +1255,13 @@
   /* ==================== 1. ReactBits CardNav Component ==================== */
   const CARD_NAV_DRAWER_ITEMS = [
     {
-      label: '01 · 导演与视听代表作',
-      description: '商业实拍剧组制片与千万播放 AI 原创剧集',
+      label: '01 · FDE 履历与视听代表作',
+      description: '福师大数媒双工底座 · 福州创业与蚍蜉片场 · 千万播放剧集',
       links: [
+        { label: 'FDE 个人履历与 120m 企业实训沙盘', href: '#fde-resume' },
         { label: '抖音 1,026万播放 AI 代表作', href: '#works', switchTrack: 'aigc' },
-        { label: '新片场 17 部商业实拍', href: '#works', switchTrack: 'xpc' },
-        { label: '抖音 @晚上睡不赵 ↗', href: URLS.douyin, external: true },
-        { label: '新片场 · 赵立豪 ↗', href: URLS.xpc, external: true }
+        { label: '新片场 17 部商业实拍 · 赵立豪 ↗', href: URLS.xpc, external: true },
+        { label: '抖音 @晚上睡不赵 ↗', href: URLS.douyin, external: true }
       ]
     },
     {
@@ -1275,8 +1275,8 @@
       ]
     },
     {
-      label: '03 · 18 套开源 Skill 与直联',
-      description: '前中后期模块化开源工具链与岗位/项目合作',
+      label: '03 · 18 套开源 Skill 与企业合作',
+      description: '跨客户端 Skill 工具链 · 企业 AI 赋能 · 架构/FDE 岗位直联',
       links: [
         { label: '3D 文件夹 + 流式 18 Skill 展台', href: '#skills' },
         { label: 'GitHub 全部 19 个公开仓 ↗', href: URLS.githubRepos, external: true },
@@ -1287,6 +1287,7 @@
   ];
 
   const INLINE_NAV_SECTIONS = [
+    { id: 'fde-resume', label: 'FDE与履历' },
     { id: 'capabilities', label: '能力闭环' },
     { id: 'workbench', label: 'ZFilm 沙盒' },
     { id: 'skills', label: '18 开源 Skill' },
@@ -1857,8 +1858,8 @@
             <span class="zf-colophon__eyebrow-dot" aria-hidden="true"></span>
             <span>Direct Contact &amp; Studio Colophon</span>
           </span>
-          <h3 class="zf-colophon__title">开放技术交流、团队岗位沟通与项目合作</h3>
-          <p class="zf-colophon__sub">AIGC 导演 · AI 影视工作流研发 · Skill / Agent 工程岗位与管线定制</p>
+          <h3 class="zf-colophon__title">开放 FDE 驻场架构、企业 AI 视频内训、岗位沟通与项目合作</h3>
+          <p class="zf-colophon__sub">AIGC 导演 · FDE 前沿部署工程师 · 项目架构工程师（软件工程 × 网络工程）· 企业 AI 视频管线与 120m 团队实训赋能</p>
 
           <div class="zf-colophon__chips">
             <button type="button" class="zf-copy-chip" data-chip-copy="${URLS.email}" aria-label="复制邮箱 ${URLS.email}">

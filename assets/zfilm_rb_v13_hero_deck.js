@@ -29,21 +29,27 @@
   const HERO_LENSES = [
     {
       value: 'director',
-      label: '导演与实拍制片',
+      label: '导演与片场创业',
       cardIndex: 0,
-      note: '2018 年起深耕商业广告、文旅宣传片与 MV 实拍制片现场（新片场实名认证制片人，17 部商业影视作品）；抖音 AI 原创剧集单集破 1,026 万播放。'
+      note: '福建师范大学数字媒体技术本科（精通软件工程与网络工程）· 获颁福州市首张外籍青年创业居留许可；深耕福州蚍蜉片场与新片场 17 部商业实拍，抖音 AI 剧集单集破 1,026 万播放。'
+    },
+    {
+      value: 'fde',
+      label: 'FDE 企业 AI 赋能',
+      cardIndex: 3,
+      note: '前沿部署工程师（FDE）& 项目架构师：深入企业一线完成 TUN 网络基建、跨客户端（Codex/WorkBuddy/豆包/ZFilm）双 Skill 部署、飞书 1-Base 四表协同与 120 分钟两段式实训量产。'
     },
     {
       value: 'systems',
       label: '多模 Agent 架构',
-      cardIndex: 3,
+      cardIndex: 1,
       note: '自研 ZFilm 影视协同工作台：Astra 6.3 × Opus 5.5 联席圆桌、1,366 张导演知识卡、六层 CV 三格角色正面小头自动遮挡与段落 v1→v2 单变量窄修。'
     },
     {
       value: 'opensource',
       label: '19 仓开源矩阵',
       cardIndex: 2,
-      note: '将导演试戏、爆款编剧、翻唱乐句拆段、声音导演 MAPLE、.cube 3D LUT 解算与维权守护沉淀为 19 个可独立安装的 GitHub 公开仓库。'
+      note: '将导演试戏、爆款编剧、翻唱乐句拆段、声音导演 MAPLE、.cube 3D LUT 解算与 DNS/WebRTC 防漏验收沉淀为 19 个可独立安装的 GitHub 公开仓库。'
     }
   ];
 
@@ -53,17 +59,17 @@
       kind: 'pass',
       shortLabel: '制片通行证',
       code: '01 / 04',
-      topBadge: 'ZFILM STUDIO PASS · VERIFIED PRODUCER',
+      topBadge: 'ZFILM STUDIO PASS · DIRECTOR & FDE ARCHITECT',
       statusPill: '2018 – 2026',
       cnName: '赵立豪',
       enName: 'Mario Zhao Fan',
       handle: '@晚上睡不赵',
-      specTag: 'ANAMORPHIC · MULTI-AGENT PIPELINE',
+      specTag: 'FDE · SOFTWARE & NETWORK ENG · FILM',
       credentials: [
-        { key: 'ROLE & PRACTICE', val: 'AIGC 导演 · 影视制片人' },
-        { key: 'CORE STACK', val: 'Astra 6.3 × Opus 5.5 · BF16 LoRA' },
-        { key: 'EDUCATION', val: '福建师范大学 · 本科' },
-        { key: 'BASE', val: '<span style="white-space:nowrap">福州</span> · <span style="white-space:nowrap">厦门</span> · <span style="white-space:nowrap">杭州</span> · <span style="white-space:nowrap">泰国</span> · <span style="white-space:nowrap">日本</span>' }
+        { key: 'ROLE & IDENTITY', val: 'AIGC 导演 · FDE · 项目架构师' },
+        { key: 'ENGINEERING', val: '软件工程 · 网络工程 · 多模 Agent' },
+        { key: 'EDUCATION', val: '福建师范大学 · 数字媒体技术本科' },
+        { key: 'CREDITS & BASE', val: '<span style="white-space:nowrap">福州首张外籍创业签</span> · <span style="white-space:nowrap">蚍蜉片场</span> · <span style="white-space:nowrap">闽/杭/泰/日</span>' }
       ],
       microHint: 'DRAG OR FLING CARD TO CYCLE DECK'
     },
@@ -102,18 +108,18 @@
     {
       index: 3,
       kind: 'media',
-      shortLabel: 'ZFilm架构',
+      shortLabel: 'FDE与架构',
       code: '04 / 04',
-      eyebrow: '04 · WORKBENCH & OPEN SOURCE',
-      title: 'ZFilm 多模工作台 & 18 开源 Skill',
+      eyebrow: '04 · FDE & ENTERPRISE AI ARCHITECTURE',
+      title: 'FDE 企业 AI 实训赋能 & ZFilm 架构',
       image: '/assets/zfilm_bento_optics_v12.webp',
-      alt: 'ZFilm 多模协同工作台与光学棱镜架构图',
-      badge: '19 Public Repos',
-      caption: '六层 CV 角色防串染 · H100 16-bit BF16 LoRA 飞轮 · WebGL2 帧锁渲染',
-      metaTag: 'GITHUB · OPEN ARCHITECTURE',
-      href: '#workbench',
+      alt: 'FDE 企业 AI 视频工业化赋能与 ZFilm 多模工作台架构图',
+      badge: '120m SOP · 19 Repos',
+      caption: '网络工程 TUN 基建 · 双 Skill 两段式控质 · 飞书 1-Base 四表协同量产',
+      metaTag: 'FDE · PROJECT ARCHITECT',
+      href: '#fde-resume',
       external: false,
-      ctaLabel: '试玩交互沙盒 ↓'
+      ctaLabel: '查看 FDE 赋能沙盘 ↓'
     }
   ];
 
