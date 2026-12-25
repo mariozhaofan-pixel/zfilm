@@ -365,7 +365,7 @@
         padding-left: 13px;
         border-left: 2px solid rgba(37, 99, 235, 0.24);
       }
-      .zff-endorse-item strong {
+      .zff-endorse-item > strong {
         display: block;
         font-size: 12.4px;
         font-weight: 650;
@@ -375,8 +375,12 @@
       .zff-endorse-item p {
         margin: 0;
         font-size: 11.8px;
-        line-height: 1.52;
+        line-height: 1.54;
         color: #475569;
+      }
+      .zff-endorse-item p strong {
+        font-weight: 640;
+        color: #0F172A;
       }
 
       /* Card 3: FDE Role & Enterprise Value */
