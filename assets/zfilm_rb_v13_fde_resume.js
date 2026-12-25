@@ -1210,7 +1210,7 @@
             ${CLAUDE_CERTS.map((c, idx) => `
               <div class="zff-cert-card">
                 <button type="button" class="zff-cert-thumb-btn" data-cert-idx="${idx}" aria-label="放大预览 ${esc(c.title)} 官方证书">
-                  <img src="${esc(c.img)}" width="320" height="234" loading="lazy" decoding="async" alt="Claude Academy ${esc(c.title)} Certificate - Mario Zhao Fan" />
+                  <img src="${esc(c.img)}" width="320" height="234" loading="eager" decoding="async" alt="Claude Academy ${esc(c.title)} Certificate - Mario Zhao Fan" />
                 </button>
                 <div class="zff-cert-info">
                   <div class="zff-cert-name" title="${esc(c.title)}">${esc(c.title)}</div>
