@@ -34,6 +34,7 @@
   uniform vec2 uRot;
   uniform float uTorsion;
   uniform float uHover;
+  uniform vec2 uPulse; // x: smooth optical pulse envelope [0..1.25], y: expanding concentric wavefront phase
   uniform int uZero; // Prevents Windows ANGLE D3D11 fxc loop unrolling -> 100x faster compile!
 
   mat2 rot2(float a) {
@@ -149,11 +150,17 @@
                       pow(max(dot(n, normalize(lBack + v)), 0.0), 36.0) * 0.095;
 
     float fresnel = pow(1.0 - ndv, 4.2);
+    float rimChroma = pow(1.0 - ndv, 3.3);
+    float rimMicro  = pow(1.0 - ndv, 6.8);
+    float coreFacing = max(dot(nm, -normalize(pos + vec3(1e-5))), 0.0) * exp(-dot(pos, pos) * 1.35);
 
     vec3 col = albedo * (0.45 + 1.15 * diffKey + 0.40 * diffFill);
     col += vec3(0.90, 0.94, 1.0) * (specMatte + specBevel);
     col += sampleStudioEnv(reflect(rd, nm)) * (0.006 + 0.068 * fresnel);
-    col += vec3(0.025, 0.065, 0.19) * pow(1.0 - ndv, 2.8) * 0.25;
+    // Refined cold-blue Fresnel micro-dispersion along CNC-chamfered matte-black edge + core pulse bounce
+    col += vec3(0.026, 0.074, 0.21) * rimChroma * (0.28 + 0.14 * uHover)
+         + vec3(0.085, 0.23, 0.56) * rimMicro * (0.24 + 0.26 * uPulse.x)
+         + vec3(0.075, 0.16, 0.54) * coreFacing * uPulse.x * 0.28;
     return col;
   }
 
@@ -176,9 +183,9 @@
         vec3 sp = ro + rd * tp;
         float sd = length(vec2(sp.x * 0.78, sp.z * 1.12));
         float sh = exp(-sd * sd * 2.3) * 0.095;
-        float cg = exp(-length(sp.xz - vec2(0.10, 0.08)) * 3.8) * 0.045;
-        outCol = bgLinear * (1.0 - sh) + vec3(0.08, 0.24, 0.88) * cg;
-        outAlpha = clamp(sh + cg * 0.8, 0.0, 0.15);
+        float cg = exp(-length(sp.xz - vec2(0.10, 0.08)) * 3.8) * (0.045 + 0.036 * uPulse.x);
+        outCol = bgLinear * (1.0 - sh) + mix(vec3(0.08, 0.24, 0.88), vec3(0.24, 0.26, 0.96), uPulse.x * 0.5) * cg;
+        outAlpha = clamp(sh + cg * 0.85, 0.0, 0.18);
       }
     }
 
@@ -212,13 +219,30 @@
           outCol = shadeMatteBlack(pos, n, rd);
           outAlpha = 1.0;
         } else {
-          // Suspended Water-Clear Optical Crystal Core (Single-Loop Refract + Analytic RGB Dispersion)
+          // Suspended Water-Clear Optical Crystal Core (Single-Loop Refract + Analytic RGB Dispersion + Click Impulse)
           vec3 n = calcNormalGlass(pos);
           vec3 v = -rd;
           float ndv = clamp(dot(n, v), 0.0, 1.0);
+          vec3 qGlass = toSculptureSpace(pos);
+          float coreRad = clamp(length(qGlass.xy) / 0.54, 0.0, 1.25);
 
-          // Primary refracted ray through optical biconvex lens (strong cinema magnification of back ribbon!)
-          vec3 rdRefr = refract(rd, n, 1.0 / 1.54);
+          // Concentric blue-violet chromatic breathing ripple expanding from optical axis (NaN-safe squared Gaussian)
+          float ringDelta = coreRad - uPulse.y * 1.18;
+          float dR = (ringDelta + 0.085) * 6.0;
+          float dG = ringDelta * 6.4;
+          float dB0 = (ringDelta - 0.078) * 5.8;
+          float pWaveR = exp(-dR * dR);
+          float pWaveG = exp(-dG * dG);
+          float pWaveB = exp(-dB0 * dB0);
+          vec3 pulseWaveCol = vec3(
+            0.34 * pWaveR + 0.18 * pWaveB,
+            0.46 * pWaveG + 0.12 * pWaveB,
+            0.98 * pWaveB + 0.36 * pWaveG
+          ) * uPulse.x;
+
+          // Primary refracted ray through optical biconvex lens (subtle IOR breath during pulse!)
+          float ior = 1.54 + uPulse.x * 0.055 * pWaveG;
+          vec3 rdRefr = refract(rd, n, 1.0 / ior);
           vec3 roExit = pos + rdRefr * 0.62;
           vec3 nExit = normalize(toSculptureSpace(roExit));
           vec3 rdOut = refract(rdRefr, -nExit, 1.26);
@@ -239,22 +263,27 @@
           }
 
           // Analytic RGB dispersion split at refracted ribbon boundary (0 extra loops!)
-          vec3 dispOffset = cross(n, vec3(0.0, 1.0, 0.0)) * 0.022 + n * 0.012;
-          float hitR = smoothstep(0.014, -0.004, sdMatteMobius(hp + dispOffset)) * max(hitBehind, smoothstep(0.05, 0.0, sdMatteMobius(hp)));
-          float hitB = smoothstep(0.014, -0.004, sdMatteMobius(hp - dispOffset)) * max(hitBehind, smoothstep(0.05, 0.0, sdMatteMobius(hp)));
+          float dispBoost = 1.0 + 0.24 * uHover + 0.68 * uPulse.x;
+          vec3 dispOffset = (cross(n, vec3(0.0, 1.0, 0.0)) * 0.023 + n * 0.0125) * dispBoost;
+          float nearRibbon = max(hitBehind, smoothstep(0.055, 0.0, sdMatteMobius(hp)));
+          float hitR = smoothstep(0.015, -0.004, sdMatteMobius(hp + dispOffset)) * nearRibbon;
+          float hitB = smoothstep(0.015, -0.004, sdMatteMobius(hp - dispOffset)) * nearRibbon;
 
-          vec3 blackRefr = (hitBehind > 0.5) ? shadeMatteBlack(hp, calcNormalBlack(hp), rdOut) : bgLinear;
+          vec3 blackRefr = bgLinear;
+          if (hitBehind > 0.5) {
+            blackRefr = shadeMatteBlack(hp, calcNormalBlack(hp), rdOut);
+          }
           vec3 refracted;
           refracted.r = mix(bgLinear.r * 1.01, blackRefr.r, max(hitBehind, hitR));
           refracted.g = mix(bgLinear.g * 1.01, blackRefr.g, hitBehind);
           refracted.b = mix(bgLinear.b * 1.02, blackRefr.b, max(hitBehind, hitB));
 
           // Natural Cauchy spectral fringe along refracted black ribbon edge
-          refracted += vec3(0.08, 0.28, 0.96) * abs(hitR - hitB) * 0.58;
+          refracted += mix(vec3(0.08, 0.28, 0.96), vec3(0.32, 0.26, 0.98), uPulse.x * 0.45) * abs(hitR - hitB) * (0.62 + 0.35 * uPulse.x);
 
           // Subtle Leica optical multi-coating & studio softbox dual-surface reflections
           float edgeThick = pow(1.0 - ndv, 1.75);
-          refracted *= mix(vec3(0.975, 0.988, 1.0), vec3(0.76, 0.85, 1.0), edgeThick * 0.68);
+          refracted *= mix(vec3(0.975, 0.988, 1.0), vec3(0.75, 0.85, 1.0), edgeThick * 0.70);
 
           float f0 = 0.045;
           float fresnel = f0 + (1.0 - f0) * pow(1.0 - ndv, 4.4);
@@ -265,15 +294,23 @@
           float specMain = pow(max(dot(n, normalize(lKey + v)), 0.0), 220.0) * 1.55;
           float specInner = pow(max(dot(-n, normalize(lSub - v)), 0.0), 75.0) * 0.36;
 
-          vec3 arCoat = mix(vec3(0.15, 0.48, 0.98), vec3(0.36, 0.34, 0.96), ndv) * fresnel * (0.62 + 0.20 * uHover);
+          // Chromatic Rim Caustics: fine anisotropic cold-blue & sapphire-violet Fresnel dispersion
+          float rimAng = atan(qGlass.y, qGlass.x);
+          float rimCausticWave = 0.5 + 0.5 * sin(rimAng * 3.0 - uTorsion * 1.15 + ndv * 5.2);
+          float rimGrazing = pow(1.0 - ndv, 2.7);
+          float rimRazor = pow(1.0 - ndv, 6.2);
+          vec3 arCoat = mix(vec3(0.10, 0.50, 1.00), vec3(0.42, 0.32, 0.98), mix(ndv * 0.62, rimCausticWave, 0.55))
+                        * (fresnel * (0.64 + 0.24 * uHover) + rimGrazing * (0.28 + 0.16 * rimCausticWave + 0.38 * uPulse.x))
+                      + vec3(0.56, 0.84, 1.00) * rimRazor * (0.54 + 0.28 * rimCausticWave + 0.32 * uPulse.x);
 
           outCol = mix(refracted, reflCol, clamp(fresnel * 1.1, 0.0, 0.58))
                    + arCoat
+                   + pulseWaveCol * (0.44 + 0.36 * (1.0 - ndv))
                    + vec3(specMain)
                    + vec3(0.24, 0.44, 1.0) * specInner;
 
           float overBlack = max(hitBehind, max(hitR, hitB));
-          outAlpha = clamp(0.28 + overBlack * 0.72 + fresnel * 1.45 + specMain * 0.95 + edgeThick * 0.55, 0.0, 1.0);
+          outAlpha = clamp(0.28 + overBlack * 0.72 + fresnel * 1.48 + specMain * 0.95 + edgeThick * 0.56 + length(pulseWaveCol) * 0.22, 0.0, 1.0);
         }
       }
     }
@@ -326,6 +363,7 @@
     const uRot = gl.getUniformLocation(prog, 'uRot');
     const uTorsion = gl.getUniformLocation(prog, 'uTorsion');
     const uHover = gl.getUniformLocation(prog, 'uHover');
+    const uPulse = gl.getUniformLocation(prog, 'uPulse');
     const uZero = gl.getUniformLocation(prog, 'uZero');
 
     const state = {
@@ -343,6 +381,16 @@
       targetDragX: 0,
       targetDragY: 0,
       dragging: false,
+      impX: 0,
+      impY: 0,
+      impVX: 0,
+      impVY: 0,
+      impTor: 0,
+      impVTor: 0,
+      pulseAmp: 0,
+      pulsePhase: 0,
+      pulseActive: false,
+      lastPulseMs: -1000,
       hover: 0,
       targetHover: 0,
       scroll: 0,
@@ -351,6 +399,26 @@
       inView: true,
       reduced: false,
     };
+
+    function triggerPulse(strength, nx, ny) {
+      const now = performance.now();
+      const str = Math.max(0.2, Math.min(1.35, strength !== undefined ? strength : 1.0));
+      // Coalesce rapid dragStart + click(pulse) within 180ms without double-kicking velocity
+      const recent = now - state.lastPulseMs < 180;
+      state.lastPulseMs = now;
+      state.pulseActive = true;
+      state.pulsePhase = recent ? Math.min(state.pulsePhase, 0.12) : 0.0;
+      state.pulseAmp = Math.min(1.25, Math.max(state.pulseAmp, str));
+
+      if (!state.reduced) {
+        const k = recent ? 0.38 * str : str;
+        const dirY = typeof nx === 'number' ? (nx >= -1 && nx <= 1 ? (nx === 0 ? 1 : Math.sign(nx)) : 1) : 1;
+        const dirX = typeof ny === 'number' ? (ny - 0.5) * 1.1 : -0.45;
+        state.impVY = Math.max(-2.4, Math.min(2.4, state.impVY + 1.38 * k * (dirY || 1)));
+        state.impVX = Math.max(-1.8, Math.min(1.8, state.impVX + 0.68 * k * dirX));
+        state.impVTor = Math.max(-3.0, Math.min(3.0, state.impVTor + 1.75 * k));
+      }
+    }
 
     function applySize(w, h, dpr) {
       state.width = Math.max(1, w | 0);
@@ -368,6 +436,30 @@
     let firstSent = false;
     let lastNow = performance.now();
     let elapsed = 0;
+
+    function drawPose() {
+      const pitch = 0.80 + Math.sin(elapsed * 0.45) * 0.05 + state.py * 0.26 + state.dragX + state.impX + state.scroll * 0.18;
+      const yaw = -0.36 + Math.cos(elapsed * 0.34) * 0.08 + state.px * 0.32 + state.dragY + state.impY - state.scroll * 0.32;
+      const torsion = elapsed * 0.38 + state.scroll * 1.6 + state.hover * 0.22 + state.impTor;
+
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+      gl.uniform1f(uTime, elapsed);
+      gl.uniform2f(uRot, pitch, yaw);
+      gl.uniform1f(uTorsion, torsion);
+      gl.uniform1f(uHover, state.hover);
+      gl.uniform2f(uPulse, state.pulseAmp, state.pulsePhase);
+      gl.uniform1i(uZero, 0);
+
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+      if (!firstSent) {
+        firstSent = true;
+        if (notifyReady) notifyReady();
+      }
+    }
 
     function frame(now) {
       requestAnimationFrame(frame);
@@ -401,34 +493,36 @@
         state.dragY += state.velY * dt;
       }
 
-      // Poised 3/4 sculptural tilt so back matte-black Möbius arc passes cleanly behind the crystal lens!
-      const pitch = 0.80 + Math.sin(elapsed * 0.45) * 0.05 + state.py * 0.26 + state.dragX + state.scroll * 0.18;
-      const yaw = -0.36 + Math.cos(elapsed * 0.34) * 0.08 + state.px * 0.32 + state.dragY - state.scroll * 0.32;
-      const torsion = elapsed * 0.38 + state.scroll * 1.6 + state.hover * 0.22;
+      // Independent spring-damped impulse oscillator for click/dragStart optical kicks
+      const iax = -state.impX * 15.5 - state.impVX * 4.6;
+      const iay = -state.impY * 15.5 - state.impVY * 4.6;
+      const iat = -state.impTor * 13.5 - state.impVTor * 4.3;
+      state.impVX += iax * dt;
+      state.impVY += iay * dt;
+      state.impVTor += iat * dt;
+      state.impX += state.impVX * dt;
+      state.impY += state.impVY * dt;
+      state.impTor += state.impVTor * dt;
 
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-
-      gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform1f(uTime, elapsed);
-      gl.uniform2f(uRot, pitch, yaw);
-      gl.uniform1f(uTorsion, torsion);
-      gl.uniform1f(uHover, state.hover);
-      gl.uniform1i(uZero, 0);
-
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-
-      if (!firstSent) {
-        firstSent = true;
-        if (notifyReady) notifyReady();
+      if (state.pulseActive) {
+        state.pulsePhase += dt * (1.12 - Math.min(0.45, state.pulsePhase * 0.35));
+        state.pulseAmp *= Math.exp(-dt * 2.55);
+        if (state.pulseAmp < 0.006 || state.pulsePhase > 1.55) {
+          state.pulseAmp = 0;
+          state.pulseActive = false;
+        }
       }
+
+      drawPose();
     }
 
     return {
       state,
       applySize,
+      pulse: triggerPulse,
       start() {
         lastNow = performance.now();
+        drawPose();
         requestAnimationFrame(frame);
       },
     };
@@ -461,12 +555,19 @@
           s.targetPx = m.x;
           s.targetPy = m.y;
           break;
-        case 'hover':
-          s.targetHover = m.v ? 1 : 0;
+        case 'hover': {
+          const nextH = m.v ? 1 : 0;
+          if (nextH === 1 && s.targetHover === 0) eng.pulse(0.32);
+          s.targetHover = nextH;
+          break;
+        }
+        case 'pulse':
+          eng.pulse(m.strength !== undefined ? m.strength : 1.0, m.x, m.y);
           break;
         case 'dragStart':
           s.dragging = true;
           s.targetHover = 1;
+          eng.pulse(0.76, m.x, m.y);
           break;
         case 'dragMove':
           s.targetDragY += m.dx * 0.008;

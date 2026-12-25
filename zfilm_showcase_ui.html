@@ -7,7 +7,7 @@
 <meta name="description" content="赵立豪（Mario Zhao Fan / 晚上睡不赵）：AIGC 导演、实拍影视制片人（新片场 17 部商业代表作）、Skill 架构师、ZFilm AI 影视创作台研发者。开源 19 个影视工作流与 Skill 仓库。" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E3A8A'/%3E%3Cstop offset='55%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%236366F1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='url(%23g)'/%3E%3Cpath d='M24.6 8.8a11.4 11.4 0 1 0 7.1 17.9 9.2 9.2 0 0 1-7.1-17.9Z' fill='%23FFFFFF' fill-opacity='.18'/%3E%3Cpath d='M12.5 13.8h14.8L14.8 26.5h13.2' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='29.5' cy='11.8' r='1.5' fill='%23BFDBFE'/%3E%3C/svg%3E" />
 <link rel="preload" href="/assets/newsreader-latin.woff2?v=10.8" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="/assets/zfilm_optics_worker.js?v=10.8" as="script" />
+<link rel="preload" href="/assets/zfilm_optics_worker.js?v=12.0" as="script" />
 <style>
   @font-face {
     font-family: "Newsreader";
@@ -50,7 +50,6 @@
     --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
     --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
     --max-w: 1260px;
-    --scroll-p: 0;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -100,6 +99,31 @@
     vertical-align: -2.2px;
   }
 
+  .sr-only-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ==================== Global ReactBits ClickSpark Canvas ==================== */
+  .click-spark-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 100vw;
+    z-index: 980;
+    pointer-events: none;
+    display: block;
+  }
+
   /* ==================== Top Optical Scroll Hairline ==================== */
   .scroll-hairline {
     position: fixed;
@@ -111,11 +135,12 @@
     pointer-events: none;
     background: linear-gradient(90deg, #2563EB 0%, #6366F1 55%, #38BDF8 100%);
     transform-origin: 0 50%;
-    transform: scaleX(var(--scroll-p));
+    transform: scaleX(0);
+    will-change: transform;
     opacity: 0.9;
   }
 
-  /* ==================== Hardware-Composited ZFilm 3-Orb Breathing Aurora ==================== */
+  /* ==================== ReactBits Iridescence Shader + 3-Orb Breathing Aurora ==================== */
   .ambient-stage {
     position: fixed;
     top: 0;
@@ -128,6 +153,23 @@
     overflow: hidden;
     contain: strict;
     background: linear-gradient(180deg, #F8FAFF 0%, #EEF3FC 48%, #F7FAFF 100%);
+  }
+  .iridescence-bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.9s var(--ease-out-expo);
+    pointer-events: none;
+  }
+  .ambient-stage.iridescence-live .iridescence-bg-canvas {
+    opacity: var(--zf-silk-opacity, 0.94);
+  }
+  .ambient-stage.iridescence-live .aura-orb {
+    display: none !important;
+    animation: none !important;
   }
   .ambient-stage::after {
     content: "";
@@ -257,34 +299,51 @@
   }
 
   .nav-links {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 20px;
-    font-size: 12.8px;
-    font-weight: 520;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 999px;
+    font-size: 12.6px;
+    font-weight: 530;
     color: var(--ink-secondary);
+  }
+  .nav-active-pill {
+    position: absolute;
+    top: 3px;
+    left: 0;
+    height: calc(100% - 6px);
+    width: 68px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 243, 255, 0.92) 100%);
+    border: 1px solid rgba(37, 99, 235, 0.18);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.10), inset 0 1px 0 #FFFFFF;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition:
+      transform 0.34s var(--ease-spring),
+      width 0.34s var(--ease-spring),
+      opacity 0.22s ease;
+    will-change: transform, width;
+  }
+  .nav-active-pill.is-active {
+    opacity: 1;
   }
   .nav-links a {
     position: relative;
-    padding: 3px 0;
+    z-index: 1;
+    padding: 4.5px 11.5px;
+    border-radius: 999px;
     white-space: nowrap;
     transition: color 0.18s ease;
   }
-  .nav-links a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1.5px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-indigo));
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.26s var(--ease-out-expo);
-  }
   .nav-links a:hover { color: var(--ink); }
-  .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .nav-links a.is-current {
+    color: var(--accent-deep);
+    font-weight: 610;
+  }
 
   .nav-right {
     display: flex;
@@ -371,36 +430,89 @@
   }
 
   .pill-btn.primary {
-    background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 52%, #4F46E5 100%);
-    background-size: 180% 180%;
-    border-color: rgba(255, 255, 255, 0.26);
+    overflow: hidden;
+    background: #2563EB;
+    border-color: transparent;
     color: #FFFFFF;
     font-weight: 600;
     box-shadow:
-      0 8px 22px rgba(37, 99, 235, 0.22),
-      0 2px 5px rgba(30, 58, 138, 0.12),
-      inset 0 1px 0 rgba(255, 255, 255, 0.32);
-    animation: zfBtnGradDrift 7s ease-in-out infinite alternate;
+      0 8px 22px rgba(37, 99, 235, 0.25),
+      0 0 18px rgba(99, 102, 241, 0.18),
+      0 2px 5px rgba(30, 58, 138, 0.12);
   }
+  /* Pure-GPU Zero-Repaint ReactBits StarBorder Orbiting Conic Disc */
   .pill-btn.primary::before {
     content: "";
     position: absolute;
-    inset: -3px;
-    border-radius: 999px;
+    width: 240%;
+    aspect-ratio: 1;
+    left: -70%;
+    top: 50%;
+    transform: translateY(-50%) rotate(0deg);
+    z-index: -2;
+    pointer-events: none;
+    background: conic-gradient(
+      transparent 0deg,
+      transparent 205deg,
+      rgba(147, 197, 253, 0.95) 275deg,
+      #FFFFFF 316deg,
+      rgba(196, 181, 253, 0.95) 344deg,
+      transparent 360deg
+    );
+    animation: rbGpuStarSpin 3.6s linear infinite;
+    will-change: transform;
+  }
+  .pill-btn.primary::after {
+    content: "";
+    position: absolute;
+    inset: 1.5px;
+    border-radius: inherit;
     z-index: -1;
-    background: linear-gradient(120deg, rgba(96, 165, 250, 0.56), rgba(129, 140, 248, 0.52), rgba(192, 132, 252, 0.44), rgba(56, 189, 248, 0.52), rgba(96, 165, 250, 0.56));
-    background-size: 240% 240%;
-    filter: blur(11px);
-    opacity: 0.45;
-    animation: zfHaloBreath 5.6s ease-in-out infinite;
-    transition: opacity 0.25s ease, filter 0.25s ease;
+    pointer-events: none;
+    background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 52%, #4F46E5 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   }
   .pill-btn.primary:hover {
     color: #FFFFFF;
-    border-color: rgba(255, 255, 255, 0.44);
-    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    border-color: transparent;
+    box-shadow:
+      0 12px 28px rgba(37, 99, 235, 0.34),
+      0 0 24px rgba(99, 102, 241, 0.28);
   }
-  .pill-btn.primary:hover::before { opacity: 0.85; filter: blur(14px); }
+  .pill-btn.primary:hover::before { animation-duration: 2.1s; }
+
+  /* ReactBits ShinyText Metallic Specular Sweep */
+  .rb-shiny-text {
+    background: linear-gradient(
+      112deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.92) 38%,
+      #FFFFFF 49%,
+      #DBEAFE 52%,
+      rgba(255, 255, 255, 0.92) 62%,
+      rgba(255, 255, 255, 0.92) 100%
+    );
+    background-size: 240% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: rbShinySweep 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  .pill-btn.is-maint .rb-shiny-text {
+    background: none;
+    color: inherit;
+    -webkit-text-fill-color: currentColor;
+    animation: none;
+  }
+  @keyframes rbGpuStarSpin {
+    from { transform: translateY(-50%) rotate(0deg); }
+    to   { transform: translateY(-50%) rotate(360deg); }
+  }
+  @keyframes rbShinySweep {
+    0%   { background-position: 130% 50%; }
+    58%, 100% { background-position: -110% 50%; }
+  }
 
   .pill-btn.is-maint {
     background: rgba(255, 251, 235, 0.95);
@@ -409,7 +521,8 @@
     box-shadow: 0 4px 14px rgba(180, 83, 9, 0.08), inset 0 1px 0 #FFFFFF;
     animation: none;
   }
-  .pill-btn.is-maint::before { display: none; }
+  .pill-btn.is-maint::before,
+  .pill-btn.is-maint::after { display: none; }
   .pill-btn.is-maint:hover { background: #FFFBEB; border-color: rgba(217, 119, 6, 0.46); color: #78350F; }
 
   .nav-cta { padding: 6px 12.5px; font-size: 12.2px; }
@@ -492,16 +605,19 @@
   .hero-kicker-row {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     max-width: 100%;
     min-width: 0;
     margin-bottom: 10px;
-    padding: 3.5px 12px 3.5px 10px;
+    padding: 4px 12px 4px 10px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.84);
-    border: 1px solid rgba(37, 99, 235, 0.14);
-    box-shadow: 0 2px 8px rgba(30, 58, 138, 0.038);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.045), inset 0 1px 0 #FFFFFF;
     overflow: hidden;
+    cursor: default;
   }
   .kicker-dot {
     width: 6px;
@@ -510,33 +626,92 @@
     border-radius: 50%;
     background: var(--accent);
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    animation: zfDotPulse 2.6s ease-in-out infinite;
   }
-  .role-ticker-viewport {
-    height: 18px;
-    min-width: 0;
-    max-width: 100%;
-    overflow: hidden;
-    display: block;
-    flex: 1;
-  }
-  .role-ticker-track {
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.52s var(--ease-out-expo);
-    will-change: transform;
-  }
-  .role-ticker-item {
-    height: 18px;
-    line-height: 18px;
+  .hero-tech-code {
     font-family: var(--font-mono);
-    font-size: 10.8px;
-    font-weight: 560;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: var(--accent);
+    font-size: 10.6px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink-secondary);
     white-space: nowrap;
+    flex-shrink: 1;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+  .decrypt-cipher {
+    color: var(--accent-indigo);
+    opacity: 0.82;
+  }
+  .kicker-sep {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: rgba(37, 99, 235, 0.35);
+    flex-shrink: 0;
+  }
+  /* ReactBits RotatingText Per-Character 3D Spring Flip */
+  .rb-rotating-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 7.6em;
+    min-height: 20px;
+    padding: 1.5px 8.5px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.10) 0%, rgba(79, 70, 229, 0.10) 100%);
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    color: var(--accent-deep);
+    font-family: var(--font-sans);
+    font-size: 11.4px;
+    font-weight: 630;
+    line-height: 1.35;
+    perspective: 420px;
+    overflow: hidden;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .rt-char {
+    display: inline-block;
+    transform-origin: 50% 55%;
+    transition:
+      transform 0.42s cubic-bezier(0.22, 1.26, 0.36, 1) calc(var(--char-i, 0) * 24ms),
+      opacity 0.30s ease calc(var(--char-i, 0) * 24ms);
+    will-change: transform, opacity;
+  }
+  .rt-char.is-out {
+    opacity: 0;
+    transform: rotateX(78deg) translate3d(0, -68%, 0);
+  }
+  .rt-char.is-in-prep {
+    opacity: 0;
+    transform: rotateX(-78deg) translate3d(0, 72%, 0);
+    transition: none !important;
+  }
+
+  /* ReactBits BlurText Word-Group Spring Reveal */
+  .rb-blur-word {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(10px);
+    transform: translate3d(0, 16px, 0);
+    will-change: transform, opacity, filter;
+  }
+  .rb-blur-word.is-revealed {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 0.58s var(--ease-power3) calc(var(--bw-i, 0) * 62ms),
+      transform 0.64s var(--ease-spring) calc(var(--bw-i, 0) * 62ms),
+      filter 0.54s var(--ease-power3) calc(var(--bw-i, 0) * 62ms);
+  }
+  .rb-blur-word.bw-settled {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
   }
 
   .hero-name {
@@ -546,22 +721,33 @@
     line-height: 1.14;
     letter-spacing: -0.024em;
     color: var(--ink);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     display: flex;
-    align-items: baseline;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 6px 12px;
+    gap: 4px 10px;
   }
-  .hero-name .en-name {
-    font-weight: 500;
-    font-size: clamp(22px, 2.8vw, 36px);
-    color: #273042;
-    letter-spacing: -0.02em;
-  }
-  .hero-name .en-name::before {
-    content: "·";
-    margin-right: 10px;
+  .hero-name .en-dot {
     color: rgba(37, 99, 235, 0.42);
+    font-weight: 400;
+    user-select: none;
+  }
+  /* Authentic ReactBits Tech Text Vector-CAD Wordmark Canvas */
+  .rb-tech-text-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-width: 0;
+    vertical-align: middle;
+  }
+  .rb-tech-text-canvas {
+    display: block;
+    max-width: 100%;
+    cursor: crosshair;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
   .hero-name .alias-pill {
     font-family: var(--font-sans);
@@ -573,41 +759,133 @@
     border: 1px solid rgba(37, 99, 235, 0.16);
     padding: 2.5px 10px;
     border-radius: 999px;
-    transform: translateY(-2px);
   }
 
   .hero-statement {
     font-family: var(--font-serif);
     font-size: clamp(15.5px, 1.62vw, 19px);
     font-weight: 500;
-    line-height: 1.48;
+    line-height: 1.5;
     color: #1F2633;
-    max-width: 670px;
+    max-width: 675px;
     margin-bottom: 8px;
   }
   .hero-prose {
-    font-size: 13.4px;
-    line-height: 1.66;
+    font-size: 13.3px;
+    line-height: 1.65;
     color: var(--ink-secondary);
-    max-width: 660px;
+    max-width: 665px;
     margin-bottom: 13px;
   }
 
-  .hero-spec-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 16px;
+  /* ReactBits CountUp Mechanical Odometer 4-Metric Gauge Bar */
+  .hero-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8.5px;
+    margin-bottom: 15px;
+    max-width: 675px;
   }
-  .spec-chip {
-    font-family: var(--font-mono);
-    font-size: 10.6px;
-    font-weight: 520;
-    color: var(--accent-deep);
-    background: rgba(37, 99, 235, 0.068);
-    border: 1px solid rgba(37, 99, 235, 0.13);
-    padding: 2.5px 9px;
-    border-radius: 999px;
+  .metric-gauge-card {
+    position: relative;
+    min-width: 0;
+    padding: 8.5px 11px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow:
+      0 6px 18px rgba(15, 23, 42, 0.045),
+      0 0 0 1px rgba(37, 99, 235, 0.085),
+      inset 0 1px 0 #FFFFFF;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.24s var(--ease-spring), box-shadow 0.24s ease, border-color 0.2s ease;
+  }
+  .metric-gauge-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.85) 48%, rgba(191, 219, 254, 0.35) 53%, transparent 70%);
+    background-size: 240% 240%;
+    background-position: -30% -30%;
+    opacity: 0;
+    transition: background-position 0.65s var(--ease-out-expo), opacity 0.25s ease;
+  }
+  .metric-gauge-card:hover {
+    transform: translateY(-2.5px);
+    border-color: rgba(37, 99, 235, 0.28);
+    box-shadow:
+      0 12px 26px rgba(30, 58, 138, 0.095),
+      0 0 0 1px rgba(37, 99, 235, 0.20),
+      inset 0 1px 0 #FFFFFF;
+  }
+  .metric-gauge-card:hover::before {
+    opacity: 1;
+    background-position: 125% 125%;
+  }
+  .metric-val-row {
+    display: flex;
+    align-items: baseline;
+    gap: 2.5px;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: clamp(17.5px, 1.75vw, 21.5px);
+    line-height: 1.15;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .metric-unit {
+    font-family: var(--font-sans);
+    font-size: 11.2px;
+    font-weight: 640;
+    color: var(--accent);
+    margin-left: 1px;
+  }
+  .metric-lbl {
+    margin-top: 2px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 530;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+  }
+  /* Mechanical Odometer Roll Columns */
+  .odo-reels {
+    display: inline-flex;
+    align-items: baseline;
+    height: 1.14em;
+    line-height: 1.14em;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+  .odo-col {
+    display: inline-block;
+    height: 1.14em;
+    overflow: hidden;
+  }
+  .odo-strip {
+    display: flex;
+    flex-direction: column;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+  }
+  .odo-digit {
+    height: 1.14em;
+    line-height: 1.14em;
+    display: block;
+    text-align: center;
+  }
+  .odo-punct {
+    display: inline-block;
+    height: 1.14em;
+    line-height: 1.14em;
   }
 
   .hero-actions {
@@ -799,6 +1077,66 @@
     animation: zfTabStaggerIn 0.52s var(--ease-spring) calc(var(--stagger-idx, 0) * 52ms) both;
   }
 
+  /* ==================== ReactBits ScrollVelocity Dual-Track Architectural Film Marquee ==================== */
+  .velocity-marquee-shell {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    margin: 6px 0 4px;
+    padding: 9px 0;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.56);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.90);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.025), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    user-select: none;
+  }
+  .velocity-track-viewport {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+  .velocity-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    will-change: transform;
+  }
+  .velocity-seq {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding-right: 14px;
+    font-family: var(--font-mono);
+    font-size: 11.4px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .velocity-track-viewport.is-alt .velocity-seq {
+    font-size: 10.6px;
+    letter-spacing: 0.10em;
+  }
+  .vel-solid {
+    color: rgba(30, 41, 59, 0.68);
+  }
+  .vel-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(37, 99, 235, 0.48);
+  }
+  .vel-dot {
+    color: rgba(37, 99, 235, 0.42);
+    font-size: 10px;
+  }
+
   /* ==================== Compact Editorial Section Rhythm ==================== */
   .section {
     padding: 24px 0;
@@ -840,7 +1178,7 @@
     color: var(--ink-muted);
   }
 
-  /* ==================== Raised White Porcelain Bento Islands + 40x40 Embossed Icon Tile ==================== */
+  /* ==================== ReactBits MagicBento + SpotlightCard (Ambient + Pointer) + TiltedCard + GlareHover + GlassIcons ==================== */
   .proximity-grid {
     position: relative;
   }
@@ -856,70 +1194,195 @@
     border: 1px solid rgba(255, 255, 255, 0.98);
     box-shadow: var(--shadow-porcelain);
     overflow: hidden;
+    transform-style: preserve-3d;
     transition: transform 0.24s var(--ease-spring), box-shadow 0.24s ease, background 0.2s ease;
   }
+  /* Combined MagicBento Radial Glow + ReactBits GlareHover Diagonal Optical Sheen */
   .prox-card::before {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(320px circle at var(--sx) var(--sy), rgba(37, 99, 235, 0.075), rgba(99, 102, 241, 0.028) 46%, transparent 72%);
+    z-index: 0;
+    background-image:
+      linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0) 34%,
+        rgba(255, 255, 255, 0.78) 48%,
+        rgba(191, 219, 254, 0.34) 52%,
+        rgba(255, 255, 255, 0) 66%
+      ),
+      radial-gradient(320px circle at var(--sx) var(--sy), rgba(37, 99, 235, 0.082), rgba(99, 102, 241, 0.032) 48%, transparent 74%);
+    background-size: 250% 250%, 100% 100%;
+    background-position: -35% -35%, 0 0;
+    background-repeat: no-repeat;
     opacity: 0;
-    transition: opacity 0.24s ease;
+    transition: opacity 0.28s ease, background-position 0.68s var(--ease-out-expo);
   }
+  /* SpotlightCard / MagicBento Proximity Border (Supports Mobile Ambient Cruise!) */
   .prox-card::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    padding: 1.3px;
+    padding: 1.4px;
     pointer-events: none;
-    background: radial-gradient(240px circle at var(--sx) var(--sy), rgba(37, 99, 235, 0.62), rgba(99, 102, 241, 0.36) 46%, transparent 75%);
+    z-index: 2;
+    background: radial-gradient(250px circle at var(--sx) var(--sy), rgba(37, 99, 235, 0.68), rgba(99, 102, 241, 0.40) 48%, transparent 76%);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.24s ease;
+    transition: opacity 0.32s ease;
+  }
+  .proximity-grid.is-ambient .prox-card::before {
+    opacity: calc(0.65 * var(--zf-spot-alpha, 1));
+  }
+  .proximity-grid.is-ambient .prox-card::after {
+    opacity: calc(0.72 * var(--zf-spot-alpha, 1));
   }
   .proximity-grid:hover .prox-card::before,
   .proximity-grid:hover .prox-card::after {
-    opacity: 1;
+    opacity: var(--zf-spot-alpha, 1);
   }
   .prox-card:hover {
-    background: rgba(255, 255, 255, 0.98);
+    background: rgba(255, 255, 255, 0.97);
     transform: translateY(-3px);
     box-shadow: var(--shadow-porcelain-hover);
   }
+  .prox-card:hover::before {
+    opacity: 1;
+    background-position: 128% 128%, 0 0;
+  }
+  .prox-card > * {
+    position: relative;
+    z-index: 1;
+  }
 
-  /* 40x40px Raised Porcelain Icon Tile (React Bits / Linear Porcelain Embossed Aesthetic) */
-  .porcelain-tile {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FE 100%);
-    border: 1px solid rgba(15, 23, 42, 0.078);
-    box-shadow: var(--shadow-tile);
-    color: #1E293B;
+  /* ReactBits Signature GlassIcons (Dual-Layer 3D Refractive Frosted Glass Tile) */
+  .glass-icon {
+    --gi-grad: linear-gradient(135deg, #2563EB 0%, #38BDF8 100%);
+    --gi-glow: rgba(37, 99, 235, 0.24);
+    --gi-ink: #1E3A8A;
+    width: 42px;
+    height: 42px;
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    position: relative;
-    transition: transform 0.28s var(--ease-bounce), box-shadow 0.24s ease, border-color 0.22s ease, color 0.2s ease, background 0.22s ease;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    isolation: isolate;
   }
-  .porcelain-tile .ico {
+  .glass-icon[data-glass-tone="cobalt"] {
+    --gi-grad: linear-gradient(135deg, #1D4ED8 0%, #38BDF8 100%);
+    --gi-glow: rgba(37, 99, 235, 0.25);
+    --gi-ink: #1E3A8A;
+  }
+  .glass-icon[data-glass-tone="indigo"] {
+    --gi-grad: linear-gradient(135deg, #4338CA 0%, #818CF8 100%);
+    --gi-glow: rgba(79, 70, 229, 0.25);
+    --gi-ink: #312E81;
+  }
+  .glass-icon[data-glass-tone="cyan"] {
+    --gi-grad: linear-gradient(135deg, #0369A1 0%, #22D3EE 100%);
+    --gi-glow: rgba(2, 132, 199, 0.25);
+    --gi-ink: #0C4A6E;
+  }
+  .glass-icon[data-glass-tone="violet"] {
+    --gi-grad: linear-gradient(135deg, #6D28D9 0%, #C084FC 100%);
+    --gi-glow: rgba(124, 58, 237, 0.24);
+    --gi-ink: #4C1D95;
+  }
+  .glass-icon[data-glass-tone="royal"] {
+    --gi-grad: linear-gradient(135deg, #1E40AF 0%, #6366F1 100%);
+    --gi-glow: rgba(59, 130, 246, 0.25);
+    --gi-ink: #1E3A8A;
+  }
+  .glass-icon[data-glass-tone="teal"] {
+    --gi-grad: linear-gradient(135deg, #0F766E 0%, #2DD4BF 100%);
+    --gi-glow: rgba(13, 148, 136, 0.24);
+    --gi-ink: #134E4A;
+  }
+  .skill-card[data-cat="directing"] .glass-icon {
+    --gi-grad: linear-gradient(135deg, #1D4ED8 0%, #38BDF8 100%);
+    --gi-glow: rgba(37, 99, 235, 0.25);
+    --gi-ink: #1E3A8A;
+  }
+  .skill-card[data-cat="story"] .glass-icon {
+    --gi-grad: linear-gradient(135deg, #4338CA 0%, #818CF8 100%);
+    --gi-glow: rgba(79, 70, 229, 0.25);
+    --gi-ink: #312E81;
+  }
+  .skill-card[data-cat="visual"] .glass-icon {
+    --gi-grad: linear-gradient(135deg, #0369A1 0%, #22D3EE 100%);
+    --gi-glow: rgba(2, 132, 199, 0.25);
+    --gi-ink: #0C4A6E;
+  }
+  .skill-card[data-cat="post"] .glass-icon {
+    --gi-grad: linear-gradient(135deg, #6D28D9 0%, #C084FC 100%);
+    --gi-glow: rgba(124, 58, 237, 0.24);
+    --gi-ink: #4C1D95;
+  }
+  .skill-card[data-cat="ops"] .glass-icon {
+    --gi-grad: linear-gradient(135deg, #0F766E 0%, #2DD4BF 100%);
+    --gi-glow: rgba(13, 148, 136, 0.24);
+    --gi-ink: #134E4A;
+  }
+  .glass-icon-back {
+    position: absolute;
+    inset: 3px;
+    border-radius: 11px;
+    background: var(--gi-grad);
+    box-shadow: 0 7px 16px var(--gi-glow);
+    transform: rotate(-10deg) translate3d(-2.5px, 2px, 0);
+    transform-origin: 50% 50%;
+    opacity: 0.88;
+    z-index: 0;
+    transition: transform 0.38s var(--ease-bounce), box-shadow 0.32s ease, opacity 0.26s ease;
+    will-change: transform;
+  }
+  .glass-icon-front {
+    position: relative;
+    z-index: 1;
+    width: 39px;
+    height: 39px;
+    border-radius: 11.5px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.52) 100%);
+    backdrop-filter: blur(8px) saturate(180%);
+    -webkit-backdrop-filter: blur(8px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.94);
+    box-shadow:
+      0 6px 15px rgba(15, 23, 42, 0.08),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+      inset 0 -1px 0 rgba(37, 99, 235, 0.10);
+    color: var(--gi-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.38s var(--ease-bounce), box-shadow 0.32s ease, border-color 0.24s ease, background 0.24s ease;
+    will-change: transform;
+  }
+  .glass-icon .ico {
     width: 18px;
     height: 18px;
   }
-  .prox-card:hover .porcelain-tile {
-    transform: translateY(-2px) scale(1.06) rotate(-3deg);
-    background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FF 100%);
-    border-color: rgba(37, 99, 235, 0.28);
-    color: var(--tile-accent, var(--accent));
+  .prox-card:hover .glass-icon-back,
+  .glass-icon:hover .glass-icon-back {
+    transform: rotate(-16deg) translate3d(-5px, 3.5px, 0) scale(1.05);
+    opacity: 1;
+    box-shadow: 0 10px 22px var(--gi-glow);
+  }
+  .prox-card:hover .glass-icon-front,
+  .glass-icon:hover .glass-icon-front {
+    transform: translate3d(3px, -3px, 0) scale(1.03);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.60) 100%);
+    border-color: #FFFFFF;
     box-shadow:
-      0 10px 22px rgba(37, 99, 235, 0.14),
-      0 2px 5px rgba(15, 23, 42, 0.05),
-      inset 0 1px 0 #FFFFFF;
+      0 10px 22px rgba(30, 58, 138, 0.13),
+      inset 0 1.5px 0 #FFFFFF;
   }
 
   /* ==================== 01. 3x2 Capability Bento Grid ==================== */
@@ -985,32 +1448,47 @@
     color: var(--ink-secondary);
   }
 
-  /* ==================== 02. Flagship ZFilm Island + Auto-Cycling 5-Step Deck ==================== */
+  /* ==================== 02. Flagship ZFilm Pure-GPU StarBorder Island + TrueFocus 5-Step Viewfinder ==================== */
   .studio-island-wrap {
     position: relative;
     isolation: isolate;
+    padding: 1.6px;
+    border-radius: 23.6px;
+    overflow: hidden;
+    background: rgba(37, 99, 235, 0.08);
+    box-shadow: var(--shadow-porcelain);
   }
   .studio-island-wrap::before {
     content: "";
     position: absolute;
-    inset: -5px;
-    border-radius: 26px;
-    z-index: -1;
+    width: 180%;
+    aspect-ratio: 1;
+    left: -40%;
+    top: 50%;
+    transform: translateY(-50%) rotate(0deg);
+    z-index: 0;
     pointer-events: none;
-    background: linear-gradient(120deg, rgba(96, 165, 250, 0.28), rgba(129, 140, 248, 0.24), rgba(192, 132, 252, 0.20), rgba(56, 189, 248, 0.24));
-    background-size: 240% 240%;
-    filter: blur(18px);
-    opacity: 0.5;
-    animation: zfHaloBreath 6.8s ease-in-out infinite;
+    background: conic-gradient(
+      transparent 0deg,
+      transparent 195deg,
+      rgba(59, 130, 246, 0.68) 270deg,
+      rgba(129, 140, 248, 0.86) 315deg,
+      rgba(56, 189, 248, 0.64) 346deg,
+      transparent 360deg
+    );
+    animation: rbGpuStarSpin 7.5s linear infinite;
+    will-change: transform;
   }
   .studio-island {
-    background: rgba(255, 255, 255, 0.89);
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(26px) saturate(185%);
     -webkit-backdrop-filter: blur(26px) saturate(185%);
     border: 1px solid rgba(255, 255, 255, 0.98);
     border-radius: 22px;
     padding: 22px 24px;
-    box-shadow: var(--shadow-porcelain);
+    overflow: hidden;
   }
   .studio-compact-grid {
     display: grid;
@@ -1063,16 +1541,50 @@
     flex-wrap: wrap;
   }
 
+  /* ReactBits TrueFocus Camera Viewfinder Reticle System */
+  .true-focus-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0;
+    transition:
+      transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.22s ease;
+    will-change: transform, width, height;
+  }
+  .true-focus-frame.is-ready {
+    opacity: 1;
+  }
+  .tf-corner {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-color: var(--accent);
+    border-style: solid;
+    filter: drop-shadow(0 0 5px rgba(37, 99, 235, 0.42));
+  }
+  .tf-corner.tl { top: 0; left: 0; border-width: 2px 0 0 2px; border-top-left-radius: 3px; }
+  .tf-corner.tr { top: 0; right: 0; border-width: 2px 2px 0 0; border-top-right-radius: 3px; }
+  .tf-corner.bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; border-bottom-left-radius: 3px; }
+  .tf-corner.br { bottom: 0; right: 0; border-width: 0 2px 2px 0; border-bottom-right-radius: 3px; }
+
   .stepper-track {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 7px;
     flex-wrap: wrap;
-    margin-bottom: 9px;
+    padding: 4px;
+    margin: 0 -4px 9px;
   }
   .step-node {
     appearance: none;
     position: relative;
+    z-index: 1;
     overflow: hidden;
     border: 1px solid rgba(15, 23, 42, 0.078);
     background: rgba(243, 247, 253, 0.92);
@@ -1080,25 +1592,42 @@
     font-family: var(--font-sans);
     font-size: 11.8px;
     font-weight: 550;
-    padding: 5px 11.5px;
-    border-radius: 999px;
+    padding: 5.5px 12px;
+    border-radius: 10px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 4.5px;
     flex-shrink: 0;
     white-space: nowrap;
-    transition: all 0.22s var(--ease-spring);
+    opacity: 0.68;
+    text-shadow: 0 0 6px rgba(75, 85, 101, 0.16);
+    transition:
+      background 0.22s var(--ease-spring),
+      color 0.22s ease,
+      border-color 0.22s ease,
+      box-shadow 0.22s ease,
+      opacity 0.26s ease,
+      text-shadow 0.26s ease;
   }
-  .step-node .step-idx { font-family: var(--font-mono); font-size: 10px; opacity: 0.65; }
-  .step-node:hover { background: #FFFFFF; color: var(--ink); border-color: rgba(37, 99, 235, 0.26); }
+  .step-node .step-idx { font-family: var(--font-mono); font-size: 10px; opacity: 0.72; }
+  .step-node:hover,
+  .step-node.is-tf-focused {
+    opacity: 1;
+    text-shadow: none;
+    background: #FFFFFF;
+    color: var(--ink);
+    border-color: rgba(37, 99, 235, 0.28);
+  }
   .step-node.active {
+    opacity: 1;
+    text-shadow: none;
     background: var(--ink);
     color: #FFFFFF;
     border-color: var(--ink);
     box-shadow: 0 5px 14px rgba(15, 23, 42, 0.14);
   }
-  .step-node.active .step-idx { opacity: 0.92; color: #93C5FD; }
+  .step-node.active .step-idx { opacity: 0.95; color: #93C5FD; }
   .step-node.active::after {
     content: "";
     position: absolute;
@@ -1161,6 +1690,23 @@
     border: 1px solid rgba(255, 255, 255, 0.96);
     box-shadow: 0 12px 30px rgba(30, 58, 138, 0.068), 0 0 0 1px rgba(15, 23, 42, 0.045);
     aspect-ratio: 16 / 10.2;
+    transform-style: preserve-3d;
+    transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease;
+  }
+  .studio-optical-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.56) 49%, rgba(147, 197, 253, 0.24) 53%, transparent 68%);
+    background-size: 240% 240%;
+    background-position: -35% -35%;
+    opacity: 0;
+    transition: background-position 0.78s var(--ease-out-expo), opacity 0.3s ease;
+  }
+  .studio-island:hover .studio-optical-card::after {
+    opacity: 1;
+    background-position: 128% 128%;
   }
   .studio-optical-card img {
     width: 100%;
@@ -1168,12 +1714,14 @@
     object-fit: cover;
     display: block;
     transition: transform 0.65s var(--ease-out-expo);
+    will-change: transform;
   }
-  .studio-island:hover .studio-optical-card img { transform: scale(1.04); }
+  .studio-island:hover .studio-optical-card img { transform: scale(1.045); }
   .optical-card-badge {
     position: absolute;
     left: 10px;
     bottom: 9px;
+    z-index: 2;
     font-family: var(--font-mono);
     font-size: 9.5px;
     letter-spacing: 0.08em;
@@ -1751,10 +2299,11 @@
   }
   .xpc-credit-link:hover { color: var(--accent); }
 
-  /* Aligned 4-Column Delivery Axioms Ribbon */
+  /* ReactBits TrueFocus 4-Column Delivery Axioms Ribbon */
   .axioms-ribbon {
+    position: relative;
     margin-top: 12px;
-    padding: 14px 18px;
+    padding: 13px 16px;
     border-radius: 20px;
     background: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(16px);
@@ -1763,36 +2312,59 @@
     box-shadow: var(--shadow-porcelain);
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
+    gap: 10px;
   }
   .axiom-cell {
+    position: relative;
+    z-index: 1;
     min-width: 0;
-    padding-left: 13px;
-    border-left: 1px solid var(--line);
+    padding: 9px 12px;
+    border-radius: 13px;
+    border: 1px solid transparent;
     font-size: 12px;
-    line-height: 1.5;
+    line-height: 1.52;
     color: var(--ink-secondary);
+    cursor: pointer;
+    opacity: 0.62;
+    text-shadow: 0 0 6px rgba(75, 85, 101, 0.16);
+    transition:
+      opacity 0.30s ease,
+      text-shadow 0.30s ease,
+      background 0.24s ease,
+      border-color 0.24s ease,
+      transform 0.26s var(--ease-spring);
   }
-  .axiom-cell:first-child { padding-left: 0; border-left: none; }
+  .axiom-cell:hover,
+  .axiom-cell.is-tf-focused {
+    opacity: 1;
+    text-shadow: none;
+    background: linear-gradient(135deg, rgba(240, 246, 255, 0.92) 0%, rgba(255, 255, 255, 0.96) 100%);
+    border-color: rgba(37, 99, 235, 0.14);
+  }
   .axiom-cell strong {
     display: flex;
     align-items: center;
     gap: 6px;
     color: var(--ink);
     font-size: 12.6px;
-    font-weight: 620;
-    margin-bottom: 2px;
+    font-weight: 630;
+    margin-bottom: 2.5px;
   }
   .axiom-idx {
     font-family: var(--font-mono);
     font-size: 10px;
     color: var(--accent);
-    background: rgba(37, 99, 235, 0.085);
+    background: rgba(37, 99, 235, 0.09);
     padding: 0 5.5px;
     border-radius: 5px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .axiom-cell.is-tf-focused .axiom-idx {
+    background: var(--accent);
+    color: #FFFFFF;
   }
 
-  /* ==================== 05. macOS Gaussian Proximity-Magnification Contact Dock & Footer ==================== */
+  /* ==================== 05. ReactBits Gaussian Proximity-Magnification Dock + Tooltip Pills ==================== */
   .connect-strip {
     margin-top: 14px;
     padding: 16px 20px;
@@ -1829,6 +2401,7 @@
   }
   .dock-item {
     --dscale: 1;
+    position: relative;
     appearance: none;
     min-height: 44px;
     min-width: 0;
@@ -1844,10 +2417,37 @@
     font-family: var(--font-sans);
     color: var(--ink);
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.042), inset 0 1px 0 #FFFFFF;
-    transform: scale(var(--dscale)) translateY(calc((1 - var(--dscale)) * 9px));
+    transform: scale(var(--dscale)) translateY(calc((1 - var(--dscale)) * 10px));
     transform-origin: center bottom;
-    transition: transform 0.14s ease-out, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     will-change: transform;
+  }
+  .dock-tooltip {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 9px);
+    transform: translate3d(-50%, 6px, 0) scale(0.94);
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(17, 22, 34, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 560;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 20;
+    transition: opacity 0.18s ease, transform 0.22s var(--ease-bounce);
+  }
+  .dock-item:hover .dock-tooltip,
+  .dock-item:focus-visible .dock-tooltip {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
   }
   .dock-item > div {
     min-width: 0;
@@ -1855,7 +2455,7 @@
   }
   .dock-item:hover {
     border-color: rgba(37, 99, 235, 0.36);
-    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.12);
+    box-shadow: 0 12px 26px rgba(37, 99, 235, 0.13);
   }
   .dock-item:active { transform: scale(0.96) !important; }
   .dock-k {
@@ -2023,8 +2623,7 @@
     .profile-glass-bar {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .meta-cell:nth-child(3),
-    .axiom-cell:nth-child(3) {
+    .meta-cell:nth-child(3) {
       padding-left: 0;
       border-left: none;
     }
@@ -2118,12 +2717,34 @@
     }
     .hero-kicker-row {
       max-width: calc(100vw - 28px);
-      padding: 3px 10px 3px 9px;
-      gap: 7px;
+      padding: 3.5px 9px 3.5px 8px;
+      gap: 6px;
     }
-    .role-ticker-item {
-      font-size: 9.8px;
+    .hero-tech-code {
+      font-size: 9.5px;
       letter-spacing: 0.03em;
+    }
+    .rb-rotating-badge {
+      font-size: 10.6px;
+      padding: 1px 7.5px;
+    }
+    .hero-metrics-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7.5px;
+      max-width: 100%;
+    }
+    .step-node,
+    .axiom-cell {
+      filter: none !important;
+      opacity: 0.84;
+    }
+    .step-node.active,
+    .step-node.is-tf-focused,
+    .axiom-cell.is-tf-focused {
+      opacity: 1;
+    }
+    .dock-tooltip {
+      display: none !important;
     }
     .hero-atrium {
       height: 185px;
@@ -2211,8 +2832,7 @@
     .profile-glass-bar {
       grid-template-columns: minmax(0, 1fr);
     }
-    .meta-cell,
-    .axiom-cell {
+    .meta-cell {
       padding-left: 0;
       border-left: none;
     }
@@ -2262,10 +2882,16 @@
       transition-duration: 0.01ms !important;
     }
     [data-anim-content],
-    [data-anim-stagger] [data-anim-item] {
+    [data-anim-stagger] [data-anim-item],
+    .rb-blur-word {
       opacity: 1 !important;
       filter: none !important;
       transform: none !important;
+    }
+    .step-node,
+    .axiom-cell {
+      filter: none !important;
+      opacity: 1 !important;
     }
   }
 </style>
@@ -2273,6 +2899,7 @@
 <body>
 
 <div class="scroll-hairline" aria-hidden="true"></div>
+<canvas id="zfClickSparkCanvas" class="click-spark-canvas" data-click-spark aria-hidden="true"></canvas>
 
 <!-- Crisp 1.65px Architectural Vector Sprite -->
 <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
@@ -2387,15 +3014,16 @@
   </defs>
 </svg>
 
-<!-- Hardware-Composited ZFilm 3-Orb Breathing Aurora + Calibration Grid -->
-<div class="ambient-stage" aria-hidden="true">
+<!-- ReactBits Iridescence Pearlescent Fluid Shader + 3-Orb Breathing Aurora -->
+<div class="ambient-stage" id="zfAmbientStage" aria-hidden="true">
+  <canvas id="zfIridescenceBg" class="iridescence-bg-canvas"></canvas>
   <div class="aura-orb sky"></div>
   <div class="aura-orb iris"></div>
   <div class="aura-orb mist"></div>
 </div>
 
 <!-- Floating Liquid-Glass Navigation Capsule -->
-<header class="nav-shell">
+<div class="nav-shell" role="banner">
   <div class="nav-capsule">
     <a href="#top" class="brand">
       <span class="brand-emblem"><svg><use href="#zfBrandLogo"/></svg></span>
@@ -2405,12 +3033,13 @@
       </span>
     </a>
 
-    <nav class="nav-links" aria-label="主导航">
-      <a href="#capabilities">能力闭环</a>
-      <a href="#workbench">ZFilm 创作台</a>
-      <a href="#skills">18 开源 Skill</a>
-      <a href="#works">原创作品集</a>
-      <a href="#contact">合作联系</a>
+    <nav class="nav-links" id="mainNavLinks" aria-label="主导航">
+      <span class="nav-active-pill" id="navActivePill" aria-hidden="true"></span>
+      <a href="#capabilities" data-nav-sec="capabilities">能力闭环</a>
+      <a href="#workbench" data-nav-sec="workbench">ZFilm 创作台</a>
+      <a href="#skills" data-nav-sec="skills">18 开源 Skill</a>
+      <a href="#works" data-nav-sec="works">原创作品集</a>
+      <a href="#contact" data-nav-sec="contact">合作联系</a>
     </nav>
 
     <div class="nav-right">
@@ -2423,13 +3052,13 @@
         <span>GitHub</span>
         <svg class="ico arrow-diag"><use href="#ico-arrow-up-right"/></svg>
       </a>
-      <a id="navStudioBtn" class="pill-btn primary nav-cta" data-magnetic href="/studio">
+      <a id="navStudioBtn" class="pill-btn primary nav-cta rb-star-border" data-magnetic href="/studio">
         <span id="navStudioDot" class="live-dot"></span>
-        <span id="navStudioLabel">进入创作台</span>
+        <span id="navStudioLabel" class="rb-shiny-text">进入创作台</span>
       </a>
     </div>
   </div>
-</header>
+</div>
 
 <main id="top" class="wrap">
 
@@ -2462,45 +3091,60 @@
     </div>
   </div>
 
-  <!-- ==================== High-Density Spatial Hero ==================== -->
+  <!-- ==================== High-Density Spatial Hero (ReactBits DecryptedText + RotatingText + TechText CAD + BlurText + CountUp) ==================== -->
   <section class="hero" data-anim-content>
     <div class="hero-spatial-grid">
       <div class="hero-copy-col">
-        <div class="hero-kicker-row">
+        <div class="hero-kicker-row" id="heroStatusPlaque" title="悬停重新触发光学时码解码">
           <span class="kicker-dot"></span>
-          <div class="role-ticker-viewport" aria-label="核心定位">
-            <div class="role-ticker-track" id="roleTickerTrack">
-              <div class="role-ticker-item">AIGC Film Director &amp; Film Producer · 实拍制片 × AI 导演</div>
-              <div class="role-ticker-item">Skill Compiler Architect · 19 个公开开源仓库</div>
-              <div class="role-ticker-item">Multi-Agent Film Workflow · ZFilm 研发主理</div>
-              <div class="role-ticker-item">Multimodal BF16 LoRA &amp; Procedural Shader R&amp;D</div>
-            </div>
-          </div>
+          <span class="hero-tech-code" id="heroTechPlaque" data-decrypt-text="TC 01:08:24 · ZFILM">TC 01:08:24 · ZFILM</span>
+          <span class="kicker-sep" aria-hidden="true">/</span>
+          <span class="rb-rotating-badge" id="heroRotatingRole" data-rotating-text='["电影化视听导演","19仓开源架构师","实拍影视制片人","多模态系统研发"]' aria-live="polite">电影化视听导演</span>
         </div>
 
-        <h1 class="hero-name">
-          <span>赵立豪</span><span class="en-name">Mario Zhao Fan</span><span class="alias-pill">晚上睡不赵</span>
+        <h1 class="hero-name" data-blur-group>
+          <span class="rb-blur-word" style="--bw-i:0">赵立豪</span><span class="en-dot" aria-hidden="true">·</span><span class="en-name rb-tech-text-wrap" data-rb-techtext="Mario Zhao Fan" aria-label="Mario Zhao Fan" title="移动光标或点击体验 Vector-CAD 矢量镂空字标与弹簧波"><canvas id="heroTechTextCanvas" class="rb-tech-text-canvas" data-tech-text="Mario Zhao Fan" aria-hidden="true"></canvas><span class="sr-only-text">Mario Zhao Fan</span></span><span class="alias-pill rb-blur-word" style="--bw-i:2">晚上睡不赵</span>
         </h1>
 
-        <p class="hero-statement">
-          从商业实拍剧组现场到多模态系统工程，将电影视听控制力锻造为可复现、可局部返修的 AI 影视生产管线。
+        <p class="hero-statement" data-blur-group>
+          <span class="rb-blur-word" style="--bw-i:3">从商业实拍剧组现场</span><span class="rb-blur-word" style="--bw-i:4">到多模态系统工程，</span><span class="rb-blur-word" style="--bw-i:5">将电影视听控制力</span><span class="rb-blur-word" style="--bw-i:6">锻造为可复现、</span><span class="rb-blur-word" style="--bw-i:7">可局部返修的</span><span class="rb-blur-word" style="--bw-i:8">AI 影视生产管线。</span>
         </p>
 
         <p class="hero-prose">
           2018 年起深耕商业广告、文旅宣传片与 MV 实拍制片现场（新片场实名认证制片人，主导及参与福建文旅、《和平精英》× 张远 MV、圣戈班、万科等 17 部商业影视作品）；进而将一线剧组视听调度与底层代码深度融合，自研开源 18 套专项 Skill 与创作工具、ZFilm 多模协同工作台、垂类微调飞轮及程序化音画渲染引擎。
         </p>
 
-        <div class="hero-spec-chips">
-          <span class="spec-chip">单条 1026万播放 · 138.9万获赞</span>
-          <span class="spec-chip">19 Public GitHub Repos</span>
-          <span class="spec-chip">17 部实拍商业片 (新片场)</span>
-          <span class="spec-chip">Astra 6.3 × Opus 5.5 · BF16 LoRA</span>
+        <div class="hero-metrics-grid" id="heroMetricsGrid" aria-label="核心实绩计数器">
+          <div class="metric-gauge-card" data-countup-card title="悬停或点击重播里程表滚动">
+            <div class="metric-val-row">
+              <span class="metric-num" data-countup="1,026.0">1,026.0</span><span class="metric-unit">万</span>
+            </div>
+            <span class="metric-lbl" data-decrypt-text="单集最高播放">单集最高播放</span>
+          </div>
+          <div class="metric-gauge-card" data-countup-card title="悬停或点击重播里程表滚动">
+            <div class="metric-val-row">
+              <span class="metric-num" data-countup="138.9">138.9</span><span class="metric-unit">万</span>
+            </div>
+            <span class="metric-lbl" data-decrypt-text="抖音累计获赞">抖音累计获赞</span>
+          </div>
+          <div class="metric-gauge-card" data-countup-card title="悬停或点击重播里程表滚动">
+            <div class="metric-val-row">
+              <span class="metric-num" data-countup="19">19</span><span class="metric-unit">个</span>
+            </div>
+            <span class="metric-lbl" data-decrypt-text="GitHub 公开开源仓">GitHub 公开开源仓</span>
+          </div>
+          <div class="metric-gauge-card" data-countup-card title="悬停或点击重播里程表滚动">
+            <div class="metric-val-row">
+              <span class="metric-num" data-countup="17">17</span><span class="metric-unit">部</span>
+            </div>
+            <span class="metric-lbl" data-decrypt-text="新片场实名商业片">新片场实名商业片</span>
+          </div>
         </div>
 
         <div class="hero-actions">
-          <a id="heroStudioBtn" class="pill-btn primary" data-magnetic href="/studio">
+          <a id="heroStudioBtn" class="pill-btn primary rb-star-border" data-magnetic href="/studio">
             <span id="heroStudioDot" class="live-dot"></span>
-            <span id="heroStudioLabel">进入 ZFilm 影视创作台</span>
+            <span id="heroStudioLabel" class="rb-shiny-text">进入 ZFilm 影视创作台</span>
             <svg class="ico arrow-right"><use href="#ico-arrow-right"/></svg>
           </a>
           <a class="pill-btn" data-magnetic href="https://github.com/mariozhaofan-pixel?tab=repositories" target="_blank" rel="noopener noreferrer">
@@ -2551,8 +3195,8 @@
         <div class="meta-cell-v">AIGC 导演 · 影视制片人 (2018–) · Skill 架构</div>
       </div>
       <div class="meta-cell">
-        <div class="meta-cell-k">Studio &amp; Open Source</div>
-        <div class="meta-cell-v">ZFilm 研发主理 · 19 个公开开源仓库</div>
+        <div class="meta-cell-k">Studio &amp; Stack</div>
+        <div class="meta-cell-v">ZFilm 主理 · Astra 6.3 × Opus 5.5 · BF16 LoRA</div>
       </div>
       <div class="meta-cell">
         <div class="meta-cell-k">Education</div>
@@ -2565,6 +3209,78 @@
     </div>
   </section>
 
+  <!-- ==================== ReactBits ScrollVelocity Dual-Track Architectural Film Marquee ==================== -->
+  <div id="zfScrollVelocity" class="velocity-marquee-shell rb-scroll-velocity" data-scroll-velocity aria-label="核心视听与系统工程双轨流">
+    <div class="velocity-track-viewport">
+      <div class="velocity-track" id="velTrackA" data-vel-base="-26">
+        <div class="velocity-seq">
+          <span class="vel-solid">FILM DIRECTING</span><span class="vel-dot">·</span>
+          <span class="vel-outline">SKILL COMPILER</span><span class="vel-dot">·</span>
+          <span class="vel-solid">ZFILM WORKBENCH</span><span class="vel-dot">·</span>
+          <span class="vel-outline">ASTRA 6.3 × OPUS 5.5</span><span class="vel-dot">·</span>
+          <span class="vel-solid">6-LAYER CV ANTI-DRIFT</span><span class="vel-dot">·</span>
+          <span class="vel-outline">BF16 LORA</span><span class="vel-dot">·</span>
+          <span class="vel-solid">WEBGL2 SHADERS</span><span class="vel-dot">·</span>
+          <span class="vel-outline">19 PUBLIC REPOS</span><span class="vel-dot">·</span>
+          <span class="vel-solid">1026W+ VIEWS</span><span class="vel-dot">·</span>
+        </div>
+        <div class="velocity-seq" aria-hidden="true">
+          <span class="vel-solid">FILM DIRECTING</span><span class="vel-dot">·</span>
+          <span class="vel-outline">SKILL COMPILER</span><span class="vel-dot">·</span>
+          <span class="vel-solid">ZFILM WORKBENCH</span><span class="vel-dot">·</span>
+          <span class="vel-outline">ASTRA 6.3 × OPUS 5.5</span><span class="vel-dot">·</span>
+          <span class="vel-solid">6-LAYER CV ANTI-DRIFT</span><span class="vel-dot">·</span>
+          <span class="vel-outline">BF16 LORA</span><span class="vel-dot">·</span>
+          <span class="vel-solid">WEBGL2 SHADERS</span><span class="vel-dot">·</span>
+          <span class="vel-outline">19 PUBLIC REPOS</span><span class="vel-dot">·</span>
+          <span class="vel-solid">1026W+ VIEWS</span><span class="vel-dot">·</span>
+        </div>
+        <div class="velocity-seq" aria-hidden="true">
+          <span class="vel-solid">FILM DIRECTING</span><span class="vel-dot">·</span>
+          <span class="vel-outline">SKILL COMPILER</span><span class="vel-dot">·</span>
+          <span class="vel-solid">ZFILM WORKBENCH</span><span class="vel-dot">·</span>
+          <span class="vel-outline">ASTRA 6.3 × OPUS 5.5</span><span class="vel-dot">·</span>
+          <span class="vel-solid">6-LAYER CV ANTI-DRIFT</span><span class="vel-dot">·</span>
+          <span class="vel-outline">BF16 LORA</span><span class="vel-dot">·</span>
+          <span class="vel-solid">WEBGL2 SHADERS</span><span class="vel-dot">·</span>
+          <span class="vel-outline">19 PUBLIC REPOS</span><span class="vel-dot">·</span>
+          <span class="vel-solid">1026W+ VIEWS</span><span class="vel-dot">·</span>
+        </div>
+      </div>
+    </div>
+    <div class="velocity-track-viewport is-alt">
+      <div class="velocity-track" id="velTrackB" data-vel-base="21">
+        <div class="velocity-seq">
+          <span class="vel-outline">17 COMMERCIAL FILMS</span><span class="vel-dot">·</span>
+          <span class="vel-solid">SEEDANCE 5-COL STORYBOARD</span><span class="vel-dot">·</span>
+          <span class="vel-outline">1360+ DIRECTOR CARDS</span><span class="vel-dot">·</span>
+          <span class="vel-solid">.CUBE 3D LUT</span><span class="vel-dot">·</span>
+          <span class="vel-outline">PYTHON DSP FOLEY</span><span class="vel-dot">·</span>
+          <span class="vel-solid">OFFSCREENCANVAS OPTICS</span><span class="vel-dot">·</span>
+          <span class="vel-outline">DELTA VERSION LOCK v1→v2</span><span class="vel-dot">·</span>
+        </div>
+        <div class="velocity-seq" aria-hidden="true">
+          <span class="vel-outline">17 COMMERCIAL FILMS</span><span class="vel-dot">·</span>
+          <span class="vel-solid">SEEDANCE 5-COL STORYBOARD</span><span class="vel-dot">·</span>
+          <span class="vel-outline">1360+ DIRECTOR CARDS</span><span class="vel-dot">·</span>
+          <span class="vel-solid">.CUBE 3D LUT</span><span class="vel-dot">·</span>
+          <span class="vel-outline">PYTHON DSP FOLEY</span><span class="vel-dot">·</span>
+          <span class="vel-solid">OFFSCREENCANVAS OPTICS</span><span class="vel-dot">·</span>
+          <span class="vel-outline">DELTA VERSION LOCK v1→v2</span><span class="vel-dot">·</span>
+        </div>
+        <div class="velocity-seq" aria-hidden="true">
+          <span class="vel-outline">17 COMMERCIAL FILMS</span><span class="vel-dot">·</span>
+          <span class="vel-solid">SEEDANCE 5-COL STORYBOARD</span><span class="vel-dot">·</span>
+          <span class="vel-outline">1360+ DIRECTOR CARDS</span><span class="vel-dot">·</span>
+          <span class="vel-solid">.CUBE 3D LUT</span><span class="vel-dot">·</span>
+          <span class="vel-outline">PYTHON DSP FOLEY</span><span class="vel-dot">·</span>
+          <span class="vel-solid">OFFSCREENCANVAS OPTICS</span><span class="vel-dot">·</span>
+          <span class="vel-outline">DELTA VERSION LOCK v1→v2</span><span class="vel-dot">·</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== 01. Full-Width 3x2 Raised-Porcelain Capability Bento ==================== -->
   <section id="capabilities" class="section">
     <div class="sec-bar" data-anim-content>
@@ -2576,66 +3292,66 @@
     </div>
 
     <div class="bento-cap-grid proximity-grid" data-proximity-grid data-anim-stagger>
-      <article class="prox-card cap-card" data-anim-item>
+      <article class="prox-card cap-card" data-anim-item data-tilt-max="5">
         <div>
           <div class="cap-top">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-aperture"/></svg></span>
-            <span class="cap-meta-right"><span class="cap-num">01</span><span class="cap-tag">Directing &amp; Staging</span></span>
+            <span class="glass-icon porcelain-tile icon-tile" data-glass-tone="cobalt"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-aperture"/></svg></span></span>
+            <span class="cap-meta-right"><span class="cap-num">01</span><span class="cap-tag" data-decrypt-text="Directing &amp; Staging">Directing &amp; Staging</span></span>
           </div>
           <h3 class="cap-title">电影化导演调度与剧作开发</h3>
           <p class="cap-desc">独立贯通故事钩子、潜台词博弈到分场剧本与成片剪辑。严守可信焦距透视、180° 视线轴线、真实肤质纹理与环境拟音留白，拒绝塑料磨皮与无动机运镜。</p>
         </div>
       </article>
 
-      <article class="prox-card cap-card" data-anim-item>
+      <article class="prox-card cap-card" data-anim-item data-tilt-max="5">
         <div>
           <div class="cap-top">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-bolt"/></svg></span>
-            <span class="cap-meta-right"><span class="cap-num">02</span><span class="cap-tag">Skill Compiler · 18 Tools</span></span>
+            <span class="glass-icon porcelain-tile icon-tile" data-glass-tone="indigo"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-bolt"/></svg></span></span>
+            <span class="cap-meta-right"><span class="cap-num">02</span><span class="cap-tag" data-decrypt-text="Skill Compiler · 18 Tools">Skill Compiler · 18 Tools</span></span>
           </div>
           <h3 class="cap-title">Skill 架构编译与参考图解耦</h3>
           <p class="cap-desc">开源 18 套专项 Skill 与创作工具，将导演试戏、编剧窄修、翻唱拆段、角色设定板、十机位场景锁与声音设计代码化；隔离面部、姿态与空间参考职责。</p>
         </div>
       </article>
 
-      <article class="prox-card cap-card" data-anim-item>
+      <article class="prox-card cap-card" data-anim-item data-tilt-max="5">
         <div>
           <div class="cap-top">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-layers"/></svg></span>
-            <span class="cap-meta-right"><span class="cap-num">03</span><span class="cap-tag">Multi-Agent &amp; 6-Layer CV</span></span>
+            <span class="glass-icon porcelain-tile icon-tile" data-glass-tone="cyan"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-layers"/></svg></span></span>
+            <span class="cap-meta-right"><span class="cap-num">03</span><span class="cap-tag" data-decrypt-text="Multi-Agent &amp; 6-Layer CV">Multi-Agent &amp; 6-Layer CV</span></span>
           </div>
           <h3 class="cap-title">多模协同工作台与 CV 防串染</h3>
           <p class="cap-desc">研发多模圆桌会审、专席子 Agent、实名设定维基、段落版本锁定（v1→v2）与本地目录直连同步；自研六层 CV 算法自动遮挡三格角色板正面小头根治特写漂移。</p>
         </div>
       </article>
 
-      <article class="prox-card cap-card" data-anim-item>
+      <article class="prox-card cap-card" data-anim-item data-tilt-max="5">
         <div>
           <div class="cap-top">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-cpu"/></svg></span>
-            <span class="cap-meta-right"><span class="cap-num">04</span><span class="cap-tag">BF16 LoRA · SFT &amp; DPO</span></span>
+            <span class="glass-icon porcelain-tile icon-tile" data-glass-tone="violet"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-cpu"/></svg></span></span>
+            <span class="cap-meta-right"><span class="cap-num">04</span><span class="cap-tag" data-decrypt-text="BF16 LoRA · SFT &amp; DPO">BF16 LoRA · SFT &amp; DPO</span></span>
           </div>
           <h3 class="cap-title">垂类多模态微调与评估数据飞轮</h3>
           <p class="cap-desc">构建影视编导专属数据清洗与蒸馏闭环（自动沉淀 SFT 语料、DPO 纠偏偏好对与 Badcase 样本），结合视觉局部裁切审片在云端 H100 落地原生 BF16 LoRA 微调与盲测。</p>
         </div>
       </article>
 
-      <article class="prox-card cap-card" data-anim-item>
+      <article class="prox-card cap-card" data-anim-item data-tilt-max="5">
         <div>
           <div class="cap-top">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-cube"/></svg></span>
-            <span class="cap-meta-right"><span class="cap-num">05</span><span class="cap-tag">WebGL2 / GLSL · DSP · 3D</span></span>
+            <span class="glass-icon porcelain-tile icon-tile" data-glass-tone="royal"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-cube"/></svg></span></span>
+            <span class="cap-meta-right"><span class="cap-num">05</span><span class="cap-tag" data-decrypt-text="WebGL2 / GLSL · DSP · 3D">WebGL2 / GLSL · DSP · 3D</span></span>
           </div>
           <h3 class="cap-title">程序化确定性音画与三维空间探索</h3>
           <p class="cap-desc">研发帧索引驱动的全代码渲染管线（双通道裸眼 3D 视差、自定义 GLSL 着色器与 Python DSP 锁帧原声合成），推进 <code class="inline-code">.cube</code> 3D LUT 解算、Blender 与 WebGPU 深度估计。</p>
         </div>
       </article>
 
-      <article class="prox-card cap-card" data-anim-item>
+      <article class="prox-card cap-card" data-anim-item data-tilt-max="5">
         <div>
           <div class="cap-top">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-shield"/></svg></span>
-            <span class="cap-meta-right"><span class="cap-num">06</span><span class="cap-tag">Native Desktop &amp; Gateway</span></span>
+            <span class="glass-icon porcelain-tile icon-tile" data-glass-tone="teal"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-shield"/></svg></span></span>
+            <span class="cap-meta-right"><span class="cap-num">06</span><span class="cap-tag" data-decrypt-text="Native Desktop &amp; Gateway">Native Desktop &amp; Gateway</span></span>
           </div>
           <h3 class="cap-title">原生桌面跨端自动化与高可用网关</h3>
           <p class="cap-desc">研发 C# / WebView2 托盘桌面端 + Playwright/分片续传双通道生产力套件（多画幅精裁与数据回流），运维 7×24h Linux 流式推理网关、共享前缀缓存与超分弹性唤醒。</p>
@@ -2656,9 +3372,9 @@
                 <h2 class="sec-heading">晚上睡不赵 · ZFilm 影视创作台</h2>
               </div>
               <div class="studio-cta-group">
-                <a id="cardStudioBtn" class="pill-btn primary nav-cta" data-magnetic href="/studio">
+                <a id="cardStudioBtn" class="pill-btn primary nav-cta rb-star-border" data-magnetic href="/studio">
                   <span id="cardStudioDot" class="live-dot"></span>
-                  <span id="cardStudioLabel">进入在线创作台</span>
+                  <span id="cardStudioLabel" class="rb-shiny-text">进入在线创作台</span>
                   <svg class="ico arrow-right"><use href="#ico-arrow-right"/></svg>
                 </a>
                 <a class="pill-btn nav-cta" data-magnetic href="https://github.com/mariozhaofan-pixel/zfilm" target="_blank" rel="noopener noreferrer">
@@ -2682,7 +3398,13 @@
             </div>
 
             <div class="stepper-track" id="pipelineStepper" role="tablist">
-              <button type="button" class="step-node active" data-step="0" role="tab" aria-selected="true"><span class="step-idx">01</span><span>剧本诊断</span></button>
+              <div class="true-focus-frame" id="pipelineTrueFocus" data-true-focus aria-hidden="true">
+                <span class="tf-corner tl"></span>
+                <span class="tf-corner tr"></span>
+                <span class="tf-corner bl"></span>
+                <span class="tf-corner br"></span>
+              </div>
+              <button type="button" class="step-node active is-tf-focused" data-step="0" role="tab" aria-selected="true"><span class="step-idx">01</span><span>剧本诊断</span></button>
               <button type="button" class="step-node" data-step="1" role="tab" aria-selected="false"><span class="step-idx">02</span><span>实名维基</span></button>
               <button type="button" class="step-node" data-step="2" role="tab" aria-selected="false"><span class="step-idx">03</span><span>角色板定妆</span></button>
               <button type="button" class="step-node" data-step="3" role="tab" aria-selected="false"><span class="step-idx">04</span><span>圆桌五栏分镜</span></button>
@@ -2698,9 +3420,9 @@
             </div>
           </div>
 
-          <div class="studio-optical-card">
-            <img src="/assets/zfilm_optical_still.webp?v=10.8" width="960" height="640" decoding="async" loading="lazy" alt="ZFilm 光学玻璃胶片与透镜视觉" />
-            <span class="optical-card-badge">ZFilm Workbench · Frame &amp; Optics</span>
+          <div class="studio-optical-card" id="studioOpticalCard">
+            <img src="/assets/zfilm_bento_optics_v12.webp?v=12.0" width="960" height="640" decoding="async" loading="lazy" alt="ZFilm 哑黑电影变形宽银幕镜头组与蓝宝石棱镜胶片折射视觉" />
+            <span class="optical-card-badge" id="studioOpticalBadge">ZFilm Workbench · Anamorphic &amp; Optics</span>
           </div>
         </div>
       </div>
@@ -2742,312 +3464,312 @@
 
     <div class="skills-matrix-grid proximity-grid" id="skillsGrid" data-proximity-grid data-anim-stagger>
       <!-- I. Directing & Camera Staging (4) -->
-      <a class="prox-card skill-card" data-anim-item data-cat="directing" href="https://github.com/mariozhaofan-pixel/director-seedance-prompt" target="_blank" rel="noopener noreferrer">
+      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="directing" href="https://github.com/mariozhaofan-pixel/director-seedance-prompt" target="_blank" rel="noopener noreferrer">
         <div class="skill-head">
           <div class="skill-title-group">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-aperture"/></svg></span>
+            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-aperture"/></svg></span></span>
             <div class="skill-title-stack">
               <span class="skill-name-zh">导演 Seedance Prompt</span>
               <span class="skill-slug">director-seedance-prompt</span>
             </div>
           </div>
-          <span class="skill-head-right"><span class="skill-idx-tag">#01</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
+          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#01">#01</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
         </div>
         <div class="skill-meta-row">
-          <span class="skill-io-pill">Script → 5-Col CUT</span>
+          <span class="skill-io-pill" data-decrypt-text="Script → 5-Col CUT">Script → 5-Col CUT</span>
         </div>
         <p class="skill-summary">核心导演编译引擎：覆盖导演提案、分镜试戏、成片诊断、角色板预制、微表演与对白动作调度及续写修尾。</p>
       </a>
 
-      <a class="prox-card skill-card" data-anim-item data-cat="directing" href="https://github.com/mariozhaofan-pixel/cover-performance-director" target="_blank" rel="noopener noreferrer">
+      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="directing" href="https://github.com/mariozhaofan-pixel/cover-performance-director" target="_blank" rel="noopener noreferrer">
         <div class="skill-head">
           <div class="skill-title-group">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-mic"/></svg></span>
+            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-mic"/></svg></span></span>
             <div class="skill-title-stack">
               <span class="skill-name-zh">翻唱表演导演</span>
               <span class="skill-slug">cover-performance-director</span>
             </div>
           </div>
-          <span class="skill-head-right"><span class="skill-idx-tag">#02</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
+          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#02">#02</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
         </div>
         <div class="skill-meta-row">
-          <span class="skill-io-pill">Song → ≤30s Shots</span>
+          <span class="skill-io-pill" data-decrypt-text="Song → ≤30s Shots">Song → ≤30s Shots</span>
         </div>
         <p class="skill-summary">自动分离歌曲人声与伴奏、识别歌词并按乐句拆分为 ≤30 秒段落，结合角色场景编译清唱、弹唱与翻唱提示词。</p>
       </a>
 
-      <a class="prox-card skill-card" data-anim-item data-cat="directing" href="https://github.com/mariozhaofan-pixel/product-showcase-tvc-seedance-prompt" target="_blank" rel="noopener noreferrer">
+      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="directing" href="https://github.com/mariozhaofan-pixel/product-showcase-tvc-seedance-prompt" target="_blank" rel="noopener noreferrer">
         <div class="skill-head">
           <div class="skill-title-group">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-cube"/></svg></span>
+            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-cube"/></svg></span></span>
             <div class="skill-title-stack">
               <span class="skill-name-zh">单品展示 TVC 导演</span>
               <span class="skill-slug">product-showcase-tvc-seedance-prompt</span>
             </div>
           </div>
-          <span class="skill-head-right"><span class="skill-idx-tag">#03</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
+          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#03">#03</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
         </div>
         <div class="skill-meta-row">
-          <span class="skill-io-pill">Packshot → 30s TVC</span>
+          <span class="skill-io-pill" data-decrypt-text="Packshot → 30s TVC">Packshot → 30s TVC</span>
         </div>
         <p class="skill-summary">将单张或多角度产品图编译为产品本体绝对主导的 30 秒商业展示型 TVC 提示词，覆盖微距材质与 Hero Shot。</p>
       </a>
 
-      <a class="prox-card skill-card" data-anim-item data-cat="directing" href="https://github.com/mariozhaofan-pixel/universal-transformation-director" target="_blank" rel="noopener noreferrer">
+      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="directing" href="https://github.com/mariozhaofan-pixel/universal-transformation-director" target="_blank" rel="noopener noreferrer">
         <div class="skill-head">
           <div class="skill-title-group">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-sparkles"/></svg></span>
+            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-sparkles"/></svg></span></span>
             <div class="skill-title-stack">
               <span class="skill-name-zh">通用变身与变形导演</span>
               <span class="skill-slug">universal-transformation-director</span>
             </div>
           </div>
-          <span class="skill-head-right"><span class="skill-idx-tag">#04</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
+          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#04">#04</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
         </div>
         <div class="skill-meta-row">
-          <span class="skill-io-pill">Morph → VFX Sequence</span>
+          <span class="skill-io-pill" data-decrypt-text="Morph → VFX Sequence">Morph → VFX Sequence</span>
         </div>
         <p class="skill-summary">锁定变身前后目标形态参考图，自动匹配机械重组、纳米附着、液态塑形等物理机制拆解连续变形分镜。</p>
       </a>
 
       <!-- II. Screenwriting, Reverse-Storyboard & Narrative (3) -->
-      <a class="prox-card skill-card" data-anim-item data-cat="story" href="https://github.com/mariozhaofan-pixel/screenplay-generator-skill" target="_blank" rel="noopener noreferrer">
+      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="story" href="https://github.com/mariozhaofan-pixel/screenplay-generator-skill" target="_blank" rel="noopener noreferrer">
         <div class="skill-head">
           <div class="skill-title-group">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-script"/></svg></span>
+            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-script"/></svg></span></span>
             <div class="skill-title-stack">
               <span class="skill-name-zh">爆款编剧 Skill</span>
               <span class="skill-slug">screenplay-generator-skill</span>
             </div>
           </div>
-          <span class="skill-head-right"><span class="skill-idx-tag">#05</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
+          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#05">#05</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
         </div>
         <div class="skill-meta-row">
-          <span class="skill-io-pill">Hook → Screenplay</span>
+          <span class="skill-io-pill" data-decrypt-text="Hook → Screenplay">Hook → Screenplay</span>
         </div>
         <p class="skill-summary">将口述创意或大纲发展为可演的中文 Markdown 剧本，聚焦人物动机、反转与表演细节，支持窄修与飞书协同。</p>
       </a>
 
-      <a class="prox-card skill-card" data-anim-item data-cat="story" href="https://github.com/mariozhaofan-pixel/video-reverse-storyboard" target="_blank" rel="noopener noreferrer">
+      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="story" href="https://github.com/mariozhaofan-pixel/video-reverse-storyboard" target="_blank" rel="noopener noreferrer">
         <div class="skill-head">
           <div class="skill-title-group">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-film"/></svg></span>
+            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-film"/></svg></span></span>
             <div class="skill-title-stack">
               <span class="skill-name-zh">视频全帧反推与剧本交付</span>
               <span class="skill-slug">video-reverse-storyboard</span>
             </div>
           </div>
-          <span class="skill-head-right"><span class="skill-idx-tag">#06</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
+          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#06">#06</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
         </div>
         <div class="skill-meta-row">
-          <span class="skill-io-pill">Full Frame → Script</span>
+          <span class="skill-io-pill" data-decrypt-text="Full Frame → Script">Full Frame → Script</span>
         </div>
         <p class="skill-summary">以持久账本全帧审阅画面并完整听析音轨，拒绝抽帧猜测，按摄影机视锥内可见构图还原拉片分镜与标准剧本。</p>
       </a>
 
-      <a class="prox-card skill-card" data-anim-item data-cat="story" href="https://github.com/mariozhaofan-pixel/horror-dialogue" target="_blank" rel="noopener noreferrer">
+      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="story" href="https://github.com/mariozhaofan-pixel/horror-dialogue" target="_blank" rel="noopener noreferrer">
         <div class="skill-head">
           <div class="skill-title-group">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-chat-film"/></svg></span>
+            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-chat-film"/></svg></span></span>
             <div class="skill-title-stack">
               <span class="skill-name-zh">恐怖对话短片引擎</span>
               <span class="skill-slug">horror-dialogue</span>
             </div>
           </div>
-          <span class="skill-head-right"><span class="skill-idx-tag">#07</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
+          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#07">#07</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
         </div>
         <div class="skill-meta-row">
-          <span class="skill-io-pill">Dialogue → UI Film</span>
+          <span class="skill-io-pill" data-decrypt-text="Dialogue → UI Film">Dialogue → UI Film</span>
         </div>
         <p class="skill-summary">将对白点子编译为聊天界面、朋友圈、群聊与手机录屏叙事悬疑短片，自带深色界面、打字拟音与本地渲染器。</p>
       </a>
 
       <!-- III. Character Boards, Scene Consistency & Visual Assets (5) -->
-      <a class="prox-card skill-card" data-anim-item data-cat="visual" href="https://github.com/mariozhaofan-pixel/scene-image-consistency-skill" target="_blank" rel="noopener noreferrer">
+      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="visual" href="https://github.com/mariozhaofan-pixel/scene-image-consistency-skill" target="_blank" rel="noopener noreferrer">
         <div class="skill-head">
           <div class="skill-title-group">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-layers"/></svg></span>
+            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-layers"/></svg></span></span>
             <div class="skill-title-stack">
               <span class="skill-name-zh">十机位场景一致性 Skill</span>
               <span class="skill-slug">scene-image-consistency-skill</span>
             </div>
           </div>
-          <span class="skill-head-right"><span class="skill-idx-tag">#08</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
+          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#08">#08</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
         </div>
         <div class="skill-meta-row">
-          <span class="skill-io-pill">2×Anchor → 10 Cams</span>
+          <span class="skill-io-pill" data-decrypt-text="2×Anchor → 10 Cams">2×Anchor → 10 Cams</span>
         </div>
         <p class="skill-summary">基于双母图空间锚定与十个独立摄影机视角路由，锁定房间陈设、朝向与光影结构，确保跨镜头环境连续不穿帮。</p>
       </a>
 
-      <a class="prox-card skill-card" data-anim-item data-cat="visual" href="https://github.com/mariozhaofan-pixel/four-grid-character-board" target="_blank" rel="noopener noreferrer">
+      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="visual" href="https://github.com/mariozhaofan-pixel/four-grid-character-board" target="_blank" rel="noopener noreferrer">
         <div class="skill-head">
           <div class="skill-title-group">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-grid"/></svg></span>
+            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-grid"/></svg></span></span>
             <div class="skill-title-stack">
               <span class="skill-name-zh">四宫格角色设定板 Skill</span>
               <span class="skill-slug">four-grid-character-board</span>
             </div>
           </div>
-          <span class="skill-head-right"><span class="skill-idx-tag">#09</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
+          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#09">#09</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
         </div>
         <div class="skill-meta-row">
-          <span class="skill-io-pill">4-View Identity Lock</span>
+          <span class="skill-io-pill" data-decrypt-text="4-View Identity Lock">4-View Identity Lock</span>
         </div>
         <p class="skill-summary">标准化高一致性四宫格角色定妆板工作流：统一中性影棚光比，一次锁定正面/侧颜骨相与正背面全身服装细节。</p>
       </a>
 
-      <a class="prox-card skill-card" data-anim-item data-cat="visual" href="https://github.com/mariozhaofan-pixel/script-visual-asset-compiler" target="_blank" rel="noopener noreferrer">
+      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="visual" href="https://github.com/mariozhaofan-pixel/script-visual-asset-compiler" target="_blank" rel="noopener noreferrer">
         <div class="skill-head">
           <div class="skill-title-group">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-bolt"/></svg></span>
+            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-bolt"/></svg></span></span>
             <div class="skill-title-stack">
               <span class="skill-name-zh">剧本视觉资产编译器</span>
               <span class="skill-slug">script-visual-asset-compiler</span>
             </div>
           </div>
-          <span class="skill-head-right"><span class="skill-idx-tag">#10</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
+          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#10">#10</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
         </div>
         <div class="skill-meta-row">
-          <span class="skill-io-pill">Script → Asset Specs</span>
+          <span class="skill-io-pill" data-decrypt-text="Script → Asset Specs">Script → Asset Specs</span>
         </div>
         <p class="skill-summary">从分场剧本自动抽取并归并全剧角色、场景与关键道具清单，编译符合定妆与空间一致性规范的视觉资产提示词。</p>
       </a>
 
-      <a class="prox-card skill-card" data-anim-item data-cat="visual" href="https://github.com/mariozhaofan-pixel/anime-to-real" target="_blank" rel="noopener noreferrer">
+      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="visual" href="https://github.com/mariozhaofan-pixel/anime-to-real" target="_blank" rel="noopener noreferrer">
         <div class="skill-head">
           <div class="skill-title-group">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-user-focus"/></svg></span>
+            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-user-focus"/></svg></span></span>
             <div class="skill-title-stack">
               <span class="skill-name-zh">动漫转写实摄影人像</span>
               <span class="skill-slug">anime-to-real</span>
             </div>
           </div>
-          <span class="skill-head-right"><span class="skill-idx-tag">#11</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
+          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#11">#11</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
         </div>
         <div class="skill-meta-row">
-          <span class="skill-io-pill">2D Cel → Real Portrait</span>
+          <span class="skill-io-pill" data-decrypt-text="2D Cel → Real Portrait">2D Cel → Real Portrait</span>
         </div>
         <p class="skill-summary">将二次元或动漫角色转化为真实摄影级头肩肖像，在重建自然皮肤毛发材质的同时精准保留原角色五官辨识度。</p>
       </a>
 
-      <a class="prox-card skill-card" data-anim-item data-cat="visual" href="https://github.com/mariozhaofan-pixel/grid-collage-tool" target="_blank" rel="noopener noreferrer">
+      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="visual" href="https://github.com/mariozhaofan-pixel/grid-collage-tool" target="_blank" rel="noopener noreferrer">
         <div class="skill-head">
           <div class="skill-title-group">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-grid"/></svg></span>
+            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-grid"/></svg></span></span>
             <div class="skill-title-stack">
               <span class="skill-name-zh">宫格拼图与画幅精裁工具</span>
               <span class="skill-slug">grid-collage-tool</span>
             </div>
           </div>
-          <span class="skill-head-right"><span class="skill-idx-tag">#12</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
+          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#12">#12</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
         </div>
         <div class="skill-meta-row">
-          <span class="skill-io-pill">Multi-Aspect Collage</span>
+          <span class="skill-io-pill" data-decrypt-text="Multi-Aspect Collage">Multi-Aspect Collage</span>
         </div>
         <p class="skill-summary">轻量级桌面拼图与构图裁切工具，支持拖拽多选参考图、自定义宫格布局、画幅焦点微调与高分辨率无损导出。</p>
       </a>
 
       <!-- IV. Sound Direction, Color Grading & Audio Tools (3) -->
-      <a class="prox-card skill-card" data-anim-item data-cat="post" href="https://github.com/mariozhaofan-pixel/slate-maple" target="_blank" rel="noopener noreferrer">
+      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="post" href="https://github.com/mariozhaofan-pixel/slate-maple" target="_blank" rel="noopener noreferrer">
         <div class="skill-head">
           <div class="skill-title-group">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-wave"/></svg></span>
+            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-wave"/></svg></span></span>
             <div class="skill-title-stack">
               <span class="skill-name-zh">短片声音导演 · Slate MAPLE</span>
               <span class="skill-slug">slate-maple · short-film-sound-director</span>
             </div>
           </div>
-          <span class="skill-head-right"><span class="skill-idx-tag">#13</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
+          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#13">#13</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
         </div>
         <div class="skill-meta-row">
-          <span class="skill-io-pill">ADR · Foley · SRT</span>
+          <span class="skill-io-pill" data-decrypt-text="ADR · Foley · SRT">ADR · Foley · SRT</span>
         </div>
         <p class="skill-summary">涵盖叙事留白设计、角色配音 ADR、环境动作拟音、MAPLE 声音总索引、分轨混音及实听校时的无标点 SRT 交付。</p>
       </a>
 
-      <a class="prox-card skill-card" data-anim-item data-cat="post" href="https://github.com/mariozhaofan-pixel/reference-lut-generator" target="_blank" rel="noopener noreferrer">
+      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="post" href="https://github.com/mariozhaofan-pixel/reference-lut-generator" target="_blank" rel="noopener noreferrer">
         <div class="skill-head">
           <div class="skill-title-group">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-palette"/></svg></span>
+            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-palette"/></svg></span></span>
             <div class="skill-title-stack">
               <span class="skill-name-zh">参考色彩 LUT 生成器</span>
               <span class="skill-slug">reference-lut-generator</span>
             </div>
           </div>
-          <span class="skill-head-right"><span class="skill-idx-tag">#14</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
+          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#14">#14</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
         </div>
         <div class="skill-meta-row">
-          <span class="skill-io-pill">Ref Frame → .cube LUT</span>
+          <span class="skill-io-pill" data-decrypt-text="Ref Frame → .cube LUT">Ref Frame → .cube LUT</span>
         </div>
         <p class="skill-summary">从参考影片或剧照提取色彩影调，自动解算可复用 <code class="inline-code">.cube</code> 3D LUT 并输出参考/原片/效果三栏实片对比包。</p>
       </a>
 
-      <a class="prox-card skill-card" data-anim-item data-cat="post" href="https://github.com/mariozhaofan-pixel/mgg-to-mp3" target="_blank" rel="noopener noreferrer">
+      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="post" href="https://github.com/mariozhaofan-pixel/mgg-to-mp3" target="_blank" rel="noopener noreferrer">
         <div class="skill-head">
           <div class="skill-title-group">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-mic"/></svg></span>
+            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-mic"/></svg></span></span>
             <div class="skill-title-stack">
               <span class="skill-name-zh">离线音频批量解码工具</span>
               <span class="skill-slug">mgg-to-mp3</span>
             </div>
           </div>
-          <span class="skill-head-right"><span class="skill-idx-tag">#15</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
+          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#15">#15</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
         </div>
         <div class="skill-meta-row">
-          <span class="skill-io-pill">Local Batch Decoder</span>
+          <span class="skill-io-pill" data-decrypt-text="Local Batch Decoder">Local Batch Decoder</span>
         </div>
         <p class="skill-summary">Windows 免安装图形界面批量音频解码转 MP3 实用工具，纯本地离线处理，支持同名防覆盖保护与异常容错跳过。</p>
       </a>
 
       <!-- V. Publishing, Copyright Guard & Network Infra (3) -->
-      <a class="prox-card skill-card" data-anim-item data-cat="ops" href="https://github.com/mariozhaofan-pixel/douyin-publishing-cover" target="_blank" rel="noopener noreferrer">
+      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="ops" href="https://github.com/mariozhaofan-pixel/douyin-publishing-cover" target="_blank" rel="noopener noreferrer">
         <div class="skill-head">
           <div class="skill-title-group">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-douyin"/></svg></span>
+            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-douyin"/></svg></span></span>
             <div class="skill-title-stack">
               <span class="skill-name-zh">抖音发布包与双画幅封面</span>
               <span class="skill-slug">douyin-publishing-cover</span>
             </div>
           </div>
-          <span class="skill-head-right"><span class="skill-idx-tag">#16</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
+          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#16">#16</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
         </div>
         <div class="skill-meta-row">
-          <span class="skill-io-pill">3:4 + 4:3 Dual Cover</span>
+          <span class="skill-io-pill" data-decrypt-text="3:4 + 4:3 Dual Cover">3:4 + 4:3 Dual Cover</span>
         </div>
         <p class="skill-summary">从剧本、角色资产或成片推导系列视觉识别体系，四轮共创标题简介、Tag 及独立构图的 3:4 与 4:3 双封面。</p>
       </a>
 
-      <a class="prox-card skill-card" data-anim-item data-cat="ops" href="https://github.com/mariozhaofan-pixel/douyin-rights-guard" target="_blank" rel="noopener noreferrer">
+      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="ops" href="https://github.com/mariozhaofan-pixel/douyin-rights-guard" target="_blank" rel="noopener noreferrer">
         <div class="skill-head">
           <div class="skill-title-group">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-shield"/></svg></span>
+            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-shield"/></svg></span></span>
             <div class="skill-title-stack">
               <span class="skill-name-zh">抖音原创维权守护</span>
               <span class="skill-slug">douyin-rights-guard</span>
             </div>
           </div>
-          <span class="skill-head-right"><span class="skill-idx-tag">#17</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
+          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#17">#17</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
         </div>
         <div class="skill-meta-row">
-          <span class="skill-io-pill">Evidence &amp; Takedown</span>
+          <span class="skill-io-pill" data-decrypt-text="Evidence &amp; Takedown">Evidence &amp; Takedown</span>
         </div>
         <p class="skill-summary">自动化整理原创权属截图，跨抖音、快手、B 站检索搬运侵权，批量生成画面对照证据与标准化维权统计材料。</p>
       </a>
 
-      <a class="prox-card skill-card" data-anim-item data-cat="ops" href="https://github.com/mariozhaofan-pixel/dns-proxy-guard" target="_blank" rel="noopener noreferrer">
+      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="ops" href="https://github.com/mariozhaofan-pixel/dns-proxy-guard" target="_blank" rel="noopener noreferrer">
         <div class="skill-head">
           <div class="skill-title-group">
-            <span class="porcelain-tile"><svg class="ico"><use href="#ico-cpu"/></svg></span>
+            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-cpu"/></svg></span></span>
             <div class="skill-title-stack">
               <span class="skill-name-zh">DNS 与 WebRTC 双项防漏验收</span>
               <span class="skill-slug">dns-proxy-guard</span>
             </div>
           </div>
-          <span class="skill-head-right"><span class="skill-idx-tag">#18</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
+          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#18">#18</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
         </div>
         <div class="skill-meta-row">
-          <span class="skill-io-pill">DNS / WebRTC Audit</span>
+          <span class="skill-io-pill" data-decrypt-text="DNS / WebRTC Audit">DNS / WebRTC Audit</span>
         </div>
         <p class="skill-summary">检测并修复 Clash Verge / Mihomo 环境下的 DNS、WebRTC 与 UDP 泄漏，结合真实出口与连接链核实跨节点分流保护。</p>
       </a>
@@ -3109,9 +3831,9 @@
           <p class="arc-focus-desc" id="arcFocusDesc">“我一定会回来的”开篇单条破 1,026 万播放（全系列累计超 2,800 万），贯通世界观剧作、角色定妆与动作分镜。</p>
         </div>
 
-        <a id="arcWatchBtn" class="pill-btn primary nav-cta" href="https://www.douyin.com/video/7695029896212483368" target="_blank" rel="noopener noreferrer">
+        <a id="arcWatchBtn" class="pill-btn primary nav-cta rb-star-border" href="https://www.douyin.com/video/7695029896212483368" target="_blank" rel="noopener noreferrer">
           <svg class="ico" style="width:11px;height:11px;"><use href="#ico-play"/></svg>
-          <span id="arcWatchLabel">立即观看原片</span>
+          <span id="arcWatchLabel" class="rb-shiny-text">立即观看原片</span>
           <svg class="ico arrow-diag"><use href="#ico-arrow-up-right"/></svg>
         </a>
       </div>
@@ -3146,35 +3868,42 @@
       <a href="https://www.xinpianchang.com/u11257154" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;white-space:nowrap;">查看全部 17 部实拍作品 ↗</a>
     </div>
 
-    <!-- Geometrically Aligned 4-Column Delivery Axioms Ribbon -->
-    <div class="axioms-ribbon" data-anim-content>
-      <div class="axiom-cell">
+    <!-- ReactBits TrueFocus 4-Column Delivery Axioms Ribbon -->
+    <div class="axioms-ribbon" id="axiomsTrueFocusWrap" data-anim-content>
+      <div class="true-focus-frame" id="axiomsTrueFocus" data-true-focus aria-hidden="true">
+        <span class="tf-corner tl"></span>
+        <span class="tf-corner tr"></span>
+        <span class="tf-corner bl"></span>
+        <span class="tf-corner br"></span>
+      </div>
+      <div class="axiom-cell is-tf-focused" data-axiom-idx="0">
         <strong><span class="axiom-idx">01</span>单变量精确窄修</strong>
         换装则严守骨相与光线，改词则保留动作因果，绝不无故推翻已过审镜头。
       </div>
-      <div class="axiom-cell">
+      <div class="axiom-cell" data-axiom-idx="1">
         <strong><span class="axiom-idx">02</span>参考图职责解耦</strong>
         严格隔离面部、服装姿态与空间环境参考职责，从源头切断多图混取漂移。
       </div>
-      <div class="axiom-cell">
+      <div class="axiom-cell" data-axiom-idx="2">
         <strong><span class="axiom-idx">03</span>物理透视高于磨皮</strong>
         区分画面裁切与重架摄影机位，优先修正遮挡关系、视线轴线与真实光比。
       </div>
-      <div class="axiom-cell">
+      <div class="axiom-cell" data-axiom-idx="3">
         <strong><span class="axiom-idx">04</span>同素材成片率选型</strong>
         拒绝脱离场景的空洞跑分，在真实剧集素材上按动作自洽度与返修工时选型。
       </div>
     </div>
 
-    <!-- macOS Gaussian Proximity-Magnification Contact Dock -->
+    <!-- ReactBits Gaussian Proximity-Magnification Contact Dock with Floating Tooltips -->
     <div id="contact" class="connect-strip" data-anim-content>
       <div>
         <div class="connect-copy-title">开放技术交流、团队岗位沟通与项目合作</div>
         <div class="connect-copy-sub">AIGC 导演 · AI 影视工作流研发 · Skill / Agent 工程岗位与管线定制</div>
       </div>
 
-      <div class="mag-dock" id="magDock">
+      <div class="mag-dock" id="magDock" data-rb-dock>
         <button type="button" class="dock-item" data-copy="mariozhaofan@gmail.com">
+          <span class="dock-tooltip" aria-hidden="true">点击复制直联邮箱</span>
           <div>
             <span class="dock-k">Email · 点击复制</span>
             <span class="dock-v copy-lbl">mariozhaofan@gmail.com</span>
@@ -3183,6 +3912,7 @@
         </button>
 
         <button type="button" class="dock-item" data-copy="MARIOZHAOFAN">
+          <span class="dock-tooltip" aria-hidden="true">点击复制微信号</span>
           <div>
             <span class="dock-k">WeChat · 点击复制</span>
             <span class="dock-v copy-lbl">MARIOZHAOFAN</span>
@@ -3191,6 +3921,7 @@
         </button>
 
         <a class="dock-item" href="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" target="_blank" rel="noopener noreferrer">
+          <span class="dock-tooltip" aria-hidden="true">抖音 138.9万获赞 · 35部AI短片</span>
           <div>
             <span class="dock-k">Douyin · AI成片</span>
             <span class="dock-v">@晚上睡不赵</span>
@@ -3199,6 +3930,7 @@
         </a>
 
         <a class="dock-item" href="https://www.xinpianchang.com/u11257154" target="_blank" rel="noopener noreferrer">
+          <span class="dock-tooltip" aria-hidden="true">新片场实名制片人 · 17部商业代表作</span>
           <div>
             <span class="dock-k">新片场 · 17部实拍</span>
             <span class="dock-v">赵立豪</span>
@@ -3207,6 +3939,7 @@
         </a>
 
         <a class="dock-item" href="https://github.com/mariozhaofan-pixel" target="_blank" rel="noopener noreferrer">
+          <span class="dock-tooltip" aria-hidden="true">GitHub · 19个公开开源仓库</span>
           <div>
             <span class="dock-k">GitHub · 19 Repos</span>
             <span class="dock-v">@mariozhaofan-pixel</span>
@@ -3303,25 +4036,877 @@
     });
   });
 
-  // Top Optical Scroll Hairline
-  const updateScrollProgress = () => {
-    const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    document.documentElement.style.setProperty("--scroll-p", Math.min(1, Math.max(0, window.scrollY / maxS)).toFixed(4));
-  };
-  window.addEventListener("scroll", updateScrollProgress, { passive: true });
-  updateScrollProgress();
+  // Top Optical Scroll Hairline (Single-Node GPU Compositor Transform, Zero :root RecalcStyle!)
+  const scrollProgEl = document.querySelector(".scroll-hairline");
+  let cachedMaxScroll = 1;
+  let lastScrollEventTs = 0;
+  let scrollHairlineRaf = 0;
 
-  // 1. 3D Vertical Slot-Reel Role Ticker
-  const tickerTrack = $("roleTickerTrack");
-  if (tickerTrack && !reducedMotion) {
-    let roleIdx = 0;
-    const count = tickerTrack.children.length;
+  const refreshMaxScrollCache = () => {
+    cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  };
+  const flushScrollHairline = () => {
+    scrollHairlineRaf = 0;
+    if (!scrollProgEl) return;
+    const p = Math.min(1, Math.max(0, window.scrollY / cachedMaxScroll));
+    scrollProgEl.style.transform = "scaleX(" + p.toFixed(4) + ")";
+  };
+  const updateScrollProgress = (recomputeHeight) => {
+    if (recomputeHeight !== false) refreshMaxScrollCache();
+    if (!scrollHairlineRaf) scrollHairlineRaf = requestAnimationFrame(flushScrollHairline);
+  };
+  window.addEventListener("scroll", () => {
+    lastScrollEventTs = performance.now();
+    if (!scrollHairlineRaf) scrollHairlineRaf = requestAnimationFrame(flushScrollHairline);
+  }, { passive: true });
+  window.addEventListener("resize", () => updateScrollProgress(true), { passive: true });
+  window.addEventListener("load", () => updateScrollProgress(true), { once: true });
+  refreshMaxScrollCache();
+  flushScrollHairline();
+
+  // 1A. ReactBits Iridescence Pearlescent Fluid Shader Background Loader (with CSS Aurora Fallback)
+  function mountIridescenceBackground() {
+    const bgCanvas = $("zfIridescenceBg");
+    const stage = $("zfAmbientStage") || (bgCanvas && bgCanvas.closest(".ambient-stage"));
+    if (!bgCanvas) return;
+    let canOffscreenGL = false;
+    if (typeof OffscreenCanvas === "function" && typeof bgCanvas.transferControlToOffscreen === "function" && typeof Worker === "function") {
+      try {
+        const probe = new OffscreenCanvas(2, 2);
+        canOffscreenGL = Boolean(probe.getContext("webgl2") || probe.getContext("webgl"));
+      } catch {
+        canOffscreenGL = false;
+      }
+    }
+    const boot = () => {
+      if (typeof window.mountZFilmIridescenceBg !== "function") return;
+      try {
+        window.mountZFilmIridescenceBg(bgCanvas, {
+          useWorker: canOffscreenGL,
+          dprScale: 0.5,
+          onReady: () => { if (stage) stage.classList.add("iridescence-live"); }
+        });
+      } catch {}
+    };
+    if (typeof window.mountZFilmIridescenceBg === "function") {
+      boot();
+      return;
+    }
+    const s = document.createElement("script");
+    s.src = "/assets/zfilm_iridescence_bg.js?v=12.0";
+    s.async = true;
+    s.onload = boot;
+    s.onerror = () => {};
+    document.head.appendChild(s);
+  }
+  mountIridescenceBackground();
+
+  // 1B. ReactBits ClickSpark (Global 8-Ray Optical Caliper Starburst, Zero Idle RAF)
+  function mountClickSpark() {
+    const cvs = $("zfClickSparkCanvas");
+    if (!cvs || reducedMotion) return;
+    const ctx = cvs.getContext("2d");
+    if (!ctx) return;
+    let w = 0, h = 0, dpr = 1;
+    const syncSize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth || 1280;
+      h = window.innerHeight || 800;
+      cvs.width = Math.max(1, Math.round(w * dpr));
+      cvs.height = Math.max(1, Math.round(h * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    syncSize();
+    window.addEventListener("resize", syncSize, { passive: true });
+
+    const bursts = [];
+    let rafId = 0;
+    const DURATION = 380;
+    const RAY_COUNT = 8;
+    const RADIUS = 16.5;
+    const RAY_LEN = 7.5;
+
+    const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
+    const renderSparks = (now) => {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i];
+        const rawT = (now - b.t0) / DURATION;
+        if (rawT >= 1) {
+          bursts.splice(i, 1);
+          continue;
+        }
+        const e = easeOutExpo(Math.max(0, rawT));
+        const fade = Math.pow(1 - rawT, 1.35);
+
+        const sc = b.sc || 1;
+        // Micro optical reticle ring
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, (2.2 + e * 9.5) * sc, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(37, 99, 235, ${(fade * 0.34).toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // 8 slender cobalt/indigo optical rays
+        for (let k = 0; k < RAY_COUNT; k++) {
+          const ang = b.rot + (k * Math.PI * 2) / RAY_COUNT;
+          const rStart = (2.5 + e * RADIUS) * sc;
+          const rEnd = rStart + RAY_LEN * sc * (1 - e * 0.68);
+          const x1 = b.x + Math.cos(ang) * rStart;
+          const y1 = b.y + Math.sin(ang) * rStart;
+          const x2 = b.x + Math.cos(ang) * rEnd;
+          const y2 = b.y + Math.sin(ang) * rEnd;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.strokeStyle = k % 2 === 0
+            ? `rgba(37, 99, 235, ${(fade * 0.92).toFixed(3)})`
+            : `rgba(79, 70, 229, ${(fade * 0.86).toFixed(3)})`;
+          ctx.lineWidth = 1.55;
+          ctx.lineCap = "round";
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      if (bursts.length > 0) {
+        rafId = requestAnimationFrame(renderSparks);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    let clickSparkEnabled = true;
+    let clickSparkScale = 1;
+    window.addEventListener("zf:optics-tune", (ev) => {
+      const d = (ev && ev.detail) || {};
+      if (d.clickSpark !== undefined) clickSparkEnabled = Boolean(d.clickSpark);
+      if (d.sparkEnabled !== undefined) clickSparkEnabled = Boolean(d.sparkEnabled);
+      if (Number.isFinite(Number(d.sparkScale))) clickSparkScale = Math.max(0, Math.min(2, Number(d.sparkScale)));
+    });
+
+    window.addEventListener("pointerdown", (e) => {
+      if (document.hidden || !clickSparkEnabled || clickSparkScale <= 0.02) return;
+      bursts.push({
+        x: e.clientX,
+        y: e.clientY,
+        t0: performance.now(),
+        rot: (Math.random() - 0.5) * 0.35,
+        sc: clickSparkScale
+      });
+      if (bursts.length > 10) bursts.shift();
+      if (!rafId) rafId = requestAnimationFrame(renderSparks);
+    }, { passive: true });
+  }
+  mountClickSpark();
+
+  // 1C. Top Navigation Live Scroll Active Section Pill (Zero-Thrash Cached Offsets + rAF Coalesced)
+  let refreshNavSectionOffsets = () => {};
+  function mountNavActivePill() {
+    const nav = $("mainNavLinks");
+    const pill = $("navActivePill");
+    if (!nav || !pill) return;
+    const links = Array.from(nav.querySelectorAll("a[data-nav-sec]"));
+    const sections = links.map((a) => ({
+      link: a,
+      id: a.getAttribute("data-nav-sec") || "",
+      sec: document.getElementById(a.getAttribute("data-nav-sec") || ""),
+      top: 0,
+      linkLeft: 0,
+      linkW: 0
+    })).filter((x) => x.sec);
+
+    let currentId = null;
+    let navHovered = false;
+    let navRaf = 0;
+
+    const cacheNavGeometry = () => {
+      if (window.innerWidth <= 1080) return;
+      const sy = window.scrollY;
+      for (const item of sections) {
+        item.top = item.sec.getBoundingClientRect().top + sy;
+        item.linkLeft = item.link.offsetLeft;
+        item.linkW = item.link.offsetWidth;
+      }
+    };
+
+    const syncPillToItem = (item) => {
+      if (!item || window.innerWidth <= 1080 || item.linkW < 8) {
+        pill.classList.remove("is-active");
+        return;
+      }
+      pill.style.width = `${item.linkW}px`;
+      pill.style.transform = `translate3d(${item.linkLeft}px, 0, 0)`;
+      pill.classList.add("is-active");
+    };
+
+    const evaluateActiveSection = (forceSync) => {
+      navRaf = 0;
+      if (window.innerWidth <= 1080) {
+        if (currentId !== "") {
+          currentId = "";
+          pill.classList.remove("is-active");
+        }
+        return;
+      }
+      const sy = window.scrollY;
+      const probeY = sy + Math.min(240, window.innerHeight * 0.32);
+      const nearBottom = sy >= cachedMaxScroll - 48;
+      let picked = null;
+      if (nearBottom && sections.length) {
+        picked = sections[sections.length - 1];
+      } else {
+        for (const item of sections) {
+          if (probeY >= item.top - 40) picked = item;
+        }
+      }
+      const nextId = picked ? picked.id : "";
+      if (nextId !== currentId || forceSync) {
+        currentId = nextId;
+        links.forEach((a) => a.classList.toggle("is-current", a.getAttribute("data-nav-sec") === currentId));
+        if (!navHovered) {
+          if (picked) syncPillToItem(picked);
+          else pill.classList.remove("is-active");
+        }
+      }
+    };
+
+    refreshNavSectionOffsets = () => {
+      cacheNavGeometry();
+      evaluateActiveSection(true);
+    };
+
+    window.addEventListener("scroll", () => {
+      if (!navRaf && window.innerWidth > 1080) {
+        navRaf = requestAnimationFrame(() => evaluateActiveSection(false));
+      }
+    }, { passive: true });
+    window.addEventListener("resize", refreshNavSectionOffsets, { passive: true });
+    window.addEventListener("load", refreshNavSectionOffsets, { once: true });
+    sections.forEach((item) => {
+      item.link.addEventListener("mouseenter", () => {
+        navHovered = true;
+        item.linkLeft = item.link.offsetLeft;
+        item.linkW = item.link.offsetWidth;
+        syncPillToItem(item);
+      });
+    });
+    nav.addEventListener("mouseleave", () => {
+      navHovered = false;
+      evaluateActiveSection(true);
+    });
+    requestAnimationFrame(refreshNavSectionOffsets);
+  }
+  mountNavActivePill();
+
+  // 1D. ReactBits DecryptedText Sequential Optical Timecode & Badge Decoder
+  const DECRYPT_GLYPHS = "01/:·+<>[]ABCDEF";
+  function runDecryptText(el, durationMs) {
+    if (!el || reducedMotion) return;
+    const orig = el.getAttribute("data-decrypt-text") || el.textContent || "";
+    if (!orig) return;
+    const now = performance.now();
+    if (el._decBusy && now - el._decStart < 180) return;
+    if (el._decRaf) cancelAnimationFrame(el._decRaf);
+    el._decBusy = true;
+    el._decStart = now;
+    const dur = durationMs || 460;
+    const chars = Array.from(orig);
+    const len = chars.length;
+
+    const step = (ts) => {
+      const p = Math.min(1, (ts - now) / dur);
+      if (p >= 1) {
+        el.textContent = orig;
+        el._decBusy = false;
+        el._decRaf = 0;
+        return;
+      }
+      const locked = Math.floor(p * len);
+      let out = "";
+      for (let i = 0; i < len; i++) {
+        const ch = chars[i];
+        if (i < locked || ch === " " || ch === "·" || ch === "→") {
+          out += ch;
+        } else {
+          out += DECRYPT_GLYPHS[(i * 7 + Math.floor(ts * 0.06)) % DECRYPT_GLYPHS.length];
+        }
+      }
+      el.textContent = out;
+      el._decRaf = requestAnimationFrame(step);
+    };
+    el._decRaf = requestAnimationFrame(step);
+  }
+
+  function mountDecryptedTextInteractions() {
+    const heroPlaque = $("heroTechPlaque");
+    const heroPlaqueRow = $("heroStatusPlaque");
+    if (heroPlaque) {
+      setTimeout(() => runDecryptText(heroPlaque, 620), 140);
+      if (heroPlaqueRow) {
+        heroPlaqueRow.addEventListener("pointerenter", () => runDecryptText(heroPlaque, 520));
+      }
+    }
+    document.querySelectorAll(".cap-card").forEach((card) => {
+      const tag = card.querySelector(".cap-tag[data-decrypt-text]");
+      if (tag) card.addEventListener("pointerenter", () => runDecryptText(tag, 380));
+    });
+    document.querySelectorAll(".skill-card").forEach((card) => {
+      const idxEl = card.querySelector(".skill-idx-tag[data-decrypt-text]");
+      const ioEl = card.querySelector(".skill-io-pill[data-decrypt-text]");
+      card.addEventListener("pointerenter", () => {
+        if (idxEl) runDecryptText(idxEl, 300);
+        if (ioEl) runDecryptText(ioEl, 400);
+      });
+    });
+  }
+  mountDecryptedTextInteractions();
+
+  // 1E. ReactBits RotatingText (3D Per-Character Spring Flip)
+  function mountRotatingText() {
+    const box = $("heroRotatingRole");
+    if (!box) return;
+    let roles = ["电影化视听导演", "19仓开源架构师", "实拍影视制片人", "多模态系统研发"];
+    try {
+      const parsed = JSON.parse(box.getAttribute("data-rotating-text") || "[]");
+      if (Array.isArray(parsed) && parsed.length > 1) roles = parsed;
+    } catch {}
+
+    let rIdx = 0;
+    const renderChars = (str, prepClass) => {
+      box.innerHTML = "";
+      Array.from(str).forEach((ch, i) => {
+        const sp = document.createElement("span");
+        sp.className = "rt-char" + (prepClass ? ` ${prepClass}` : "");
+        sp.style.setProperty("--char-i", String(i));
+        sp.textContent = ch === " " ? "\u00A0" : ch;
+        box.appendChild(sp);
+      });
+    };
+
+    renderChars(roles[0], "");
+    if (reducedMotion) return;
+
     setInterval(() => {
       if (document.hidden) return;
-      roleIdx = (roleIdx + 1) % count;
-      tickerTrack.style.transform = `translate3d(0, -${roleIdx * 18}px, 0)`;
-    }, 3000);
+      const curSpans = Array.from(box.querySelectorAll(".rt-char"));
+      curSpans.forEach((sp) => sp.classList.add("is-out"));
+      const nextIdx = (rIdx + 1) % roles.length;
+      rIdx = nextIdx;
+      setTimeout(() => {
+        renderChars(roles[nextIdx], "is-in-prep");
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            box.querySelectorAll(".rt-char").forEach((sp) => sp.classList.remove("is-in-prep"));
+          });
+        });
+      }, 110);
+    }, 3400);
   }
+  mountRotatingText();
+
+  // 1F. ReactBits BlurText Word-Group Spring Reveal (with VRAM Filter Release)
+  function mountBlurText() {
+    const words = Array.from(document.querySelectorAll(".rb-blur-word"));
+    if (!words.length) return;
+    if (reducedMotion) {
+      words.forEach((w) => w.classList.add("is-revealed", "bw-settled"));
+      return;
+    }
+    requestAnimationFrame(() => {
+      words.forEach((w, idx) => {
+        const bi = Number(w.style.getPropertyValue("--bw-i") || idx);
+        w.classList.add("is-revealed");
+        setTimeout(() => w.classList.add("bw-settled"), 740 + bi * 65);
+      });
+    });
+  }
+  mountBlurText();
+
+  // 1G. Authentic ReactBits Tech Text (Vector-CAD Dashed Hollow Wireframe Wordmark + CAD Frame + Specks + clickKick Spring Wave)
+  function mountTechTextCadCanvas() {
+    const cvs = $("heroTechTextCanvas");
+    if (!cvs) return;
+    const text = cvs.getAttribute("data-tech-text") || "Mario Zhao Fan";
+    const chars = Array.from(text);
+    const ctx = cvs.getContext("2d");
+    if (!ctx) return;
+
+    const solidCvs = document.createElement("canvas");
+    const wireCvs = document.createElement("canvas");
+    const maskCvs = document.createElement("canvas");
+    const sctx = solidCvs.getContext("2d");
+    const wctx = wireCvs.getContext("2d");
+    const mctx = maskCvs.getContext("2d");
+    if (!sctx || !wctx || !mctx) return;
+
+    const springs = chars.map(() => ({ y: 0, vy: 0 }));
+    let charX = [];
+    let charW = [];
+    let cssW = 240, cssH = 52, dpr = 1, fontSize = 32, padTop = 14, padX = 5, baselineY = 40;
+    let fontSpec = '500 32px "Newsreader", Georgia, serif';
+
+    const pointer = { active: false, x: 120, y: 26 };
+    let scanX = 95, scanY = 28;
+    const frameBox = { x: 80, y: 14, w: 26, h: 32, init: false };
+    let inView = true;
+
+    const specks = Array.from({ length: 7 }, (_, i) => ({
+      ang: (i / 7) * Math.PI * 2,
+      dist: 0.62 + (i % 3) * 0.22,
+      sz: 1.8 + (i % 2) * 1.1,
+      spd: 1.4 + i * 0.35
+    }));
+
+    function measureLayout() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const col = cvs.closest(".hero-copy-col");
+      const maxAvail = Math.max(175, (col ? col.clientWidth : window.innerWidth - 36) - 8);
+      let targetFs = Math.round(Math.min(35, Math.max(21.5, window.innerWidth * 0.0275)));
+      padTop = targetFs >= 28 ? 14 : 12;
+      padX = 5;
+
+      const setFont = (fs) => `500 ${fs}px "Newsreader", "Songti SC", Georgia, serif`;
+      ctx.font = setFont(targetFs);
+      let totalTextW = ctx.measureText(text).width;
+      if (totalTextW + padX * 2 > maxAvail) {
+        targetFs = Math.max(18, Math.floor(targetFs * ((maxAvail - padX * 2) / Math.max(1, totalTextW))));
+        ctx.font = setFont(targetFs);
+      }
+      fontSize = targetFs;
+      fontSpec = setFont(fontSize);
+
+      charX = [];
+      charW = [];
+      let curX = padX;
+      for (let i = 0; i < chars.length; i++) {
+        const w = ctx.measureText(chars[i]).width;
+        charX.push(curX);
+        charW.push(w);
+        curX += w;
+      }
+      cssW = Math.min(maxAvail, Math.ceil(curX + padX));
+      cssH = Math.ceil(fontSize * 1.08 + padTop + 7);
+      baselineY = padTop + fontSize * 0.88;
+
+      cvs.style.width = `${cssW}px`;
+      cvs.style.height = `${cssH}px`;
+      const pw = Math.max(2, Math.round(cssW * dpr));
+      const ph = Math.max(2, Math.round(cssH * dpr));
+      [cvs, solidCvs, wireCvs, maskCvs].forEach((c) => {
+        c.width = pw;
+        c.height = ph;
+      });
+    }
+
+    measureLayout();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        measureLayout();
+        drawCadFrame(performance.now(), 1);
+      }).catch(() => {});
+    }
+    window.addEventListener("resize", () => {
+      measureLayout();
+      drawCadFrame(performance.now(), 1);
+    }, { passive: true });
+
+    cvs.addEventListener("pointermove", (e) => {
+      const r = cvs.getBoundingClientRect();
+      pointer.active = true;
+      pointer.x = e.clientX - r.left;
+      pointer.y = e.clientY - r.top;
+    }, { passive: true });
+    cvs.addEventListener("pointerleave", () => {
+      pointer.active = false;
+    }, { passive: true });
+
+    // clickKick spring wave: 55ms delay & 0.62 amplitude decay outward from clicked character
+    cvs.addEventListener("pointerdown", (e) => {
+      if (reducedMotion) return;
+      const r = cvs.getBoundingClientRect();
+      const clickX = e.clientX - r.left;
+      pointer.active = true;
+      pointer.x = clickX;
+      pointer.y = e.clientY - r.top;
+      let hitIdx = 0, bestD = Infinity;
+      for (let i = 0; i < chars.length; i++) {
+        const cx = charX[i] + charW[i] * 0.5;
+        const d = Math.abs(clickX - cx);
+        if (d < bestD) { bestD = d; hitIdx = i; }
+      }
+      for (let i = 0; i < chars.length; i++) {
+        if (chars[i] === " ") continue;
+        const dist = Math.abs(i - hitIdx);
+        const amp = Math.pow(0.62, dist);
+        setTimeout(() => {
+          springs[i].vy -= 6.8 * amp;
+        }, dist * 55);
+      }
+    }, { passive: true });
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { inView = en.isIntersecting; });
+      }, { threshold: 0.02 });
+      io.observe(cvs);
+    }
+
+    function drawCadFrame(now, dt) {
+      const tSec = now * 0.001;
+      // Update spring physics for clickKick
+      for (let i = 0; i < springs.length; i++) {
+        const sp = springs[i];
+        if (Math.abs(sp.y) > 0.01 || Math.abs(sp.vy) > 0.01) {
+          const ay = -0.26 * sp.y - 0.20 * sp.vy;
+          sp.vy += ay * dt;
+          sp.y += sp.vy * dt;
+        } else {
+          sp.y = 0;
+          sp.vy = 0;
+        }
+      }
+
+      // Scanner target: pointer area on hover, smooth cosine optical sweep when idle or on mobile
+      const targetX = pointer.active
+        ? Math.max(padX, Math.min(cssW - padX, pointer.x))
+        : padX + (0.5 - 0.44 * Math.cos(tSec * 1.08)) * Math.max(20, cssW - padX * 2);
+      const targetY = pointer.active
+        ? Math.max(padTop, Math.min(cssH - 4, pointer.y))
+        : padTop + fontSize * 0.48;
+
+      const lerpK = reducedMotion ? 1 : (1 - Math.pow(1 - 0.16, dt));
+      scanX += (targetX - scanX) * lerpK;
+      scanY += (targetY - scanY) * lerpK;
+      const scanR = Math.max(38, fontSize * 1.72);
+
+      const pw = cvs.width, ph = cvs.height;
+
+      // 1. Render solid typography sprite
+      sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sctx.clearRect(0, 0, cssW, cssH);
+      sctx.font = fontSpec;
+      sctx.textBaseline = "alphabetic";
+      sctx.fillStyle = "#222B3D";
+      for (let i = 0; i < chars.length; i++) {
+        if (chars[i] === " ") continue;
+        sctx.fillText(chars[i], charX[i], baselineY + springs[i].y);
+      }
+
+      // 2. Render hollow Vector-CAD dashed wireframe sprite
+      wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      wctx.clearRect(0, 0, cssW, cssH);
+      wctx.font = fontSpec;
+      wctx.textBaseline = "alphabetic";
+      wctx.save();
+      wctx.lineJoin = "round";
+      wctx.lineCap = "round";
+      wctx.setLineDash([3.6, 2.5]);
+      wctx.lineDashOffset = -(tSec * 11);
+      wctx.lineWidth = 2.15;
+      wctx.strokeStyle = "#2563EB";
+      for (let i = 0; i < chars.length; i++) {
+        if (chars[i] === " ") continue;
+        wctx.strokeText(chars[i], charX[i], baselineY + springs[i].y);
+      }
+      // Hollow out glyph interior with destination-out
+      wctx.globalCompositeOperation = "destination-out";
+      wctx.fillStyle = "#000000";
+      for (let i = 0; i < chars.length; i++) {
+        if (chars[i] === " ") continue;
+        wctx.fillText(chars[i], charX[i], baselineY + springs[i].y);
+      }
+      // Subtle optical blueprint tint inside hollowed vector contour
+      wctx.globalCompositeOperation = "source-over";
+      wctx.fillStyle = "rgba(37, 99, 235, 0.085)";
+      for (let i = 0; i < chars.length; i++) {
+        if (chars[i] === " ") continue;
+        wctx.fillText(chars[i], charX[i], baselineY + springs[i].y);
+      }
+      wctx.restore();
+
+      // 3. Mask wireframe sprite to radial scanner window
+      mctx.setTransform(1, 0, 0, 1, 0, 0);
+      mctx.clearRect(0, 0, pw, ph);
+      mctx.drawImage(wireCvs, 0, 0);
+      mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      mctx.globalCompositeOperation = "destination-in";
+      const mg = mctx.createRadialGradient(scanX, scanY, 2, scanX, scanY, scanR);
+      mg.addColorStop(0, "rgba(0, 0, 0, 1)");
+      mg.addColorStop(0.58, "rgba(0, 0, 0, 0.92)");
+      mg.addColorStop(1, "rgba(0, 0, 0, 0)");
+      mctx.fillStyle = mg;
+      mctx.fillRect(0, 0, cssW, cssH);
+      mctx.globalCompositeOperation = "source-over";
+
+      // 4. Composite solid + hollowed CAD reveal onto visible canvas
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, pw, ph);
+      ctx.drawImage(solidCvs, 0, 0);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = "destination-out";
+      const sg = ctx.createRadialGradient(scanX, scanY, 2, scanX, scanY, scanR);
+      sg.addColorStop(0, "rgba(0, 0, 0, 0.97)");
+      sg.addColorStop(0.54, "rgba(0, 0, 0, 0.86)");
+      sg.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = sg;
+      ctx.fillRect(0, 0, cssW, cssH);
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.drawImage(maskCvs, 0, 0);
+
+      // 5. CAD Bounding Frame + 4 Corner Anchor Blocks + Dimension Label + Specks
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      let activeIdx = 6; // Default 'Z'
+      let bestDist = Infinity;
+      for (let i = 0; i < chars.length; i++) {
+        if (chars[i] === " ") continue;
+        const cx = charX[i] + charW[i] * 0.5;
+        const d = Math.abs(scanX - cx);
+        if (d < bestDist) { bestDist = d; activeIdx = i; }
+      }
+
+      const tx = charX[activeIdx] - 2.5;
+      const ty = padTop + fontSize * 0.04 + springs[activeIdx].y;
+      const tw = Math.max(8, charW[activeIdx] + 5);
+      const th = fontSize * 0.92;
+      if (!frameBox.init || reducedMotion) {
+        frameBox.x = tx; frameBox.y = ty; frameBox.w = tw; frameBox.h = th; frameBox.init = true;
+      } else {
+        const fk = 1 - Math.pow(1 - 0.22, dt);
+        frameBox.x += (tx - frameBox.x) * fk;
+        frameBox.y += (ty - frameBox.y) * fk;
+        frameBox.w += (tw - frameBox.w) * fk;
+        frameBox.h += (th - frameBox.h) * fk;
+      }
+
+      const fx = frameBox.x, fy = frameBox.y, fw = frameBox.w, fh = frameBox.h;
+      ctx.strokeStyle = "rgba(37, 99, 235, 0.72)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(fx, fy, fw, fh);
+
+      // 4 solid 4x4px CAD corner anchor squares
+      const asz = 3.8, ah = asz * 0.5;
+      ctx.fillStyle = "#2563EB";
+      ctx.fillRect(fx - ah, fy - ah, asz, asz);
+      ctx.fillRect(fx + fw - ah, fy - ah, asz, asz);
+      ctx.fillRect(fx - ah, fy + fh - ah, asz, asz);
+      ctx.fillRect(fx + fw - ah, fy + fh - ah, asz, asz);
+
+      // Monospace CAD glyph dimension readout (clamped safely inside canvas width)
+      const chTag = `${chars[activeIdx].toUpperCase()} · ${Math.round(charW[activeIdx] * 3.8)}×${Math.round(fontSize * 3.6)}`;
+      ctx.font = '600 8.5px "JetBrains Mono", Consolas, monospace';
+      const tagW = ctx.measureText(chTag).width;
+      const tagX = Math.max(1, Math.min(cssW - tagW - 2, fx));
+      const tagY = Math.max(8, fy - 3.2);
+      ctx.fillStyle = "rgba(37, 99, 235, 0.88)";
+      ctx.fillText(chTag, tagX, tagY);
+
+      // Twinkling CAD micro-specks around selection frame
+      const fcx = fx + fw * 0.5, fcy = fy + fh * 0.5;
+      for (let i = 0; i < specks.length; i++) {
+        const sp = specks[i];
+        const alpha = 0.16 + 0.34 * (0.5 + 0.5 * Math.sin(tSec * sp.spd + i * 1.7));
+        const sx = fcx + Math.cos(sp.ang + tSec * 0.35) * (fw * 0.72 + 9 * sp.dist);
+        const sy = fcy + Math.sin(sp.ang + tSec * 0.35) * (fh * 0.56 + 6 * sp.dist);
+        if (sx >= 1 && sx <= cssW - 3 && sy >= 1 && sy <= cssH - 3) {
+          ctx.fillStyle = i % 2 === 0 ? `rgba(37, 99, 235, ${alpha.toFixed(3)})` : `rgba(79, 70, 229, ${alpha.toFixed(3)})`;
+          ctx.fillRect(sx, sy, sp.sz, sp.sz);
+        }
+      }
+    }
+
+    if (reducedMotion) {
+      scanX = charX[6] ? charX[6] + charW[6] * 0.5 : cssW * 0.45;
+      drawCadFrame(1200, 1);
+      return;
+    }
+
+    let lastTs = performance.now();
+    function loop(now) {
+      if (!cvs.isConnected) return;
+      requestAnimationFrame(loop);
+      if (document.hidden || !inView) {
+        lastTs = now;
+        return;
+      }
+      const dt = Math.min(2.2, Math.max(0.4, (now - lastTs) / 16.667));
+      lastTs = now;
+      drawCadFrame(now, dt);
+    }
+    drawCadFrame(lastTs, 1);
+    requestAnimationFrame(loop);
+  }
+  mountTechTextCadCanvas();
+
+  // 1H. ReactBits CountUp Mechanical Odometer Digit Reels (mode="roll" + replayOnHover)
+  function mountMechanicalCountUp() {
+    const cards = Array.from(document.querySelectorAll("[data-countup-card]"));
+    if (!cards.length) return;
+
+    cards.forEach((card, cardIdx) => {
+      const numEl = card.querySelector(".metric-num[data-countup]");
+      const lblEl = card.querySelector(".metric-lbl[data-decrypt-text]");
+      if (!numEl) return;
+      const targetStr = numEl.getAttribute("data-countup") || numEl.textContent.trim();
+      numEl.innerHTML = "";
+
+      const sr = document.createElement("span");
+      sr.className = "sr-only-text";
+      sr.textContent = targetStr;
+      numEl.appendChild(sr);
+
+      const reelsWrap = document.createElement("span");
+      reelsWrap.className = "odo-reels";
+      reelsWrap.setAttribute("aria-hidden", "true");
+
+      const strips = [];
+      let digitOrder = 0;
+      for (const ch of Array.from(targetStr)) {
+        if (/[0-9]/.test(ch)) {
+          const d = Number(ch);
+          const totalRows = 11 + d; // 0..9 full spin + 0..d landing
+          const col = document.createElement("span");
+          col.className = "odo-col";
+          const strip = document.createElement("span");
+          strip.className = "odo-strip";
+          for (let r = 0; r < totalRows; r++) {
+            const cell = document.createElement("span");
+            cell.className = "odo-digit";
+            cell.textContent = String(r % 10);
+            strip.appendChild(cell);
+          }
+          col.appendChild(strip);
+          reelsWrap.appendChild(col);
+          strips.push({ strip, targetPct: ((10 + d) / totalRows) * 100, order: digitOrder++ });
+        } else {
+          const punct = document.createElement("span");
+          punct.className = "odo-punct";
+          punct.textContent = ch;
+          reelsWrap.appendChild(punct);
+        }
+      }
+      numEl.appendChild(reelsWrap);
+
+      let lastRollAt = 0;
+      const rollOdometer = (initialDelayMs) => {
+        const now = performance.now();
+        if (now - lastRollAt < 650 && initialDelayMs === 0) return;
+        lastRollAt = now;
+        if (reducedMotion) {
+          strips.forEach(({ strip, targetPct }) => {
+            strip.style.transition = "none";
+            strip.style.transform = `translate3d(0, -${targetPct.toFixed(4)}%, 0)`;
+          });
+          return;
+        }
+        strips.forEach(({ strip }) => {
+          strip.style.transition = "none";
+          strip.style.transform = "translate3d(0, 0%, 0)";
+        });
+        void reelsWrap.offsetHeight;
+        requestAnimationFrame(() => {
+          strips.forEach(({ strip, targetPct, order }) => {
+            const dur = 820 + order * 85;
+            const delay = (initialDelayMs || 0) + order * 42;
+            strip.style.transition = `transform ${dur}ms cubic-bezier(0.22, 1.14, 0.36, 1) ${delay}ms`;
+            strip.style.transform = `translate3d(0, -${targetPct.toFixed(4)}%, 0)`;
+          });
+        });
+      };
+
+      rollOdometer(90 + cardIdx * 70);
+      card.addEventListener("pointerenter", () => {
+        rollOdometer(0);
+        if (lblEl) runDecryptText(lblEl, 360);
+      });
+      card.addEventListener("click", () => rollOdometer(0));
+    });
+  }
+  mountMechanicalCountUp();
+
+  // 1I. ReactBits ScrollVelocity Dual-Track Marquee (Direction Reversal + Dynamic Speed + skewWithVelocity)
+  function mountScrollVelocity() {
+    const shell = $("zfScrollVelocity");
+    const trA = $("velTrackA");
+    const trB = $("velTrackB");
+    if (!shell || !trA || !trB || reducedMotion) return;
+
+    const tracks = [
+      { el: trA, base: Number(trA.getAttribute("data-vel-base") || -26), pos: 0, seqW: 600, dir: -1 },
+      { el: trB, base: Number(trB.getAttribute("data-vel-base") || 21), pos: 0, seqW: 600, dir: 1 }
+    ];
+
+    const measureSeqs = () => {
+      tracks.forEach((t) => {
+        const firstSeq = t.el.querySelector(".velocity-seq");
+        if (firstSeq && firstSeq.offsetWidth > 40) {
+          t.seqW = firstSeq.offsetWidth;
+        }
+      });
+    };
+    measureSeqs();
+    window.addEventListener("resize", measureSeqs, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(measureSeqs).catch(() => {});
+    }
+
+    let lastScrollY = window.scrollY;
+    let instVel = 0;
+    let smoothVel = 0;
+    let scrollDirSign = 1;
+    let inView = true;
+
+    window.addEventListener("scroll", () => {
+      const sy = window.scrollY;
+      const dy = sy - lastScrollY;
+      lastScrollY = sy;
+      instVel += dy * 0.55;
+      instVel = Math.max(-140, Math.min(140, instVel));
+      if (Math.abs(dy) > 0.5) {
+        scrollDirSign = dy >= 0 ? 1 : -1;
+      }
+    }, { passive: true });
+
+    if ("IntersectionObserver" in window) {
+      const vio = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { inView = en.isIntersecting; });
+      }, { threshold: 0.01 });
+      vio.observe(shell);
+    }
+
+    let lastTs = performance.now();
+    function tickVelocity(now) {
+      requestAnimationFrame(tickVelocity);
+      if (document.hidden || !inView) {
+        lastTs = now;
+        return;
+      }
+      const dtSec = Math.min(0.05, Math.max(0.004, (now - lastTs) * 0.001));
+      lastTs = now;
+
+      smoothVel += (instVel - smoothVel) * (1 - Math.exp(-dtSec * 12));
+      instVel *= Math.exp(-dtSec * 10);
+
+      const speedBoost = 1 + Math.min(6.2, Math.abs(smoothVel) * 0.075);
+      const skewDeg = Math.max(-9.5, Math.min(9.5, smoothVel * 0.08));
+
+      for (const t of tracks) {
+        // Smoothly reverse direction when user scrolls upward vs downward
+        const targetDir = scrollDirSign;
+        t.dir += (targetDir - t.dir) * (1 - Math.exp(-dtSec * 8));
+        t.pos += t.base * t.dir * speedBoost * dtSec;
+        if (t.seqW > 0) {
+          t.pos = ((t.pos % t.seqW) + t.seqW) % t.seqW - t.seqW;
+        }
+        t.el.style.transform = `translate3d(${t.pos.toFixed(2)}px, 0, 0) skewX(${skewDeg.toFixed(2)}deg)`;
+      }
+    }
+    requestAnimationFrame(tickVelocity);
+  }
+  mountScrollVelocity();
 
   // 2. React Bits AnimatedContent 3D Blur-Tilt Stagger Engine (with VRAM filter release!)
   function mountAnimatedContentEngine() {
@@ -3402,30 +4987,162 @@
   }
   mountAnimatedContentEngine();
 
-  // 3. Fine-Pointer Physics: Magnetic Pull + Dual-Grid Cursor-Proximity Iridescent Borders + macOS Dock
+  // 3. ReactBits SpotlightCard (Pointer + Mobile Ambient Orbital Cruise) + TiltedCard (±5deg Desktop Spring) + Magnetic Pull + Dock
   const finePointer = window.matchMedia("(pointer: fine)").matches;
+  const proxGrids = Array.from(document.querySelectorAll("[data-proximity-grid]")).map((grid, gIdx) => ({
+    grid,
+    cards: Array.from(grid.querySelectorAll(".prox-card")),
+    cardBoxes: [],
+    gw: 0,
+    gh: 0,
+    hovered: false,
+    inView: gIdx === 0,
+    phase: gIdx * 2.1
+  }));
+
+  function cacheProxGridMetrics() {
+    for (const g of proxGrids) {
+      g.gw = g.grid.offsetWidth;
+      g.gh = g.grid.offsetHeight;
+      g.cardBoxes = g.cards.map((c) => ({
+        card: c,
+        ox: c.offsetLeft,
+        oy: c.offsetTop,
+        vis: c.style.display !== "none"
+      }));
+    }
+  }
+  requestAnimationFrame(cacheProxGridMetrics);
+  window.addEventListener("resize", cacheProxGridMetrics, { passive: true });
+  window.addEventListener("load", cacheProxGridMetrics, { once: true });
+
+  if ("IntersectionObserver" in window && proxGrids.length) {
+    const gio = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        const found = proxGrids.find((g) => g.grid === en.target);
+        if (found) found.inView = en.isIntersecting;
+      });
+    }, { threshold: 0.02 });
+    proxGrids.forEach((g) => gio.observe(g.grid));
+  }
+
+  proxGrids.forEach((g) => {
+    g.grid.classList.add("is-ambient");
+    if (finePointer) {
+      g.grid.addEventListener("pointerenter", () => {
+        g.hovered = true;
+        cacheProxGridMetrics();
+      }, { passive: true });
+      g.grid.addEventListener("pointerleave", () => { g.hovered = false; }, { passive: true });
+      g.grid.addEventListener("pointermove", (e) => {
+        g.hovered = true;
+        const gr = g.grid.getBoundingClientRect();
+        const gx = e.clientX - gr.left;
+        const gy = e.clientY - gr.top;
+        for (const cb of g.cardBoxes) {
+          if (!cb.vis) continue;
+          cb.card.style.setProperty("--sx", `${(gx - cb.ox).toFixed(1)}px`);
+          cb.card.style.setProperty("--sy", `${(gy - cb.oy).toFixed(1)}px`);
+        }
+      }, { passive: true });
+    }
+  });
+
+  // Mobile & Idle Ambient Orbital Spotlight Loop (Zero Layout Reads in rAF + Scroll-Paused!)
+  if (!reducedMotion && proxGrids.length) {
+    let lastAmbTs = 0;
+    function tickAmbientSpotlights(now) {
+      requestAnimationFrame(tickAmbientSpotlights);
+      if (document.hidden || now - lastScrollEventTs < 140 || now - lastAmbTs < 30) return;
+      lastAmbTs = now;
+      const t = now * 0.001;
+      for (const g of proxGrids) {
+        if (!g.inView || g.hovered || g.gw < 20 || g.gh < 20) continue;
+        const lx = g.gw * (0.5 + 0.44 * Math.cos(t * 0.68 + g.phase));
+        const ly = g.gh * (0.5 + 0.42 * Math.sin(t * 0.96 + g.phase));
+        for (const cb of g.cardBoxes) {
+          if (!cb.vis) continue;
+          cb.card.style.setProperty("--sx", `${(lx - cb.ox).toFixed(1)}px`);
+          cb.card.style.setProperty("--sy", `${(ly - cb.oy).toFixed(1)}px`);
+        }
+      }
+    }
+    requestAnimationFrame(tickAmbientSpotlights);
+  }
+
   if (finePointer) {
     document.querySelectorAll("[data-magnetic]").forEach((btn) => {
+      if (reducedMotion) return;
       btn.addEventListener("pointermove", (e) => {
+        if (window.innerWidth <= 960) return;
         const r = btn.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width * 0.5)) * 0.16;
-        const dy = (e.clientY - (r.top + r.height * 0.5)) * 0.22;
+        const dx = (e.clientX - (r.left + r.width * 0.5)) * 0.17;
+        const dy = (e.clientY - (r.top + r.height * 0.5)) * 0.23;
         btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 1).toFixed(1)}px, 0)`;
       });
       btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
     });
 
-    document.querySelectorAll("[data-proximity-grid]").forEach((grid) => {
-      const cards = Array.from(grid.querySelectorAll(".prox-card"));
-      grid.addEventListener("pointermove", (e) => {
-        for (const c of cards) {
-          if (c.style.display === "none") continue;
-          const r = c.getBoundingClientRect();
-          c.style.setProperty("--sx", `${(e.clientX - r.left).toFixed(1)}px`);
-          c.style.setProperty("--sy", `${(e.clientY - r.top).toFixed(1)}px`);
-        }
-      }, { passive: true });
-    });
+    // ReactBits TiltedCard 3D Spring Pitch/Roll (Desktop > 960px only; auto-disabled on mobile/tablet!)
+    if (!reducedMotion) {
+      document.querySelectorAll(".prox-card[data-tilt-max]").forEach((card) => {
+        const maxDeg = Number(card.getAttribute("data-tilt-max") || 4.5);
+        let trx = 0, tryDeg = 0, crx = 0, cry = 0, active = false, raf = 0;
+
+        const animateTilt = () => {
+          crx += (trx - crx) * 0.18;
+          cry += (tryDeg - cry) * 0.18;
+          if (!active && Math.abs(crx) < 0.04 && Math.abs(cry) < 0.04) {
+            crx = 0; cry = 0; raf = 0;
+            card.style.transform = "";
+            return;
+          }
+          const lift = active ? -3.5 : 0;
+          card.style.transform = `perspective(920px) rotateX(${crx.toFixed(2)}deg) rotateY(${cry.toFixed(2)}deg) translate3d(0, ${lift}px, 0)`;
+          raf = requestAnimationFrame(animateTilt);
+        };
+
+        card.addEventListener("pointermove", (e) => {
+          if (window.innerWidth <= 960 || !card.classList.contains("item-settled")) return;
+          const r = card.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+          const ny = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+          trx = -ny * maxDeg * 2;
+          tryDeg = nx * maxDeg * 2;
+          active = true;
+          if (!raf) raf = requestAnimationFrame(animateTilt);
+        }, { passive: true });
+
+        card.addEventListener("pointerleave", () => {
+          active = false;
+          trx = 0;
+          tryDeg = 0;
+          if (!raf && (Math.abs(crx) > 0.04 || Math.abs(cry) > 0.04)) {
+            raf = requestAnimationFrame(animateTilt);
+          } else if (!raf) {
+            card.style.transform = "";
+          }
+        }, { passive: true });
+      });
+
+      // ZFilm Workbench Optical Visual Frame Micro-Parallax
+      const optCard = $("studioOpticalCard");
+      if (optCard) {
+        const optImg = optCard.querySelector("img");
+        optCard.addEventListener("pointermove", (e) => {
+          if (window.innerWidth <= 960) return;
+          const r = optCard.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+          const ny = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+          optCard.style.transform = `perspective(900px) rotateX(${(-ny * 5.5).toFixed(2)}deg) rotateY(${(nx * 5.5).toFixed(2)}deg)`;
+          if (optImg) optImg.style.transform = `scale(1.065) translate3d(${(-nx * 8).toFixed(1)}px, ${(-ny * 6).toFixed(1)}px, 0)`;
+        }, { passive: true });
+        optCard.addEventListener("pointerleave", () => {
+          optCard.style.transform = "";
+          if (optImg) optImg.style.transform = "";
+        }, { passive: true });
+      }
+    }
 
     const magDock = $("magDock");
     if (magDock) {
@@ -3436,7 +5153,7 @@
           const r = item.getBoundingClientRect();
           const cx = r.left + r.width * 0.5;
           const dist = Math.abs(e.clientX - cx);
-          const boost = Math.exp(-(dist * dist) / (2 * 92 * 92)) * 0.105;
+          const boost = Math.exp(-(dist * dist) / (2 * 88 * 88)) * 0.135;
           item.style.setProperty("--dscale", (1 + boost).toFixed(4));
         }
       }, { passive: true });
@@ -3446,80 +5163,191 @@
     }
   }
 
-  // 4. Auto-Cycling Interactive ZFilm 5-Step Pipeline Deck (Pauses on Hover)
+  // Helper: ReactBits TrueFocus 4-Corner Optical Reticle Positioner
+  function syncTrueFocusReticle(container, frame, targetEl, pad) {
+    if (!container || !frame || !targetEl) return;
+    const w = targetEl.offsetWidth;
+    const h = targetEl.offsetHeight;
+    if (w < 6 || h < 6) return;
+    const p = pad !== undefined ? pad : 2.5;
+    const x = Math.max(0, targetEl.offsetLeft - p);
+    const y = Math.max(0, targetEl.offsetTop - p);
+    const maxW = Math.max(w, container.scrollWidth - x);
+    const fw = Math.min(w + p * 2, maxW);
+    const fh = h + p * 2;
+    frame.style.width = `${fw.toFixed(1)}px`;
+    frame.style.height = `${fh.toFixed(1)}px`;
+    frame.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    frame.classList.add("is-ready");
+  }
+
+  // 4. Auto-Cycling Interactive ZFilm 5-Step Pipeline Deck + ReactBits TrueFocus Reticle
   const PIPELINE_STEPS = [
     {
       title: "中文剧本结构打磨与场景表演质感校验",
       body: "内置最新版爆款编剧方法卡与自动格式校验器，从一句钩子或大纲推演人物弧光、潜台词博弈与可拍动作调度。",
-      meta: "Screenplay Compiler · v24"
+      meta: "Screenplay Compiler · v24",
+      badge: "01 · Screenplay Structure & Subtext"
     },
     {
       title: "全剧实名资产台账与项目设定维基沉淀",
       body: "自动从剧本抽取角色骨相、服装演变、核心场景与关键道具建立结构化维基，跨场次生成持续锁定身份锚点。",
-      meta: "Project Wiki & Ledger"
+      meta: "Project Wiki & Ledger",
+      badge: "02 · Canonical Identity Wiki"
     },
     {
       title: "零文字三格角色板与六层 CV 防漂移遮挡",
       body: "一键生成左大头 + 中正面全身 + 右背面全身定妆板，自动运行六层 CV 算法精准遮挡中间正面小头，消除多图参考冲突。",
-      meta: "6-Layer CV Head Mask"
+      meta: "6-Layer CV Head Mask",
+      badge: "03 · 6-Layer CV Anti-Drift Mask"
     },
     {
       title: "双模联席圆桌会审与五栏导演分镜编译",
       body: "主创编导席与联席监制席独立提案、交叉挑刺视线轴线与动机漏洞后合议定稿，结合 1360+ 知识卡直出五栏视频分镜。",
-      meta: "Astra 6.3 × Opus 5.5 · v44"
+      meta: "Astra 6.3 × Opus 5.5 · v44",
+      badge: "04 · Dual-Model 5-Col Storyboard"
     },
     {
       title: "段落级版本锁定（v1 → v2）与无损局部返修",
       body: "勾选任意单段或多段分镜定点返修，自动维护历史版本快照与全集总合稿重算，彻底解决“改一镜毁全片”痛点。",
-      meta: "Delta Version Lock"
+      meta: "Delta Version Lock",
+      badge: "05 · Lossless Delta Version Lock"
     }
   ];
 
   const stepper = $("pipelineStepper");
+  const pipelineTF = $("pipelineTrueFocus");
   const detailPane = $("stepDetailPane");
   const studioIsland = $("studioIsland");
+  const stepButtons = stepper ? Array.from(stepper.querySelectorAll(".step-node")) : [];
   let activeStep = 0;
+  let hoveredStep = -1;
   let studioHovered = false;
 
-  function selectPipelineStep(idx) {
-    activeStep = idx % PIPELINE_STEPS.length;
+  function focusPipelineReticle(stepIdx, centerScroll) {
+    const targetBtn = stepButtons[stepIdx];
+    if (!stepper || !targetBtn) return;
+    stepButtons.forEach((b, i) => b.classList.toggle("is-tf-focused", i === stepIdx));
+    syncTrueFocusReticle(stepper, pipelineTF, targetBtn, 2.5);
+    if (centerScroll && stepper.scrollWidth > stepper.clientWidth + 4) {
+      const targetLeft = Math.max(0, targetBtn.offsetLeft - (stepper.clientWidth - targetBtn.offsetWidth) * 0.5);
+      stepper.scrollTo({ left: targetLeft, behavior: reducedMotion ? "auto" : "smooth" });
+    }
+  }
+
+  function selectPipelineStep(idx, userTriggered) {
+    activeStep = ((idx % PIPELINE_STEPS.length) + PIPELINE_STEPS.length) % PIPELINE_STEPS.length;
     const info = PIPELINE_STEPS[activeStep];
-    if (stepper) {
-      stepper.querySelectorAll(".step-node").forEach((b, i) => {
-        const on = i === activeStep;
-        b.classList.remove("active");
-        if (on) {
-          void b.offsetWidth;
-          b.classList.add("active");
-        }
-        b.setAttribute("aria-selected", on ? "true" : "false");
-      });
+    stepButtons.forEach((b, i) => {
+      const on = i === activeStep;
+      b.classList.remove("active");
+      if (on) {
+        void b.offsetWidth;
+        b.classList.add("active");
+      }
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    focusPipelineReticle(hoveredStep >= 0 ? hoveredStep : activeStep, Boolean(userTriggered));
+    if ($("studioOpticalBadge") && info.badge) {
+      $("studioOpticalBadge").textContent = info.badge;
     }
     if (detailPane) {
       detailPane.classList.add("switching");
       setTimeout(() => {
         if ($("stepDetailTitle")) $("stepDetailTitle").textContent = info.title;
         if ($("stepDetailBody")) $("stepDetailBody").textContent = info.body;
-        if ($("stepDetailMeta")) $("stepDetailMeta").textContent = info.meta;
+        if ($("stepDetailMeta")) {
+          $("stepDetailMeta").setAttribute("data-decrypt-text", info.meta);
+          $("stepDetailMeta").textContent = info.meta;
+          runDecryptText($("stepDetailMeta"), 340);
+        }
         detailPane.classList.remove("switching");
       }, 115);
     }
   }
 
-  if (stepper) {
-    stepper.querySelectorAll(".step-node").forEach((btn) => {
-      btn.addEventListener("click", () => selectPipelineStep(Number(btn.getAttribute("data-step") || 0)));
+  if (stepper && stepButtons.length) {
+    stepButtons.forEach((btn, i) => {
+      btn.addEventListener("click", () => {
+        hoveredStep = i;
+        selectPipelineStep(i, true);
+      });
+      btn.addEventListener("pointerenter", () => {
+        hoveredStep = i;
+        focusPipelineReticle(i, false);
+      });
     });
+    stepper.addEventListener("pointerleave", () => {
+      hoveredStep = -1;
+      focusPipelineReticle(activeStep, false);
+    });
+    window.addEventListener("resize", () => focusPipelineReticle(hoveredStep >= 0 ? hoveredStep : activeStep, false), { passive: true });
+    requestAnimationFrame(() => focusPipelineReticle(activeStep, false));
+    setTimeout(() => focusPipelineReticle(activeStep, false), 180);
   }
   if (studioIsland) {
     studioIsland.addEventListener("pointerenter", () => { studioHovered = true; });
     studioIsland.addEventListener("pointerleave", () => { studioHovered = false; });
     if (!reducedMotion) {
       setInterval(() => {
-        if (!studioHovered && !document.hidden) selectPipelineStep(activeStep + 1);
+        if (!studioHovered && !document.hidden) selectPipelineStep(activeStep + 1, false);
       }, 4200);
     }
   }
+
+  // 4B. ReactBits TrueFocus 4-Column Delivery Axioms Viewfinder (Hover + 3.5s Auto-Cycle)
+  function mountAxiomsTrueFocus() {
+    const wrap = $("axiomsTrueFocusWrap");
+    const frame = $("axiomsTrueFocus");
+    if (!wrap || !frame) return;
+    const cells = Array.from(wrap.querySelectorAll(".axiom-cell"));
+    if (!cells.length) return;
+
+    let activeAx = 0;
+    let hovered = false;
+    let inView = false;
+
+    const focusAxiom = (idx) => {
+      activeAx = ((idx % cells.length) + cells.length) % cells.length;
+      cells.forEach((c, i) => c.classList.toggle("is-tf-focused", i === activeAx));
+      syncTrueFocusReticle(wrap, frame, cells[activeAx], 2);
+    };
+
+    cells.forEach((cell, i) => {
+      cell.addEventListener("pointerenter", () => {
+        hovered = true;
+        focusAxiom(i);
+      });
+      cell.addEventListener("click", () => focusAxiom(i));
+    });
+    wrap.addEventListener("pointerenter", () => { hovered = true; });
+    wrap.addEventListener("pointerleave", () => { hovered = false; });
+
+    if ("IntersectionObserver" in window) {
+      const aio = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          inView = en.isIntersecting;
+          if (en.isIntersecting) focusAxiom(activeAx);
+        });
+      }, { threshold: 0.08 });
+      aio.observe(wrap);
+    } else {
+      inView = true;
+    }
+
+    window.addEventListener("resize", () => focusAxiom(activeAx), { passive: true });
+    requestAnimationFrame(() => focusAxiom(0));
+    setTimeout(() => focusAxiom(activeAx), 220);
+
+    if (!reducedMotion) {
+      setInterval(() => {
+        if (!hovered && inView && !document.hidden) {
+          focusAxiom(activeAx + 1);
+        }
+      }, 3500);
+    }
+  }
+  mountAxiomsTrueFocus();
 
   // 5. Scroll-Safe Pill Glider + AnimatedContent Tab Re-Stagger for 18 Open-Source Skills
   const filterBar = $("skillFilterBar");
@@ -3575,7 +5403,9 @@
       }
     });
     if (emptyHint) emptyHint.style.display = shown === 0 ? "block" : "none";
-    updateScrollProgress();
+    cacheProxGridMetrics();
+    updateScrollProgress(true);
+    refreshNavSectionOffsets();
   }
 
   if (filterBar) {
@@ -3807,10 +5637,24 @@
     arcState.stride = newStride;
     arcState.current *= ratio;
     arcState.target = Math.round(arcState.target / Math.max(1, oldStride)) * newStride;
-    // bend=3 desktop, bend=2.35 mobile -> exact convex circular arc radius R
-    const bend = isMob ? 2.35 : 3.0;
-    arcState.radius = isMob ? Math.max(660, sw * (4.3 / bend)) : Math.max(1380, sw * (4.15 / bend));
+    // bend=3 desktop, bend=2.35 mobile (dynamically tunable via --zf-arc-bend or zf:optics-tune!)
+    const cssBend = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--zf-arc-bend"));
+    const baseBend = Number.isFinite(arcState.customBend) ? arcState.customBend : (Number.isFinite(cssBend) ? cssBend : (isMob ? 2.35 : 3.0));
+    const effBend = Math.max(0.08, baseBend);
+    arcState.radius = isMob ? Math.max(420, sw * (4.3 / effBend)) : Math.max(720, sw * (4.15 / effBend));
   }
+
+  window.addEventListener("zf:optics-tune", (ev) => {
+    const d = (ev && ev.detail) || {};
+    const b = d.arcBend !== undefined ? Number(d.arcBend) : (d.bend !== undefined ? Number(d.bend) : NaN);
+    if (Number.isFinite(b)) {
+      arcState.customBend = b;
+    } else if (d.reset) {
+      delete arcState.customBend;
+    }
+    measureArcGeometry();
+    renderArcFrame();
+  });
 
   function updateArcFocusUI(idx) {
     const N = arcState.items.length;
@@ -3880,7 +5724,7 @@
               <svg class="ico" style="width:9.5px;height:9.5px;"><use href="#ico-play"/></svg>
               <span>${item.metric}</span>
             </span>
-            <img src="${item.img}" width="600" height="770" decoding="async" alt="${item.title} 封面剧照" />
+            <img src="${item.img}" width="600" height="770" decoding="sync" alt="${item.title} 封面剧照" />
             <a class="arc-direct-link" href="${item.href}" target="_blank" rel="noopener noreferrer" aria-label="直接观看 ${item.title} 原片">
               <svg class="ico" style="width:10px;height:10px;"><use href="#ico-play"/></svg>
               <span>看原片 ↗</span>
@@ -3943,6 +5787,24 @@
     } else {
       mountCards();
     }
+  }
+
+  // Silently pre-decode both tracks' WebP posters during idle time so track switching renders in 0ms without grey frames
+  const prewarmArcPosters = () => {
+    Object.values(ARC_TRACKS).forEach((list) => {
+      (list || []).forEach((it) => {
+        if (!it || !it.img) return;
+        const im = new Image();
+        im.decoding = "async";
+        im.src = it.img;
+        if (typeof im.decode === "function") im.decode().catch(() => {});
+      });
+    });
+  };
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(prewarmArcPosters, { timeout: 1200 });
+  } else {
+    setTimeout(prewarmArcPosters, 650);
   }
 
   function renderArcFrame() {
@@ -4185,7 +6047,7 @@
         if (arcState.introSpread > 0.999) arcState.introSpread = 1;
       }
 
-      const ease = arcState.dragging ? 0.22 : (reducedMotion ? 0.45 : 0.064);
+      const ease = arcState.dragging ? 0.22 : (reducedMotion ? 0.45 : 0.052);
       const stepFactor = 1 - Math.pow(1 - ease, dt);
       const diff = arcState.target - arcState.current;
       arcState.smoothVel += (diff - arcState.smoothVel) * (1 - Math.pow(1 - 0.18, dt));
@@ -4210,7 +6072,8 @@
         if (aigcStrip) aigcStrip.classList.toggle("show", tr === "aigc");
         if (xpcStrip) xpcStrip.classList.toggle("show", tr === "xpc");
         buildArcTrackDOM(tr, true);
-        updateScrollProgress();
+        updateScrollProgress(true);
+        refreshNavSectionOffsets();
       });
     });
     window.addEventListener("resize", () => syncRailGlider(workTrackBar, workTrackGlider, false), { passive: true });
@@ -4324,7 +6187,7 @@
     };
 
     const bindInteractions = (send) => {
-      let dragging = false, pid = null, lx = 0, ly = 0;
+      let dragging = false, pid = null, lx = 0, ly = 0, sx0 = 0, sy0 = 0;
       window.addEventListener("pointermove", (e) => {
         send({ type: "pointer", x: (e.clientX / Math.max(1, window.innerWidth)) - 0.5, y: (e.clientY / Math.max(1, window.innerHeight)) - 0.5 });
       }, { passive: true });
@@ -4332,9 +6195,12 @@
       canvas.addEventListener("pointerleave", () => send({ type: "hover", v: 0 }), { passive: true });
       canvas.addEventListener("pointerdown", (e) => {
         if (e.button !== 0 && e.pointerType === "mouse") return;
-        dragging = true; pid = e.pointerId; lx = e.clientX; ly = e.clientY;
+        dragging = true; pid = e.pointerId; lx = sx0 = e.clientX; ly = sy0 = e.clientY;
+        const r = canvas.getBoundingClientRect();
+        const nx = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
+        const ny = (e.clientY - r.top) / Math.max(1, r.height);
         try { canvas.setPointerCapture(e.pointerId); } catch {}
-        send({ type: "dragStart" });
+        send({ type: "dragStart", x: nx, y: ny });
       });
       canvas.addEventListener("pointermove", (e) => {
         if (!dragging || e.pointerId !== pid) return;
@@ -4343,14 +6209,26 @@
       });
       const endDrag = (e) => {
         if (!dragging || (pid !== null && e && e.pointerId !== undefined && e.pointerId !== pid)) return;
+        const moved = e && e.clientX !== undefined ? Math.hypot(e.clientX - sx0, e.clientY - sy0) : 99;
         dragging = false; pid = null; send({ type: "dragEnd" });
+        if (moved < 8) {
+          const r = canvas.getBoundingClientRect();
+          const nx = e && e.clientX !== undefined ? ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1 : 0;
+          const ny = e && e.clientY !== undefined ? (e.clientY - r.top) / Math.max(1, r.height) : 0.5;
+          send({ type: "pulse", x: nx, y: ny });
+        }
       };
       canvas.addEventListener("pointerup", endDrag);
       canvas.addEventListener("pointercancel", endDrag);
       window.addEventListener("pointerup", endDrag, { passive: true });
+      canvas.addEventListener("click", (e) => {
+        const r = canvas.getBoundingClientRect();
+        const nx = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
+        const ny = (e.clientY - r.top) / Math.max(1, r.height);
+        send({ type: "pulse", x: nx, y: ny });
+      });
       window.addEventListener("scroll", () => {
-        const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        send({ type: "scroll", v: Math.min(1, Math.max(0, window.scrollY / maxS)) });
+        send({ type: "scroll", v: Math.min(1, Math.max(0, window.scrollY / cachedMaxScroll)) });
       }, { passive: true });
 
       let inView = true;
@@ -4388,7 +6266,7 @@
     if (canOffscreenGL2) {
       try {
         const off = canvas.transferControlToOffscreen();
-        const worker = new Worker("/assets/zfilm_optics_worker.js?v=10.8");
+        const worker = new Worker("/assets/zfilm_optics_worker.js?v=12.0");
         worker.onmessage = (ev) => { if (ev.data && ev.data.type === "ready") markReady(); };
         worker.postMessage({
           type: "init",
@@ -4404,7 +6282,7 @@
     }
 
     const s = document.createElement("script");
-    s.src = "/assets/zfilm_optics_worker.js?v=10.8";
+    s.src = "/assets/zfilm_optics_worker.js?v=12.0";
     s.async = true;
     s.onload = () => {
       if (typeof window.__bootZFilmOpticsFallback !== "function") return;
@@ -4417,8 +6295,16 @@
         const st = eng.state;
         if (m.type === "resize") eng.applySize(m.width, m.height, m.dpr);
         else if (m.type === "pointer") { st.targetPx = m.x; st.targetPy = m.y; }
-        else if (m.type === "hover") st.targetHover = m.v ? 1 : 0;
-        else if (m.type === "dragStart") { st.dragging = true; st.targetHover = 1; }
+        else if (m.type === "hover") {
+          const nh = m.v ? 1 : 0;
+          if (nh === 1 && st.targetHover === 0 && typeof eng.pulse === "function") eng.pulse(0.32);
+          st.targetHover = nh;
+        }
+        else if (m.type === "pulse") { if (typeof eng.pulse === "function") eng.pulse(1.0, m.x, m.y); }
+        else if (m.type === "dragStart") {
+          st.dragging = true; st.targetHover = 1;
+          if (typeof eng.pulse === "function") eng.pulse(0.76, m.x, m.y);
+        }
         else if (m.type === "dragMove") { st.targetDragY += m.dx * 0.008; st.targetDragX = Math.max(-0.85, Math.min(0.85, st.targetDragX + m.dy * 0.007)); }
         else if (m.type === "dragEnd") { st.dragging = false; st.targetDragX = 0; st.targetDragY = 0; }
         else if (m.type === "scroll") st.targetScroll = m.v;
@@ -4509,5 +6395,7 @@
   }
 })();
 </script>
+<script defer src="/assets/zfilm_rb_techtext.js?v=12.0"></script>
+<script defer src="/assets/zfilm_rb_glass_hud.js?v=12.0"></script>
 </body>
 </html>

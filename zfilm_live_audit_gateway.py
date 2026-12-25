@@ -1669,6 +1669,177 @@ async def _deliver_quota_fuse_alert_email(
     )
 
 
+_STATIC_RAM_LOCK = threading.Lock()
+_STATIC_RAM_CACHE: OrderedDict[str, dict[str, Any]] = OrderedDict()
+_STATIC_RAM_CACHE_MAX_ITEMS = 128
+_HTML_RAM_CACHE_MAX_ITEMS = 32
+_STATIC_GZIP_LEVEL = 9
+_NO_GZIP_EXTS = frozenset({
+    ".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif", ".ico",
+    ".woff2", ".woff", ".ttf", ".otf", ".mp4", ".webm", ".zip",
+})
+_PUBLIC_ASSET_MIME_MAP: dict[str, str] = {
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+    ".webp": "image/webp",
+    ".avif": "image/avif",
+    ".gif": "image/gif",
+    ".ico": "image/x-icon",
+    ".svg": "image/svg+xml",
+    ".js": "application/javascript; charset=utf-8",
+    ".mjs": "application/javascript; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".json": "application/json; charset=utf-8",
+    ".map": "application/json; charset=utf-8",
+    ".woff2": "font/woff2",
+    ".woff": "font/woff",
+}
+_PREWARM_HTML_FILENAMES: tuple[str, ...] = (
+    "zfilm_showcase_ui.html",
+    "zfilm_web_ui.html",
+    "zfilm_admin_ui.html",
+)
+_PREWARM_ASSET_EXTS = frozenset({
+    ".js", ".mjs", ".css", ".svg", ".woff2", ".webp", ".png", ".jpg", ".jpeg",
+})
+_SAFE_ASSET_FILENAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+_WIN_RESERVED_DEVICE_STEMS = frozenset({
+    "CON", "PRN", "AUX", "NUL",
+    *(f"COM{i}" for i in range(1, 10)),
+    *(f"LPT{i}" for i in range(1, 10)),
+})
+
+
+def _read_file_ram_cached(fp: Path, *, allow_gzip: bool = True) -> dict[str, Any]:
+    """Read and pre-compress static file into `_STATIC_RAM_CACHE` keyed by `(mtime_ns, size)` with strong ETag."""
+    st = fp.stat()
+    fp_str = str(fp)
+    key = os.path.normcase(fp_str if os.path.isabs(fp_str) else os.path.abspath(fp_str))
+    sig = (st.st_mtime_ns, st.st_size)
+    with _STATIC_RAM_LOCK:
+        hit = _STATIC_RAM_CACHE.get(key)
+        if hit is not None and hit["sig"] == sig:
+            _STATIC_RAM_CACHE.move_to_end(key)
+            if (not allow_gzip) or hit.get("gz_checked"):
+                return hit
+
+    if hit is not None and hit["sig"] == sig:
+        raw = hit["raw"]
+        etag = hit["etag"]
+    else:
+        raw = fp.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()[:20]
+        etag = f'"{digest}"'
+
+    if allow_gzip:
+        gz = gzip.compress(raw, compresslevel=_STATIC_GZIP_LEVEL) if len(raw) >= 256 else None
+        if gz is not None and len(gz) >= len(raw):
+            gz = None
+        etag_gz = f'"{etag[1:-1]}-gz"' if gz is not None else None
+        gz_checked = True
+    else:
+        gz = None
+        etag_gz = None
+        gz_checked = False
+
+    entry = {
+        "sig": sig,
+        "raw": raw,
+        "gz": gz,
+        "etag": etag,
+        "etag_gz": etag_gz,
+        "gz_checked": gz_checked,
+    }
+    with _STATIC_RAM_LOCK:
+        _STATIC_RAM_CACHE[key] = entry
+        _STATIC_RAM_CACHE.move_to_end(key)
+        while len(_STATIC_RAM_CACHE) > _STATIC_RAM_CACHE_MAX_ITEMS:
+            _STATIC_RAM_CACHE.popitem(last=False)
+    return entry
+
+
+def _if_none_match_hit(inm_header: str, *, active_etag: str, raw_etag: str, gz_etag: str | None = None) -> bool:
+    """RFC 9110 `If-None-Match` matcher supporting strong ETags, multi-value lists, `*`, and `-gz` variants."""
+    raw_inm = (inm_header or "").strip()
+    if not raw_inm:
+        return False
+    if raw_inm == "*":
+        return True
+    valid_tags = {active_etag, raw_etag}
+    if gz_etag:
+        valid_tags.add(gz_etag)
+    base_core = raw_etag.strip('"')
+    for token in raw_inm.split(","):
+        cand = token.strip()
+        if not cand:
+            continue
+        if cand.startswith(("W/", "w/")):
+            cand = cand[2:].strip()
+        if cand in valid_tags:
+            return True
+        cand_core = cand.strip('"')
+        if cand_core.endswith("-gz") and cand_core[:-3] == base_core:
+            return True
+        if cand_core == base_core:
+            return True
+    return False
+
+
+def _prewarm_static_ram_cache(
+    render_html_fn: Any | None = None,
+    *,
+    base_dir: Path = HERE,
+) -> dict[str, Any]:
+    """Preload `zfilm_showcase_ui.html`, `zfilm_web_ui.html`, `zfilm_admin_ui.html` and `assets/*.{js,woff2,webp,...}`
+    into `_STATIC_RAM_CACHE` (and optionally pre-render HTML entries) so Visitor #1 enjoys `<1ms` zero-disk-I/O responses.
+    """
+    t0 = time.perf_counter()
+    warmed_files = 0
+    rendered_html = 0
+    total_raw_bytes = 0
+
+    for html_name in _PREWARM_HTML_FILENAMES:
+        html_fp = base_dir / html_name
+        if html_fp.is_file():
+            with contextlib.suppress(Exception):
+                ent = _read_file_ram_cached(html_fp, allow_gzip=True)
+                warmed_files += 1
+                total_raw_bytes += len(ent["raw"])
+
+    assets_root = (base_dir / "assets").resolve()
+    if assets_root.is_dir():
+        with contextlib.suppress(Exception):
+            for fp in sorted(assets_root.iterdir(), key=lambda p: p.name):
+                if fp.name.startswith(".") or not fp.is_file():
+                    continue
+                with contextlib.suppress(Exception):
+                    resolved_fp = fp.resolve()
+                    resolved_fp.relative_to(assets_root)
+                    ext = resolved_fp.suffix.lower()
+                    if ext in _PREWARM_ASSET_EXTS:
+                        ent = _read_file_ram_cached(resolved_fp, allow_gzip=(ext not in _NO_GZIP_EXTS))
+                        warmed_files += 1
+                        total_raw_bytes += len(ent["raw"])
+
+    if callable(render_html_fn):
+        for html_name in ("zfilm_showcase_ui.html", "zfilm_web_ui.html"):
+            html_fp = base_dir / html_name
+            if html_fp.is_file():
+                with contextlib.suppress(Exception):
+                    render_html_fn(html_fp, studio_redirected=False, allow_alert_dispatch=False)
+                    rendered_html += 1
+
+    return {
+        "ok": True,
+        "warmed_files": warmed_files,
+        "rendered_html": rendered_html,
+        "cached_entries": len(_STATIC_RAM_CACHE),
+        "total_raw_bytes": total_raw_bytes,
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+    }
+
+
 def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = UPSTREAM_URL) -> FastAPI:
     env_db = os.environ.get("ZFILM_DB_PATH", "").strip()
     resolved_db = Path(db_path) if db_path else (Path(env_db) if env_db else (Path(WORK_DIR) / "zfilm_admin.db"))
@@ -1717,13 +1888,17 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
             limits=limits,
         ) as cli:
             _http_pool_state["upstream"] = cli
+            prewarm_task = asyncio.create_task(asyncio.to_thread(_app_prewarm_static_ram_cache))
             wd_task = asyncio.create_task(_maintenance_alert_watchdog())
             try:
                 yield
             finally:
                 stop_evt.set()
+                prewarm_task.cancel()
                 wd_task.cancel()
-                with contextlib.suppress(Exception):
+                with contextlib.suppress(asyncio.CancelledError, Exception):
+                    await prewarm_task
+                with contextlib.suppress(asyncio.CancelledError, Exception):
                     await wd_task
                 _http_pool_state["upstream"] = None
 
@@ -1755,7 +1930,7 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
         return int(_upstream_health_cache["active"])
 
     app = FastAPI(
-        title="ZFilm v9.5 Zero-Downtime Gateway",
+        title="ZFilm v12.0 Zero-Downtime Gateway",
         docs_url=None,
         redoc_url=None,
         openapi_url=None,
@@ -1828,6 +2003,7 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
                 probes = rj.get("upstream_probes")
                 if isinstance(probes, dict):
                     store.save_upstream_probes(probes)
+                    _invalidate_maint_ram_cache()
                     return probes
         except Exception:
             pass
@@ -1874,32 +2050,51 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
             note=note,
         )
 
-    _static_ram_lock = threading.Lock()
-    _static_ram_cache: OrderedDict[str, dict[str, Any]] = OrderedDict()
+    _static_ram_lock = _STATIC_RAM_LOCK
+    _static_ram_cache = _STATIC_RAM_CACHE
     _html_ram_cache: OrderedDict[str, dict[str, Any]] = OrderedDict()
-    _NO_GZIP_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".woff2", ".gif", ".mp4", ".zip"}
+    _assets_dir_resolved = (HERE / "assets").resolve()
+    _maint_ram_cache: dict[str, Any] = {"probe_id": None, "utc_yday": -1, "ts": 0.0, "snap": None, "pub_json": ""}
 
-    def _read_file_ram_cached(fp: Path, *, allow_gzip: bool = True) -> dict[str, Any]:
-        st = fp.stat()
-        key = str(fp)
-        sig = (st.st_mtime_ns, st.st_size)
+    def _serialize_maint_pub_json(snap: dict[str, Any]) -> str:
+        return json.dumps(snap["public"], ensure_ascii=False, sort_keys=True).replace("</", "<\\/")
+
+    def _invalidate_maint_ram_cache(new_snap: dict[str, Any] | None = None) -> None:
         with _static_ram_lock:
-            hit = _static_ram_cache.get(key)
-            if hit is not None and hit["sig"] == sig:
-                _static_ram_cache.move_to_end(key)
-                return hit
-        raw = fp.read_bytes()
-        etag = f'W/"{hashlib.md5(raw, usedforsecurity=False).hexdigest()[:16]}"'
-        gz = gzip.compress(raw, compresslevel=6) if (allow_gzip and len(raw) >= 480) else None
-        if gz is not None and len(gz) >= len(raw):
-            gz = None
-        entry = {"sig": sig, "raw": raw, "gz": gz, "etag": etag}
+            if new_snap is not None:
+                _maint_ram_cache["probe_id"] = id(_last_img_probe.get("val"))
+                _maint_ram_cache["utc_yday"] = time.gmtime().tm_yday
+                _maint_ram_cache["ts"] = time.monotonic()
+                _maint_ram_cache["snap"] = new_snap
+                _maint_ram_cache["pub_json"] = _serialize_maint_pub_json(new_snap)
+            else:
+                _maint_ram_cache["ts"] = 0.0
+                _maint_ram_cache["snap"] = None
+                _maint_ram_cache["pub_json"] = ""
+
+    def _get_fast_site_maintenance(*, force_refresh: bool = False) -> dict[str, Any]:
+        now_t = time.monotonic()
+        probe_val = _last_img_probe.get("val")
+        cur_yday = time.gmtime().tm_yday
+        if not force_refresh:
+            with _static_ram_lock:
+                cached_snap = _maint_ram_cache.get("snap")
+                if (
+                    cached_snap is not None
+                    and _maint_ram_cache.get("probe_id") == id(probe_val)
+                    and _maint_ram_cache.get("utc_yday") == cur_yday
+                    and (now_t - float(_maint_ram_cache.get("ts") or 0.0)) < 5.0
+                ):
+                    return cached_snap
+        snap = store.evaluate_site_maintenance(upstream_image_probe=probe_val)
+        pub_j = _serialize_maint_pub_json(snap)
         with _static_ram_lock:
-            _static_ram_cache[key] = entry
-            _static_ram_cache.move_to_end(key)
-            while len(_static_ram_cache) > 36:
-                _static_ram_cache.popitem(last=False)
-        return entry
+            _maint_ram_cache["probe_id"] = id(probe_val)
+            _maint_ram_cache["utc_yday"] = cur_yday
+            _maint_ram_cache["ts"] = time.monotonic()
+            _maint_ram_cache["snap"] = snap
+            _maint_ram_cache["pub_json"] = pub_j
+        return snap
 
     def _make_fast_cached_response(
         request: Request,
@@ -1907,30 +2102,50 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
         raw: bytes,
         gz: bytes | None,
         etag: str,
+        etag_gz: str | None = None,
         media_type: str,
         cache_control: str,
         extra_headers: dict[str, str] | None = None,
     ) -> Response:
+        ae = (request.headers.get("accept-encoding") or "").lower()
+        use_gzip = gz is not None and "gzip" in ae
+        eff_gz_etag = etag_gz or (f'"{etag.strip(chr(34))}-gz"' if gz is not None else None)
+        active_etag = (eff_gz_etag or etag) if use_gzip else etag
         inm = (request.headers.get("if-none-match") or "").strip()
-        hdrs: dict[str, str] = {"Cache-Control": cache_control, "ETag": etag, "Vary": "Accept-Encoding"}
+        hdrs: dict[str, str] = {
+            "Cache-Control": cache_control,
+            "ETag": active_etag,
+            "Vary": "Accept-Encoding",
+            "X-Content-Type-Options": "nosniff",
+        }
         if extra_headers:
             hdrs.update(extra_headers)
-        if inm and etag in inm:
+        if inm and _if_none_match_hit(inm, active_etag=active_etag, raw_etag=etag, gz_etag=eff_gz_etag):
             return Response(status_code=304, headers=hdrs)
-        ae = (request.headers.get("accept-encoding") or "").lower()
-        if gz is not None and "gzip" in ae:
+        is_head = request.method.upper() == "HEAD"
+        if use_gzip:
             hdrs["Content-Encoding"] = "gzip"
-            return Response(content=gz, status_code=200, media_type=media_type, headers=hdrs)
-        return Response(content=raw, status_code=200, media_type=media_type, headers=hdrs)
+            return Response(content=b"" if is_head else gz, status_code=200, media_type=media_type, headers=hdrs)
+        return Response(content=b"" if is_head else raw, status_code=200, media_type=media_type, headers=hdrs)
 
-    def _render_web_ui_cached_entry(html_fp: Path, *, studio_redirected: bool = False) -> dict[str, Any]:
+    def _render_web_ui_cached_entry(
+        html_fp: Path,
+        *,
+        studio_redirected: bool = False,
+        allow_alert_dispatch: bool = True,
+        maint_snap: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
         base_entry = _read_file_ram_cached(html_fp, allow_gzip=False)
-        snap = store.evaluate_site_maintenance(upstream_image_probe=_last_img_probe.get("val"))
-        if snap["admin"].get("quota_fuse_active"):
+        snap = maint_snap if maint_snap is not None else _get_fast_site_maintenance()
+        if allow_alert_dispatch and snap["admin"].get("quota_fuse_active"):
             with contextlib.suppress(Exception):
                 asyncio.get_running_loop().create_task(_maybe_dispatch_quota_fuse_alert())
-        pub_json = json.dumps(snap["public"], ensure_ascii=False, sort_keys=True).replace("</", "<\\/")
-        cache_k = f"{html_fp}|{base_entry['sig'][0]}|{int(studio_redirected)}|{pub_json}"
+        with _static_ram_lock:
+            cached_pub_j = _maint_ram_cache.get("pub_json") if _maint_ram_cache.get("snap") is snap else ""
+        pub_json = cached_pub_j or _serialize_maint_pub_json(snap)
+        fp_str = str(html_fp)
+        norm_fp = os.path.normcase(fp_str if os.path.isabs(fp_str) else os.path.abspath(fp_str))
+        cache_k = f"{norm_fp}|{base_entry['sig'][0]}|{base_entry['sig'][1]}|{int(studio_redirected)}|{pub_json}"
         with _static_ram_lock:
             hit = _html_ram_cache.get(cache_k)
             if hit is not None:
@@ -1941,38 +2156,61 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
         boot_tag = f"<script>window.__ZFILM_MAINTENANCE__ = {pub_json};{redir_js}</script>\n</head>"
         rendered = raw_html.replace("</head>", boot_tag, 1) if "</head>" in raw_html else raw_html
         raw_b = rendered.encode("utf-8")
-        gz_b = gzip.compress(raw_b, compresslevel=6)
-        etag = f'W/"{hashlib.md5(raw_b, usedforsecurity=False).hexdigest()[:16]}"'
-        out = {"raw": raw_b, "gz": gz_b, "etag": etag}
+        gz_b = gzip.compress(raw_b, compresslevel=_STATIC_GZIP_LEVEL)
+        digest = hashlib.sha256(raw_b).hexdigest()[:20]
+        etag = f'"{digest}"'
+        etag_gz = f'"{digest}-gz"'
+        out = {"raw": raw_b, "gz": gz_b, "etag": etag, "etag_gz": etag_gz}
         with _static_ram_lock:
             _html_ram_cache[cache_k] = out
             _html_ram_cache.move_to_end(cache_k)
-            while len(_html_ram_cache) > 16:
+            while len(_html_ram_cache) > _HTML_RAM_CACHE_MAX_ITEMS:
                 _html_ram_cache.popitem(last=False)
         return out
 
-    @app.middleware("http")
-    async def _full_site_maintenance_guard(request: Request, call_next: Any) -> Response:
-        path = request.url.path or "/"
-        method_u = request.method.upper()
-        is_exempt = (
-            method_u == "OPTIONS"
-            or path in (
-                "/",
-                "/studio",
-                "/admin",
-                "/health",
-                "/favicon.ico",
-                "/web-api/maintenance",
-                "/web-api/auth/me",
-                "/web-api/auth/logout",
-            )
-            or path.startswith("/assets/")
-            or path.startswith("/admin-api/")
-            or path.startswith("/web-api/download-skill/")
-        )
-        if not is_exempt:
-            snap = store.evaluate_site_maintenance(upstream_image_probe=_last_img_probe.get("val"))
+    def _app_prewarm_static_ram_cache() -> dict[str, Any]:
+        _get_fast_site_maintenance(force_refresh=True)
+        return _prewarm_static_ram_cache(render_html_fn=_render_web_ui_cached_entry, base_dir=HERE)
+
+    app.state.static_ram_cache = _static_ram_cache
+    app.state.html_ram_cache = _html_ram_cache
+    app.state.prewarm_static_ram_cache = _app_prewarm_static_ram_cache
+    app.state.invalidate_maintenance_cache = _invalidate_maint_ram_cache
+
+    _MAINT_EXEMPT_EXACT_PATHS = frozenset({
+        "/",
+        "/studio",
+        "/admin",
+        "/health",
+        "/favicon.ico",
+        "/web-api/maintenance",
+        "/web-api/auth/me",
+        "/web-api/auth/logout",
+    })
+
+    class _FullSiteMaintenanceASGIMiddleware:
+        """Pure zero-overhead ASGI maintenance guard (avoids BaseHTTPMiddleware TaskGroup/stream copies)."""
+
+        def __init__(self, inner_app: Any) -> None:
+            self.app = inner_app
+
+        async def __call__(self, scope: dict[str, Any], receive: Any, send: Any) -> None:
+            if scope.get("type") != "http":
+                await self.app(scope, receive, send)
+                return
+            method_u = str(scope.get("method") or "GET").upper()
+            path = str(scope.get("path") or "/")
+            if (
+                method_u == "OPTIONS"
+                or path in _MAINT_EXEMPT_EXACT_PATHS
+                or path.startswith("/assets/")
+                or path.startswith("/admin-api/")
+                or path.startswith("/web-api/download-skill/")
+            ):
+                await self.app(scope, receive, send)
+                return
+
+            snap = _get_fast_site_maintenance()
             if snap["admin"].get("quota_fuse_active"):
                 asyncio.create_task(_maybe_dispatch_quota_fuse_alert())
             pub = snap["public"]
@@ -1993,16 +2231,22 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
                     payload_503["jsonrpc"] = "2.0"
                     payload_503["id"] = None
                     payload_503["error"] = {"code": -32053, "message": detail_msg}
-                return JSONResponse(
+                resp_503 = JSONResponse(
                     payload_503,
                     status_code=503,
                     headers={"Cache-Control": "no-store", "X-ZFilm-Maintenance": "1"},
                 )
+                await resp_503(scope, receive, send)
+                return
 
-        response = await call_next(request)
-        if response.status_code == 402:
-            asyncio.create_task(_maybe_dispatch_quota_fuse_alert())
-        return response
+            async def _send_with_402_probe(message: dict[str, Any]) -> None:
+                if message.get("type") == "http.response.start" and message.get("status") == 402:
+                    asyncio.create_task(_maybe_dispatch_quota_fuse_alert())
+                await send(message)
+
+            await self.app(scope, receive, _send_with_402_probe)
+
+    app.add_middleware(_FullSiteMaintenanceASGIMiddleware)
 
     async def _fetch_upstream_image_probe(force: bool = False) -> dict[str, Any] | None:
         now_t = time.time()
@@ -2972,92 +3216,106 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
         )
         return JSONResponse(rj, status_code=200)
 
-    @app.get("/assets/{asset_name:path}")
+    @app.api_route("/assets/{asset_name:path}", methods=["GET", "HEAD"])
     async def serve_public_showcase_asset(asset_name: str, request: Request) -> Response:
-        clean_name = Path(asset_name).name
+        raw_name = str(asset_name or "")
         if (
-            not clean_name
-            or clean_name != asset_name
-            or ".." in asset_name
-            or "/" in asset_name
-            or "\\" in asset_name
+            not raw_name
+            or "\x00" in raw_name
+            or ":" in raw_name
+            or "/" in raw_name
+            or "\\" in raw_name
+            or ".." in raw_name
+            or raw_name.startswith(".")
+            or raw_name.endswith(".")
+            or not _SAFE_ASSET_FILENAME_RE.fullmatch(raw_name)
         ):
             raise HTTPException(status_code=404, detail="Asset not found")
-        asset_fp = HERE / "assets" / clean_name
-        if not asset_fp.is_file():
+        clean_name = Path(raw_name).name
+        if clean_name != raw_name:
             raise HTTPException(status_code=404, detail="Asset not found")
-        ext = asset_fp.suffix.lower()
-        mime_map = {
-            ".jpg": "image/jpeg",
-            ".jpeg": "image/jpeg",
-            ".png": "image/png",
-            ".webp": "image/webp",
-            ".svg": "image/svg+xml",
-            ".js": "application/javascript; charset=utf-8",
-            ".mjs": "application/javascript; charset=utf-8",
-            ".woff2": "font/woff2",
-        }
+        stem_upper = clean_name.split(".", 1)[0].upper()
+        if stem_upper in _WIN_RESERVED_DEVICE_STEMS:
+            raise HTTPException(status_code=404, detail="Asset not found")
+        ext = Path(clean_name).suffix.lower()
+        media_type = _PUBLIC_ASSET_MIME_MAP.get(ext)
+        if not media_type:
+            raise HTTPException(status_code=404, detail="Asset not found")
+        try:
+            asset_fp = (_assets_dir_resolved / clean_name).resolve()
+            asset_fp.relative_to(_assets_dir_resolved)
+        except Exception:
+            raise HTTPException(status_code=404, detail="Asset not found")
+        if asset_fp.parent != _assets_dir_resolved or not asset_fp.is_file():
+            raise HTTPException(status_code=404, detail="Asset not found")
         entry = _read_file_ram_cached(asset_fp, allow_gzip=(ext not in _NO_GZIP_EXTS))
-        cc = "public, max-age=31536000, immutable" if request.query_params.get("v") else "public, max-age=86400"
+        has_version_tag = bool((request.query_params.get("v") or "").strip())
+        cc = "public, max-age=31536000, immutable" if has_version_tag else "public, max-age=86400"
         return _make_fast_cached_response(
             request,
             raw=entry["raw"],
             gz=entry["gz"],
             etag=entry["etag"],
-            media_type=mime_map.get(ext, "application/octet-stream"),
+            etag_gz=entry.get("etag_gz"),
+            media_type=media_type,
             cache_control=cc,
         )
 
-    @app.get("/")
+    @app.api_route("/", methods=["GET", "HEAD"])
     async def serve_personal_showcase_home(request: Request) -> Response:
         showcase_file = HERE / "zfilm_showcase_ui.html"
-        if showcase_file.is_file():
+        with contextlib.suppress(OSError):
             ent = _render_web_ui_cached_entry(showcase_file, studio_redirected=False)
             return _make_fast_cached_response(
                 request,
                 raw=ent["raw"],
                 gz=ent["gz"],
                 etag=ent["etag"],
+                etag_gz=ent.get("etag_gz"),
                 media_type="text/html; charset=utf-8",
                 cache_control="no-cache",
             )
         web_ui_file = HERE / "zfilm_web_ui.html"
-        if web_ui_file.is_file():
+        with contextlib.suppress(OSError):
             ent = _render_web_ui_cached_entry(web_ui_file, studio_redirected=False)
             return _make_fast_cached_response(
                 request,
                 raw=ent["raw"],
                 gz=ent["gz"],
                 etag=ent["etag"],
+                etag_gz=ent.get("etag_gz"),
                 media_type="text/html; charset=utf-8",
                 cache_control="no-cache",
             )
         return HTMLResponse(content="<h1>Mario Zhao Fan · ZFilm Studio</h1>", status_code=200)
 
-    @app.get("/studio")
+    @app.api_route("/studio", methods=["GET", "HEAD"])
     async def serve_web_studio_ui(request: Request) -> Response:
-        snap = store.evaluate_site_maintenance(upstream_image_probe=_last_img_probe.get("val"))
+        snap = _get_fast_site_maintenance()
         showcase_file = HERE / "zfilm_showcase_ui.html"
         # During quota-fuse / manual maintenance, directly serve the Personal Showcase & Portfolio page!
-        if snap["public"].get("active") and showcase_file.is_file():
-            ent = _render_web_ui_cached_entry(showcase_file, studio_redirected=True)
-            return _make_fast_cached_response(
-                request,
-                raw=ent["raw"],
-                gz=ent["gz"],
-                etag=ent["etag"],
-                media_type="text/html; charset=utf-8",
-                cache_control="no-store",
-                extra_headers={"X-ZFilm-Maintenance": "1"},
-            )
+        if snap["public"].get("active"):
+            with contextlib.suppress(OSError):
+                ent = _render_web_ui_cached_entry(showcase_file, studio_redirected=True, maint_snap=snap)
+                return _make_fast_cached_response(
+                    request,
+                    raw=ent["raw"],
+                    gz=ent["gz"],
+                    etag=ent["etag"],
+                    etag_gz=ent.get("etag_gz"),
+                    media_type="text/html; charset=utf-8",
+                    cache_control="no-store",
+                    extra_headers={"X-ZFilm-Maintenance": "1"},
+                )
         web_ui_file = HERE / "zfilm_web_ui.html"
-        if web_ui_file.is_file():
-            ent = _render_web_ui_cached_entry(web_ui_file, studio_redirected=False)
+        with contextlib.suppress(OSError):
+            ent = _render_web_ui_cached_entry(web_ui_file, studio_redirected=False, maint_snap=snap)
             return _make_fast_cached_response(
                 request,
                 raw=ent["raw"],
                 gz=ent["gz"],
                 etag=ent["etag"],
+                etag_gz=ent.get("etag_gz"),
                 media_type="text/html; charset=utf-8",
                 cache_control="no-cache",
             )
@@ -3067,15 +3325,16 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
             headers={"Cache-Control": "no-store"},
         )
 
-    @app.get("/admin")
+    @app.api_route("/admin", methods=["GET", "HEAD"])
     async def serve_admin_ui(request: Request) -> Response:
-        if admin_ui_path.is_file():
+        with contextlib.suppress(OSError):
             ent = _read_file_ram_cached(admin_ui_path, allow_gzip=True)
             return _make_fast_cached_response(
                 request,
                 raw=ent["raw"],
                 gz=ent["gz"],
                 etag=ent["etag"],
+                etag_gz=ent.get("etag_gz"),
                 media_type="text/html; charset=utf-8",
                 cache_control="no-cache",
             )
@@ -3222,6 +3481,7 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
         data["image_billing"] = store.get_image_billing_overview(upstream_probe=up_img_bal)
         data["aux_billing"] = store.get_aux_billing_overview()
         maint_snap = store.evaluate_site_maintenance(upstream_image_probe=up_img_bal)
+        _invalidate_maint_ram_cache(maint_snap)
         if maint_snap["admin"].get("quota_fuse_active"):
             asyncio.create_task(_maybe_dispatch_quota_fuse_alert())
         data["maintenance"] = maint_snap["admin"]
@@ -3371,6 +3631,7 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
         if act == "sync_upstreams":
             await _sync_upstream_probes(force=True)
             snap = store.evaluate_site_maintenance(upstream_image_probe=_last_img_probe.get("val"))
+            _invalidate_maint_ram_cache(snap)
             if snap["admin"].get("quota_fuse_active"):
                 asyncio.create_task(_maybe_dispatch_quota_fuse_alert())
             return JSONResponse({"ok": True, "action": act, "maintenance": snap["admin"]})
@@ -3408,6 +3669,7 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
             )
         try:
             snap = store.apply_maintenance_action(body_b, upstream_image_probe=_last_img_probe.get("val"))
+            _invalidate_maint_ram_cache(snap)
             return JSONResponse({"ok": True, "action": act, "maintenance": snap["admin"]})
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -4539,6 +4801,11 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
             resp_hdrs["X-ZFilm-Tier"] = ns_tier_used
         return Response(content=raw_resp_bytes, status_code=status_code, headers=resp_hdrs)
 
+    with contextlib.suppress(Exception):
+        app.middleware_stack = app.build_middleware_stack()
+        if getattr(app.router, "middleware_stack", None) is None and hasattr(app.router, "build_middleware_stack"):
+            app.router.middleware_stack = app.router.build_middleware_stack()
+    threading.Thread(target=_app_prewarm_static_ram_cache, name="zfilm-static-prewarm", daemon=True).start()
     return app
 
 
