@@ -68,7 +68,6 @@ if(md==='main')send=core(W)(cv,cfg,()=>dn('main'))||(()=>{});
 var fs=[],on=(g,v,f,p)=>{g.addEventListener(v,f,p);fs.push(()=>g.removeEventListener(v,f,p));},
 pt=e=>({x:e.clientX/(innerWidth||1),y:1-e.clientY/(innerHeight||1)}),rs=()=>{var [x,y]=dim();send({t:1,w:x,h:y,d:dpr()});};
 on(W,'pointermove',e=>o.mouseReact!==!1&&send({t:2,...pt(e)}),P);
-on(W,'pointerdown',e=>send({t:3,...pt(e),s:1}),P);
 on(W,'scroll',()=>send({t:4,v:(scrollY||0)/(innerHeight||1)}),P);
 on(W,'resize',rs,P);on(document,'visibilitychange',()=>send({t:6,v:!!document.hidden}));
 on(W,'zf:optics-tune',e=>{var v=e.detail?.silkFlow;v!==undefined&&send({t:5,v:+v});});

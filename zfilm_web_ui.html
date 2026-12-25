@@ -6549,18 +6549,7 @@
     animation-play-state: paused !important;
   }
 
-  .rb-click-spark-canvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: 100vw;
-    max-height: 100dvh;
-    pointer-events: none;
-    z-index: 9996;
-  }
-
-  /* 1. Auth Gate Screen: GlareHover, Breathing Glass Border, TechText Kicker, BlurText & ShinyText */
+  /* 1. Auth Gate Screen: GlareHover, Breathing Glass Border, Static Editorial Kicker, BlurText & ShinyText */
   .auth-gate-card.rb-glare-card {
     position: relative;
     overflow: hidden;
@@ -6782,23 +6771,17 @@
     100% { background-position: -100% 0; }
   }
 
-  /* 2. Welcome Stage (#agentWelcome): TechText Pill, SpotlightCard + Ambient Drift, GlassIcons, TiltedCard & AnimatedContent */
+  /* 2. Welcome Stage (#agentWelcome): Editorial Pill, Quiet Hover SpotlightCard, Porcelain Relief Icons & AnimatedContent */
   .aw-eyebrow.rb-tech-pill {
     cursor: default;
     gap: 8px;
     max-width: calc(100vw - 28px);
     overflow: hidden;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(238, 245, 255, 0.82) 100%);
-    border: 1px solid rgba(59, 130, 246, 0.20);
-    box-shadow: 0 3px 14px rgba(37, 99, 235, 0.075), inset 0 1px 0 rgba(255, 255, 255, 0.96);
-    transition: border-color 0.2s ease, box-shadow 0.22s ease, transform 0.2s var(--ease-spring);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 247, 252, 0.88) 100%);
+    border: 1px solid rgba(30, 58, 138, 0.14);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04), inset 0 1px 0 #FFFFFF;
   }
-  .aw-eyebrow.rb-tech-pill:hover {
-    border-color: rgba(37, 99, 235, 0.38);
-    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.13), inset 0 1px 0 #FFFFFF;
-    transform: translateY(-1px);
-  }
-  .aw-eyebrow.rb-tech-pill .rb-tech-text {
+  .aw-eyebrow.rb-tech-pill span:last-child {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -6808,79 +6791,61 @@
     position: relative;
     overflow: hidden;
     isolation: isolate;
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.88) 0%, rgba(247, 250, 255, 0.82) 100%);
+    --rb-spot-alpha: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(249, 251, 255, 0.88) 100%);
     border: 1px solid rgba(15, 23, 42, 0.075);
     box-shadow:
-      0 8px 26px rgba(30, 58, 138, 0.05),
-      0 1px 3px rgba(15, 23, 42, 0.025),
-      inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    will-change: transform;
+      0 6px 20px rgba(15, 23, 42, 0.038),
+      0 1px 2px rgba(15, 23, 42, 0.02),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
   }
   .starter-card.rb-spotlight-card > * {
     position: relative;
     z-index: 2;
   }
-  /* SpotlightCard Proximity & Mobile Ambient Glowing Border */
+  /* SpotlightCard Ultra-Soft Hover Hairline Border (Quiet at Rest, Zero Idle Marquee) */
   .starter-card.rb-spotlight-card::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    padding: 1.4px;
+    padding: 1.15px;
     background: radial-gradient(
-      260px circle at var(--rb-mx, 50%) var(--rb-my, 50%),
-      rgba(37, 99, 235, 0.82) 0%,
-      rgba(99, 102, 241, 0.58) 36%,
-      rgba(139, 92, 246, 0.22) 62%,
-      transparent 82%
+      240px circle at var(--rb-mx, 50%) var(--rb-my, 50%),
+      rgba(30, 58, 138, 0.44) 0%,
+      rgba(37, 99, 235, 0.22) 42%,
+      transparent 76%
     );
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     opacity: var(--rb-spot-alpha, 0);
-    transition: opacity 0.3s ease;
+    transition: opacity 0.26s ease;
     pointer-events: none;
     z-index: 3;
   }
-  /* SpotlightCard Surface Aura + GlareHover Diagonal Optical Sheen */
+  /* SpotlightCard Subtle Surface Micro-Glow */
   .starter-card.rb-spotlight-card::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background:
-      radial-gradient(
-        220px circle at var(--rb-mx, 50%) var(--rb-my, 50%),
-        rgba(59, 130, 246, 0.085) 0%,
-        rgba(129, 140, 248, 0.038) 46%,
-        transparent 74%
-      );
+    background: radial-gradient(
+      210px circle at var(--rb-mx, 50%) var(--rb-my, 50%),
+      rgba(37, 99, 235, 0.042) 0%,
+      rgba(30, 58, 138, 0.016) 46%,
+      transparent 74%
+    );
     opacity: var(--rb-spot-alpha, 0);
-    transition: opacity 0.3s ease;
+    transition: opacity 0.26s ease;
     pointer-events: none;
     z-index: 1;
   }
   .starter-card .rb-card-glare {
-    position: absolute;
-    inset: -40%;
-    pointer-events: none;
-    z-index: 1;
-    background: linear-gradient(
-      118deg,
-      transparent 35%,
-      rgba(191, 219, 254, 0.16) 46%,
-      rgba(255, 255, 255, 0.72) 50%,
-      rgba(196, 181, 253, 0.14) 54%,
-      transparent 65%
-    );
-    transform: translate3d(-72%, -10%, 0);
-    transition: transform 0.76s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .starter-card.rb-spotlight-card:hover .rb-card-glare {
-    transform: translate3d(72%, 10%, 0);
+    display: none !important;
   }
 
-  /* AnimatedContent Staggered Blur Entrance (70ms interval, blur(6px) + translateY(16px)) */
+  /* AnimatedContent Staggered Blur Entrance (70ms interval, settles to filter: none) */
   .starter-card.rb-anim-card {
     animation: rbStarterStaggerIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--rb-stagger, 0) * 70ms) both;
   }
@@ -6893,42 +6858,42 @@
     0% {
       opacity: 0;
       filter: blur(6px);
-      transform: translate3d(0, 16px, 0) scale(0.985);
+      transform: translate3d(0, 14px, 0);
     }
     100% {
       opacity: 1;
       filter: blur(0px);
-      transform: translate3d(0, 0, 0) scale(1);
+      transform: translate3d(0, 0, 0);
     }
   }
 
-  /* Desktop-Only Light TiltedCard (±3deg); Strictly Disabled < 960px for Silky Touch Scroll */
+  /* Desktop-Only Restrained 2px Lift (Zero 3D Tilt Wobble); Disabled < 960px for Touch Scroll */
   @media (min-width: 960px) and (hover: hover) and (pointer: fine) {
-    .starter-card.rb-tilted-card.rb-anim-settled {
+    .starter-card.rb-spotlight-card.rb-anim-settled {
       transition:
         transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.2s ease,
+        border-color 0.22s ease,
         box-shadow 0.24s ease,
-        background 0.2s ease;
+        background 0.22s ease;
     }
-    .starter-card.rb-tilted-card.rb-anim-settled:hover {
-      background: rgba(255, 255, 255, 0.97);
-      border-color: rgba(59, 130, 246, 0.32);
+    .starter-card.rb-spotlight-card.rb-anim-settled:hover {
+      background: #FFFFFF;
+      border-color: rgba(30, 58, 138, 0.20);
       box-shadow:
-        0 14px 34px rgba(37, 99, 235, 0.12),
-        0 2px 8px rgba(15, 23, 42, 0.04),
+        0 10px 26px rgba(30, 58, 138, 0.075),
+        0 2px 6px rgba(15, 23, 42, 0.03),
         inset 0 1px 0 #FFFFFF;
-      transform: perspective(880px) rotateX(var(--rb-rx, 0deg)) rotateY(var(--rb-ry, 0deg)) translate3d(0, -3px, 0);
+      transform: translateY(-2px);
     }
   }
   @media (max-width: 959px) {
-    .starter-card.rb-tilted-card.rb-anim-settled,
-    .starter-card.rb-tilted-card.rb-anim-settled:hover {
+    .starter-card.rb-spotlight-card.rb-anim-settled,
+    .starter-card.rb-spotlight-card.rb-anim-settled:hover {
       transform: none !important;
     }
   }
 
-  /* GlassIcons + Dual-Layer Refractive Micro-Glass Step Capsule */
+  /* White-Porcelain Micro-Relief Square Tile Icons (Unified Deep Cobalt #1E3A8A, Zero Candy Backplate) */
   .rb-sc-left {
     display: inline-flex;
     align-items: center;
@@ -6944,67 +6909,58 @@
     justify-content: center;
     flex-shrink: 0;
   }
-  .rb-gi-back {
-    position: absolute;
-    inset: 2px;
-    border-radius: 8px;
-    background: var(--rb-gi-grad, linear-gradient(135deg, #2563EB 0%, #60A5FA 100%));
-    transform: rotate(-10deg) translate(-1.5px, 1.5px);
-    opacity: 0.86;
-    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
-    transition: transform 0.3s var(--ease-spring), opacity 0.24s ease;
+  .rb-gi-back,
+  .rb-glass-back,
+  .rb-glass-icon::before {
+    display: none !important;
   }
-  .rb-glass-icon.tone-1 { --rb-gi-grad: linear-gradient(135deg, #2563EB 0%, #60A5FA 100%); }
-  .rb-glass-icon.tone-2 { --rb-gi-grad: linear-gradient(135deg, #4F46E5 0%, #818CF8 100%); }
-  .rb-glass-icon.tone-3 { --rb-gi-grad: linear-gradient(135deg, #0284C7 0%, #38BDF8 100%); }
-  .rb-glass-icon.tone-4 { --rb-gi-grad: linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%); }
   .rb-gi-front {
     position: relative;
     z-index: 1;
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     border-radius: 8px;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(241, 246, 255, 0.72) 100%);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.94);
-    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08), inset 0 1px 0 #FFFFFF;
-    color: #1D4ED8;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FC 100%);
+    border: 1px solid rgba(15, 23, 42, 0.085);
+    box-shadow:
+      0 2px 5px rgba(15, 23, 42, 0.045),
+      0 1px 2px rgba(30, 58, 138, 0.03),
+      inset 0 1px 0 #FFFFFF,
+      inset 0 -1px 0 rgba(226, 232, 240, 0.65);
+    color: #1E3A8A;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.3s var(--ease-spring), box-shadow 0.24s ease, color 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.22s ease, background 0.2s ease;
   }
-  .rb-glass-icon.tone-2 .rb-gi-front { color: #4338CA; }
-  .rb-glass-icon.tone-3 .rb-gi-front { color: #0369A1; }
-  .rb-glass-icon.tone-4 .rb-gi-front { color: #6D28D9; }
-  .starter-card:hover .rb-gi-back {
-    transform: rotate(-16deg) translate(-2.5px, 2.5px) scale(1.05);
-    opacity: 0.98;
+  .rb-glass-icon.tone-1 .rb-gi-front,
+  .rb-glass-icon.tone-2 .rb-gi-front,
+  .rb-glass-icon.tone-3 .rb-gi-front,
+  .rb-glass-icon.tone-4 .rb-gi-front {
+    color: #1E3A8A;
   }
   .starter-card:hover .rb-gi-front {
-    transform: translate(2px, -2px);
-    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.16), inset 0 1px 0 #FFFFFF;
+    background: linear-gradient(180deg, #FFFFFF 0%, #EEF3FB 100%);
+    border-color: rgba(30, 58, 138, 0.18);
+    box-shadow:
+      0 3px 8px rgba(30, 58, 138, 0.08),
+      inset 0 1px 0 #FFFFFF;
   }
   .sc-step-pill.rb-glass-pill {
     position: relative;
     padding: 3px 9.5px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(235, 243, 255, 0.78) 100%);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(59, 130, 246, 0.20);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FD 100%);
+    border: 1px solid rgba(30, 58, 138, 0.14);
     box-shadow:
-      0 3px 9px rgba(37, 99, 235, 0.08),
-      -1.5px 1.5px 0 rgba(99, 102, 241, 0.11),
-      inset 0 1px 0 rgba(255, 255, 255, 0.96);
-    color: #1E40AF;
-    transition: border-color 0.2s ease, box-shadow 0.22s ease, transform 0.2s var(--ease-spring);
+      0 1px 3px rgba(15, 23, 42, 0.03),
+      inset 0 1px 0 #FFFFFF;
+    color: #1E3A8A;
+    transition: border-color 0.2s ease, box-shadow 0.22s ease;
   }
   .starter-card:hover .sc-step-pill.rb-glass-pill {
-    border-color: rgba(59, 130, 246, 0.36);
+    border-color: rgba(30, 58, 138, 0.24);
     box-shadow:
-      0 4px 12px rgba(37, 99, 235, 0.13),
-      -2px 2px 0 rgba(99, 102, 241, 0.16),
+      0 2px 6px rgba(30, 58, 138, 0.07),
       inset 0 1px 0 #FFFFFF;
   }
   .starter-card .rb-sc-arrow {
@@ -7014,15 +6970,15 @@
     width: 22px;
     height: 22px;
     border-radius: 999px;
-    background: rgba(37, 99, 235, 0.06);
-    color: #2563EB;
+    background: rgba(30, 58, 138, 0.05);
+    color: #1E3A8A;
     font-size: 11.5px;
     transition: transform 0.22s var(--ease-spring), background 0.2s ease;
     flex-shrink: 0;
   }
   .starter-card:hover .rb-sc-arrow {
-    background: rgba(37, 99, 235, 0.13);
-    transform: translateX(2.5px);
+    background: rgba(30, 58, 138, 0.10);
+    transform: translateX(2px);
   }
 
   /* 3. 5-Stage Production Capsule Active Shimmer Border + Composer StarBorder */
@@ -7334,7 +7290,7 @@
     <!-- Left Column: Cinema Production Studio Brand Showcase -->
     <section class="auth-gate-brand">
       <div class="auth-brand-top" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-        <span class="auth-eyebrow rb-tech-text" data-rb-tech="ZFILM STUDIO · MULTI-AGENT PIPELINE">ZFILM STUDIO · MULTI-AGENT PIPELINE</span>
+        <span class="auth-eyebrow">ZFILM STUDIO · MULTI-AGENT PIPELINE</span>
         <a href="/" style="font-size:12.2px;font-weight:600;color:#93C5FD;text-decoration:none;padding:4px 11px;border-radius:999px;border:1px solid rgba(147,197,253,0.28);background:rgba(59,130,246,0.12);">← 返回个人主页</a>
       </div>
       <div class="auth-brand-body">
@@ -7381,7 +7337,7 @@
     <section class="auth-gate-form-col">
       <div class="auth-mobile-nav">
         <a href="/" class="auth-mobile-back-link">← 返回个人主页</a>
-        <span class="auth-mobile-studio-tag rb-tech-text" data-rb-tech="ZFILM STUDIO">ZFILM STUDIO</span>
+        <span class="auth-mobile-studio-tag">ZFILM STUDIO</span>
       </div>
       <div class="auth-gate-card rb-glare-card" data-rb-glare="1">
         <div class="auth-mobile-brand">
@@ -7406,7 +7362,7 @@
           <div class="auth-card-head">
             <div class="auth-studio-kicker" id="authStudioKicker" title="ZFilm 多智能体影视创作管线">
               <span class="rb-tc-dot" aria-hidden="true"></span>
-              <span class="auth-tech-sub rb-tech-text" id="authTechSubtitle" data-rb-tech="ZFILM STUDIO · MULTI-AGENT PIPELINE">ZFILM STUDIO · MULTI-AGENT PIPELINE</span>
+              <span class="auth-tech-sub" id="authTechSubtitle">ZFILM STUDIO · MULTI-AGENT PIPELINE</span>
             </div>
             <h2 id="authCardHeading" class="rb-blur-host" data-rb-blur="1">登录制片工作台</h2>
             <p id="authCardSub">使用您的个人账号安全进入影视创作室</p>
@@ -8763,9 +8719,6 @@
     if ($("authGateFormWrap")) $("authGateFormWrap").style.display = "block";
     if ($("authGateScreen")) $("authGateScreen").classList.remove("auth-gate-hidden");
     if (typeof switchAuthTab === "function") switchAuthTab(defaultTab);
-    if ($("authTechSubtitle") && typeof runTechTextDecode === "function") {
-      runTechTextDecode($("authTechSubtitle"));
-    }
     if (errMsg && $("authLoginErr") && defaultTab === "login") {
       $("authLoginErr").textContent = errMsg;
     }
@@ -15945,18 +15898,17 @@
     wrap.id = "agentWelcome";
     wrap.className = "agent-welcome";
     wrap.innerHTML = `
-      <div class="aw-eyebrow rb-tech-pill" id="welcomeTechEyebrow" title="悬停重播时码解码">
+      <div class="aw-eyebrow rb-tech-pill" id="welcomeTechEyebrow">
         <span class="rb-tc-dot" aria-hidden="true"></span>
-        <span class="rb-tech-text" data-rb-tech="晚上睡不赵 · ZFILM STUDIO">晚上睡不赵 · ZFILM STUDIO</span>
+        <span>晚上睡不赵 · ZFILM STUDIO</span>
       </div>
       <h1 class="aw-title rb-blur-host" id="welcomeGreetingTitle" data-rb-blur="1" data-rb-gradient="1">${esc(rawGreetingText)}</h1>
       <p class="aw-desc">五步影视共创工作台 · 从创意选向、立项大纲、完整剧本到角色板定妆与 Seedance 2.5 五栏分镜，每一步自动沉淀归档。</p>
       <div class="starter-grid" id="welcomeStarterGrid" data-rb-spotlight-grid="1">
-        <div class="starter-card rb-spotlight-card rb-glare-card rb-tilted-card rb-anim-card" style="--rb-stagger:0;" data-rb-spotlight="1" data-rb-ambient="true" data-quick-lens="auto" data-starter-prompt="我想做一个《梁祝》的故事改编，请先给我几个有反差感的改编方向选择">
-          <span class="rb-card-glare" aria-hidden="true"></span>
+        <div class="starter-card rb-spotlight-card rb-anim-card" style="--rb-stagger:0;" data-rb-spotlight="1" data-quick-lens="auto" data-starter-prompt="我想做一个《梁祝》的故事改编，请先给我几个有反差感的改编方向选择">
           <div class="sc-tag">
             <span class="rb-sc-left">
-              <span class="rb-glass-icon tone-1" aria-hidden="true"><span class="rb-gi-back"></span><span class="rb-gi-front"><svg class="ico-sm"><use href="#ico-sparkle"/></svg></span></span>
+              <span class="rb-glass-icon tone-1" aria-hidden="true"><span class="rb-gi-front"><svg class="ico-sm"><use href="#ico-sparkle"/></svg></span></span>
               <span class="sc-step-pill rb-glass-pill">① 创意选向</span>
             </span>
             <span class="rb-sc-arrow" aria-hidden="true">→</span>
@@ -15964,11 +15916,10 @@
           <div class="sc-title">题材孵化与高反差改编</div>
           <div class="sc-sub">从一句话点子或经典 IP 出发，快速碰撞 3 种高钩子类型化走法</div>
         </div>
-        <div class="starter-card rb-spotlight-card rb-glare-card rb-tilted-card rb-anim-card" style="--rb-stagger:1;" data-rb-spotlight="1" data-rb-ambient="true" data-quick-lens="auto" data-starter-prompt="我已有初步故事想法，请帮我规划片名、核心人物小传与完整分场大纲">
-          <span class="rb-card-glare" aria-hidden="true"></span>
+        <div class="starter-card rb-spotlight-card rb-anim-card" style="--rb-stagger:1;" data-rb-spotlight="1" data-quick-lens="auto" data-starter-prompt="我已有初步故事想法，请帮我规划片名、核心人物小传与完整分场大纲">
           <div class="sc-tag">
             <span class="rb-sc-left">
-              <span class="rb-glass-icon tone-2" aria-hidden="true"><span class="rb-gi-back"></span><span class="rb-gi-front"><svg class="ico-sm"><use href="#ico-book"/></svg></span></span>
+              <span class="rb-glass-icon tone-2" aria-hidden="true"><span class="rb-gi-front"><svg class="ico-sm"><use href="#ico-book"/></svg></span></span>
               <span class="sc-step-pill rb-glass-pill">② 立项大纲</span>
             </span>
             <span class="rb-sc-arrow" aria-hidden="true">→</span>
@@ -15976,11 +15927,10 @@
           <div class="sc-title">人物小传与分场大纲立项</div>
           <div class="sc-sub">明确人物处境、因果反转与全片分集结构，自动归档至立项文档</div>
         </div>
-        <div class="starter-card rb-spotlight-card rb-glare-card rb-tilted-card rb-anim-card" style="--rb-stagger:2;" data-rb-spotlight="1" data-rb-ambient="true" data-quick-lens="writer_free" data-open-upload="1">
-          <span class="rb-card-glare" aria-hidden="true"></span>
+        <div class="starter-card rb-spotlight-card rb-anim-card" style="--rb-stagger:2;" data-rb-spotlight="1" data-quick-lens="writer_free" data-open-upload="1">
           <div class="sc-tag">
             <span class="rb-sc-left">
-              <span class="rb-glass-icon tone-3" aria-hidden="true"><span class="rb-gi-back"></span><span class="rb-gi-front"><svg class="ico-sm"><use href="#ico-edit"/></svg></span></span>
+              <span class="rb-glass-icon tone-3" aria-hidden="true"><span class="rb-gi-front"><svg class="ico-sm"><use href="#ico-edit"/></svg></span></span>
               <span class="sc-step-pill rb-glass-pill">③ 剧本诊断窄修</span>
             </span>
             <span class="rb-sc-arrow" aria-hidden="true">→</span>
@@ -15988,11 +15938,10 @@
           <div class="sc-title">上传自有剧本 · 先体检后改稿</div>
           <div class="sc-sub">导入 .docx / .pdf / .txt 永久记住；先出结构化病灶清单，确认后精修</div>
         </div>
-        <div class="starter-card rb-spotlight-card rb-glare-card rb-tilted-card rb-anim-card" style="--rb-stagger:3;" data-rb-spotlight="1" data-rb-ambient="true" data-quick-lens="dir_assets">
-          <span class="rb-card-glare" aria-hidden="true"></span>
+        <div class="starter-card rb-spotlight-card rb-anim-card" style="--rb-stagger:3;" data-rb-spotlight="1" data-quick-lens="dir_assets">
           <div class="sc-tag">
             <span class="rb-sc-left">
-              <span class="rb-glass-icon tone-4" aria-hidden="true"><span class="rb-gi-back"></span><span class="rb-gi-front"><svg class="ico-sm"><use href="#ico-layers"/></svg></span></span>
+              <span class="rb-glass-icon tone-4" aria-hidden="true"><span class="rb-gi-front"><svg class="ico-sm"><use href="#ico-layers"/></svg></span></span>
               <span class="sc-step-pill rb-glass-pill">④ 角色定妆与五栏分镜</span>
             </span>
             <span class="rb-sc-arrow" aria-hidden="true">→</span>
@@ -21174,77 +21123,16 @@
   }
   initStudioRedesignV93();
 
-  // ==================== v12.0 ReactBits Optical Motion & Micro-Interaction Engine ====================
+  // ==================== v12.1 Editorial Restraint Micro-Interaction Engine ====================
   var rbReducedMotionMQ = (typeof window !== "undefined" && window.matchMedia)
     ? window.matchMedia("(prefers-reduced-motion: reduce)")
     : { matches: false };
-  var rbTechTimers = new WeakMap();
-  var RB_TC_ASCII_CHARS = "0123456789:/+<>[]ABCDEF";
-  var RB_TC_CJK_GLYPHS = "◈▣▤▥▦▧";
 
   function isRbReducedMotion() {
     if (!rbReducedMotionMQ && typeof window !== "undefined" && window.matchMedia) {
       rbReducedMotionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
     }
     return Boolean(rbReducedMotionMQ && rbReducedMotionMQ.matches);
-  }
-
-  function runTechTextDecode(el) {
-    if (!el) return;
-    if (!rbTechTimers) rbTechTimers = new WeakMap();
-    const asciiPool = RB_TC_ASCII_CHARS || "0123456789:/+<>[]ABCDEF";
-    const cjkPool = RB_TC_CJK_GLYPHS || "◈▣▤▥▦▧";
-    const finalText = String(el.dataset.rbTech || el.textContent || "").trim();
-    if (!finalText) return;
-    const prevTimer = rbTechTimers.get(el);
-    if (prevTimer) {
-      clearInterval(prevTimer);
-      rbTechTimers.delete(el);
-    }
-    if (isRbReducedMotion()) {
-      el.textContent = finalText;
-      el.dataset.rbTechSettled = "1";
-      return;
-    }
-    const chars = Array.from(finalText);
-    const durationMs = 420;
-    const t0 = performance.now();
-    let frame = 0;
-    el.dataset.rbTechSettled = "0";
-    const timer = setInterval(() => {
-      frame += 1;
-      const elapsed = performance.now() - t0;
-      if (elapsed >= durationMs) {
-        clearInterval(timer);
-        rbTechTimers.delete(el);
-        el.textContent = finalText;
-        el.dataset.rbTechSettled = "1";
-        return;
-      }
-      const progress = Math.min(1, elapsed / durationMs);
-      const lockedCount = Math.floor(progress * chars.length);
-      let out = "";
-      for (let i = 0; i < chars.length; i++) {
-        const ch = chars[i];
-        if (ch === " " || ch === "·" || i < lockedCount) {
-          out += ch;
-        } else if (ch.charCodeAt(0) > 127) {
-          out += progress >= 0.36 ? ch : cjkPool[(i + frame) % cjkPool.length];
-        } else {
-          out += asciiPool[(i * 7 + frame * 3) % asciiPool.length];
-        }
-      }
-      el.textContent = out;
-    }, 30);
-    rbTechTimers.set(el, timer);
-  }
-
-  function bindTechTextHover(triggerEl, textEl) {
-    if (!triggerEl || !textEl || triggerEl.dataset.rbTechBound === "1") return;
-    triggerEl.dataset.rbTechBound = "1";
-    triggerEl.addEventListener("pointerenter", () => {
-      if (textEl.dataset.rbTechSettled !== "0") runTechTextDecode(textEl);
-    });
   }
 
   function applyBlurTextSegments(el, segments, forceReplay = false) {
@@ -21288,62 +21176,8 @@
     applyBlurTextSegments(greetEl, segs, forceReplay);
   }
 
-  // SpotlightCard Ambient Drift + Desktop Proximity & Light TiltedCard (±3deg)
-  var rbAmbientRaf = 0;
+  // Desktop-Only Restrained Hover SpotlightCard (Zero Idle/Mobile Ambient Marquee, Zero 3D Tilt)
   var rbGridPointerInside = false;
-  var rbCardDimsCache = [];
-
-  function refreshWelcomeCardDims(gridEl) {
-    if (!gridEl) {
-      rbCardDimsCache = [];
-      return;
-    }
-    const cards = Array.from(gridEl.querySelectorAll(".starter-card.rb-spotlight-card"));
-    rbCardDimsCache = cards.map((card) => ({
-      card,
-      w: Math.max(120, card.offsetWidth || 260),
-      h: Math.max(72, card.offsetHeight || 110)
-    }));
-  }
-
-  function startWelcomeSpotlightAmbientLoop() {
-    if (rbAmbientRaf || isRbReducedMotion()) return;
-    let lastTick = 0;
-    const loop = (now) => {
-      const welcomeEl = $("agentWelcome");
-      const gridEl = $("welcomeStarterGrid");
-      if (
-        !welcomeEl ||
-        !gridEl ||
-        !welcomeEl.isConnected ||
-        document.hidden ||
-        document.body.classList.contains("auth-locked") ||
-        isRbReducedMotion()
-      ) {
-        rbAmbientRaf = 0;
-        return;
-      }
-      if (!rbGridPointerInside && now - lastTick >= 72) {
-        lastTick = now;
-        if (!rbCardDimsCache.length || !rbCardDimsCache[0].card.isConnected) {
-          refreshWelcomeCardDims(gridEl);
-        }
-        const isTouchOrNarrow = window.innerWidth < 960;
-        const ambientAlpha = isTouchOrNarrow ? "0.62" : "0.42";
-        for (let i = 0; i < rbCardDimsCache.length; i++) {
-          const item = rbCardDimsCache[i];
-          const phase = now * 0.00105 + i * 1.57;
-          const mx = item.w * (0.5 + 0.46 * Math.cos(phase));
-          const my = item.h * (0.5 + 0.46 * Math.sin(phase));
-          item.card.style.setProperty("--rb-mx", `${mx.toFixed(1)}px`);
-          item.card.style.setProperty("--rb-my", `${my.toFixed(1)}px`);
-          item.card.style.setProperty("--rb-spot-alpha", ambientAlpha);
-        }
-      }
-      rbAmbientRaf = requestAnimationFrame(loop);
-    };
-    rbAmbientRaf = requestAnimationFrame(loop);
-  }
 
   function settleStarterCardsAfterEntrance(rootEl) {
     if (!rootEl) return;
@@ -21364,14 +21198,6 @@
 
   function hydrateWelcomeReactBits(wrapEl, userNameStr = "") {
     if (!wrapEl) return;
-    const eyebrowPill = wrapEl.querySelector("#welcomeTechEyebrow");
-    const eyebrowTech = eyebrowPill ? eyebrowPill.querySelector(".rb-tech-text") : null;
-    if (eyebrowPill && eyebrowTech) {
-      bindTechTextHover(eyebrowPill, eyebrowTech);
-      if (!document.body.classList.contains("auth-locked")) {
-        runTechTextDecode(eyebrowTech);
-      }
-    }
     const greetEl = wrapEl.querySelector("#welcomeGreetingTitle");
     if (greetEl) {
       applyWelcomeGreetingBlur(greetEl, userNameStr, false);
@@ -21386,8 +21212,12 @@
       let lastPtrX = 0;
       let lastPtrY = 0;
 
+      const hasFineHoverMQ = (typeof window !== "undefined" && window.matchMedia)
+        ? window.matchMedia("(hover: hover) and (pointer: fine)")
+        : { matches: true };
+
       gridEl.addEventListener("pointermove", (ev) => {
-        if (ev.pointerType === "touch" || window.innerWidth < 960) return;
+        if (ev.pointerType === "touch" || !hasFineHoverMQ.matches || window.innerWidth < 960 || isRbReducedMotion()) return;
         rbGridPointerInside = true;
         lastPtrX = ev.clientX;
         lastPtrY = ev.clientY;
@@ -21397,27 +21227,23 @@
           if (!rbGridPointerInside) return;
           const cx = lastPtrX;
           const cy = lastPtrY;
-          const reduced = isRbReducedMotion();
+          const PROX = 120;
           // Pass 1: Read all bounding boxes without writing styles (zero layout thrashing)
           const rects = cards.map((card) => card.getBoundingClientRect());
-          // Pass 2: Write all CSS custom properties in one clean batch
+          // Pass 2: Write CSS custom properties only for hovered/nearby cards; quiet elsewhere
           for (let i = 0; i < cards.length; i++) {
             const card = cards[i];
             const r = rects[i];
-            const mx = cx - r.left;
-            const my = cy - r.top;
-            card.style.setProperty("--rb-mx", `${mx.toFixed(1)}px`);
-            card.style.setProperty("--rb-my", `${my.toFixed(1)}px`);
-            card.style.setProperty("--rb-spot-alpha", "1");
-
-            if (!reduced && cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom && r.width > 0 && r.height > 0) {
-              const nx = mx / r.width - 0.5;
-              const ny = my / r.height - 0.5;
-              card.style.setProperty("--rb-rx", `${(-ny * 6).toFixed(2)}deg`);
-              card.style.setProperty("--rb-ry", `${(nx * 6).toFixed(2)}deg`);
+            const dx = cx < r.left ? (r.left - cx) : (cx > r.right ? (cx - r.right) : 0);
+            const dy = cy < r.top ? (r.top - cy) : (cy > r.bottom ? (cy - r.bottom) : 0);
+            const dist = Math.hypot(dx, dy);
+            if (dist <= PROX) {
+              const alpha = dist === 0 ? 0.85 : Math.max(0, (1 - dist / PROX) * 0.55);
+              card.style.setProperty("--rb-mx", `${(cx - r.left).toFixed(1)}px`);
+              card.style.setProperty("--rb-my", `${(cy - r.top).toFixed(1)}px`);
+              card.style.setProperty("--rb-spot-alpha", alpha.toFixed(3));
             } else {
-              card.style.setProperty("--rb-rx", "0deg");
-              card.style.setProperty("--rb-ry", "0deg");
+              card.style.setProperty("--rb-spot-alpha", "0");
             }
           }
         });
@@ -21426,27 +21252,15 @@
       gridEl.addEventListener("pointerleave", () => {
         rbGridPointerInside = false;
         cards.forEach((card) => {
-          card.style.setProperty("--rb-rx", "0deg");
-          card.style.setProperty("--rb-ry", "0deg");
+          card.style.setProperty("--rb-spot-alpha", "0");
         });
-        startWelcomeSpotlightAmbientLoop();
       });
     }
-
-    requestAnimationFrame(() => {
-      refreshWelcomeCardDims(gridEl);
-      if (!document.body.classList.contains("auth-locked")) {
-        startWelcomeSpotlightAmbientLoop();
-      }
-    });
   }
 
   function replayWelcomeStageEntrance() {
     const welcomeEl = $("agentWelcome");
     if (!welcomeEl) return;
-    const eyebrowTech = welcomeEl.querySelector("#welcomeTechEyebrow .rb-tech-text");
-    if (eyebrowTech) runTechTextDecode(eyebrowTech);
-
     const dispName = (authUser && (authUser.display_name || authUser.username))
       ? String(authUser.display_name || authUser.username).trim()
       : "";
@@ -21463,8 +21277,6 @@
       });
       settleStarterCardsAfterEntrance(welcomeEl);
     }
-    refreshWelcomeCardDims($("welcomeStarterGrid"));
-    startWelcomeSpotlightAmbientLoop();
   }
 
   function initAuthGateReactBits() {
@@ -21484,17 +21296,6 @@
       });
     }
 
-    const kicker = $("authStudioKicker");
-    const techSub = $("authTechSubtitle");
-    if (kicker && techSub) {
-      bindTechTextHover(kicker, techSub);
-      runTechTextDecode(techSub);
-    }
-    const leftEyebrow = document.querySelector("#authGateScreen .auth-eyebrow.rb-tech-text");
-    if (leftEyebrow) {
-      bindTechTextHover(leftEyebrow, leftEyebrow);
-      runTechTextDecode(leftEyebrow);
-    }
     const brandHero = $("authBrandHeroTitle");
     if (brandHero) {
       applyBlurTextSegments(brandHero, ["晚上睡不赵 · ", "ZFilm AI ", "制片工作台"]);
@@ -21505,122 +21306,7 @@
     }
   }
 
-  // Global Lightweight 6-Ray Cobalt ClickSpark (Buttons / Starter Cards / Blank Nav Only; Zero Typing Interference)
-  function initGlobalClickSpark() {
-    if ($("zfClickSparkCanvas")) return;
-    const cvs = document.createElement("canvas");
-    cvs.id = "zfClickSparkCanvas";
-    cvs.className = "rb-click-spark-canvas";
-    cvs.setAttribute("aria-hidden", "true");
-    document.body.appendChild(cvs);
-    const ctx = cvs.getContext("2d");
-    if (!ctx) return;
-
-    let dpr = 1;
-    const resizeSparkCanvas = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      cvs.width = Math.max(1, Math.floor(w * dpr));
-      cvs.height = Math.max(1, Math.floor(h * dpr));
-    };
-    resizeSparkCanvas();
-    window.addEventListener("resize", () => {
-      resizeSparkCanvas();
-      refreshWelcomeCardDims($("welcomeStarterGrid"));
-    }, { passive: true });
-
-    const sparks = [];
-    let sparkRaf = 0;
-
-    const renderSparks = (now) => {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i];
-        const t = (now - s.t0) / s.dur;
-        if (t >= 1) {
-          sparks.splice(i, 1);
-          continue;
-        }
-        const easeOut = 1 - Math.pow(1 - t, 3);
-        const innerT = Math.min(1, t * 1.32);
-        const innerEase = 1 - Math.pow(1 - innerT, 2.2);
-        const rInner = s.rad * innerEase * 0.62 + s.rad * t * 0.38;
-        const rOuter = s.rad * easeOut;
-        const alpha = (1 - t) * 0.92;
-
-        ctx.save();
-        ctx.lineCap = "round";
-        ctx.lineWidth = 1.55;
-        for (let k = 0; k < 6; k++) {
-          const ang = s.phase + (k * Math.PI) / 3;
-          const cos = Math.cos(ang);
-          const sin = Math.sin(ang);
-          ctx.strokeStyle = k % 2 === 0
-            ? `rgba(37, 99, 235, ${alpha.toFixed(3)})`
-            : `rgba(99, 102, 241, ${alpha.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.moveTo(s.x + cos * rInner, s.y + sin * rInner);
-          ctx.lineTo(s.x + cos * Math.max(rInner + 0.8, rOuter), s.y + sin * Math.max(rInner + 0.8, rOuter));
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
-      if (sparks.length > 0) {
-        sparkRaf = requestAnimationFrame(renderSparks);
-      } else {
-        sparkRaf = 0;
-      }
-    };
-
-    const shouldTriggerSpark = (target) => {
-      if (!target || !(target instanceof Element)) return false;
-      if (isRbReducedMotion()) return false;
-      // Never fire inside editable inputs, textareas, selects, or active text selections
-      if (target.closest('textarea, input, select, [contenteditable="true"], .dv-editor, .user-edit-ta, .ctx-textarea')) {
-        return false;
-      }
-      const sel = window.getSelection ? String(window.getSelection() || "").trim() : "";
-      if (sel.length > 0) return false;
-
-      // Always allow buttons, starter cards, step pills, tabs, and menu items
-      if (target.closest('button, [role="button"], [role="menuitem"], a, .starter-card, .prod-step-pill, .session-item, .auth-tab-btn, .cocreate-chip, .fe-folder-head')) {
-        return true;
-      }
-      // Skip selectable prose / code / log regions so reading & copying never triggers sparks
-      if (target.closest('.md-body, .think-body, .tool-exec-body, .dv-body, pre, code, .user-bubble-body, .acct-key-code, .acct-mcp-pre')) {
-        return false;
-      }
-      // Allow blank navigation / header / welcome / sidebar / auth backdrop taps
-      return Boolean(target.closest('.topbar, .prod-stepper-bar, .sidebar, .agent-welcome, .auth-gate-brand, .auth-gate-form-col'));
-    };
-
-    document.addEventListener("pointerdown", (ev) => {
-      if (ev.button !== undefined && ev.button !== 0) return;
-      if (!shouldTriggerSpark(ev.target)) return;
-      sparks.push({
-        x: ev.clientX,
-        y: ev.clientY,
-        t0: performance.now(),
-        dur: 340,
-        rad: 14,
-        phase: (Math.random() * Math.PI) / 3
-      });
-      if (!sparkRaf) {
-        sparkRaf = requestAnimationFrame(renderSparks);
-      }
-    }, { passive: true });
-  }
-
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && !document.body.classList.contains("auth-locked") && $("agentWelcome")) {
-      startWelcomeSpotlightAmbientLoop();
-    }
-  });
-
   initAuthGateReactBits();
-  initGlobalClickSpark();
 
   (async () => {
     clearLegacyInviteStorage();

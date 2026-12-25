@@ -35,8 +35,8 @@
      - ✍️ 爆款编剧与九维剧本评估 Skill：[**`mariozhaofan-pixel/screenplay-generator-skill`**](https://github.com/mariozhaofan-pixel/screenplay-generator-skill)
 5. **📚 1,360+ 活水知识库 RAG（零外部向量库依赖 + 100% 兼容前缀缓存）**：
    - 基于 SQLite WAL + FTS5（CJK Bigram `<15ms` 毫秒级检索）构建 **1,360+ 张**高密度影视视听规则卡（基础种子层 + `/admin` 永久隔离保护的自定义规则卡层 + 运行时飞轮沉淀层，配套 `cold_vault/` **201 套** Skill 与 **5,050 条** 85 分类提示词语料）；命中卡片仅以 `<zfilm_kb_reference>` 追加至当轮 `user` 消息尾部，绝不破坏上游 `1h / 5m` Prompt Prefix Cache。
-6. **✨ ReactBits 60fps 光学动效体系、弧形图库品牌主页与 `< 1ms` 零冷启动网关**：
-   - `/` 承载个人品牌与 19 仓开源矩阵主页（[`zfilm_showcase_ui.html`](zfilm_showcase_ui.html)），融合 WebGL2 `OffscreenCanvas` 珠光流体丝绸背景、哑黑阳极氧化光学雕塑、Vector-CAD 矢量虚线镂空字标（`TechText`）、液态色散折射与实时光学调参台（`Optics Lab`）、双轨 16 海报 **60fps 物理惯性弧形图库（Curved Arc Cinema Gallery）**，以及 `/studio` 工作台的 `Signal Orb` 协同呼吸球与 **2.4x `Focus Lens` 角色板光学审片放大镜**；
+6. **✨ 克制日光白瓷美学、弧形图库品牌主页与 `< 1ms` 零冷启动网关**：
+   - `/` 承载个人品牌与 19 仓开源矩阵主页（[`zfilm_showcase_ui.html`](zfilm_showcase_ui.html)），以高对比衬线排版、无框细线实绩账本、WebGL2 `OffscreenCanvas` 日光丝绸背景、哑黑阳极氧化光学雕塑、同色系白瓷微浮雕图标与双轨 16 海报 **60fps 物理惯性弧形图库（Curved Arc Cinema Gallery）** 呈现克制高级感，配套 `/studio` 工作台的 `Signal Orb` 协同呼吸球与 **2.4x `Focus Lens` 角色板光学审片放大镜**；
    - 网关内置 **`_prewarm_static_ram_cache()` 启动预热引擎**，在服务启动瞬间非阻塞将三大 HTML 与 `assets/` 下全部 `.js` / `.woff2` / `.webp` 高压缩比预压入纯内存 `_STATIC_RAM_CACHE`（配强 ETag `304 Not Modified` 与 `?v=` `immutable` 长效缓存），服务重启后的第 1 位访客亦享 **`< 1ms` 纯内存零磁盘 I/O 秒开**。
 7. **📱 桌面 / 平板 / 手机全端响应式支持（零横向溢出 & 国内蜂窝网络秒开）**：
    - `/` 个人主页、`/studio` 影视创作台与 `/admin` 管理审计后台全面适配桌面端（`1440px+`）、平板端（`768px~960px`）与移动端（`360px` / `390px` / `430px`）：手机端配备毛玻璃抽屉导航、单行触控滑块胶囊、五栏分镜宽表与审计宽表卡片内独立横滑、`>=16px` 输入控件防 iOS 自动放大，并统一采用本地 `/assets/newsreader-latin.woff2` + 系统字体栈消除第三方字体外链阻塞。
@@ -111,11 +111,9 @@ ZFilm 的知识库由 [`zfilm_kb_engine.py`](zfilm_kb_engine.py) 驱动（纯 Py
 ├── zfilm_showcase_ui.html         # ⭐ 个人品牌与开源矩阵主页（/）：ReactBits 光学动效体系 + 双轨 16 海报 60fps 弧形图库
 ├── zfilm_web_ui.html              # ⭐ 主影视创作工作台（/studio）：4 档 Agent 协同、五步共创、角色板遮挡预览、全端响应式
 ├── zfilm_admin_ui.html            # ⭐ 运营与审计中枢（/admin）：双池账本、1,100 万日免池监控、熔断告警、活水 KB 管理
-├── assets/                        # 零外链本地高性能静态资产（WebGL2 珠光着色器、Vector-CAD 字标、光学调参台、审片镜、WebP/Woff2）
-│   ├── zfilm_iridescence_bg.js    #   WebGL2 OffscreenCanvas 日光珠光流体丝绸背景着色器（含点击流体漩涡）
+├── assets/                        # 零外链本地高性能静态资产（WebGL2 丝绸着色器、哑黑光学雕塑 Worker、审片镜、WebP/Woff2）
+│   ├── zfilm_iridescence_bg.js    #   WebGL2 OffscreenCanvas 日光白瓷丝绸背景着色器
 │   ├── zfilm_optics_worker.js     #   首屏哑黑阳极氧化莫比乌斯环与光学水晶内核 Web Worker 渲染器
-│   ├── zfilm_rb_techtext.js       #   ReactBits Vector-CAD 双离屏精灵矢量虚线镂空工程字标引擎
-│   ├── zfilm_rb_glass_hud.js      #   GlassSurface 液态色散折射滤镜 + 实时可交互「✦ 光学调参 · Optics Lab」
 │   ├── zfilm_rb_studio_micro.js   #   工作台 AI 协同呼吸球（Signal Orb）、2.4x 角色板光学审片放大镜（Focus Lens）与快门脉冲
 │   └── *.webp / *.woff2           #   16 张弧形图库本地高清封面、光学主视觉图与本地 Newsreader 字体（国内移动网零阻塞）
 ├── zfilm_live_audit_gateway.py    # 统一零冷启动网关（:18000）：_STATIC_RAM_CACHE 启动预热（<1ms 零I/O）、强 ETag 304、鉴权、KB 尾注、MCP
