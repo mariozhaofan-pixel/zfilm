@@ -47,63 +47,10 @@
     },
     {
       key: 'cinema',
-      label: '数字媒体视听与大厂实景制片',
-      tag: 'Cinema & Tier-1 Prod',
-      pct: 98,
-      detail: '福建师范大学数字媒体技术科班出身，任飞来飞去影视制片人及福州蚍蜉片场一线制片（长期搭档导演朱敏川、曲宽），承制莉莉丝海外（万国觉醒/剑与远征）、腾讯（和平精英/英雄联盟）等商业实拍。'
-    }
-  ];
-
-  const PRODUCTION_ROSTER = [
-    {
-      key: 'lilith',
-      brand: '莉莉丝海外 · Lilith Global',
-      badge: '全球出海买量 & 真人 TVC',
-      ips: '《万国觉醒》 · 《剑与远征》',
-      credits: '飞来飞去影视 · 制片人 赵立豪 × 长期合作导演 曲宽 / 朱敏川',
-      desc: '面向欧美、日韩与东南亚出海市场，长期承制莉莉丝海外王牌 SLG 与放置卡牌 IP《万国觉醒》(Rise of Kingdoms)、《剑与远征》(AFK Arena) 等多语种外籍演员实拍创意广告与高转化买量剧情短片，把控跨文化选角、实景置景与工业化高频交付。',
-      links: [
-        { label: '飞来飞去影视厂牌主页 ↗', href: 'https://www.xinpianchang.com/u10173834' },
-        { label: '制片人赵立豪新片场 ↗', href: 'https://www.xinpianchang.com/u11257154' }
-      ]
-    },
-    {
-      key: 'tencent',
-      brand: '腾讯游戏 · Tencent Games',
-      badge: '头部电竞 IP 宣发 & 周年 MV',
-      ips: '《和平精英》 · 《英雄联盟》',
-      credits: '飞来飞去影视 × 福州蚍蜉片场 · 导演组 朱敏川 / 曲宽 · 制片主任 赵立豪',
-      desc: '统筹承制腾讯《和平精英》× 张远上海 Nova 战队官方应援曲 MV《登顶》（艺人档期协调、多阵列屏幕赛博暗调置景与大剧组现场调度）及腾讯《英雄联盟》(League of Legends) 9 周年创意 MV《哭了等我到 31 级就娶你》等核心游戏视觉项目。',
-      links: [
-        { label: '《和平精英》× 张远 MV《登顶》正片 ↗', href: 'https://www.xinpianchang.com/a12092916' },
-        { label: '《英雄联盟》9 周年创意 MV 正片 ↗', href: 'https://www.xinpianchang.com/a11143587' }
-      ]
-    },
-    {
-      key: 'studios',
-      brand: '飞来飞去影视 × 福州蚍蜉片场',
-      badge: '双厂牌制片底座 · 核心导演班底',
-      ips: '合作导演 朱敏川 · 导演 曲宽',
-      credits: '飞来飞去影视（新片场 3.6w+ 人气认证厂牌）制片人 × 福州蚍蜉数千㎡实景基地',
-      desc: '依托飞来飞去影视成熟的商业导演体系（与导演朱敏川、曲宽长期深度合作）及福州蚍蜉片场多实景摄影棚集群，联合打造世界 500 强圣戈班汽车玻璃 TVC、B 站 BLS 概念宣传片、新片场编辑精选《第一人称赛博朋克 2077》（16.1w 播放）与网龙《英魂之刃》纪录片。',
-      links: [
-        { label: '圣戈班汽车玻璃商业片 ↗', href: 'https://www.xinpianchang.com/a12754262' },
-        { label: '《赛博朋克 2077》编辑精选 (16.1w) ↗', href: 'https://www.xinpianchang.com/a11186408' },
-        { label: 'B 站 BLS 概念宣传片 ↗', href: 'https://www.xinpianchang.com/a11140992' }
-      ]
-    },
-    {
-      key: 'govbrand',
-      brand: '省级文旅 × 500强品牌与创业背书',
-      badge: '官媒公开报道 · 新片场实名精选',
-      ips: '福建文旅 · 万科 · 首张外籍创业签',
-      credits: '福州市首张外籍青年创业居留许可获颁代表 · 新片场实名认证制片人（17+ 部收录）',
-      desc: '2022 年作为数字媒体专业在榕创业标杆获颁福州市首张外籍青年创业居留许可（《中国日报》、央广网、东南网报道）；统筹制片福建文旅《街机大战白鹤拳》《万物皆可簪》、刘仪伟《HI! 大闽嘴》及新片场分类精选万科《让生活更自在》等商业代表作。',
-      links: [
-        { label: '福建文旅《街机大战白鹤拳》 ↗', href: 'https://www.xinpianchang.com/a12906749' },
-        { label: '泉州蟳埔《万物皆可簪》 ↗', href: 'https://www.xinpianchang.com/a12905670' },
-        { label: '万科《让生活更自在》精选 ↗', href: 'https://www.xinpianchang.com/a11167930' }
-      ]
+      label: '数字媒体科班与影视视听底座',
+      tag: 'Digital Media & Cinema',
+      pct: 97,
+      detail: '福建师范大学数字媒体技术科班出身，兼具实景片场创业与剧组制片沉淀：把焦段空间透视、180° 轴线、暗调光比、潜台词反转与后期声画纪律转化为可自动校验的 AI 工程约束。'
     }
   ];
 
@@ -413,180 +360,14 @@
         color: #64748B;
         margin-top: 2px;
       }
-
-      /* Middle Interactive Tier-1 Game, Brand & Director Collaboration Roster */
-      .zff-roster {
-        background: #FFFFFF;
-        border: 1px solid rgba(15, 23, 42, 0.072);
-        border-radius: 20px;
-        padding: 16px 19px;
-        margin-bottom: 14px;
-        box-shadow:
-          0 12px 32px -18px rgba(15, 23, 42, 0.068),
-          0 1px 3px rgba(15, 23, 42, 0.03),
-          inset 0 1px 0 #FFFFFF;
-      }
-      .zff-roster-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 8px 14px;
-        margin-bottom: 11px;
-      }
-      .zff-roster-title-wrap {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      .zff-roster-title {
-        font-family: var(--font-serif, 'Newsreader', Georgia, serif);
-        font-size: 16.8px;
-        font-weight: 600;
-        color: #0F172A;
-        margin: 0;
-      }
-      .zff-roster-pills {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-      .zff-roster-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        padding: 3px 9px;
-        border-radius: 999px;
-        background: #F8FAFC;
-        border: 1px solid rgba(15, 23, 42, 0.075);
-        font-size: 11.2px;
-        font-weight: 600;
-        color: #334155;
-        text-decoration: none;
-        transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
-      }
-      a.zff-roster-pill:hover {
-        background: #EFF6FF;
-        border-color: rgba(37, 99, 235, 0.28);
-        color: #1D4ED8;
-      }
-      .zff-roster-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 9px;
-        margin-bottom: 10px;
-      }
-      .zff-roster-tab {
-        appearance: none;
-        border: 1px solid rgba(15, 23, 42, 0.07);
-        background: #F8FAFD;
-        border-radius: 13px;
-        padding: 10px 12px;
-        text-align: left;
-        font-family: inherit;
-        cursor: pointer;
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-        min-width: 0;
-        transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
-      }
-      .zff-roster-tab:hover {
-        background: #F1F6FE;
-        border-color: rgba(37, 99, 235, 0.22);
-      }
-      .zff-roster-tab[aria-selected="true"] {
-        background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
-        border-color: #60A5FA;
-        box-shadow: 0 6px 16px -8px rgba(37, 99, 235, 0.22), inset 0 1px 0 #FFFFFF;
-      }
-      .zff-roster-tab-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6px;
-      }
-      .zff-roster-tab-brand {
-        font-size: 12.8px;
-        font-weight: 700;
-        color: #0F172A;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .zff-roster-tab[aria-selected="true"] .zff-roster-tab-brand {
-        color: #1E3A8A;
-      }
-      .zff-roster-tab-ips {
-        font-size: 11.5px;
-        font-weight: 620;
+      .zff-inline-link {
         color: #2563EB;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .zff-roster-tab-sub {
-        font-size: 10.8px;
-        color: #64748B;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .zff-roster-detail {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        flex-wrap: wrap;
-        padding: 11px 14px;
-        border-radius: 13px;
-        background: linear-gradient(90deg, #F8FAFF 0%, #F4F7FD 100%);
-        border: 1px solid rgba(37, 99, 235, 0.14);
-      }
-      .zff-roster-detail-main {
-        flex: 1 1 520px;
-        min-width: 0;
-      }
-      .zff-roster-credits {
-        font-family: var(--font-mono, monospace);
-        font-size: 10.8px;
-        font-weight: 650;
-        color: #1D4ED8;
-        margin-bottom: 3px;
-      }
-      .zff-roster-desc {
-        margin: 0;
-        font-size: 12px;
-        line-height: 1.56;
-        color: #334155;
-      }
-      .zff-roster-links {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 7px;
-      }
-      .zff-roster-link {
-        display: inline-flex;
-        align-items: center;
-        padding: 5.5px 11px;
-        border-radius: 999px;
-        background: #FFFFFF;
-        border: 1px solid rgba(37, 99, 235, 0.22);
-        color: #1E3A8A;
-        font-size: 11.4px;
-        font-weight: 620;
+        font-weight: 600;
         text-decoration: none;
         white-space: nowrap;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-        transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
       }
-      .zff-roster-link:hover {
-        background: #EFF6FF;
-        border-color: #2563EB;
-        transform: translateY(-1px);
+      .zff-inline-link:hover {
+        text-decoration: underline;
       }
 
       /* Bottom Interactive 5-Stage FDE Training & Production Architecture Sandbox */
@@ -852,20 +633,13 @@
         .zff-dossier-grid {
           grid-template-columns: minmax(0, 1fr);
         }
-        .zff-roster-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
         .zff-sb-body {
           grid-template-columns: minmax(0, 1fr);
         }
       }
       @media (max-width: 640px) {
-        .zff-card,
-        .zff-roster {
+        .zff-card {
           padding: 15px 15px;
-        }
-        .zff-roster-grid {
-          grid-template-columns: minmax(0, 1fr);
         }
         .zff-sandbox {
           padding: 15px 14px;
@@ -1080,12 +854,11 @@
     if (!root) return null;
 
     let activeDomainKey = 'se';
-    let activeRosterIdx = 0;
     let activeStageIdx = 0;
 
     root.innerHTML = `
       <div class="zff-shell">
-        <!-- Top Row: 3-Column Personal Pedigree, Verified Endorsements & FDE Positioning -->
+        <!-- Top Row: 3-Column Personal Pedigree, Concise Industry Proof & FDE Positioning -->
         <div class="zff-dossier-grid">
           <!-- Card 1: Academic & Dual-Engineering Pedigree -->
           <article class="zff-card">
@@ -1098,25 +871,25 @@
             <div class="zff-domain-note" data-ref="domainNote"></div>
           </article>
 
-          <!-- Card 2: Verified Tier-1 Game Production, Entrepreneurship & Soundstage Endorsements -->
+          <!-- Card 2: Concise Entrepreneurship & Live-Action Industry Proof -->
           <article class="zff-card">
             <div class="zff-card-top">
-              <span class="zff-kicker">02 · Tier-1 Clients &amp; Studios</span>
-              <span class="zff-badge zff-badge--emerald">大厂制片 · 官媒背书</span>
+              <span class="zff-kicker">02 · Venture &amp; Track Record</span>
+              <span class="zff-badge zff-badge--emerald">创业背书 · 履历存证</span>
             </div>
-            <h3 class="zff-card-title">头部游戏出海制片 × 双厂牌创业背书</h3>
+            <h3 class="zff-card-title">创业背景与早期实拍履历证明</h3>
             <div class="zff-endorse-list">
               <div class="zff-endorse-item">
-                <strong>飞来飞去影视制片人 · 莉莉丝海外 &amp; 腾讯项目</strong>
-                <p>任<strong>飞来飞去影视</strong>制片人，长期合作<strong>导演朱敏川、曲宽</strong>，承制<strong>莉莉丝海外</strong>（《万国觉醒》《剑与远征》等出海买量与真人 TVC）及<strong>腾讯游戏</strong>（《和平精英》×张远官方 MV、《英雄联盟》9 周年 MV 等）。</p>
+                <strong>福州市首张外籍青年创业居留许可 · 蚍蜉片场联合创始人</strong>
+                <p>2022 年获《中国日报》、央广网、东南网公开报道；联合创立<strong>福州蚍蜉片场</strong>（数千㎡多实景基地），具真实公司创立与团队经营阅历。</p>
               </div>
               <div class="zff-endorse-item">
-                <strong>福州首张外籍创业居留许可 × 福州蚍蜉片场实战</strong>
-                <p>2022 年获颁<strong>福州市首张外籍青年创业类居留许可</strong>（《中国日报》、央广网、东南网报道）；深耕<strong>福州蚍蜉片场</strong>（数千㎡多实景基地），统筹圣戈班、B 站 BLS、福建文旅、万科等商业实拍。</p>
+                <strong>早期商业实拍履历（仅作一线剧组经验存证）</strong>
+                <p>曾参与腾讯（和平精英/英雄联盟）、莉莉丝海外（万国觉醒/剑与远征）、圣戈班、福建文旅等实拍制片（合作导演朱敏川、曲宽，含飞来飞去影视制片经历）。<a class="zff-inline-link" href="https://www.xinpianchang.com/u11257154" target="_blank" rel="noopener noreferrer">新片场存证 ↗</a></p>
               </div>
               <div class="zff-endorse-item">
-                <strong>千万播放 AIGC 原创剧集与 19 仓开源生态</strong>
-                <p>抖音 @晚上睡不赵 原创剧集《阿辉·哑月》单集破 1,026 万播放（138.9 万获赞），将大厂制片与导演视听纪律开源为 18 套工业级影视 Skill。</p>
+                <strong>主力聚焦：千万播放 AIGC 导演与 19 仓开源系统</strong>
+                <p>抖音 @晚上睡不赵 原创 AI 剧集《阿辉·哑月》单集破 <strong>1,026 万播放</strong>（138.9 万获赞），将影视剧组经验彻底工程化为 18 套开源 Skill 与多模工作台。</p>
               </div>
             </div>
           </article>
@@ -1150,23 +923,6 @@
               </div>
             </div>
           </article>
-        </div>
-
-        <!-- Middle Interactive Strip: Verified Tier-1 Game/Brand Clients & Director Collaboration Matrix -->
-        <div class="zff-roster">
-          <div class="zff-roster-head">
-            <div class="zff-roster-title-wrap">
-              <span class="zff-kicker">VERIFIED PRODUCTION ROSTER</span>
-              <h3 class="zff-roster-title">头部游戏大厂、双厂牌基地与长期合作导演班底</h3>
-            </div>
-            <div class="zff-roster-pills">
-              <a class="zff-roster-pill" href="https://www.xinpianchang.com/u10173834" target="_blank" rel="noopener noreferrer">飞来飞去影视 · 制片人 ↗</a>
-              <span class="zff-roster-pill">长期合作导演：朱敏川 · 曲宽</span>
-              <a class="zff-roster-pill" href="https://www.xinpianchang.com/u11257154" target="_blank" rel="noopener noreferrer">福州蚍蜉片场 · 赵立豪 ↗</a>
-            </div>
-          </div>
-          <div class="zff-roster-grid" role="tablist" aria-label="大厂游戏与商业实拍制片履历切换" data-ref="rosterGrid"></div>
-          <div class="zff-roster-detail" data-ref="rosterDetail"></div>
         </div>
 
         <!-- Bottom Row: Interactive 5-Stage Enterprise Skill-Driven AI Video Training & Architecture Blueprint -->
@@ -1210,43 +966,12 @@
     const refs = {
       domainList: root.querySelector('[data-ref="domainList"]'),
       domainNote: root.querySelector('[data-ref="domainNote"]'),
-      rosterGrid: root.querySelector('[data-ref="rosterGrid"]'),
-      rosterDetail: root.querySelector('[data-ref="rosterDetail"]'),
       stageRail: root.querySelector('[data-ref="stageRail"]'),
       svgCaption: root.querySelector('[data-ref="svgCaption"]'),
       svgDuration: root.querySelector('[data-ref="svgDuration"]'),
       svgWrap: root.querySelector('[data-ref="svgWrap"]'),
       specPane: root.querySelector('[data-ref="specPane"]')
     };
-
-    function renderRoster() {
-      const cur = PRODUCTION_ROSTER[clamp(activeRosterIdx, 0, PRODUCTION_ROSTER.length - 1)];
-      refs.rosterGrid.innerHTML = PRODUCTION_ROSTER.map((item, idx) => `
-        <button
-          type="button"
-          role="tab"
-          class="zff-roster-tab"
-          data-roster-idx="${idx}"
-          aria-selected="${idx === activeRosterIdx ? 'true' : 'false'}"
-        >
-          <span class="zff-roster-tab-top">
-            <span class="zff-roster-tab-brand">${esc(item.brand)}</span>
-          </span>
-          <span class="zff-roster-tab-ips">${esc(item.ips)}</span>
-          <span class="zff-roster-tab-sub">${esc(item.badge)}</span>
-        </button>
-      `).join('');
-
-      refs.rosterDetail.innerHTML = `
-        <div class="zff-roster-detail-main">
-          <div class="zff-roster-credits">${esc(cur.credits)}</div>
-          <p class="zff-roster-desc">${esc(cur.desc)}</p>
-        </div>
-        <div class="zff-roster-links">
-          ${cur.links.map((lk) => `<a class="zff-roster-link" href="${esc(lk.href)}" target="_blank" rel="noopener noreferrer">${esc(lk.label)}</a>`).join('')}
-        </div>
-      `;
-    }
 
     function renderDomains() {
       const cur = PEDIGREE_DOMAINS.find((d) => d.key === activeDomainKey) || PEDIGREE_DOMAINS[0];
@@ -1313,12 +1038,6 @@
         return;
       }
 
-      if (btn.dataset.rosterIdx !== undefined) {
-        activeRosterIdx = clamp(Number(btn.dataset.rosterIdx), 0, PRODUCTION_ROSTER.length - 1);
-        renderRoster();
-        return;
-      }
-
       if (btn.dataset.stageIdx !== undefined) {
         activeStageIdx = clamp(Number(btn.dataset.stageIdx), 0, FDE_STAGES.length - 1);
         renderSandboxStage();
@@ -1344,20 +1063,10 @@
       if (domBtn && root.contains(domBtn) && domBtn.dataset.domainKey !== activeDomainKey) {
         activeDomainKey = domBtn.dataset.domainKey;
         renderDomains();
-        return;
-      }
-      const rostBtn = e.target.closest('[data-roster-idx]');
-      if (rostBtn && root.contains(rostBtn)) {
-        const nextIdx = clamp(Number(rostBtn.dataset.rosterIdx), 0, PRODUCTION_ROSTER.length - 1);
-        if (nextIdx !== activeRosterIdx) {
-          activeRosterIdx = nextIdx;
-          renderRoster();
-        }
       }
     });
 
     renderDomains();
-    renderRoster();
     renderSandboxStage();
     return { root };
   }

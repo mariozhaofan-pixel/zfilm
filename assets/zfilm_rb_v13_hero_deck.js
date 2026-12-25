@@ -29,9 +29,9 @@
   const HERO_LENSES = [
     {
       value: 'director',
-      label: '导演与大厂制片',
+      label: 'AIGC 导演与创业',
       cardIndex: 0,
-      note: '福建师范大学数字媒体技术本科（精通软件工程与网络工程）· 获颁福州市首张外籍青年创业居留许可；任飞来飞去影视制片人（长期合作导演朱敏川、曲宽）及福州蚍蜉片场一线制片，合作莉莉丝海外（万国觉醒/剑与远征）、腾讯（和平精英/英雄联盟）等商业实拍，抖音 AI 剧集单集破 1,026 万播放。'
+      note: '抖音原创 AI 剧集《阿辉·哑月》单集破 1,026 万播放（138.9 万获赞）；福建师范大学数字媒体技术本科（精通软件工程与网络工程），获福州市首张外籍青年创业居留许可，联合创立福州蚍蜉片场（具腾讯、莉莉丝海外等早期实拍履历证明）。'
     },
     {
       value: 'fde',
@@ -67,9 +67,9 @@
       specTag: 'FDE · SOFTWARE & NETWORK ENG · FILM',
       credentials: [
         { key: 'ROLE & ARCHITECT', val: 'AIGC 导演 · FDE · 项目架构师' },
-        { key: 'PRODUCER & CLIENTS', val: '飞来飞去制片 · 腾讯 / 莉莉丝海外' },
-        { key: 'EDUCATION & ENG', val: '福师大数媒 · 软件与网络工程' },
-        { key: 'CREDITS & BASE', val: '<span style="white-space:nowrap">首张外籍创业签</span> · <span style="white-space:nowrap">蚍蜉片场</span> · <span style="white-space:nowrap">闽/杭/泰/日</span>' }
+        { key: 'ENGINEERING', val: '软件工程 · 网络工程 · 多模 Agent' },
+        { key: 'EDUCATION', val: '福建师范大学 · 数字媒体技术本科' },
+        { key: 'VENTURE & BASE', val: '<span style="white-space:nowrap">首张外籍创业签</span> · <span style="white-space:nowrap">蚍蜉联合创始人</span> · <span style="white-space:nowrap">闽/杭/泰/日</span>' }
       ],
       microHint: 'DRAG OR FLING CARD TO CYCLE DECK'
     },
@@ -92,18 +92,18 @@
     {
       index: 2,
       kind: 'media',
-      shortLabel: '大厂实拍',
+      shortLabel: '19仓开源',
       code: '03 / 04',
-      eyebrow: '03 · TIER-1 GAME & BRAND PRODUCER',
-      title: '飞来飞去制片人 · 腾讯 & 莉莉丝项目',
-      image: '/assets/xpc_heping_mv.webp',
-      alt: '腾讯《和平精英》× 张远官方 MV《登顶》实拍剧照（飞来飞去影视 · 导演组朱敏川/曲宽 · 制片主任赵立豪）',
-      badge: '腾讯 · 莉莉丝 · 17+实拍',
-      caption: '合作导演朱敏川/曲宽 · 和平精英、英雄联盟、万国觉醒、剑与远征、福建文旅',
-      metaTag: 'FEILAIFEIQU · XINPIANCHANG',
-      href: 'https://www.xinpianchang.com/u11257154',
-      external: true,
-      ctaLabel: '新片场主页 ↗'
+      eyebrow: '03 · OPEN-SOURCE AI FILM ECOSYSTEM',
+      title: '19 个公开仓库 · 18 套工业级影视 Skill',
+      image: '/assets/zfilm_optical_still.webp',
+      alt: 'ZFilm 19 个公开开源仓库与 18 套工业级 AI 影视 Skill 生态',
+      badge: '19 Public Repos',
+      caption: '贯通导演试戏、爆款编剧、翻唱拆段、声音导演 MAPLE、3D LUT 与网络防漏',
+      metaTag: 'GITHUB · MARIOZHAOFAN-PIXEL',
+      href: '#skills',
+      external: false,
+      ctaLabel: '浏览 18 套开源 Skill ↓'
     },
     {
       index: 3,
