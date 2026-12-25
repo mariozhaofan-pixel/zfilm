@@ -1288,52 +1288,21 @@ def _load_env_backup_smtp_cfg(email_cfg: dict[str, Any] | None = None) -> dict[s
     }
 
 
-async def _deliver_email_otp(
+async def _deliver_raw_email(
     email_cfg: dict[str, Any],
+    *,
     to_email: str,
-    code_6digit: str,
-    purpose: str = "register",
+    subject: str,
+    text_body: str,
+    html_body: str,
 ) -> tuple[bool, str]:
-    """Send a 6-digit verification code via configured `smtp`, `resend`, or `cloudflare` provider
-    with QQ anti-spam headers, quota telemetry, and automatic domestic/backup SMTP routing & failover."""
+    """Deliver a system email (OTP or quota-fuse alert) via configured `smtp`, `resend`, or `cloudflare`
+    with anti-spam headers, quota telemetry, and automatic domestic/backup SMTP routing & failover."""
     provider = str(email_cfg.get("provider") or "smtp").strip().lower()
     from_email = str(email_cfg.get("from_email") or "").strip() or "noreply@zfilm.cc"
     from_name = str(email_cfg.get("from_name") or "晚上睡不赵 · ZFilm").strip() or "晚上睡不赵 · ZFilm"
     reply_to_addr = str(email_cfg.get("reply_to") or "noreply@zfilm.cc").strip() or "noreply@zfilm.cc"
-    norm_purpose = str(purpose or "").strip().lower()
-    purpose_short_map = {
-        "register": "注册",
-        "bind": "邮箱绑定",
-        "test": "通道测试",
-    }
-    purpose_label_map = {
-        "register": "新账号注册验证",
-        "bind": "安全邮箱绑定验证",
-        "test": "发信通道连通性测试",
-    }
-    purpose_short = purpose_short_map.get(norm_purpose, "安全")
-    purpose_label = purpose_label_map.get(norm_purpose, "安全操作验证")
-    subject = f"【晚上睡不赵 · ZFilm】{purpose_short}验证码 {code_6digit}（15分钟内有效）"
     entity_ref_id = uuid.uuid4().hex
-    text_body = (
-        f"晚上睡不赵 · ZFilm 制片工坊\n\n"
-        f"您正在进行「{purpose_label}」，您的 6 位验证码为：\n\n"
-        f"    {code_6digit}\n\n"
-        f"验证码 15 分钟内有效，请勿转发或泄露给他人。若非本人操作，请忽略此邮件。\n"
-    )
-    html_body = (
-        "<div style=\"background:#f6f8fa;padding:24px 12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;color:#111827;\">"
-        "<div style=\"max-width:480px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;padding:24px;\">"
-        "<div style=\"font-size:15px;font-weight:700;color:#111827;margin-bottom:4px;\">晚上睡不赵 · ZFilm 制片工坊</div>"
-        f"<div style=\"font-size:12px;color:#6b7280;margin-bottom:18px;\">{html.escape(purpose_label)}</div>"
-        "<p style=\"margin:0 0 14px;font-size:14px;line-height:1.6;color:#374151;\">您好，请输入下方 6 位验证码完成验证：</p>"
-        "<div style=\"margin:16px 0;padding:14px;text-align:center;background:#f9fafb;border:1px solid #d1d5db;border-radius:8px;\">"
-        f"<span style=\"font-size:28px;font-weight:700;letter-spacing:6px;color:#111827;font-family:'SFMono-Regular',Consolas,monospace;\">{html.escape(code_6digit)}</span>"
-        "</div>"
-        "<p style=\"margin:0;font-size:12px;line-height:1.6;color:#6b7280;\">验证码 <strong>15 分钟内有效</strong>，请勿向他人泄露。若非您本人操作，请忽略此邮件。</p>"
-        "</div>"
-        "</div>"
-    )
 
     async def _send_via_smtp(smtp_conf: dict[str, Any], channel_tag: str = "SMTP") -> tuple[bool, str]:
         host = str(smtp_conf.get("host") or "").strip()
@@ -1530,6 +1499,170 @@ async def _deliver_email_otp(
     return False, f"不支持的邮件发信通道：{provider}"
 
 
+async def _deliver_email_otp(
+    email_cfg: dict[str, Any],
+    to_email: str,
+    code_6digit: str,
+    purpose: str = "register",
+) -> tuple[bool, str]:
+    norm_purpose = str(purpose or "").strip().lower()
+    purpose_short_map = {
+        "register": "注册",
+        "bind": "邮箱绑定",
+        "test": "通道测试",
+    }
+    purpose_label_map = {
+        "register": "新账号注册验证",
+        "bind": "安全邮箱绑定验证",
+        "test": "发信通道连通性测试",
+    }
+    purpose_short = purpose_short_map.get(norm_purpose, "安全")
+    purpose_label = purpose_label_map.get(norm_purpose, "安全操作验证")
+    subject = f"【晚上睡不赵 · ZFilm】{purpose_short}验证码 {code_6digit}（15分钟内有效）"
+    text_body = (
+        f"晚上睡不赵 · ZFilm 制片工坊\n\n"
+        f"您正在进行「{purpose_label}」，您的 6 位验证码为：\n\n"
+        f"    {code_6digit}\n\n"
+        f"验证码 15 分钟内有效，请勿转发或泄露给他人。若非本人操作，请忽略此邮件。\n"
+    )
+    html_body = (
+        "<div style=\"background:#f6f8fa;padding:24px 12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;color:#111827;\">"
+        "<div style=\"max-width:480px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;padding:24px;\">"
+        "<div style=\"font-size:15px;font-weight:700;color:#111827;margin-bottom:4px;\">晚上睡不赵 · ZFilm 制片工坊</div>"
+        f"<div style=\"font-size:12px;color:#6b7280;margin-bottom:18px;\">{html.escape(purpose_label)}</div>"
+        "<p style=\"margin:0 0 14px;font-size:14px;line-height:1.6;color:#374151;\">您好，请输入下方 6 位验证码完成验证：</p>"
+        "<div style=\"margin:16px 0;padding:14px;text-align:center;background:#f9fafb;border:1px solid #d1d5db;border-radius:8px;\">"
+        f"<span style=\"font-size:28px;font-weight:700;letter-spacing:6px;color:#111827;font-family:'SFMono-Regular',Consolas,monospace;\">{html.escape(code_6digit)}</span>"
+        "</div>"
+        "<p style=\"margin:0;font-size:12px;line-height:1.6;color:#6b7280;\">验证码 <strong>15 分钟内有效</strong>，请勿向他人泄露。若非您本人操作，请忽略此邮件。</p>"
+        "</div>"
+        "</div>"
+    )
+    return await _deliver_raw_email(
+        email_cfg,
+        to_email=to_email,
+        subject=subject,
+        text_body=text_body,
+        html_body=html_body,
+    )
+
+
+async def _deliver_quota_fuse_alert_email(
+    email_cfg: dict[str, Any],
+    to_email: str,
+    alert_ctx: dict[str, Any],
+    *,
+    is_test: bool = False,
+) -> tuple[bool, str]:
+    """Send structured quota circuit-breaker maintenance alert email specifying WHICH exact pool(s) ran low."""
+    from datetime import datetime as _dt, timedelta as _td, timezone as _tz
+
+    now_u8 = (_dt.now(_tz.utc) + _td(hours=8)).strftime("%Y-%m-%d %H:%M:%S (UTC+8)")
+    fused_pools: list[dict[str, Any]] = list(alert_ctx.get("fused_pools") or alert_ctx.get("new_pools") or [])
+    all_pools: list[dict[str, Any]] = list(alert_ctx.get("all_pools") or [])
+    if is_test and not fused_pools:
+        fused_pools = [
+            {
+                "pool_key": "test_probe",
+                "pool_label": "【告警演练测试】三大算力池当前均正常（未实际触发熔断）",
+                "remaining_usd": None,
+                "floor_usd": 0.0,
+                "reason": "管理员在后台手动点击发送了熔断告警连通性测试邮件",
+            }
+        ]
+    short_names = "、".join(str(p.get("pool_label") or p.get("pool_key") or "未知模块").split("（")[0] for p in fused_pools) or "额度保护"
+    prefix = "🔔【ZFilm 熔断告警演练】" if is_test else "🚨【ZFilm 额度熔断告警】站点已自动进入全面维护"
+    subject = f"{prefix}（{short_names}）"
+
+    fused_text_lines: list[str] = []
+    fused_html_items: list[str] = []
+    for p in fused_pools:
+        lbl = str(p.get("pool_label") or p.get("pool_key") or "算力模块")
+        rem_v = p.get("remaining_usd")
+        fl_v = float(p.get("floor_usd") or 0.0)
+        rem_s = f"${float(rem_v):.4f}" if rem_v is not None else "待校准/上游直报"
+        rsn = str(p.get("reason") or "已触及安全熔断线")
+        fused_text_lines.append(f"  - {lbl}\n    触发原因：{rsn}（当前余量：{rem_s}｜熔断阈值：${fl_v:.2f}）")
+        fused_html_items.append(
+            "<div style=\"margin-bottom:10px;padding:12px 14px;background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;\">"
+            f"<div style=\"font-size:14px;font-weight:700;color:#991B1B;margin-bottom:4px;\">⚠️ {html.escape(lbl)}</div>"
+            f"<div style=\"font-size:12.5px;color:#7F1D1D;line-height:1.55;\">触发原因：<strong>{html.escape(rsn)}</strong><br/>"
+            f"当前余量：<code style=\"background:#FEE2E2;padding:1px 5px;border-radius:4px;\">{html.escape(rem_s)}</code> · "
+            f"熔断阈值：<code style=\"background:#FEE2E2;padding:1px 5px;border-radius:4px;\">${fl_v:.2f}</code></div>"
+            "</div>"
+        )
+
+    pool_text_lines: list[str] = []
+    pool_html_rows: list[str] = []
+    for p in all_pools:
+        lbl = str(p.get("pool_label") or p.get("pool_key") or "")
+        rem_v = p.get("remaining_usd")
+        fl_v = float(p.get("floor_usd") or 0.0)
+        rem_s = f"${float(rem_v):.4f}" if rem_v is not None else "未校准(无限额Key)"
+        is_f = bool(p.get("fused"))
+        st_txt = "🔴 已触发熔断" if is_f else ("⚪ 已手动停用" if not p.get("enabled", True) else "🟢 额度正常")
+        pool_text_lines.append(f"  * {lbl}: {st_txt} | 余量 {rem_s} (阈值 ${fl_v:.2f})")
+        badge_color = "#DC2626" if is_f else ("#6B7280" if not p.get("enabled", True) else "#059669")
+        pool_html_rows.append(
+            "<tr>"
+            f"<td style=\"padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12.5px;color:#111827;\">{html.escape(lbl)}</td>"
+            f"<td style=\"padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12.5px;font-family:Consolas,monospace;color:#111827;\">{html.escape(rem_s)} / ${fl_v:.2f}</td>"
+            f"<td style=\"padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12.5px;font-weight:700;color:{badge_color};\">{html.escape(st_txt)}</td>"
+            "</tr>"
+        )
+
+    action_desc = (
+        "（本封为演练测试邮件，站点当前保持正常营业状态，未拦截用户访问。）"
+        if is_test
+        else "全站现已自动切换至「系统维护升级页面」，并临时拒绝所有用户登录、注册、验证码获取与生成请求，避免用户反复尝试失败。"
+    )
+    text_body = (
+        f"晚上睡不赵 · ZFilm 额度熔断监控中心\n"
+        f"时间：{now_u8}\n\n"
+        f"{action_desc}\n\n"
+        f"【触发熔断的算力模块】\n" + "\n".join(fused_text_lines) + "\n\n"
+        f"【全站三大额度池实时快照】\n" + ("\n".join(pool_text_lines) or "  （暂无快照）") + "\n\n"
+        f"【公开维护页展示信息】\n"
+        f"  - 站长微信：{ZFilmAdminStore.PUBLIC_WECHAT_ID}\n"
+        f"  - GitHub 开源仓库：{ZFilmAdminStore.PUBLIC_GITHUB_URL}\n\n"
+        f"【恢复开放步骤】\n"
+        f"  请访问管理后台 https://zfilm.cc/admin （管理后台不受维护锁影响），充值并点击对应模块的「校准余额」（或清理熔断锁），保存后全站将 0 秒自动解除维护恢复登录。\n"
+    )
+    html_body = (
+        "<div style=\"background:#F3F4F6;padding:24px 12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;color:#111827;\">"
+        "<div style=\"max-width:580px;margin:0 auto;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(15,23,42,0.06);\">"
+        f"<div style=\"background:{'#1E3A8A' if is_test else '#991B1B'};color:#FFFFFF;padding:16px 22px;\">"
+        f"<div style=\"font-size:16px;font-weight:700;\">{'🔔 ZFilm 额度熔断告警通道测试' if is_test else '🚨 ZFilm 额度熔断告警 · 全站已自动进入维护'}</div>"
+        f"<div style=\"font-size:12px;opacity:0.88;margin-top:3px;\">触发时间：{html.escape(now_u8)}</div>"
+        "</div>"
+        "<div style=\"padding:20px 22px;\">"
+        f"<p style=\"margin:0 0 14px;font-size:13.5px;line-height:1.65;color:#374151;\">{html.escape(action_desc)}</p>"
+        "<div style=\"font-size:13px;font-weight:700;color:#111827;margin-bottom:8px;\">一、触发熔断的额度模块</div>"
+        + "".join(fused_html_items)
+        + "<div style=\"font-size:13px;font-weight:700;color:#111827;margin:16px 0 8px;\">二、三大算力池实时余量快照</div>"
+        "<table style=\"width:100%;border-collapse:collapse;border:1px solid #E5E7EB;border-radius:8px;overflow:hidden;\">"
+        "<thead><tr style=\"background:#F9FAFB;\">"
+        "<th style=\"text-align:left;padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12px;color:#4B5563;\">额度模块</th>"
+        "<th style=\"text-align:left;padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12px;color:#4B5563;\">当前余量 / 阈值</th>"
+        "<th style=\"text-align:left;padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12px;color:#4B5563;\">状态</th>"
+        "</tr></thead><tbody>"
+        + "".join(pool_html_rows)
+        + "</tbody></table>"
+        "<div style=\"margin-top:16px;padding:12px 14px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;font-size:12.5px;color:#1E3A8A;line-height:1.6;\">"
+        "<strong>三、一键恢复开放：</strong>管理后台 <code>/admin</code> 不受全站维护拦截。补充额度并在后台点击对应池的<strong>「校准余额」</strong>后，全站将自动解除维护恢复登录。<br/>"
+        f"公开维护页已同步展示微信 <code>{html.escape(ZFilmAdminStore.PUBLIC_WECHAT_ID)}</code> 与开源地址 <a href=\"{html.escape(ZFilmAdminStore.PUBLIC_GITHUB_URL)}\" style=\"color:#1D4ED8;\">{html.escape(ZFilmAdminStore.PUBLIC_GITHUB_URL)}</a>。"
+        "</div>"
+        "</div></div></div>"
+    )
+    return await _deliver_raw_email(
+        email_cfg,
+        to_email=to_email,
+        subject=subject,
+        text_body=text_body,
+        html_body=html_body,
+    )
+
+
 def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = UPSTREAM_URL) -> FastAPI:
     env_db = os.environ.get("ZFILM_DB_PATH", "").strip()
     resolved_db = Path(db_path) if db_path else (Path(env_db) if env_db else (Path(WORK_DIR) / "zfilm_admin.db"))
@@ -1559,13 +1692,33 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
     @contextlib.asynccontextmanager
     async def _gw_lifespan(_app: FastAPI) -> AsyncIterator[None]:
         limits = httpx.Limits(max_keepalive_connections=30, max_connections=100)
+        stop_evt = asyncio.Event()
+
+        async def _maintenance_alert_watchdog() -> None:
+            while not stop_evt.is_set():
+                try:
+                    await _maybe_dispatch_quota_fuse_alert()
+                except Exception:
+                    pass
+                try:
+                    await asyncio.wait_for(stop_evt.wait(), timeout=45.0)
+                except asyncio.TimeoutError:
+                    continue
+
         async with httpx.AsyncClient(
             timeout=httpx.Timeout(connect=10.0, read=1800.0, write=300.0, pool=30.0),
             limits=limits,
         ) as cli:
             _http_pool_state["upstream"] = cli
-            yield
-            _http_pool_state["upstream"] = None
+            wd_task = asyncio.create_task(_maintenance_alert_watchdog())
+            try:
+                yield
+            finally:
+                stop_evt.set()
+                wd_task.cancel()
+                with contextlib.suppress(Exception):
+                    await wd_task
+                _http_pool_state["upstream"] = None
 
     def _acquire_upstream_client(timeout: httpx.Timeout | float | None = None) -> tuple[httpx.AsyncClient, bool]:
         shared = _http_pool_state.get("upstream")
@@ -1659,6 +1812,109 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
 
     _last_img_probe: dict[str, Any] = {"ts": 0.0, "val": None}
 
+    async def _maybe_dispatch_quota_fuse_alert() -> None:
+        """Atomically check if any quota pool newly entered circuit-breaker state and email admin once."""
+        should_send, alert_ctx = store.claim_maintenance_alert_dispatch(upstream_image_probe=_last_img_probe.get("val"))
+        if not should_send or not alert_ctx:
+            return
+        pool_keys = [str(p.get("pool_key") or "") for p in (alert_ctx.get("new_pools") or []) if p.get("pool_key")]
+        to_email = str(alert_ctx.get("alert_email") or "").strip().lower()
+        if not to_email:
+            store.complete_maintenance_alert_dispatch(
+                sent_ok=False,
+                pool_keys=pool_keys,
+                to_email="",
+                note="未配置告警收件邮箱（请在 /admin 邮件配置中填写熔断告警收件邮箱）",
+            )
+            return
+        email_cfg = store.get_email_settings(mask_secrets=False)
+        backup_smtp_ready = _load_env_backup_smtp_cfg(email_cfg).get("configured", False)
+        if not email_cfg.get("is_configured") and not backup_smtp_ready:
+            print(
+                f"[MAINTENANCE][ALERT] Quota fuse triggered for {pool_keys} -> {to_email} (email channel unconfigured)",
+                flush=True,
+            )
+            store.complete_maintenance_alert_dispatch(
+                sent_ok=False,
+                pool_keys=pool_keys,
+                to_email=to_email,
+                note="系统发信通道尚未配置，无法发出熔断告警邮件",
+            )
+            return
+        try:
+            ok_send, note = await _deliver_quota_fuse_alert_email(email_cfg, to_email, alert_ctx, is_test=False)
+        except Exception as exc:
+            ok_send, note = False, f"告警邮件发送异常：{exc}"
+        print(f"[MAINTENANCE][ALERT] to={to_email} pools={pool_keys} ok={ok_send} note={note}", flush=True)
+        store.complete_maintenance_alert_dispatch(
+            sent_ok=ok_send,
+            pool_keys=pool_keys,
+            to_email=to_email,
+            note=note,
+        )
+
+    def _render_web_ui_with_maintenance_boot(raw_html: str) -> str:
+        snap = store.evaluate_site_maintenance(upstream_image_probe=_last_img_probe.get("val"))
+        if snap["admin"].get("quota_fuse_active"):
+            with contextlib.suppress(Exception):
+                asyncio.get_running_loop().create_task(_maybe_dispatch_quota_fuse_alert())
+        pub_json = json.dumps(snap["public"], ensure_ascii=False).replace("</", "<\\/")
+        boot_tag = f"<script>window.__ZFILM_MAINTENANCE__ = {pub_json};</script>\n</head>"
+        if "</head>" in raw_html:
+            return raw_html.replace("</head>", boot_tag, 1)
+        return raw_html
+
+    @app.middleware("http")
+    async def _full_site_maintenance_guard(request: Request, call_next: Any) -> Response:
+        path = request.url.path or "/"
+        method_u = request.method.upper()
+        is_exempt = (
+            method_u == "OPTIONS"
+            or path in (
+                "/",
+                "/admin",
+                "/health",
+                "/favicon.ico",
+                "/web-api/maintenance",
+                "/web-api/auth/me",
+                "/web-api/auth/logout",
+            )
+            or path.startswith("/admin-api/")
+            or path.startswith("/web-api/download-skill/")
+        )
+        if not is_exempt:
+            snap = store.evaluate_site_maintenance(upstream_image_probe=_last_img_probe.get("val"))
+            if snap["admin"].get("quota_fuse_active"):
+                asyncio.create_task(_maybe_dispatch_quota_fuse_alert())
+            pub = snap["public"]
+            if pub.get("active"):
+                detail_msg = (
+                    f"{pub.get('public_title') or '系统维护中'}：{pub.get('public_message') or '当前暂停登录与创作服务。'}"
+                    f"（站长微信：{pub.get('wechat_id')} ｜ GitHub 开源地址：{pub.get('github_url')}）"
+                )
+                payload_503: dict[str, Any] = {
+                    "ok": False,
+                    "detail": detail_msg,
+                    "message": detail_msg,
+                    "maintenance": pub,
+                }
+                if path.startswith("/v1/"):
+                    payload_503["error"] = {"message": detail_msg, "type": "zfilm_maintenance"}
+                elif path == "/mcp":
+                    payload_503["jsonrpc"] = "2.0"
+                    payload_503["id"] = None
+                    payload_503["error"] = {"code": -32053, "message": detail_msg}
+                return JSONResponse(
+                    payload_503,
+                    status_code=503,
+                    headers={"Cache-Control": "no-store", "X-ZFilm-Maintenance": "1"},
+                )
+
+        response = await call_next(request)
+        if response.status_code == 402:
+            asyncio.create_task(_maybe_dispatch_quota_fuse_alert())
+        return response
+
     async def _fetch_upstream_image_probe(force: bool = False) -> dict[str, Any] | None:
         now_t = time.time()
         if (not force) and (_last_img_probe["val"] is not None) and (now_t - float(_last_img_probe["ts"]) < 30.0):
@@ -1698,6 +1954,12 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
 
     @app.get("/health")
     async def public_minimal_health() -> JSONResponse:
+        maint_pub = store.evaluate_site_maintenance(upstream_image_probe=_last_img_probe.get("val"))["public"]
+        if maint_pub.get("active"):
+            return JSONResponse(
+                {"status": "maintenance", "reason": maint_pub.get("reason_type") or "maintenance", "service": "ZFilm"},
+                status_code=200,
+            )
         client, owns = _acquire_upstream_client(timeout=2.5)
         try:
             r = await client.get(f"{upstream}/health", timeout=2.5)
@@ -1727,11 +1989,39 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
     # ------------------------------------------------------------------
     # Lightweight User Auth Endpoints (`/web-api/auth/*`)
     # ------------------------------------------------------------------
+    @app.get("/web-api/maintenance")
+    async def web_public_maintenance_status() -> JSONResponse:
+        snap = store.evaluate_site_maintenance(upstream_image_probe=_last_img_probe.get("val"))
+        if snap["admin"].get("quota_fuse_active"):
+            asyncio.create_task(_maybe_dispatch_quota_fuse_alert())
+        return JSONResponse(
+            {"ok": True, "maintenance": snap["public"]},
+            status_code=200,
+            headers={"Cache-Control": "no-store"},
+        )
+
     @app.get("/web-api/auth/me")
     async def web_auth_me(request: Request) -> JSONResponse:
+        snap = store.evaluate_site_maintenance(upstream_image_probe=_last_img_probe.get("val"))
+        if snap["admin"].get("quota_fuse_active"):
+            asyncio.create_task(_maybe_dispatch_quota_fuse_alert())
+        maint_pub = snap["public"]
         allow_reg = store.get_allow_open_registration()
         email_cfg_pub = store.get_email_settings(mask_secrets=True)
         require_ev = bool(email_cfg_pub.get("require_email_verification", True))
+        if maint_pub.get("active"):
+            return JSONResponse(
+                {
+                    "authenticated": False,
+                    "allow_open_registration": False,
+                    "invite_code_required": True,
+                    "require_email_verification": require_ev,
+                    "legacy_invite_ok": False,
+                    "user": None,
+                    "maintenance": maint_pub,
+                },
+                headers={"Cache-Control": "no-store", "X-ZFilm-Maintenance": "1"},
+            )
         sess_tok = (request.cookies.get("zfilm_session") or "").strip()
         user = store.validate_session(sess_tok) if sess_tok else None
         if user is None:
@@ -1747,7 +2037,8 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
             "require_email_verification": require_ev,
             "legacy_invite_ok": False,
             "user": user,
-        })
+            "maintenance": maint_pub,
+        }, headers={"Cache-Control": "no-store"})
 
     @app.post("/web-api/auth/send-email-code")
     async def web_auth_send_email_code(request: Request) -> JSONResponse:
@@ -2626,15 +2917,16 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
     async def serve_web_studio_ui() -> HTMLResponse:
         web_ui_file = HERE / "zfilm_web_ui.html"
         if web_ui_file.is_file():
+            rendered = _render_web_ui_with_maintenance_boot(web_ui_file.read_text(encoding="utf-8"))
             return HTMLResponse(
-                content=web_ui_file.read_text(encoding="utf-8"),
+                content=rendered,
                 status_code=200,
-                headers={"Cache-Control": "no-cache"},
+                headers={"Cache-Control": "no-store"},
             )
         return HTMLResponse(
             content="<h1>ZFilm Studio Online</h1>",
             status_code=200,
-            headers={"Cache-Control": "no-cache"},
+            headers={"Cache-Control": "no-store"},
         )
 
     @app.get("/admin", response_class=HTMLResponse)
@@ -2780,6 +3072,10 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
         data["billing"] = store.get_billing_overview(upstream_image_balance=up_img_bal)
         data["image_billing"] = store.get_image_billing_overview(upstream_probe=up_img_bal)
         data["aux_billing"] = store.get_aux_billing_overview()
+        maint_snap = store.evaluate_site_maintenance(upstream_image_probe=up_img_bal)
+        if maint_snap["admin"].get("quota_fuse_active"):
+            asyncio.create_task(_maybe_dispatch_quota_fuse_alert())
+        data["maintenance"] = maint_snap["admin"]
         data["v9_ops"] = store.get_v9_ops_summary(workspace_sync_cached_projects=len(_GW_WORKSPACE_CACHE))
         data["recent_logs"] = store.list_recent_logs(limit=100)
         data["error_summary"] = store.error_summary()
@@ -2908,6 +3204,58 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
         if not ok_send:
             return JSONResponse({"ok": False, "detail": note}, status_code=502)
         return JSONResponse({"ok": True, "detail": f"测试验证码邮件已发送至 {to_email}（{note}）"}, status_code=200)
+
+    @app.get("/admin-api/maintenance", dependencies=[Depends(verify_admin)])
+    async def admin_get_maintenance() -> JSONResponse:
+        snap = store.evaluate_site_maintenance(upstream_image_probe=_last_img_probe.get("val"))
+        return JSONResponse({"ok": True, "maintenance": snap["admin"]})
+
+    @app.post("/admin-api/maintenance", dependencies=[Depends(verify_admin)])
+    async def admin_update_maintenance(request: Request) -> JSONResponse:
+        try:
+            body_b = await request.json()
+            if not isinstance(body_b, dict):
+                raise ValueError("无效的 JSON 请求体")
+        except Exception:
+            raise HTTPException(status_code=400, detail="无效的 JSON 请求体")
+        act = str(body_b.get("action") or "").strip().lower()
+        if act == "send_test_alert":
+            snap = store.evaluate_site_maintenance(upstream_image_probe=_last_img_probe.get("val"))
+            adm = snap["admin"]
+            to_email = str(body_b.get("to_email") or adm.get("alert_email") or "").strip().lower()
+            if not to_email or "@" not in to_email:
+                return JSONResponse(
+                    {"ok": False, "detail": "请先在邮件设置中填写有效的「熔断告警收件邮箱」"},
+                    status_code=400,
+                )
+            email_cfg = store.get_email_settings(mask_secrets=False)
+            backup_smtp_ready = _load_env_backup_smtp_cfg(email_cfg).get("configured", False)
+            if not email_cfg.get("is_configured") and not backup_smtp_ready:
+                return JSONResponse({"ok": False, "detail": "系统发信通道尚未配置完整"}, status_code=400)
+            ok_send, note = await _deliver_quota_fuse_alert_email(
+                email_cfg,
+                to_email,
+                {
+                    "fused_pools": adm.get("fused_pools") or [],
+                    "all_pools": adm.get("all_pools") or [],
+                    "alert_email": to_email,
+                },
+                is_test=True,
+            )
+            if not ok_send:
+                return JSONResponse({"ok": False, "detail": note}, status_code=502)
+            return JSONResponse(
+                {
+                    "ok": True,
+                    "detail": f"熔断告警演练邮件已发送至 {to_email}（{note}）",
+                    "maintenance": adm,
+                }
+            )
+        try:
+            snap = store.apply_maintenance_action(body_b, upstream_image_probe=_last_img_probe.get("val"))
+            return JSONResponse({"ok": True, "action": act, "maintenance": snap["admin"]})
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     @app.get("/admin-api/email-codes", dependencies=[Depends(verify_admin)])
     async def admin_list_email_codes(limit: int = 30) -> JSONResponse:
@@ -3359,9 +3707,9 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
                 web_ui_file = HERE / "zfilm_web_ui.html"
                 if path == "/" and web_ui_file.is_file():
                     return HTMLResponse(
-                        content=web_ui_file.read_text(encoding="utf-8"),
+                        content=_render_web_ui_with_maintenance_boot(web_ui_file.read_text(encoding="utf-8")),
                         status_code=200,
-                        headers={"Cache-Control": "no-cache"},
+                        headers={"Cache-Control": "no-store"},
                     )
                 if path == "/web-api/verify":
                     return JSONResponse(

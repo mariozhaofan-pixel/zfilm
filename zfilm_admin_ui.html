@@ -1987,6 +1987,26 @@
     </div>
   </section>
 
+  <!-- ==================== 1.5 全站额度熔断与维护门禁状态台 ==================== -->
+  <section class="panel-card sec-block" id="maintAdminCard" data-sec-group="billing" style="margin-bottom:16px;padding:15px 18px;border:1px solid rgba(16,185,129,0.28);background:linear-gradient(135deg,rgba(236,253,245,0.52),rgba(255,255,255,0.96));">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="pill-ok" id="maintGlobalStatusBadge" style="font-size:12px;">🟢 全站正常开放中</span>
+        <strong style="font-size:13.8px;color:var(--ink);" id="maintGlobalHeadline">三大算力池额度正常 · 登录与在线创作通道畅通</strong>
+        <span style="font-size:11.8px;color:var(--ink-secondary);" id="maintAlertMetaText">告警邮箱：未配置（可在下方邮件设置中指定）</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer;" title="开启后，任意算力池触及熔断阈值或上游返回余额耗尽时，自动锁定全站至维护页并邮件通知站长">
+          <input type="checkbox" id="maintAutoFuseChk" checked />
+          <span>额度熔断自动全站维护</span>
+        </label>
+        <button type="button" id="maintClearLatchesBtn" class="btn-ghost" style="display:none;padding:5px 11px;font-size:12px;">🔓 清除上游熔断锁并重检</button>
+        <button type="button" id="maintManualToggleBtn" class="btn-ghost" style="padding:5px 11px;font-size:12px;">🛠️ 手动开启维护页</button>
+      </div>
+    </div>
+    <div id="maintFusedDetailBox" style="display:none;margin-top:10px;padding:10px 13px;border-radius:10px;background:rgba(254,226,226,0.65);border:1px solid rgba(239,68,68,0.28);font-size:12.4px;color:#991B1B;line-height:1.6;"></div>
+  </section>
+
   <!-- ==================== 2. 核心区：💰 API 余额与缓存省钱实时监控大盘 ==================== -->
   <section class="panel-card sec-block" data-sec-group="billing">
     <div class="panel-head">
@@ -2663,6 +2683,10 @@
           <label for="emailFromName"><span>发件人显示名称</span></label>
           <input id="emailFromName" type="text" placeholder="晚上睡不赵 · ZFilm" />
         </div>
+        <div class="email-field">
+          <label for="emailAlertToAddr"><span>🚨 额度熔断告警收件邮箱</span></label>
+          <input id="emailAlertToAddr" type="email" placeholder="熔断时自动通知此邮箱" />
+        </div>
       </div>
 
       <!-- Dual-Channel Extra Fields (SMTP Domains & Dedicated SMTP From) -->
@@ -2723,8 +2747,9 @@
         <div class="form-row">
           <button type="button" id="saveEmailSettingsBtn" class="btn">💾 保存发信配置</button>
         </div>
-        <div class="form-row" style="flex:1;justify-content:flex-end;min-width:280px;">
-          <input id="testEmailRecipientInput" type="email" placeholder="输入测试收件邮箱（如 admin@example.com）" style="min-width:230px;flex:0 1 280px;" />
+        <div class="form-row" style="flex:1;justify-content:flex-end;min-width:280px;flex-wrap:wrap;">
+          <button type="button" id="sendMaintAlertTestBtn" class="btn-ghost" title="向熔断告警收件邮箱发送一封真实的三大算力池快照告警测试邮件">🔔 测试熔断告警邮件</button>
+          <input id="testEmailRecipientInput" type="email" placeholder="输入测试收件邮箱（如 admin@example.com）" style="min-width:220px;flex:0 1 250px;" />
           <button type="button" id="sendTestEmailBtn" class="btn-ghost">📨 发送测试验证码邮件</button>
         </div>
       </div>
@@ -3411,6 +3436,9 @@
     // Three-tier smart routing & time-limited auxiliary credit pool (Card E)
     renderAuxBillingMonitor(data);
 
+    // Full-site quota circuit-breaker & maintenance console
+    renderMaintenanceAdminMonitor(data);
+
     // Hard stop & calibration timestamp
     const hardStopOn = b.hard_stop_enabled !== false;
     const floorUsd = pickNum(b, ["hard_stop_floor_usd", "floor_usd"], 0.20);
@@ -3567,7 +3595,7 @@
     const expired = keyNeverExpires ? false : Boolean(ab.expired || (daysLeft !== null && daysLeft < 0));
     const floorUsd = pickNum(ab, ["hard_stop_floor_usd", "floor_usd"], 0.30);
     const lowBalWarn = Boolean(ab.low_balance_warning || (remUsd <= floorUsd));
-    const hsTriggered = keyNeverExpires ? false : Boolean(ab.hard_stop_triggered);
+    const hsTriggered = Boolean(ab.hard_stop_triggered);
     const tc = ab.tier_counts || {};
 
     $("auxRemUsdText").textContent = fmtUsd4(remUsd);
@@ -5506,6 +5534,9 @@
     if ($("emailFromName") && document.activeElement !== $("emailFromName")) {
       $("emailFromName").value = cfg.from_name || "晚上睡不赵 · ZFilm";
     }
+    if ($("emailAlertToAddr") && document.activeElement !== $("emailAlertToAddr")) {
+      $("emailAlertToAddr").value = cfg.alert_email || "";
+    }
     if ($("emailRequireVerifyChk")) {
       $("emailRequireVerifyChk").checked = cfg.require_email_verification !== false;
     }
@@ -5586,6 +5617,7 @@
       provider: prov,
       from_email: ($("emailFromAddr")?.value || "").trim(),
       from_name: ($("emailFromName")?.value || "").trim() || "晚上睡不赵 · ZFilm",
+      alert_email: ($("emailAlertToAddr")?.value || "").trim().toLowerCase(),
       smtp_host: ($("emailSmtpHost")?.value || "").trim(),
       smtp_port: Number.isFinite(smtpPortVal) && smtpPortVal > 0 ? smtpPortVal : 465,
       smtp_user: ($("emailSmtpUser")?.value || "").trim(),
@@ -5808,6 +5840,163 @@
     await loadEmailSettings();
     showToast("✓ 已刷新邮箱发信通道配置");
   };
+  let cachedMaintenanceState = { active: false, manual_enabled: false, auto_on_quota_fuse: true };
+
+  function renderMaintenanceAdminMonitor(data) {
+    const m = (data && data.maintenance) || null;
+    const card = $("maintAdminCard");
+    if (!m || !card) return;
+    cachedMaintenanceState = m;
+
+    const isActive = Boolean(m.active);
+    const isManual = Boolean(m.manual_enabled);
+    const isFuse = Boolean(m.quota_fuse_active);
+    const fused = Array.isArray(m.fused_pools) ? m.fused_pools : [];
+    const latches = m.upstream_latches && typeof m.upstream_latches === "object" ? Object.keys(m.upstream_latches) : [];
+
+    if ($("maintAutoFuseChk")) $("maintAutoFuseChk").checked = m.auto_on_quota_fuse !== false;
+    if ($("maintClearLatchesBtn")) {
+      $("maintClearLatchesBtn").style.display = (latches.length > 0 || isFuse) ? "inline-flex" : "none";
+    }
+    if ($("maintManualToggleBtn")) {
+      $("maintManualToggleBtn").textContent = isManual ? "✅ 关闭手动维护" : "🛠️ 手动开启维护页";
+    }
+
+    const alertMail = String(m.alert_email || "").trim();
+    const lastSent = m.last_alert_sent_at ? ` · 最近告警：${fmtLocalTime(m.last_alert_sent_at)} (${m.last_alert_status === "sent" ? "已送达" : "待重试"})` : "";
+    if ($("maintAlertMetaText")) {
+      $("maintAlertMetaText").textContent = alertMail
+        ? `告警通知邮箱：${alertMail}${lastSent}`
+        : "⚠ 未设置熔断告警收件邮箱（请在下方邮件发信配置中填写）";
+    }
+
+    const badge = $("maintGlobalStatusBadge");
+    const head = $("maintGlobalHeadline");
+    const detailBox = $("maintFusedDetailBox");
+
+    if (isActive) {
+      card.style.border = "1px solid rgba(239,68,68,0.42)";
+      card.style.background = "linear-gradient(135deg,rgba(254,242,242,0.88),rgba(255,255,255,0.98))";
+      if (badge) {
+        badge.className = "pill-off";
+        badge.textContent = isFuse ? "🚨 额度熔断全面维护中" : "🛠️ 手动维护锁定中";
+      }
+      if (head) {
+        head.textContent = isFuse
+          ? `已拦截所有前台登录/注册/调用（公开页展示微信 ${m.wechat_id || "MARIOZHAOFAN"} 与开源仓库）`
+          : "已由管理员手动开启全站维护页（前台暂停登录与注册）";
+      }
+      if (detailBox) {
+        if (fused.length > 0) {
+          detailBox.style.display = "block";
+          detailBox.innerHTML = fused.map((p) => {
+            const remS = (p.remaining_usd !== null && p.remaining_usd !== undefined) ? `$${Number(p.remaining_usd).toFixed(4)}` : "上游直报";
+            return `<div>⚠️ <strong>${esc(p.pool_label || p.pool_key)}</strong> — ${esc(p.reason || "额度不足")}（当前余量 <code>${esc(remS)}</code> / 阈值 <code>$${Number(p.floor_usd || 0).toFixed(2)}</code>）· <em>校准或补充该池余额后将自动解除维护</em></div>`;
+          }).join("");
+        } else if (isManual && m.manual_reason) {
+          detailBox.style.display = "block";
+          detailBox.textContent = `维护公告说明：${m.manual_reason}`;
+        } else {
+          detailBox.style.display = "none";
+        }
+      }
+    } else {
+      card.style.border = "1px solid rgba(16,185,129,0.28)";
+      card.style.background = "linear-gradient(135deg,rgba(236,253,245,0.52),rgba(255,255,255,0.96))";
+      if (badge) {
+        badge.className = "pill-ok";
+        badge.textContent = "🟢 全站正常开放中";
+      }
+      if (head) {
+        head.textContent = "三大算力池额度正常 · 前台登录、注册与在线创作通道畅通";
+      }
+      if (detailBox) {
+        detailBox.style.display = "none";
+        detailBox.innerHTML = "";
+      }
+    }
+  }
+
+  if ($("maintAutoFuseChk")) {
+    $("maintAutoFuseChk").onchange = async (e) => {
+      const en = Boolean(e.target.checked);
+      try {
+        const res = await api("/admin-api/maintenance", {
+          method: "POST",
+          body: JSON.stringify({ action: "set_auto_fuse", enabled: en })
+        });
+        renderMaintenanceAdminMonitor(res);
+        showToast(en ? "✓ 已开启额度熔断自动全站维护保护" : "已关闭额度熔断自动全站维护联动");
+      } catch (err) {
+        e.target.checked = !en;
+        showToast(`更新维护联动失败：${err.message}`, true);
+      }
+    };
+  }
+  if ($("maintManualToggleBtn")) {
+    $("maintManualToggleBtn").onclick = async () => {
+      const nextManual = !Boolean(cachedMaintenanceState.manual_enabled);
+      try {
+        const res = await api("/admin-api/maintenance", {
+          method: "POST",
+          body: JSON.stringify({ action: "set_manual", manual_enabled: nextManual })
+        });
+        renderMaintenanceAdminMonitor(res);
+        showToast(nextManual ? "🛠️ 已开启全站维护页面（前台已暂停登录）" : "✓ 已关闭手动维护，恢复自动检测状态");
+      } catch (err) {
+        showToast(`切换全站维护状态失败：${err.message}`, true);
+      }
+    };
+  }
+  if ($("maintClearLatchesBtn")) {
+    $("maintClearLatchesBtn").onclick = async () => {
+      try {
+        const res = await api("/admin-api/maintenance", {
+          method: "POST",
+          body: JSON.stringify({ action: "clear_latches" })
+        });
+        renderMaintenanceAdminMonitor(res);
+        showToast("✓ 已清除上游异常熔断锁并重新评估三大算力池");
+      } catch (err) {
+        showToast(`清除熔断锁失败：${err.message}`, true);
+      }
+    };
+  }
+  if ($("sendMaintAlertTestBtn")) {
+    $("sendMaintAlertTestBtn").onclick = async () => {
+      const toEmail = (($("emailAlertToAddr")?.value || $("testEmailRecipientInput")?.value || "").trim().toLowerCase());
+      if ($("emailAlertToAddr")?.value) {
+        await saveEmailSettings({ toastMsg: "✓ 已保存告警收件邮箱，正在发送熔断演练邮件..." });
+      }
+      const btn = $("sendMaintAlertTestBtn");
+      const oldTxt = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ 发送告警测试中...";
+      try {
+        const res = await api("/admin-api/maintenance", {
+          method: "POST",
+          body: JSON.stringify({ action: "send_test_alert", to_email: toEmail })
+        });
+        const detail = scrubDisplay(res?.detail || "熔断告警演练邮件已发出");
+        if ($("emailTestResultBox")) {
+          $("emailTestResultBox").className = "email-test-res ok";
+          $("emailTestResultBox").textContent = `✓ ${detail}`;
+        }
+        showToast(`✓ ${detail}`);
+      } catch (err) {
+        const msg = scrubDisplay(err?.message || "发送失败");
+        if ($("emailTestResultBox")) {
+          $("emailTestResultBox").className = "email-test-res err";
+          $("emailTestResultBox").textContent = `✕ 熔断告警邮件测试失败：${msg}`;
+        }
+        showToast(`熔断告警测试失败：${msg}`, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldTxt;
+      }
+    };
+  }
+
   $("sendTestEmailBtn").onclick = () => sendTestEmail();
   $("testEmailRecipientInput").onkeydown = (e) => { if (e.key === "Enter") sendTestEmail(); };
   $("refreshEmailCodesBtn").onclick = async (e) => {

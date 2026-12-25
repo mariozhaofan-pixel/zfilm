@@ -3542,6 +3542,16 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                 continue
             break
 
+        if last_err_status == 402 or re.search(
+            r"credit\s+balance\s+is\s+too\s+low|insufficient_quota|billing_hard_limit|quota\s+exceeded.*billing",
+            last_err_text,
+            re.IGNORECASE,
+        ):
+            with contextlib.suppress(Exception):
+                admin_store.record_upstream_quota_fuse(
+                    "anthropic_llm",
+                    scrub_brand_leaks(f"HTTP {last_err_status}: {last_err_text[:180]}"),
+                )
         clean_err = scrub_brand_leaks(last_err_text[:400])
         raise HTTPException(status_code=last_err_status, detail=f"上游推理请求未通过 ({last_err_status}): {clean_err}")
 
@@ -3562,7 +3572,18 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
             return resp
         err_bytes = await resp.aread()
         await resp.aclose()
-        clean_err = scrub_brand_leaks(err_bytes.decode("utf-8", errors="replace")[:400])
+        raw_et = err_bytes.decode("utf-8", errors="replace")
+        if resp.status_code == 402 or re.search(
+            r"credit\s+balance\s+is\s+too\s+low|insufficient_quota|billing_hard_limit",
+            raw_et,
+            re.IGNORECASE,
+        ):
+            with contextlib.suppress(Exception):
+                admin_store.record_upstream_quota_fuse(
+                    "anthropic_llm",
+                    scrub_brand_leaks(f"HTTP {resp.status_code}: {raw_et[:180]}"),
+                )
+        clean_err = scrub_brand_leaks(raw_et[:400])
         raise HTTPException(status_code=resp.status_code, detail=f"上游推理续轮请求未通过 ({resp.status_code}): {clean_err}")
 
     def _resolve_requested_tier(body: dict[str, Any], request: Request) -> str:
@@ -4285,6 +4306,13 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                 ):
                     continue
                 break
+        if re.search(
+            r"HTTP\s+402\b|insufficient_quota|billing_hard_limit_reached|exceeded\s+your\s+current\s+quota",
+            last_err,
+            re.IGNORECASE,
+        ) and not re.search(r"rate_limit_exceeded|requests\s+per\s+min|tokens\s+per\s+min", last_err, re.IGNORECASE):
+            with contextlib.suppress(Exception):
+                admin_store.record_upstream_quota_fuse("openai_llm", scrub_brand_leaks(last_err[:200]))
         raise RuntimeError(last_err or "aux upstream request failed")
 
     async def _send_openai_aux_followup(
@@ -4305,7 +4333,18 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
             return resp
         err_b = await resp.aread()
         await resp.aclose()
-        raise RuntimeError(f"aux followup HTTP {resp.status_code}: {err_b.decode('utf-8', errors='replace')[:200]}")
+        raw_oe = err_b.decode("utf-8", errors="replace")
+        if (resp.status_code == 402 or re.search(
+            r"insufficient_quota|billing_hard_limit_reached|exceeded\s+your\s+current\s+quota",
+            raw_oe,
+            re.IGNORECASE,
+        )) and not re.search(r"rate_limit_exceeded|requests\s+per\s+min|tokens\s+per\s+min", raw_oe, re.IGNORECASE):
+            with contextlib.suppress(Exception):
+                admin_store.record_upstream_quota_fuse(
+                    "openai_llm",
+                    scrub_brand_leaks(f"HTTP {resp.status_code}: {raw_oe[:180]}"),
+                )
+        raise RuntimeError(f"aux followup HTTP {resp.status_code}: {raw_oe[:200]}")
 
     async def _peek_openai_aux_stream(
         up_resp: httpx.Response,
@@ -7981,6 +8020,18 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                     flags=re.IGNORECASE,
                 )
             )
+            is_quota_exhausted = status_code == 402 or bool(
+                re.search(
+                    r"insufficient[_\s-]*user[_\s-]*quota|insufficient[_\s-]*quota|quota[_\s-]*is[_\s-]*not[_\s-]*enough|"
+                    r"余额不足|额度不足|额度已用尽|预扣费.*失败",
+                    clean_msg + " " + txt,
+                    flags=re.IGNORECASE,
+                )
+            )
+            if is_quota_exhausted:
+                with contextlib.suppress(Exception):
+                    admin_store.record_upstream_quota_fuse("image_engine", f"HTTP {status_code}: {clean_msg[:180]}")
+                return 402, f"视觉资产生成引擎额度已耗尽并触发安全熔断：{clean_msg}"
             if status_code in (400, 422):
                 if is_safety:
                     suffix = "" if ("调整" in clean_msg or "修改" in clean_msg or "重试" in clean_msg) else "请调整提示词后重试。"

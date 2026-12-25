@@ -1131,7 +1131,7 @@ class ZFilmAdminStore:
     def check_billing_hard_stop(self) -> tuple[bool, float, float]:
         """Return `(is_blocked, remaining_usd, floor_usd)`."""
         ov = self.get_billing_overview()
-        if ov["hard_stop_enabled"] and ov["remaining_usd"] < ov["hard_stop_floor_usd"]:
+        if ov["hard_stop_enabled"] and (ov["remaining_usd"] <= ov["hard_stop_floor_usd"] or bool(ov.get("expired"))):
             return True, float(ov["remaining_usd"]), float(ov["hard_stop_floor_usd"])
         return False, float(ov["remaining_usd"]), float(ov["hard_stop_floor_usd"])
 
@@ -1188,6 +1188,7 @@ class ZFilmAdminStore:
                 raise ValueError(f"Unsupported billing action: {action}")
 
             self._save_billing_state_unlocked(conn, st)
+            self._clear_upstream_quota_latch_unlocked(conn, "anthropic_llm")
             conn.commit()
         return self.get_billing_overview(upstream_image_balance=upstream_image_balance)
 
@@ -1474,6 +1475,7 @@ class ZFilmAdminStore:
                 raise ValueError(f"Unsupported image billing action: {act}")
 
             self._save_image_billing_state_unlocked(conn, st)
+            self._clear_upstream_quota_latch_unlocked(conn, "image_engine")
             conn.commit()
         return self.get_image_billing_overview(upstream_probe=upstream_probe)
 
@@ -1517,6 +1519,7 @@ class ZFilmAdminStore:
             "auto_renew_day": 13,
             "cycle_tag": "",
             "expires_at": "never",
+            "hard_stop_enabled": True,
             "hard_stop_floor_usd": 0.30,
             "calibrated_at": _utc_now(),
         }
@@ -1680,6 +1683,7 @@ class ZFilmAdminStore:
             budget_usd = max(0.01, float(st.get("budget_usd", 100.0)))
             key_never_expires = bool(st.get("key_never_expires", True))
             auto_renew_day = int(st.get("auto_renew_day", 13) or 0)
+            hard_stop_enabled = bool(st.get("hard_stop_enabled", True))
             floor_usd = max(0.0, float(st.get("hard_stop_floor_usd", 0.30)))
 
             next_renew_at = ""
@@ -1702,6 +1706,7 @@ class ZFilmAdminStore:
                     st["cycle_tag"] = cur_cycle_tag
                     st["calibrated_at"] = _utc_now()
                     self._save_aux_billing_state_unlocked(conn, st)
+                    self._clear_upstream_quota_latch_unlocked(conn, "openai_llm")
                     conn.commit()
 
             cal_rem = max(0.0, float(st.get("calibrated_remaining_usd", budget_usd)))
@@ -1756,9 +1761,7 @@ class ZFilmAdminStore:
             days_left: int | None = days_to_renew
             expired = False
             low_balance_warning = bool(remaining_usd <= floor_usd)
-            # Permanent auto-renewing key: NEVER hard-block locally based on date or local estimate;
-            # only real upstream 429 insufficient_quota / 401 / 5xx errors trigger Anthropic fallback.
-            hard_stop_triggered = False
+            hard_stop_triggered = bool(hard_stop_enabled and low_balance_warning)
         else:
             try:
                 exp_d = datetime.strptime(expires_at, "%Y-%m-%d").date()
@@ -1767,7 +1770,7 @@ class ZFilmAdminStore:
                 days_left = 0
             expired = bool(days_left is not None and days_left < 0)
             low_balance_warning = bool(remaining_usd <= floor_usd)
-            hard_stop_triggered = bool(expired or low_balance_warning)
+            hard_stop_triggered = bool(hard_stop_enabled and (expired or low_balance_warning))
 
         return {
             "enabled": enabled,
@@ -1786,6 +1789,7 @@ class ZFilmAdminStore:
             "days_left": days_left,
             "expired": expired,
             "low_balance_warning": low_balance_warning,
+            "hard_stop_enabled": hard_stop_enabled,
             "hard_stop_floor_usd": round(floor_usd, 2),
             "hard_stop_triggered": hard_stop_triggered,
             "tier_counts": {
@@ -1888,6 +1892,8 @@ class ZFilmAdminStore:
                 if payload.get("auto_renew_day") is not None and str(payload.get("auto_renew_day")).strip() != "":
                     ard = int(payload["auto_renew_day"])
                     st["auto_renew_day"] = 0 if ard <= 0 else max(1, min(28, ard))
+                if "hard_stop_enabled" in payload:
+                    st["hard_stop_enabled"] = bool(payload["hard_stop_enabled"])
                 fl_raw = payload.get("floor_usd") if payload.get("floor_usd") is not None else payload.get("hard_stop_floor_usd")
                 if fl_raw is not None and str(fl_raw).strip() != "":
                     st["hard_stop_floor_usd"] = round(max(0.0, float(fl_raw)), 2)
@@ -1895,6 +1901,7 @@ class ZFilmAdminStore:
                 raise ValueError(f"Unsupported aux billing action: {act}")
 
             self._save_aux_billing_state_unlocked(conn, st)
+            self._clear_upstream_quota_latch_unlocked(conn, "openai_llm")
             conn.commit()
         return self.get_aux_billing_overview()
 
@@ -2270,6 +2277,10 @@ class ZFilmAdminStore:
             str(raw.get("smtp_from") or "").strip()
             or os.environ.get("ZFILM_SMTP_FROM", "").strip()
         )
+        alert_email = (
+            str(raw.get("alert_email") or "").strip().lower()
+            or os.environ.get("ZFILM_ALERT_EMAIL", "").strip().lower()
+        )
 
         if provider == "smtp":
             is_configured = bool(smtp_host and smtp_port > 0 and smtp_user and smtp_pass_plain and (from_email or "@" in smtp_user))
@@ -2287,6 +2298,7 @@ class ZFilmAdminStore:
             "provider": provider,
             "from_email": from_email,
             "from_name": from_name,
+            "alert_email": alert_email,
             "smtp_host": smtp_host,
             "smtp_port": smtp_port,
             "smtp_user": smtp_user,
@@ -2315,6 +2327,7 @@ class ZFilmAdminStore:
                 "provider": str(cur.get("provider") or "cloudflare").strip().lower(),
                 "from_email": str(cur.get("from_email") or "noreply@zfilm.cc").strip(),
                 "from_name": str(cur.get("from_name") or "晚上睡不赵 · ZFilm").strip() or "晚上睡不赵 · ZFilm",
+                "alert_email": str(cur.get("alert_email") or "").strip().lower(),
                 "smtp_host": str(cur.get("smtp_host") or "").strip(),
                 "smtp_port": int(cur.get("smtp_port") or 465),
                 "smtp_user": str(cur.get("smtp_user") or "").strip(),
@@ -2341,6 +2354,12 @@ class ZFilmAdminStore:
 
             if "from_name" in body and body["from_name"] is not None:
                 updated["from_name"] = str(body["from_name"]).strip()[:80] or "晚上睡不赵 · ZFilm"
+
+            if "alert_email" in body and body["alert_email"] is not None:
+                ae = str(body["alert_email"]).strip().lower()[:120]
+                if ae and not self._is_valid_email(ae):
+                    raise ValueError("熔断告警收件邮箱格式不正确")
+                updated["alert_email"] = ae
 
             if "smtp_host" in body and body["smtp_host"] is not None:
                 updated["smtp_host"] = str(body["smtp_host"]).strip()[:160]
@@ -2401,6 +2420,393 @@ class ZFilmAdminStore:
             )
             conn.commit()
         return self._build_email_settings_view(updated, mask_secrets=True)
+
+    # ------------------------------------------------------------------
+    # Full-Site Quota Circuit-Breaker Maintenance & Email Alert Deduplication (`maintenance_state_v1`)
+    # ------------------------------------------------------------------
+    PUBLIC_WECHAT_ID = "MARIOZHAOFAN"
+    PUBLIC_GITHUB_URL = "https://github.com/mariozhaofan-pixel/zfilm"
+
+    _POOL_DISPLAY_NAMES: dict[str, str] = {
+        "anthropic_llm": "旗舰推理额度池（Anthropic / Opus 5.5）",
+        "openai_llm": "主创多模推理额度池（OpenAI / Astra 6.3 · Sol 6.2）",
+        "image_engine": "视觉生图引擎额度池（角色板与场景渲染）",
+    }
+
+    def _load_maintenance_state_unlocked(self, conn: sqlite3.Connection) -> dict[str, Any]:
+        row = conn.execute("SELECT value FROM settings WHERE key = 'maintenance_state_v1'").fetchone()
+        default_st: dict[str, Any] = {
+            "auto_on_quota_fuse": True,
+            "manual_enabled": False,
+            "manual_reason": "",
+            "manual_updated_at": "",
+            "upstream_latches": {},
+            "notified_pools": [],
+            "in_flight_until_epoch": 0.0,
+            "retry_after_epoch": 0.0,
+            "last_alert_sent_at": "",
+            "last_alert_to": "",
+            "last_alert_status": "",
+            "last_alert_note": "",
+        }
+        if not row:
+            return default_st
+        try:
+            loaded = json.loads(row["value"])
+            if isinstance(loaded, dict):
+                merged = {**default_st, **loaded}
+                if not isinstance(merged.get("upstream_latches"), dict):
+                    merged["upstream_latches"] = {}
+                if not isinstance(merged.get("notified_pools"), list):
+                    merged["notified_pools"] = []
+                return merged
+        except Exception:
+            pass
+        return default_st
+
+    def _save_maintenance_state_unlocked(self, conn: sqlite3.Connection, st: dict[str, Any]) -> None:
+        conn.execute(
+            "INSERT OR REPLACE INTO settings (key, value) VALUES ('maintenance_state_v1', ?)",
+            (json.dumps(st, ensure_ascii=False),),
+        )
+
+    def _clear_upstream_quota_latch_unlocked(self, conn: sqlite3.Connection, pool_key: str | None = None) -> None:
+        st = self._load_maintenance_state_unlocked(conn)
+        latches = dict(st.get("upstream_latches") or {})
+        notified = [str(p) for p in (st.get("notified_pools") or []) if p]
+        changed = False
+        if pool_key is None:
+            if latches or notified:
+                latches = {}
+                notified = []
+                changed = True
+        else:
+            if pool_key in latches:
+                latches.pop(pool_key, None)
+                changed = True
+            if pool_key in notified:
+                notified = [p for p in notified if p != pool_key]
+                changed = True
+        if changed:
+            st["upstream_latches"] = latches
+            st["notified_pools"] = notified
+            st["retry_after_epoch"] = 0.0
+            st["in_flight_until_epoch"] = 0.0
+            self._save_maintenance_state_unlocked(conn, st)
+
+    def record_upstream_quota_fuse(self, pool_key: str, detail: str = "") -> dict[str, Any]:
+        """Latch a real upstream billing/quota exhaustion event (`anthropic_llm` | `openai_llm` | `image_engine`)."""
+        pk = str(pool_key or "").strip().lower()
+        if pk not in self._POOL_DISPLAY_NAMES:
+            pk = "anthropic_llm"
+        clean_det = str(detail or "").strip()[:320] or "上游接口返回额度不足或硬限额熔断"
+        now_s = _utc_now()
+        with self._lock, self._connect() as conn:
+            st = self._load_maintenance_state_unlocked(conn)
+            latches = dict(st.get("upstream_latches") or {})
+            prev = latches.get(pk) if isinstance(latches.get(pk), dict) else {}
+            latches[pk] = {
+                "triggered_at": str(prev.get("triggered_at") or now_s),
+                "updated_at": now_s,
+                "detail": clean_det,
+            }
+            st["upstream_latches"] = latches
+            self._save_maintenance_state_unlocked(conn, st)
+            conn.commit()
+        return self.evaluate_site_maintenance()
+
+    def resolve_alert_recipient_email(self) -> str:
+        """Resolve admin alert recipient email (DB `alert_email` -> env `ZFILM_ALERT_EMAIL` -> active admin user email)."""
+        em_cfg = self.get_email_settings(mask_secrets=True)
+        cfg_alert = self._normalize_email(str(em_cfg.get("alert_email") or ""))
+        if cfg_alert and self._is_valid_email(cfg_alert):
+            return cfg_alert
+        env_alert = self._normalize_email(os.environ.get("ZFILM_ALERT_EMAIL", ""))
+        if env_alert and self._is_valid_email(env_alert):
+            return env_alert
+        with self._lock, self._connect() as conn:
+            row = conn.execute(
+                """
+                SELECT email
+                FROM users
+                WHERE role = 'admin'
+                  AND status = 'active'
+                  AND TRIM(COALESCE(email, '')) != ''
+                ORDER BY COALESCE(email_verified, 0) DESC, id ASC
+                LIMIT 1
+                """
+            ).fetchone()
+            if row and row["email"]:
+                cand = self._normalize_email(str(row["email"]))
+                if self._is_valid_email(cand):
+                    return cand
+        return ""
+
+    def evaluate_site_maintenance(self, upstream_image_probe: dict[str, Any] | None = None) -> dict[str, Any]:
+        """Evaluate all 3 quota pools + manual override and return both `public` (scrubbed) and `admin` snapshots."""
+        bill_ov = self.get_billing_overview(upstream_image_balance=upstream_image_probe)
+        aux_ov = self.get_aux_billing_overview()
+        img_ov = self.get_image_billing_overview(upstream_probe=upstream_image_probe)
+
+        with self._lock, self._connect() as conn:
+            st = self._load_maintenance_state_unlocked(conn)
+            latches = dict(st.get("upstream_latches") or {})
+
+            # 1. Anthropic / Opus 5.5 Pool
+            anth_rem = float(bill_ov.get("remaining_usd") or 0.0)
+            anth_floor = float(bill_ov.get("hard_stop_floor_usd") or 0.20)
+            anth_hs_on = bool(bill_ov.get("hard_stop_enabled", True))
+            anth_expired = bool(bill_ov.get("expired", False))
+            anth_latch = latches.get("anthropic_llm") if isinstance(latches.get("anthropic_llm"), dict) else None
+            anth_local_fused = bool(anth_hs_on and (anth_rem <= anth_floor or anth_expired))
+            anth_fused = bool(anth_local_fused or anth_latch)
+            anth_reason = ""
+            anth_source = ""
+            if anth_latch:
+                anth_source = "upstream_quota"
+                anth_reason = f"上游接口返回额度不足（{anth_latch.get('detail') or '余额耗尽'}）"
+            elif anth_hs_on and anth_expired:
+                anth_source = "expired"
+                anth_reason = f"密钥或额度周期已到期（{bill_ov.get('expires_at') or '--'}）"
+            elif anth_local_fused:
+                anth_source = "local_floor"
+                anth_reason = f"剩余可用余额 ${anth_rem:.4f} ≤ 安全熔断阈值 ${anth_floor:.2f}"
+
+            # 2. OpenAI / Astra 6.3 · Sol 6.2 Pool
+            oai_en = bool(aux_ov.get("enabled", True))
+            oai_rem = float(aux_ov.get("remaining_usd") or 0.0)
+            oai_floor = float(aux_ov.get("hard_stop_floor_usd") or 0.30)
+            oai_hs_on = bool(aux_ov.get("hard_stop_enabled", True))
+            oai_expired = bool(aux_ov.get("expired", False))
+            oai_latch = latches.get("openai_llm") if isinstance(latches.get("openai_llm"), dict) else None
+            oai_local_fused = bool(oai_en and oai_hs_on and (oai_rem <= oai_floor or oai_expired))
+            oai_fused = bool(oai_en and (oai_local_fused or oai_latch))
+            oai_reason = ""
+            oai_source = ""
+            if oai_en and oai_latch:
+                oai_source = "upstream_quota"
+                oai_reason = f"上游接口返回额度不足（{oai_latch.get('detail') or 'insufficient_quota'}）"
+            elif oai_en and oai_hs_on and oai_expired:
+                oai_source = "expired"
+                oai_reason = f"订阅额度周期已到期（{aux_ov.get('expires_at') or '--'}）"
+            elif oai_local_fused:
+                oai_source = "local_floor"
+                oai_reason = f"剩余可用余额 ${oai_rem:.4f} ≤ 安全熔断阈值 ${oai_floor:.2f}"
+
+            # 3. Visual Image Generation Engine Pool
+            img_rem_raw = img_ov.get("remaining_usd")
+            img_rem = float(img_rem_raw) if img_rem_raw is not None else None
+            img_floor = float(img_ov.get("hard_stop_floor_usd") or 1.00)
+            img_hs_on = bool(img_ov.get("hard_stop_enabled", True))
+            img_latch = latches.get("image_engine") if isinstance(latches.get("image_engine"), dict) else None
+            img_local_fused = bool(img_ov.get("hard_stop_triggered", False))
+            img_fused = bool(img_local_fused or img_latch)
+            img_reason = ""
+            img_source = ""
+            if img_latch:
+                img_source = "upstream_quota"
+                img_reason = f"上游生图接口返回额度不足（{img_latch.get('detail') or '余额耗尽'}）"
+            elif img_local_fused:
+                img_source = "local_floor"
+                rem_s = f"${img_rem:.4f}" if img_rem is not None else "$0.0000"
+                img_reason = f"剩余可用余额 {rem_s} ≤ 安全熔断阈值 ${img_floor:.2f}"
+
+            all_pools: list[dict[str, Any]] = [
+                {
+                    "pool_key": "openai_llm",
+                    "pool_label": self._POOL_DISPLAY_NAMES["openai_llm"],
+                    "enabled": oai_en,
+                    "hard_stop_enabled": oai_hs_on,
+                    "remaining_usd": round(oai_rem, 4),
+                    "floor_usd": round(oai_floor, 2),
+                    "fused": oai_fused,
+                    "trigger_source": oai_source,
+                    "reason": oai_reason,
+                },
+                {
+                    "pool_key": "anthropic_llm",
+                    "pool_label": self._POOL_DISPLAY_NAMES["anthropic_llm"],
+                    "enabled": True,
+                    "hard_stop_enabled": anth_hs_on,
+                    "remaining_usd": round(anth_rem, 4),
+                    "floor_usd": round(anth_floor, 2),
+                    "fused": anth_fused,
+                    "trigger_source": anth_source,
+                    "reason": anth_reason,
+                },
+                {
+                    "pool_key": "image_engine",
+                    "pool_label": self._POOL_DISPLAY_NAMES["image_engine"],
+                    "enabled": True,
+                    "hard_stop_enabled": img_hs_on,
+                    "remaining_usd": round(img_rem, 4) if img_rem is not None else None,
+                    "floor_usd": round(img_floor, 2),
+                    "fused": img_fused,
+                    "trigger_source": img_source,
+                    "reason": img_reason,
+                },
+            ]
+            fused_pools = [p for p in all_pools if p["fused"]]
+            active_keys = {p["pool_key"] for p in fused_pools}
+
+            # Prune any previously notified pools that have now recovered so future incidents re-alert cleanly
+            prev_notified = [str(k) for k in (st.get("notified_pools") or []) if str(k) in active_keys]
+            if prev_notified != list(st.get("notified_pools") or []):
+                st["notified_pools"] = prev_notified
+                if not active_keys:
+                    st["retry_after_epoch"] = 0.0
+                    st["in_flight_until_epoch"] = 0.0
+                self._save_maintenance_state_unlocked(conn, st)
+                conn.commit()
+
+            auto_on = bool(st.get("auto_on_quota_fuse", True))
+            manual_on = bool(st.get("manual_enabled", False))
+            manual_reason = str(st.get("manual_reason") or "").strip()
+
+            quota_fuse_active = bool(auto_on and len(fused_pools) > 0)
+            is_active = bool(manual_on or quota_fuse_active)
+            reason_type = "quota_fuse" if quota_fuse_active else ("manual" if manual_on else "")
+
+            if quota_fuse_active:
+                pub_title = "系统算力补给与例行维护中"
+                pub_msg = (
+                    "当前站点核心创作算力池已触发安全额度保护并进入补给维护，为避免您在创作中途中断或反复尝试登录失败，"
+                    "登录、注册与在线生成通道已临时关闭。站长已收到自动邮件通知，补给完成后将第一时间恢复开放。"
+                )
+            elif manual_on:
+                pub_title = "制片工作台版本升级与维护中"
+                pub_msg = manual_reason or (
+                    "当前站点正在进行例行版本维护与服务升级，登录、注册与在线创作通道暂时关闭，请勿反复尝试登录。"
+                )
+            else:
+                pub_title = ""
+                pub_msg = ""
+
+            triggered_at = str(
+                st.get("last_alert_sent_at")
+                or st.get("manual_updated_at")
+                or (_utc_now() if is_active else "")
+            )
+
+        alert_to = self.resolve_alert_recipient_email()
+        public_view: dict[str, Any] = {
+            "active": is_active,
+            "reason_type": reason_type,
+            "public_title": pub_title,
+            "public_message": pub_msg,
+            "wechat_id": self.PUBLIC_WECHAT_ID,
+            "github_url": self.PUBLIC_GITHUB_URL,
+            "triggered_at": triggered_at if is_active else "",
+        }
+        admin_view: dict[str, Any] = {
+            **public_view,
+            "auto_on_quota_fuse": auto_on,
+            "manual_enabled": manual_on,
+            "manual_reason": manual_reason,
+            "quota_fuse_active": quota_fuse_active,
+            "fused_pools": fused_pools,
+            "all_pools": all_pools,
+            "upstream_latches": latches,
+            "alert_email": alert_to,
+            "notified_pools": prev_notified,
+            "last_alert_sent_at": str(st.get("last_alert_sent_at") or ""),
+            "last_alert_to": str(st.get("last_alert_to") or ""),
+            "last_alert_status": str(st.get("last_alert_status") or ""),
+            "last_alert_note": str(st.get("last_alert_note") or ""),
+        }
+        return {"public": public_view, "admin": admin_view}
+
+    def claim_maintenance_alert_dispatch(
+        self,
+        upstream_image_probe: dict[str, Any] | None = None,
+    ) -> tuple[bool, dict[str, Any] | None]:
+        """Atomically claim email notification dispatch if new quota pool(s) entered fuse state."""
+        snap = self.evaluate_site_maintenance(upstream_image_probe=upstream_image_probe)
+        adm = snap["admin"]
+        if not adm.get("quota_fuse_active"):
+            return False, None
+        fused_pools = list(adm.get("fused_pools") or [])
+        if not fused_pools:
+            return False, None
+
+        now_ep = time.time()
+        with self._lock, self._connect() as conn:
+            st = self._load_maintenance_state_unlocked(conn)
+            notified = {str(k) for k in (st.get("notified_pools") or []) if k}
+            new_pools = [p for p in fused_pools if p["pool_key"] not in notified]
+            if not new_pools:
+                return False, None
+            if now_ep < float(st.get("in_flight_until_epoch") or 0.0):
+                return False, None
+            if now_ep < float(st.get("retry_after_epoch") or 0.0):
+                return False, None
+            st["in_flight_until_epoch"] = now_ep + 60.0
+            self._save_maintenance_state_unlocked(conn, st)
+            conn.commit()
+
+        return True, {
+            "new_pools": new_pools,
+            "fused_pools": fused_pools,
+            "all_pools": adm["all_pools"],
+            "alert_email": adm["alert_email"],
+            "triggered_at": _utc_now(),
+        }
+
+    def complete_maintenance_alert_dispatch(
+        self,
+        *,
+        sent_ok: bool,
+        pool_keys: list[str],
+        to_email: str,
+        note: str,
+    ) -> None:
+        now_ep = time.time()
+        with self._lock, self._connect() as conn:
+            st = self._load_maintenance_state_unlocked(conn)
+            st["in_flight_until_epoch"] = 0.0
+            st["last_alert_to"] = str(to_email or "").strip()
+            st["last_alert_status"] = "sent" if sent_ok else "failed"
+            st["last_alert_note"] = str(note or "")[:300]
+            if sent_ok:
+                merged = list(dict.fromkeys([*(st.get("notified_pools") or []), *pool_keys]))
+                st["notified_pools"] = merged
+                st["last_alert_sent_at"] = _utc_now()
+                st["retry_after_epoch"] = 0.0
+            else:
+                # Cooldown 5 minutes before retrying failed alert email to protect email API limits
+                st["retry_after_epoch"] = now_ep + 300.0
+            self._save_maintenance_state_unlocked(conn, st)
+            conn.commit()
+
+    def apply_maintenance_action(
+        self,
+        body: dict[str, Any],
+        *,
+        upstream_image_probe: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        payload = body if isinstance(body, dict) else {}
+        act = str(payload.get("action") or "").strip().lower()
+        with self._lock, self._connect() as conn:
+            st = self._load_maintenance_state_unlocked(conn)
+            if act == "set_manual":
+                en = bool(payload.get("manual_enabled", payload.get("enabled", False)))
+                st["manual_enabled"] = en
+                if "manual_reason" in payload or "reason" in payload:
+                    raw_r = payload.get("manual_reason") if "manual_reason" in payload else payload.get("reason")
+                    st["manual_reason"] = str(raw_r or "").strip()[:260]
+                st["manual_updated_at"] = _utc_now()
+            elif act == "set_auto_fuse":
+                st["auto_on_quota_fuse"] = bool(payload.get("auto_on_quota_fuse", payload.get("enabled", True)))
+            elif act == "clear_latches":
+                target_pool = str(payload.get("pool_key") or "").strip().lower() or None
+                self._clear_upstream_quota_latch_unlocked(conn, target_pool)
+                conn.commit()
+                return self.evaluate_site_maintenance(upstream_image_probe=upstream_image_probe)
+            else:
+                raise ValueError(f"Unsupported maintenance action: {act}")
+            self._save_maintenance_state_unlocked(conn, st)
+            conn.commit()
+        return self.evaluate_site_maintenance(upstream_image_probe=upstream_image_probe)
 
     # ------------------------------------------------------------------
     # Email OTP Anti-Abuse Generation, Verification & Admin Inspection

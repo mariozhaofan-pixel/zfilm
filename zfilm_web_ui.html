@@ -82,7 +82,16 @@
   body.auth-locked #bridgeModal,
   body.auth-locked #accountModal,
   body.auth-locked #studioSettingsModal,
-  body.auth-locked #deliverableViewerModal { display: none !important; }
+  body.auth-locked #deliverableViewerModal,
+  body.maintenance-locked .app-shell,
+  body.maintenance-locked .mobile-backdrop,
+  body.maintenance-locked #authGateScreen,
+  body.maintenance-locked #skillModal,
+  body.maintenance-locked #newProjModal,
+  body.maintenance-locked #bridgeModal,
+  body.maintenance-locked #accountModal,
+  body.maintenance-locked #studioSettingsModal,
+  body.maintenance-locked #deliverableViewerModal { display: none !important; }
 
   /* ==================== Left Sidebar ==================== */
   .sidebar {
@@ -1784,6 +1793,200 @@
   }
   .modal-mask.hidden { display: none; }
   #accountModal { z-index: 132; }
+
+  /* ==================== Full-Screen Cinema Maintenance Gate Screen ==================== */
+  .maint-gate-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    overflow-y: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(16px, 4vw, 40px);
+    background:
+      radial-gradient(circle at 18% 18%, rgba(59, 130, 246, 0.26) 0%, rgba(99, 102, 241, 0.10) 36%, transparent 65%),
+      radial-gradient(circle at 82% 84%, rgba(245, 158, 11, 0.18) 0%, rgba(129, 140, 248, 0.14) 40%, transparent 68%),
+      linear-gradient(155deg, #0A0F1D 0%, #11182E 52%, #090D18 100%);
+    color: #F8FAFC;
+    opacity: 1;
+    transition: opacity 0.26s ease, visibility 0.26s ease;
+  }
+  .maint-gate-screen.maint-gate-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    display: none;
+  }
+  .maint-gate-card {
+    width: min(680px, 100%);
+    background: rgba(17, 25, 44, 0.84);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 26px;
+    padding: clamp(24px, 4vw, 38px);
+    box-shadow: 0 28px 80px rgba(2, 6, 23, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    animation: zfModalPop 0.3s var(--ease-spring);
+  }
+  .maint-brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .maint-brand-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .maint-brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.32), rgba(99, 102, 241, 0.18));
+    border: 1px solid rgba(147, 197, 253, 0.36);
+    flex-shrink: 0;
+  }
+  .maint-brand-logo svg { width: 22px; height: 22px; }
+  .maint-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #FDE68A;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.36);
+  }
+  .maint-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #FBBF24;
+    box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.20);
+    animation: zfMaintPulse 2s ease-in-out infinite;
+  }
+  @keyframes zfMaintPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(0.88); }
+  }
+  .maint-heading {
+    margin: 0 0 10px;
+    font-size: clamp(21px, 3vw, 26px);
+    font-weight: 800;
+    line-height: 1.35;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+  }
+  .maint-desc {
+    margin: 0 0 14px;
+    font-size: 14.2px;
+    line-height: 1.72;
+    color: #CBD5E1;
+  }
+  .maint-safe-tip {
+    margin: 0 0 22px;
+    padding: 11px 14px;
+    border-radius: 13px;
+    background: rgba(59, 130, 246, 0.11);
+    border: 1px solid rgba(147, 197, 253, 0.22);
+    font-size: 12.6px;
+    line-height: 1.6;
+    color: #BFDBFE;
+  }
+  .maint-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .maint-contact-box {
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 11px;
+  }
+  .maint-contact-k {
+    font-size: 12px;
+    font-weight: 700;
+    color: #93C5FD;
+    letter-spacing: 0.02em;
+  }
+  .maint-contact-v {
+    font-family: var(--font-mono, Consolas, monospace);
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+    word-break: break-all;
+  }
+  .maint-contact-sub {
+    font-size: 12px;
+    color: #94A3B8;
+    line-height: 1.5;
+  }
+  .maint-btn-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .maint-act-btn {
+    appearance: none;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(255, 255, 255, 0.08);
+    color: #F8FAFC;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+  }
+  .maint-act-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(147, 197, 253, 0.52);
+  }
+  .maint-act-btn.primary {
+    background: linear-gradient(135deg, #2563EB, #4F46E5);
+    border-color: rgba(147, 197, 253, 0.42);
+    color: #FFFFFF;
+  }
+  .maint-act-btn.primary:hover {
+    background: linear-gradient(135deg, #1D4ED8, #4338CA);
+  }
+  .maint-act-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .maint-foot-bar {
+    padding-top: 16px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .maint-check-status {
+    font-size: 12.2px;
+    color: #94A3B8;
+  }
 
   /* ==================== Full-Screen Cinema Auth Gate Screen ==================== */
   .auth-gate-screen {
@@ -5771,6 +5974,59 @@
   </defs>
 </svg>
 
+<!-- Full-Screen Cinema Quota Circuit-Breaker & Maintenance Screen -->
+<div id="maintenanceGateScreen" class="maint-gate-screen maint-gate-hidden" role="alertdialog" aria-modal="true" aria-label="晚上睡不赵 · ZFilm 系统维护公告">
+  <div class="maint-gate-card">
+    <div class="maint-brand-row">
+      <div class="maint-brand-left">
+        <span class="maint-brand-logo"><svg><use href="#zfBrandLogo"/></svg></span>
+        <div>
+          <div style="font-size:15.5px;font-weight:700;color:#FFFFFF;">晚上睡不赵 · ZFilm AI 制片工作台</div>
+          <div style="font-size:11.5px;color:#94A3B8;">ZFILM STUDIO · CINEMA PRODUCTION WORKBENCH</div>
+        </div>
+      </div>
+      <span class="maint-status-pill"><span class="maint-status-dot"></span><span id="maintStatusBadgeText">暂停登录 · 维护补给中</span></span>
+    </div>
+
+    <h1 class="maint-heading" id="maintHeadingText">系统算力补给与例行维护中</h1>
+    <p class="maint-desc" id="maintDescText">当前站点核心创作算力池已触发安全额度保护并进入补给维护，为避免您在创作中途中断或反复尝试登录失败，登录、注册与在线生成通道已临时关闭。站长已收到自动邮件通知，补给完成后将第一时间恢复开放。</p>
+
+    <div class="maint-safe-tip">
+      💡 <strong>本地项目数据安全无损：</strong>您保存在当前浏览器与本地绑定目录中的剧本、角色设定、参考图与五栏分镜均完好保留，无需清理缓存，维护结束后即可无缝继续创作。
+    </div>
+
+    <div class="maint-contact-grid">
+      <div class="maint-contact-box">
+        <div>
+          <div class="maint-contact-k">💬 微信联系站长</div>
+          <div class="maint-contact-v" id="maintWechatIdText" style="margin-top:6px;">MARIOZHAOFAN</div>
+          <div class="maint-contact-sub" style="margin-top:4px;">如有紧急制片需求或恢复进度咨询，欢迎添加微信联系</div>
+        </div>
+        <div class="maint-btn-row">
+          <button type="button" id="maintCopyWechatBtn" class="maint-act-btn">📋 复制微信号</button>
+        </div>
+      </div>
+
+      <div class="maint-contact-box">
+        <div>
+          <div class="maint-contact-k">🐙 GitHub 开源仓库（支持本地部署）</div>
+          <div class="maint-contact-v" id="maintGithubUrlText" style="margin-top:6px;font-size:13px;">https://github.com/mariozhaofan-pixel/zfilm</div>
+          <div class="maint-contact-sub" style="margin-top:4px;">ZFilm 工作台已完整开源，维护期间您可随时拉取仓库在本地自建运行</div>
+        </div>
+        <div class="maint-btn-row">
+          <a id="maintGithubOpenLink" class="maint-act-btn primary" href="https://github.com/mariozhaofan-pixel/zfilm" target="_blank" rel="noopener noreferrer">前往 GitHub 仓库 ↗</a>
+          <button type="button" id="maintCopyGithubBtn" class="maint-act-btn">复制地址</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="maint-foot-bar">
+      <span class="maint-check-status" id="maintCheckStatusText">已暂停登录与注册入口，请勿反复尝试提交</span>
+      <button type="button" id="maintRecheckBtn" class="maint-act-btn">🔄 检测是否已恢复开放</button>
+    </div>
+  </div>
+</div>
+
 <!-- Full-Screen Cinema Auth Gate Screen (Mandatory Login / Invite Registration) -->
 <div id="authGateScreen" class="auth-gate-screen" role="dialog" aria-modal="true" aria-label="晚上睡不赵 · ZFilm 登录与注册">
   <div class="auth-gate-grid">
@@ -7043,7 +7299,147 @@
     return hdrs;
   }
 
+  let siteMaintenanceActive = false;
+
+  function copyPlainTextSafe(text) {
+    const val = String(text || "");
+    if (!val) return Promise.resolve(false);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(val).then(() => true).catch(() => fallbackCopyText(val));
+    }
+    return Promise.resolve(fallbackCopyText(val));
+  }
+
+  function fallbackCopyText(val) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = val;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return Boolean(ok);
+    } catch {
+      return false;
+    }
+  }
+
+  function enterMaintenanceGate(maint = {}) {
+    siteMaintenanceActive = true;
+    authUser = null;
+    if ($("accountModal")) $("accountModal").classList.add("hidden");
+    document.body.classList.add("auth-locked", "maintenance-locked");
+    if ($("authGateScreen")) $("authGateScreen").classList.add("auth-gate-hidden");
+    const scr = $("maintenanceGateScreen");
+    if (scr) scr.classList.remove("maint-gate-hidden");
+
+    const title = String(maint.public_title || "系统算力补给与例行维护中").trim();
+    const msg = String(
+      maint.public_message ||
+      "当前站点核心创作算力池已触发安全额度保护并进入补给维护，登录、注册与在线生成通道已临时关闭，请勿反复尝试。"
+    ).trim();
+    const wx = String(maint.wechat_id || "MARIOZHAOFAN").trim() || "MARIOZHAOFAN";
+    const gh = String(maint.github_url || "https://github.com/mariozhaofan-pixel/zfilm").trim() || "https://github.com/mariozhaofan-pixel/zfilm";
+
+    if ($("maintHeadingText")) $("maintHeadingText").textContent = title;
+    if ($("maintDescText")) $("maintDescText").textContent = msg;
+    if ($("maintWechatIdText")) $("maintWechatIdText").textContent = wx;
+    if ($("maintGithubUrlText")) $("maintGithubUrlText").textContent = gh;
+    if ($("maintGithubOpenLink")) $("maintGithubOpenLink").href = gh;
+    if ($("maintStatusBadgeText")) {
+      $("maintStatusBadgeText").textContent = maint.reason_type === "manual"
+        ? "暂停登录 · 版本升级维护中"
+        : "暂停登录 · 额度补给维护中";
+    }
+  }
+
+  function exitMaintenanceGate() {
+    siteMaintenanceActive = false;
+    document.body.classList.remove("maintenance-locked");
+    const scr = $("maintenanceGateScreen");
+    if (scr) scr.classList.add("maint-gate-hidden");
+  }
+
+  // Intercept any same-origin 503 Maintenance response so open tabs immediately switch to Maintenance Screen
+  const _origWindowFetch = window.fetch.bind(window);
+  window.fetch = async function(input, init) {
+    const resp = await _origWindowFetch(input, init);
+    try {
+      const reqUrl = typeof input === "string" ? input : (input && input.url ? input.url : "");
+      const isSameApi = reqUrl.startsWith("/web-api/") || reqUrl.startsWith("/v1/");
+      if (isSameApi && resp.status === 503 && resp.headers.get("x-zfilm-maintenance") === "1") {
+        resp.clone().json().then((d) => {
+          if (d && d.maintenance && d.maintenance.active) {
+            enterMaintenanceGate(d.maintenance);
+          }
+        }).catch(() => {});
+      }
+    } catch {}
+    return resp;
+  };
+
+  if ($("maintCopyWechatBtn")) {
+    $("maintCopyWechatBtn").onclick = async () => {
+      const wx = ($("maintWechatIdText") && $("maintWechatIdText").textContent || "MARIOZHAOFAN").trim();
+      const ok = await copyPlainTextSafe(wx);
+      const btn = $("maintCopyWechatBtn");
+      if (btn) {
+        btn.textContent = ok ? `✓ 已复制 ${wx}` : `微信号：${wx}`;
+        setTimeout(() => { btn.textContent = "📋 复制微信号"; }, 2200);
+      }
+    };
+  }
+  if ($("maintCopyGithubBtn")) {
+    $("maintCopyGithubBtn").onclick = async () => {
+      const gh = ($("maintGithubUrlText") && $("maintGithubUrlText").textContent || "https://github.com/mariozhaofan-pixel/zfilm").trim();
+      const ok = await copyPlainTextSafe(gh);
+      const btn = $("maintCopyGithubBtn");
+      if (btn) {
+        btn.textContent = ok ? "✓ 已复制仓库链接" : "请手动复制上方地址";
+        setTimeout(() => { btn.textContent = "复制地址"; }, 2200);
+      }
+    };
+  }
+  if ($("maintRecheckBtn")) {
+    $("maintRecheckBtn").onclick = async () => {
+      const btn = $("maintRecheckBtn");
+      const stEl = $("maintCheckStatusText");
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ 正在检测..."; }
+      try {
+        const me = await fetchAuthMe();
+        const nowStr = new Date().toLocaleTimeString("zh-CN", { hour12: false });
+        if (me && me.maintenance && me.maintenance.active) {
+          enterMaintenanceGate(me.maintenance);
+          if (stEl) stEl.textContent = `最后检测于 ${nowStr} · 站点仍在补给维护中，请稍候再试`;
+        } else if (me) {
+          exitMaintenanceGate();
+          if (me.authenticated && me.user) {
+            unlockWorkspaceForUser(me.user);
+            ensureBuiltinSkillsMounted().catch(() => {});
+            showStudioToast("✓ 站点维护已完成，欢迎回到制片工作台");
+          } else {
+            enterAuthGate("login");
+            showStudioToast("✓ 站点已恢复开放，请登录账号");
+          }
+        }
+      } catch {
+        if (stEl) stEl.textContent = "网络连接暂时波动，请稍后再试";
+      } finally {
+        setTimeout(() => {
+          if (btn) { btn.disabled = false; btn.textContent = "🔄 检测是否已恢复开放"; }
+        }, 4000);
+      }
+    };
+  }
+  if (window.__ZFILM_MAINTENANCE__ && window.__ZFILM_MAINTENANCE__.active) {
+    enterMaintenanceGate(window.__ZFILM_MAINTENANCE__);
+  }
+
   function enterAuthGate(defaultTab = "login", errMsg = "") {
+    if (siteMaintenanceActive) return;
     clearLegacyInviteStorage();
     authUser = null;
     if ($("accountModal")) $("accountModal").classList.add("hidden");
@@ -18234,6 +18630,13 @@
       const r = await fetch("/web-api/auth/me", { credentials: "include" });
       if (!r.ok) return null;
       const d = await r.json();
+      if (d && d.maintenance && d.maintenance.active) {
+        enterMaintenanceGate(d.maintenance);
+        return d;
+      }
+      if (siteMaintenanceActive) {
+        exitMaintenanceGate();
+      }
       allowOpenRegistration = Boolean(d.allow_open_registration);
       requireEmailVerification = d.require_email_verification !== false;
       syncRegisterInviteUI();
@@ -19347,6 +19750,10 @@
       anchorChatToBottomOnEnter();
     }
     const me = await fetchAuthMe();
+    if (me && me.maintenance && me.maintenance.active) {
+      enterMaintenanceGate(me.maintenance);
+      return;
+    }
     if (me && me.authenticated && me.user) {
       unlockWorkspaceForUser(me.user);
       ensureBuiltinSkillsMounted().catch(() => {});
