@@ -2,13 +2,19 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>晚上睡不赵 · ZFilm 影视创作台</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E3A8A'/%3E%3Cstop offset='55%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%236366F1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='url(%23g)'/%3E%3Cpath d='M24.6 8.8a11.4 11.4 0 1 0 7.1 17.9 9.2 9.2 0 0 1-7.1-17.9Z' fill='%23FFFFFF' fill-opacity='.18'/%3E%3Cpath d='M12.5 13.8h14.8L14.8 26.5h13.2' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='29.5' cy='11.8' r='1.5' fill='%23BFDBFE'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="preload" href="/assets/newsreader-latin.woff2?v=10.8" as="font" type="font/woff2" crossorigin />
 <style>
+  @font-face {
+    font-family: "Newsreader";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("/assets/newsreader-latin.woff2?v=10.8") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
   :root {
     --bg-canvas: #FFFFFF;
     --bg-panel: #F0F4F9;
@@ -39,8 +45,8 @@
     --warn-bg: #FFFBEB;
     --warn-border: rgba(146, 64, 14, 0.22);
     --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-    --font-serif: "Newsreader", "Noto Serif SC", "Instrument Serif", "Songti SC", "STSong", Georgia, serif;
-    --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: "Newsreader", "Source Han Serif SC", "Noto Serif SC", "Noto Serif CJK SC", "Instrument Serif", "Songti SC", "STSong", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
     --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
   }
 
@@ -3909,7 +3915,7 @@
     position: relative;
     overflow: visible;
   }
-  @media (min-width: 821px) {
+  @media (min-width: 960px) {
     .sidebar.desktop-collapsed {
       width: 0 !important;
       min-width: 0 !important;
@@ -3988,7 +3994,7 @@
   .sidebar-expand-btn {
     display: none;
   }
-  @media (min-width: 821px) {
+  @media (min-width: 960px) {
     body.sidebar-is-collapsed .sidebar-expand-btn {
       display: inline-flex;
     }
@@ -5845,6 +5851,687 @@
     gap: 7px;
     margin-top: 7px;
   }
+
+  /* ==================== v10.9 Full Mobile & Tablet Responsive Architecture (<= 959px; Zero Desktop >= 960px Regression) ==================== */
+  .md-table-scroll {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 12px 0;
+    border-radius: 10px;
+  }
+  .md-table-scroll > table {
+    margin: 0;
+    width: 100%;
+  }
+  .auth-mobile-nav {
+    display: none;
+  }
+
+  /* Elevate modals above mobile drawers & backdrop */
+  .modal-mask {
+    z-index: 180;
+  }
+  #accountModal {
+    z-index: 185;
+  }
+  #scriptAuthModal {
+    z-index: 190 !important;
+  }
+  .studio-toast {
+    z-index: 230;
+  }
+
+  /* Tablet & Mobile Off-Canvas Shell (< 960px: covers 900px, 768px, 430px, 390px, 360px) */
+  @media (max-width: 959px) {
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Fix #1: Left Sidebar strictly fixed off-canvas, zero document-flow width */
+    .sidebar,
+    .sidebar.desktop-collapsed {
+      position: fixed !important;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: min(84vw, 286px) !important;
+      min-width: 0 !important;
+      max-width: calc(100vw - 44px);
+      height: 100dvh;
+      z-index: 140 !important;
+      transform: translateX(-105%);
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      border-right: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 0 20px 20px 0;
+      box-shadow: none;
+      overflow: hidden;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .sidebar.open {
+      transform: translateX(0) !important;
+      box-shadow: 20px 0 52px rgba(15, 23, 42, 0.22);
+      overflow: visible;
+    }
+    .sidebar .icon-circle-btn {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(15, 23, 42, 0.07);
+    }
+    .session-actions {
+      opacity: 1;
+    }
+    #userAccountPopover,
+    #studioGearPopover {
+      left: 8px;
+      right: 8px;
+      width: auto;
+      max-width: calc(100% - 16px);
+    }
+
+    /* Frosted glass backdrop for mobile drawers */
+    .mobile-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 125;
+      background: rgba(15, 23, 42, 0.34);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    .mobile-backdrop.open {
+      display: block;
+    }
+
+    /* Center stage always occupies full 100% viewport width */
+    .center-stage,
+    .main-col {
+      width: 100%;
+      max-width: 100vw;
+      min-width: 0;
+      flex: 1 1 100%;
+    }
+
+    /* Hamburger menu button >= 38x38px touch target */
+    .menu-toggle {
+      display: inline-flex !important;
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      min-height: 38px;
+      padding: 0;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .menu-toggle .ico {
+      width: 18px;
+      height: 18px;
+    }
+    .sidebar-expand-btn {
+      display: none !important;
+    }
+
+    /* Right project deliverable drawer as floating overlay */
+    .ctx-drawer {
+      position: fixed !important;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: min(92vw, 380px) !important;
+      max-width: 100vw;
+      height: 100dvh;
+      z-index: 130 !important;
+      border-radius: 20px 0 0 20px;
+      box-shadow: -16px 0 46px rgba(15, 23, 42, 0.18);
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .ctx-drawer.collapsed {
+      display: none !important;
+    }
+  }
+
+  /* Auth Gate Mobile & Tablet Layout (<= 900px) */
+  @media (max-width: 900px) {
+    .auth-gate-form-col {
+      min-height: 100dvh;
+      justify-content: flex-start;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 14px calc(22px + env(safe-area-inset-bottom, 0px));
+    }
+    .auth-mobile-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      max-width: 432px;
+      margin: 0 auto 12px;
+    }
+    .auth-mobile-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(37, 99, 235, 0.18);
+      color: #1D4ED8;
+      font-size: 12.6px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(30, 58, 138, 0.06);
+    }
+    .auth-mobile-studio-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+    .auth-gate-card {
+      margin: auto 0;
+      padding: 22px 18px 20px;
+      border-radius: 20px;
+    }
+    .auth-mobile-brand {
+      display: flex;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+    }
+  }
+
+  /* Right Drawers (Outline + Deliverables) & 16px iOS Anti-Zoom Inputs (<= 860px) */
+  @media (max-width: 860px) {
+    .chat-outline-panel {
+      position: fixed !important;
+      right: 0 !important;
+      top: 0 !important;
+      bottom: 0 !important;
+      left: auto !important;
+      width: min(92vw, 380px) !important;
+      max-height: 100dvh !important;
+      height: 100dvh;
+      z-index: 132 !important;
+      border-radius: 20px 0 0 20px !important;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      transform: translateX(104%) !important;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.24s var(--ease-spring), opacity 0.18s ease;
+    }
+    .chat-outline-panel.open {
+      transform: translateX(0) !important;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Prevent iOS Safari auto-zoom on focus across ALL inputs, selects, and textareas */
+    textarea.composer-input,
+    .auth-input,
+    .modal-input,
+    .ctx-textarea,
+    .dv-editor,
+    .user-edit-ta,
+    .asset-prompt-ta,
+    .topbar-rename-inp,
+    .session-rename-inp,
+    select.mini-sel,
+    input.mini-inp,
+    .doc-chip select {
+      font-size: 16px !important;
+    }
+  }
+
+  /* Smartphone & Compact Tablet Core Experience (<= 820px) */
+  @media (max-width: 820px) {
+    /* Topbar compact layout */
+    .topbar {
+      height: calc(52px + env(safe-area-inset-top, 0px));
+      padding: env(safe-area-inset-top, 0px) 10px 0;
+      gap: 6px;
+    }
+    .topbar > div:first-child {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    #topProjTitleWrap {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .proj-title-pill {
+      max-width: 100%;
+      min-width: 0;
+      padding: 5px 9px;
+      font-size: 13.5px;
+    }
+    .topbar-rename-inp {
+      width: min(170px, 44vw);
+      padding: 4px 8px;
+    }
+    .topbar-right-clean {
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    /* 5-Step Production Bar: smooth single-line touch horizontal scroll */
+    .prod-stepper-bar {
+      width: 100%;
+      min-width: 0;
+      padding: 6px 10px 4px;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+    }
+    .prod-steps-capsule {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: flex;
+      justify-content: flex-start;
+      overflow-x: auto;
+      overflow-y: hidden;
+      flex-wrap: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 4px 8px;
+    }
+    .prod-steps-capsule::-webkit-scrollbar {
+      display: none;
+    }
+    .prod-steps-row {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      width: max-content;
+      gap: 4px;
+      padding-right: 6px;
+    }
+    .prod-step-pill {
+      flex-shrink: 0;
+      padding: 5px 11px;
+      font-size: 12px;
+    }
+    .prod-step-tooltip {
+      left: 10px;
+      right: 10px;
+      width: auto;
+      transform: translateY(-4px) scale(0.98);
+    }
+    .prod-step-tooltip.show {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Chat stream, bubbles, 5-column storyboard tables & code blocks */
+    .chat-scroll {
+      padding: 16px 14px 20px !important;
+      overflow-x: hidden;
+    }
+    .center-stage:not(.has-messages) .chat-scroll {
+      align-items: flex-start;
+    }
+    .chat-inner,
+    .msg-row,
+    .assistant-card,
+    .msg-bubble,
+    .md-body {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .user-bubble,
+    .msg-row.user .msg-bubble {
+      max-width: 88%;
+      padding: 10px 14px;
+      font-size: 14.5px;
+    }
+    .md-table-scroll {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .md-table-scroll > table {
+      min-width: 100%;
+    }
+    .md-table-scroll > table:has(th:nth-child(4)) {
+      min-width: 640px;
+    }
+    .md-table-scroll th,
+    .md-table-scroll td {
+      min-width: 92px;
+    }
+    .md-body > table {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .md-body th,
+    .md-body td {
+      padding: 8px 10px;
+      font-size: 12.6px;
+    }
+    .code-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+    .code-head {
+      flex-wrap: wrap;
+      padding: 6px 10px;
+    }
+    pre,
+    .code-wrap pre {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px 12px;
+      font-size: 12.4px;
+    }
+    .inline-img-card {
+      max-width: 100%;
+      width: 100%;
+    }
+
+    /* Bottom Composer Dock: full width with 10~12px side gutter + iOS safe-area bottom */
+    .composer-dock,
+    .composer-wrap {
+      padding: 6px 10px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    .composer-box {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 22px;
+      padding: 10px 12px;
+    }
+    textarea.composer-input {
+      min-height: 44px;
+      line-height: 1.5;
+      padding: 3px 2px 7px;
+    }
+    .sub-lens-bar select.mini-sel,
+    .sub-lens-bar input.mini-inp,
+    #inlineAssetNameInput {
+      max-width: 100%;
+      min-width: 0;
+      flex: 1 1 160px;
+    }
+
+    /* Unified Mobile Modals (Skill, NewProj, Bridge, Account, Settings, Deliverable/Occlusion Viewer) */
+    .modal-mask {
+      padding: 10px;
+    }
+    .modal-card,
+    .modal-card.wide,
+    .settings-modal-card,
+    #skillModal .modal-card,
+    #newProjModal .modal-card,
+    #bridgeModal .modal-card,
+    #accountModal .modal-card,
+    #studioSettingsModal .modal-card,
+    #scriptAuthModal .modal-card {
+      width: calc(100vw - 20px) !important;
+      max-width: calc(100vw - 20px) !important;
+      max-height: 88dvh !important;
+      overflow-y: auto !important;
+      overflow-x: hidden;
+      padding: 16px !important;
+      border-radius: 18px;
+    }
+    #deliverableViewerModal .dv-modal-card {
+      width: calc(100vw - 20px) !important;
+      max-width: calc(100vw - 20px) !important;
+      max-height: 88dvh !important;
+      overflow-y: auto !important;
+      overflow-x: hidden;
+      padding: 16px !important;
+      border-radius: 18px;
+    }
+    #deliverableViewerModal .dv-head {
+      position: relative;
+      margin: -16px -16px 10px;
+      padding: 12px 46px 12px 14px;
+    }
+    #deliverableViewerModal #dvCloseBtn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    #deliverableViewerModal .dv-version-bar,
+    #deliverableViewerModal .dv-seedance-bar {
+      margin: 0 -16px 10px;
+      padding: 8px 14px;
+    }
+    #deliverableViewerModal .dv-body {
+      padding: 6px 0 2px;
+      min-height: 180px;
+      overflow-x: hidden;
+    }
+    #deliverableViewerModal .dv-img-stage img {
+      max-height: 50dvh;
+    }
+  }
+
+  /* Narrow Phone Precision Tuning (<= 640px: covers 430px, 390px, 360px) */
+  @media (max-width: 640px) {
+    /* Topbar right controls: crisp icon + badge pills so zero buttons clip off-screen */
+    #chatOutlineBtn,
+    #syncExportMenuBtn,
+    #toggleDrawerBtn {
+      min-height: 36px;
+      height: 36px;
+      padding: 0 9px;
+      gap: 4px;
+    }
+    #chatOutlineBtn > span:not(.cnt-pill),
+    #syncExportMenuBtn > span:not(.sync-bound-dot),
+    #toggleDrawerBtn > span:not(.cnt-pill) {
+      display: none;
+    }
+    #chatOutlineBtn .ico-sm,
+    #syncExportMenuBtn .ico-sm:first-of-type,
+    #toggleDrawerBtn .ico-sm {
+      width: 15px;
+      height: 15px;
+    }
+    #syncExportPopover {
+      right: -50px;
+      left: auto;
+      width: min(272px, calc(100vw - 20px));
+    }
+
+    /* Welcome Empty State: balanced 22~24px title & single-column starter cards */
+    .agent-welcome {
+      padding: 6px 0 8px;
+    }
+    .aw-eyebrow {
+      font-size: 10.2px;
+      padding: 3px 11px;
+      margin-bottom: 10px;
+    }
+    .aw-title {
+      font-size: clamp(22px, 6vw, 24px);
+      line-height: 1.3;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+    .aw-desc {
+      font-size: 13px;
+      line-height: 1.58;
+      margin-bottom: 16px;
+      padding: 0 2px;
+    }
+    .starter-grid {
+      grid-template-columns: 1fr !important;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .starter-card {
+      padding: 13px 14px;
+      border-radius: 15px;
+      gap: 5px;
+    }
+    .starter-card .sc-title {
+      font-size: 14px;
+    }
+    .starter-card .sc-sub {
+      font-size: 12px;
+    }
+    .perm-onboard-bar {
+      padding: 10px 12px;
+      border-radius: 14px;
+      gap: 8px;
+    }
+    .perm-onboard-bar > div {
+      min-width: 0 !important;
+    }
+
+    /* Composer Footer & Full-Box Anchored Dropdown Menus */
+    .composer-foot {
+      gap: 6px;
+      align-items: center;
+    }
+    .composer-foot > .tool-group:first-child {
+      flex: 1 1 auto;
+      min-width: 0;
+      gap: 5px;
+    }
+    .composer-foot > .tool-group:last-child {
+      flex: 0 0 auto;
+      margin-left: auto;
+    }
+    .composer-plus-wrap,
+    .composer-foot .mode-dd-wrap {
+      position: static;
+    }
+    #composerPlusMenu,
+    .composer-foot .mode-dd-menu {
+      left: 6px !important;
+      right: 6px !important;
+      width: auto !important;
+      max-width: calc(100% - 12px);
+      bottom: calc(100% + 8px);
+      max-height: min(58dvh, 380px);
+      overflow-y: auto;
+    }
+    .composer-plus-btn {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+    .mode-dd-btn {
+      height: 34px;
+      padding: 0 9px;
+      font-size: 12px;
+      max-width: 128px;
+      min-width: 0;
+    }
+    #composerModeBtnLabel,
+    #composerCollabBtnLabel {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .send-btn {
+      height: 34px;
+      padding: 0 13px;
+      font-size: 12.6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .stop-btn {
+      height: 34px;
+      padding: 0 11px;
+      font-size: 12.2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Multi-column grids inside modals & cards collapse cleanly to single column */
+    .acct-grid,
+    .maint-contact-grid,
+    .zfilm-swarm-grid,
+    .asset-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .modal-card .mini-act-btn {
+      white-space: normal;
+      text-align: left;
+    }
+    .dv-toolbar {
+      width: 100%;
+      gap: 5px;
+    }
+    .dv-toolbar .mini-act-btn {
+      white-space: nowrap;
+      padding: 4px 8px;
+      font-size: 11.5px;
+    }
+    .auth-inline-row {
+      flex-wrap: wrap;
+    }
+    .auth-inline-row .auth-code-btn {
+      min-height: 40px;
+    }
+    .maint-gate-card {
+      padding: 20px 16px;
+      border-radius: 20px;
+    }
+    .studio-toast {
+      left: 14px;
+      right: 14px;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      text-align: center;
+      border-radius: 14px;
+    }
+  }
+
+  /* Compact Small Android Screens (<= 380px, e.g. 360x800) */
+  @media (max-width: 380px) {
+    .composer-box {
+      padding: 9px 10px;
+    }
+    .mode-dd-btn {
+      max-width: 104px;
+      padding: 0 7.5px;
+      font-size: 11.4px;
+      gap: 3px;
+    }
+    .send-btn {
+      padding: 0 11px;
+      font-size: 12.2px;
+    }
+    #chatOutlineBtn,
+    #syncExportMenuBtn,
+    #toggleDrawerBtn {
+      padding: 0 7.5px;
+    }
+  }
 </style>
 </head>
 <body class="auth-locked">
@@ -6078,6 +6765,10 @@
 
     <!-- Right Column: High-Contrast Login / Register Form Card -->
     <section class="auth-gate-form-col">
+      <div class="auth-mobile-nav">
+        <a href="/" class="auth-mobile-back-link">← 返回个人主页</a>
+        <span class="auth-mobile-studio-tag">ZFILM STUDIO</span>
+      </div>
       <div class="auth-gate-card">
         <div class="auth-mobile-brand">
           <span class="brand-emblem" style="width:32px;height:32px;flex-shrink:0;"><svg><use href="#zfBrandLogo"/></svg></span>
@@ -12559,7 +13250,7 @@
         const parseRow = (r) => r.replace(/^\||\|$/g, "").split("|").map((c) => inlineFmt(c.trim()));
         const head = parseRow(tblRows[0]);
         const body = tblRows.slice(2).map(parseRow);
-        out.push(`<table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
+        out.push(`<div class="md-table-scroll"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
       } else {
         tblRows.forEach((r) => out.push(`<p>${inlineFmt(r)}</p>`));
       }
@@ -16609,8 +17300,9 @@
     void targetCard.offsetWidth;
     targetCard.classList.add("outline-flash-highlight");
     setTimeout(() => targetCard.classList.remove("outline-flash-highlight"), 1250);
-    if (window.innerWidth <= 820 && $("chatOutlinePanel")) {
+    if (window.innerWidth <= 860 && $("chatOutlinePanel")) {
       $("chatOutlinePanel").classList.remove("open");
+      if (typeof syncMobileBackdropState === "function") syncMobileBackdropState();
     }
   }
 
@@ -16645,12 +17337,19 @@
       const panel = $("chatOutlinePanel");
       if (!panel) return;
       renderChatOutlinePanel();
-      panel.classList.toggle("open");
+      const willOpen = !panel.classList.contains("open");
+      if (willOpen && window.innerWidth <= 860) {
+        if ($("sidebar")) $("sidebar").classList.remove("open");
+        if (drawerOpen) { drawerOpen = false; renderDrawer(); }
+      }
+      panel.classList.toggle("open", willOpen);
+      if (typeof syncMobileBackdropState === "function") syncMobileBackdropState();
     };
   }
   if ($("chatOutlineCloseBtn")) {
     $("chatOutlineCloseBtn").onclick = () => {
       if ($("chatOutlinePanel")) $("chatOutlinePanel").classList.remove("open");
+      if (typeof syncMobileBackdropState === "function") syncMobileBackdropState();
     };
   }
   document.addEventListener("click", (e) => {
@@ -16659,11 +17358,13 @@
     if (!panel || !panel.classList.contains("open")) return;
     if (!panel.contains(e.target) && (!btn || !btn.contains(e.target))) {
       panel.classList.remove("open");
+      if (typeof syncMobileBackdropState === "function") syncMobileBackdropState();
     }
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && $("chatOutlinePanel") && $("chatOutlinePanel").classList.contains("open")) {
       $("chatOutlinePanel").classList.remove("open");
+      if (typeof syncMobileBackdropState === "function") syncMobileBackdropState();
     }
   });
 
@@ -18204,11 +18905,47 @@
   $("agentToolLoopChk").onchange = () => updateContextTokenMeter();
   $("ctxTokenMeter").onclick = () => { drawerOpen = true; renderDrawer(); };
 
+  function syncMobileBackdropState() {
+    const bd = $("mobileBackdrop");
+    if (!bd) return;
+    const isMob = window.innerWidth < 960;
+    const sbOpen = Boolean($("sidebar") && $("sidebar").classList.contains("open"));
+    const drwOpenMob = Boolean(isMob && drawerOpen);
+    const outOpenMob = Boolean(window.innerWidth <= 860 && $("chatOutlinePanel") && $("chatOutlinePanel").classList.contains("open"));
+    bd.classList.toggle("open", isMob && (sbOpen || drwOpenMob || outOpenMob));
+  }
+  window.addEventListener("resize", () => syncMobileBackdropState());
+
+  function closeMobileSidebarIfNeeded() {
+    if (window.innerWidth < 960 && $("sidebar")) {
+      $("sidebar").classList.remove("open");
+      syncMobileBackdropState();
+    }
+  }
+
   // Bind Drawer Controls
-  $("toggleDrawerBtn").onclick = () => { drawerOpen = !drawerOpen; renderDrawer(); };
-  $("closeDrawerBtn").onclick = () => { drawerOpen = false; renderDrawer(); };
+  $("toggleDrawerBtn").onclick = () => {
+    const nextOpen = !drawerOpen;
+    if (nextOpen && window.innerWidth < 960) {
+      if ($("sidebar")) $("sidebar").classList.remove("open");
+      if ($("chatOutlinePanel")) $("chatOutlinePanel").classList.remove("open");
+    }
+    drawerOpen = nextOpen;
+    renderDrawer();
+    syncMobileBackdropState();
+  };
+  $("closeDrawerBtn").onclick = () => {
+    drawerOpen = false;
+    renderDrawer();
+    syncMobileBackdropState();
+  };
   if ($("scriptCtxPill")) {
-    $("scriptCtxPill").onclick = () => { drawerOpen = true; renderDrawer(); };
+    $("scriptCtxPill").onclick = () => {
+      if (window.innerWidth < 960 && $("sidebar")) $("sidebar").classList.remove("open");
+      drawerOpen = true;
+      renderDrawer();
+      syncMobileBackdropState();
+    };
   }
   if ($("useScriptPadChk")) {
     $("useScriptPadChk").onchange = (e) => { curProj().useScriptPad = e.target.checked; saveProjects(); syncTopProjTitle(); };
@@ -18277,8 +19014,28 @@
     inp.onblur = () => finish(true);
   };
 
-  $("menuBtn").onclick = () => { $("sidebar").classList.toggle("open"); $("mobileBackdrop").classList.toggle("open"); };
-  $("mobileBackdrop").onclick = () => { $("sidebar").classList.remove("open"); $("mobileBackdrop").classList.remove("open"); };
+  $("menuBtn").onclick = () => {
+    const sb = $("sidebar");
+    if (!sb) return;
+    const willOpen = !sb.classList.contains("open");
+    if (willOpen && window.innerWidth < 960) {
+      if (drawerOpen) { drawerOpen = false; renderDrawer(); }
+      if ($("chatOutlinePanel")) $("chatOutlinePanel").classList.remove("open");
+    }
+    sb.classList.toggle("open", willOpen);
+    syncMobileBackdropState();
+  };
+  $("mobileBackdrop").onclick = () => {
+    if ($("sidebar")) $("sidebar").classList.remove("open");
+    if (window.innerWidth < 960 && drawerOpen) {
+      drawerOpen = false;
+      renderDrawer();
+    }
+    if (window.innerWidth <= 860 && $("chatOutlinePanel")) {
+      $("chatOutlinePanel").classList.remove("open");
+    }
+    $("mobileBackdrop").classList.remove("open");
+  };
 
   // Export Complete Project ZIP Bundle (.md + clean per-segment .txt + lossless real-named .png)
   $("exportBtn").onclick = () => {
@@ -19515,12 +20272,16 @@
       if ($("composerModeMenu")) $("composerModeMenu").classList.remove("open");
       if ($("composerModeBtn")) $("composerModeBtn").setAttribute("aria-expanded", "false");
     }
+    if (exceptPopId !== "composerCollabMenu") {
+      if ($("composerCollabMenu")) $("composerCollabMenu").classList.remove("open");
+      if ($("composerCollabBtn")) $("composerCollabBtn").setAttribute("aria-expanded", "false");
+    }
   }
 
   function toggleStudioPopover(popId, triggerBtn) {
     const pop = $(popId);
     if (!pop) return false;
-    if (triggerBtn && triggerBtn.closest && triggerBtn.closest(".sidebar.desktop-collapsed")) {
+    if (window.innerWidth >= 960 && triggerBtn && triggerBtn.closest && triggerBtn.closest(".sidebar.desktop-collapsed")) {
       return false;
     }
     const willOpen = !pop.classList.contains("open");
@@ -19581,16 +20342,16 @@
   function initStudioRedesignV93() {
     // 1. Desktop Sidebar Collapse / Expand
     try {
-      if (localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "1" && window.innerWidth > 820) {
+      if (localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "1" && window.innerWidth >= 960) {
         setDesktopSidebarCollapsed(true);
       }
     } catch {}
     if ($("sidebarCollapseBtn")) {
       $("sidebarCollapseBtn").onclick = (e) => {
         e.stopPropagation();
-        if (window.innerWidth <= 820) {
+        if (window.innerWidth < 960) {
           $("sidebar").classList.remove("open");
-          $("mobileBackdrop").classList.remove("open");
+          syncMobileBackdropState();
         } else {
           setDesktopSidebarCollapsed(true);
         }
@@ -19608,6 +20369,7 @@
       $("popoverOpenAccountBtn").onclick = (e) => {
         e.stopPropagation();
         closeAllStudioPopovers();
+        closeMobileSidebarIfNeeded();
         openAccountModal();
       };
     }
@@ -19615,6 +20377,7 @@
       $("popoverLogoutBtn").onclick = (e) => {
         e.stopPropagation();
         closeAllStudioPopovers();
+        closeMobileSidebarIfNeeded();
         if ($("acctLogoutBtn")) $("acctLogoutBtn").click();
       };
     }
@@ -19631,6 +20394,7 @@
       $("openSettingsModalBtn").onclick = (e) => {
         e.stopPropagation();
         closeAllStudioPopovers();
+        closeMobileSidebarIfNeeded();
         if (typeof origOpenSettings === "function") origOpenSettings.call($("openSettingsModalBtn"), e);
       };
     }
@@ -19639,6 +20403,7 @@
       $("bridgeStatusBtn").onclick = (e) => {
         e.stopPropagation();
         closeAllStudioPopovers();
+        closeMobileSidebarIfNeeded();
         if (typeof origBridgeClick === "function") origBridgeClick.call($("bridgeStatusBtn"), e);
       };
     }
@@ -19646,6 +20411,7 @@
       $("popoverSkillCenterBtn").onclick = (e) => {
         e.stopPropagation();
         closeAllStudioPopovers();
+        closeMobileSidebarIfNeeded();
         openSkillModal();
       };
     }
