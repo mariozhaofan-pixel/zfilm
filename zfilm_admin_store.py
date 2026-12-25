@@ -1129,11 +1129,15 @@ class ZFilmAdminStore:
         return out
 
     def check_billing_hard_stop(self) -> tuple[bool, float, float]:
-        """Return `(is_blocked, remaining_usd, floor_usd)`."""
-        ov = self.get_billing_overview()
-        if ov["hard_stop_enabled"] and (ov["remaining_usd"] <= ov["hard_stop_floor_usd"] or bool(ov.get("expired"))):
-            return True, float(ov["remaining_usd"]), float(ov["hard_stop_floor_usd"])
-        return False, float(ov["remaining_usd"]), float(ov["hard_stop_floor_usd"])
+        """Return `(is_blocked, remaining_usd, floor_usd)` driven purely by real upstream Anthropic probe/latch."""
+        snap = self.evaluate_site_maintenance()
+        for p in snap["admin"].get("all_pools") or []:
+            if p.get("pool_key") == "anthropic_llm":
+                if p.get("fused"):
+                    rem_v = float(p["remaining_usd"]) if p.get("remaining_usd") is not None else 0.0
+                    return True, rem_v, float(p.get("floor_usd") or 0.20)
+                return False, float(p["remaining_usd"]) if p.get("remaining_usd") is not None else 100.0, float(p.get("floor_usd") or 0.20)
+        return False, 100.0, 0.20
 
     def apply_billing_action(
         self,
@@ -1491,9 +1495,8 @@ class ZFilmAdminStore:
         self,
         upstream_probe: dict[str, Any] | None = None,
     ) -> tuple[bool, float | None, float]:
-        """Return `(is_blocked, remaining_usd, floor_usd)` for the image generation engine."""
-        ov = self.get_image_billing_overview(upstream_probe=upstream_probe)
-        return bool(ov["hard_stop_triggered"]), ov["remaining_usd"], float(ov["hard_stop_floor_usd"])
+        """OpenLux is a self-use unlimited standby backup image channel (default unused, zero balance cap or fuse)."""
+        return False, None, 0.0
 
     # ------------------------------------------------------------------
     # 3-Tier Smart Routing & Auto-Renewing OpenAI Auxiliary Credit Pool (`aux_billing_state_v1`)
@@ -2436,9 +2439,9 @@ class ZFilmAdminStore:
     PUBLIC_GITHUB_URL = "https://github.com/mariozhaofan-pixel/zfilm"
 
     _POOL_DISPLAY_NAMES: dict[str, str] = {
-        "anthropic_llm": "旗舰推理额度池（Anthropic / Opus 5.5）",
-        "openai_llm": "主创多模推理额度池（OpenAI / Astra 6.3 · Sol 6.2）",
-        "image_engine": "视觉生图引擎额度池（角色板与场景渲染）",
+        "openai_llm": "OpenAI 主力全能通道（主创编导 + 日免分流 + 默认主生图）",
+        "anthropic_llm": "Anthropic 旗舰协同通道（圆桌联席 + 专席子 Agent + 备援）",
+        "openlux_backup": "OpenLux 视觉备用通道（自用无上限替补 · 默认不使用）",
     }
 
     def _load_maintenance_state_unlocked(self, conn: sqlite3.Connection) -> dict[str, Any]:
@@ -2448,6 +2451,7 @@ class ZFilmAdminStore:
             "manual_enabled": False,
             "manual_reason": "",
             "manual_updated_at": "",
+            "pool_guards": {"openai_llm": True, "anthropic_llm": True, "openlux_backup": False},
             "upstream_latches": {},
             "notified_pools": [],
             "in_flight_until_epoch": 0.0,
@@ -2465,12 +2469,97 @@ class ZFilmAdminStore:
                 merged = {**default_st, **loaded}
                 if not isinstance(merged.get("upstream_latches"), dict):
                     merged["upstream_latches"] = {}
+                # Never allow standby openlux_backup / legacy image_engine latch to block the site
+                merged["upstream_latches"].pop("image_engine", None)
+                merged["upstream_latches"].pop("openlux_backup", None)
                 if not isinstance(merged.get("notified_pools"), list):
                     merged["notified_pools"] = []
+                raw_pg = merged.get("pool_guards") if isinstance(merged.get("pool_guards"), dict) else {}
+                merged["pool_guards"] = {
+                    "openai_llm": bool(raw_pg.get("openai_llm", True)),
+                    "anthropic_llm": bool(raw_pg.get("anthropic_llm", True)),
+                    "openlux_backup": False,
+                }
                 return merged
         except Exception:
             pass
         return default_st
+
+    def _load_upstream_probes_unlocked(self, conn: sqlite3.Connection) -> dict[str, dict[str, Any]]:
+        row = conn.execute("SELECT value FROM settings WHERE key = 'upstream_probes_v1'").fetchone()
+        if not row:
+            return {}
+        try:
+            d = json.loads(row["value"])
+            return d if isinstance(d, dict) else {}
+        except Exception:
+            return {}
+
+    def _save_upstream_probes_unlocked(self, conn: sqlite3.Connection, probes: dict[str, dict[str, Any]]) -> None:
+        conn.execute(
+            "INSERT OR REPLACE INTO settings (key, value) VALUES ('upstream_probes_v1', ?)",
+            (json.dumps(probes, ensure_ascii=False),),
+        )
+
+    def get_upstream_probes(self) -> dict[str, dict[str, Any]]:
+        with self._lock, self._connect() as conn:
+            return self._load_upstream_probes_unlocked(conn)
+
+    def save_upstream_probes(self, probes_map: dict[str, dict[str, Any]]) -> dict[str, Any]:
+        """Persist real upstream probe results and auto-calibrate latches (auto-latch on exhaustion, auto-clear on recovery!)."""
+        if not isinstance(probes_map, dict):
+            return self.evaluate_site_maintenance()
+        now_s = _utc_now()
+        with self._lock, self._connect() as conn:
+            cur_probes = self._load_upstream_probes_unlocked(conn)
+            st = self._load_maintenance_state_unlocked(conn)
+            latches = dict(st.get("upstream_latches") or {})
+            notified = [str(p) for p in (st.get("notified_pools") or []) if p not in ("image_engine", "openlux_backup")]
+            st_dirty = False
+
+            for pk, info in probes_map.items():
+                if not isinstance(info, dict):
+                    continue
+                cur_probes[pk] = dict(info)
+                if pk not in ("openai_llm", "anthropic_llm"):
+                    continue
+                p_status = str(info.get("status") or "").strip().lower()
+                b_mode = str(info.get("balance_mode") or "").strip().lower()
+                rem_v = info.get("remaining_usd")
+                fl_v = float(info.get("floor_usd") or (0.30 if pk == "openai_llm" else 0.20))
+
+                is_exhausted = p_status in ("exhausted", "auth_error") or (
+                    b_mode == "direct_usd" and rem_v is not None and float(rem_v) <= fl_v
+                )
+                is_healthy = p_status == "ok" and not (
+                    b_mode == "direct_usd" and rem_v is not None and float(rem_v) <= fl_v
+                )
+                if is_exhausted:
+                    prev = latches.get(pk) if isinstance(latches.get(pk), dict) else {}
+                    latches[pk] = {
+                        "triggered_at": str(prev.get("triggered_at") or now_s),
+                        "updated_at": now_s,
+                        "detail": str(info.get("detail") or info.get("status_text") or "上游实测额度已耗尽")[:320],
+                    }
+                    st_dirty = True
+                elif is_healthy:
+                    if pk in latches:
+                        latches.pop(pk, None)
+                        st_dirty = True
+                    if pk in notified:
+                        notified = [x for x in notified if x != pk]
+                        st_dirty = True
+
+            self._save_upstream_probes_unlocked(conn, cur_probes)
+            if st_dirty:
+                st["upstream_latches"] = latches
+                st["notified_pools"] = notified
+                if not latches:
+                    st["retry_after_epoch"] = 0.0
+                    st["in_flight_until_epoch"] = 0.0
+                self._save_maintenance_state_unlocked(conn, st)
+            conn.commit()
+        return self.evaluate_site_maintenance()
 
     def _save_maintenance_state_unlocked(self, conn: sqlite3.Connection, st: dict[str, Any]) -> None:
         conn.execute(
@@ -2503,9 +2592,12 @@ class ZFilmAdminStore:
             self._save_maintenance_state_unlocked(conn, st)
 
     def record_upstream_quota_fuse(self, pool_key: str, detail: str = "") -> dict[str, Any]:
-        """Latch a real upstream billing/quota exhaustion event (`anthropic_llm` | `openai_llm` | `image_engine`)."""
+        """Latch a real upstream billing/quota exhaustion event (`anthropic_llm` | `openai_llm`).
+        Standby `openlux_backup` / `image_engine` is exempt by design."""
         pk = str(pool_key or "").strip().lower()
-        if pk not in self._POOL_DISPLAY_NAMES:
+        if pk in ("image_engine", "openlux_backup"):
+            return self.evaluate_site_maintenance()
+        if pk not in ("openai_llm", "anthropic_llm"):
             pk = "anthropic_llm"
         clean_det = str(detail or "").strip()[:320] or "上游接口返回额度不足或硬限额熔断"
         now_s = _utc_now()
@@ -2520,6 +2612,19 @@ class ZFilmAdminStore:
             }
             st["upstream_latches"] = latches
             self._save_maintenance_state_unlocked(conn, st)
+
+            probes = self._load_upstream_probes_unlocked(conn)
+            cur_p = dict(probes.get(pk) or {})
+            cur_p.update({
+                "pool_key": pk,
+                "status": "exhausted",
+                "remaining_usd": 0.0,
+                "status_text": "🔴 $0.00 · 上游额度已耗尽",
+                "detail": clean_det,
+                "probed_at_utc": now_s,
+            })
+            probes[pk] = cur_p
+            self._save_upstream_probes_unlocked(conn, probes)
             conn.commit()
         return self.evaluate_site_maintenance()
 
@@ -2551,113 +2656,181 @@ class ZFilmAdminStore:
         return ""
 
     def evaluate_site_maintenance(self, upstream_image_probe: dict[str, Any] | None = None) -> dict[str, Any]:
-        """Evaluate all 3 quota pools + manual override and return both `public` (scrubbed) and `admin` snapshots."""
-        bill_ov = self.get_billing_overview(upstream_image_balance=upstream_image_probe)
-        aux_ov = self.get_aux_billing_overview()
-        img_ov = self.get_image_billing_overview(upstream_probe=upstream_image_probe)
+        """Evaluate upstream API channels purely from real upstream probes/latches (zero local-consumption guessing!)."""
+        dft = self.get_openai_daily_free_usage()
+        oai_base = (os.environ.get("OPENAI_BASE_URL") or "https://api.openai.com/v1").strip().rstrip("/")
+        anth_base = (os.environ.get("ANTHROPIC_BASE_URL") or "https://api.anthropic.com").strip().rstrip("/")
+        olux_base = (os.environ.get("OPENLUX_BASE_URL") or "https://api.openlux.ai/v1").strip().rstrip("/")
+
+        def _mask_env_k(env_name: str) -> tuple[bool, str]:
+            v = (os.environ.get(env_name) or "").strip()
+            if not v:
+                return False, "未配置"
+            return True, f"{v[:7]}***"
+
+        oai_has_k, oai_mask = _mask_env_k("OPENAI_API_KEY")
+        anth_has_k, anth_mask = _mask_env_k("ANTHROPIC_API_KEY")
+        olux_has_k, olux_mask = _mask_env_k("OPENLUX_API_KEY")
+
+        default_models_map: dict[str, list[str]] = {
+            "openai_llm": [
+                f"{os.environ.get('ZFILM_L3_ASTRA_MODEL', 'gpt-6.3-astra')} (L3主编导)",
+                f"{os.environ.get('ZFILM_L2_FREE_MODEL', 'gpt-5.4')} 日免1M → {os.environ.get('ZFILM_L2_MODEL', 'gpt-6.2-sol')} (L2)",
+                f"{os.environ.get('ZFILM_L1_FREE_MODEL', 'gpt-5.4-mini')} 日免10M → {os.environ.get('ZFILM_L1_MODEL', 'gpt-6-luna')} (L1)",
+                "gpt-image-2.6-sunburst / flare (默认主生图)",
+            ],
+            "anthropic_llm": [
+                f"{os.environ.get('ZFILM_OPUS_MODEL', os.environ.get('ANTHROPIC_MODEL', 'claude-opus-5-5'))} (L3圆桌/专席)",
+                f"{os.environ.get('ZFILM_L2_ANTHROPIC_MODEL', 'claude-sonnet-5-5')} (L2备援)",
+                f"{os.environ.get('ZFILM_L1_ANTHROPIC_MODEL', 'claude-haiku-5-5')} (L1备援)",
+            ],
+            "openlux_backup": [
+                "gpt-image-2.6-sunburst / flare (生图替补)",
+                "doubao-seedream-5.0 / gemini-3-pro-image",
+            ],
+        }
 
         with self._lock, self._connect() as conn:
             st = self._load_maintenance_state_unlocked(conn)
             latches = dict(st.get("upstream_latches") or {})
+            probes = self._load_upstream_probes_unlocked(conn)
+            pool_guards = dict(st.get("pool_guards") or {"openai_llm": True, "anthropic_llm": True, "openlux_backup": False})
 
-            # 1. Anthropic / Opus 5.5 Pool
-            anth_rem = float(bill_ov.get("remaining_usd") or 0.0)
-            anth_floor = float(bill_ov.get("hard_stop_floor_usd") or 0.20)
-            anth_hs_on = bool(bill_ov.get("hard_stop_enabled", True))
-            anth_expired = bool(bill_ov.get("expired", False))
-            anth_latch = latches.get("anthropic_llm") if isinstance(latches.get("anthropic_llm"), dict) else None
-            anth_local_fused = bool(anth_hs_on and (anth_rem <= anth_floor or anth_expired))
-            anth_fused = bool(anth_local_fused or anth_latch)
-            anth_reason = ""
-            anth_source = ""
-            if anth_latch:
-                anth_source = "upstream_quota"
-                anth_reason = f"上游接口返回额度不足（{anth_latch.get('detail') or '余额耗尽'}）"
-            elif anth_hs_on and anth_expired:
-                anth_source = "expired"
-                anth_reason = f"密钥或额度周期已到期（{bill_ov.get('expires_at') or '--'}）"
-            elif anth_local_fused:
-                anth_source = "local_floor"
-                anth_reason = f"剩余可用余额 ${anth_rem:.4f} ≤ 安全熔断阈值 ${anth_floor:.2f}"
+            def _build_channel_row(
+                pk: str,
+                *,
+                role_tag: str,
+                default_base: str,
+                has_k: bool,
+                masked_k: str,
+                default_floor: float,
+                is_standby_exempt: bool = False,
+            ) -> dict[str, Any]:
+                pr = probes.get(pk) if isinstance(probes.get(pk), dict) else {}
+                latch = None if is_standby_exempt else (latches.get(pk) if isinstance(latches.get(pk), dict) else None)
+                guard_on = False if is_standby_exempt else bool(pool_guards.get(pk, True))
 
-            # 2. OpenAI / Astra 6.3 · Sol 6.2 Pool
-            oai_en = bool(aux_ov.get("enabled", True))
-            oai_rem = float(aux_ov.get("remaining_usd") or 0.0)
-            oai_floor = float(aux_ov.get("hard_stop_floor_usd") or 0.30)
-            oai_hs_on = bool(aux_ov.get("hard_stop_enabled", True))
-            oai_expired = bool(aux_ov.get("expired", False))
-            oai_latch = latches.get("openai_llm") if isinstance(latches.get("openai_llm"), dict) else None
-            oai_local_fused = bool(oai_en and oai_hs_on and (oai_rem <= oai_floor or oai_expired))
-            oai_fused = bool(oai_en and (oai_local_fused or oai_latch))
-            oai_reason = ""
-            oai_source = ""
-            if oai_en and oai_latch:
-                oai_source = "upstream_quota"
-                oai_reason = f"上游接口返回额度不足（{oai_latch.get('detail') or 'insufficient_quota'}）"
-            elif oai_en and oai_hs_on and oai_expired:
-                oai_source = "expired"
-                oai_reason = f"订阅额度周期已到期（{aux_ov.get('expires_at') or '--'}）"
-            elif oai_local_fused:
-                oai_source = "local_floor"
-                oai_reason = f"剩余可用余额 ${oai_rem:.4f} ≤ 安全熔断阈值 ${oai_floor:.2f}"
+                api_base = str(pr.get("api_base") or default_base)
+                key_disp = str(pr.get("api_key_masked") or masked_k)
+                models_l = pr.get("models") if isinstance(pr.get("models"), list) and pr.get("models") else default_models_map[pk]
+                p_status = str(pr.get("status") or ("ok" if (is_standby_exempt and has_k) else "pending")).strip().lower()
+                b_mode = str(pr.get("balance_mode") or ("exempt_standby" if is_standby_exempt else "live_probe")).strip().lower()
+                rem_v = pr.get("remaining_usd")
+                grant_v = pr.get("granted_usd")
+                used_v = pr.get("upstream_used_usd")
+                fl_v = 0.0 if is_standby_exempt else float(pr.get("floor_usd") if pr.get("floor_usd") is not None else default_floor)
+                lat_ms = pr.get("latency_ms")
+                probed_at = str(pr.get("probed_at_utc") or "")
 
-            # 3. Visual Image Generation Engine Pool
-            img_rem_raw = img_ov.get("remaining_usd")
-            img_rem = float(img_rem_raw) if img_rem_raw is not None else None
-            img_floor = float(img_ov.get("hard_stop_floor_usd") or 1.00)
-            img_hs_on = bool(img_ov.get("hard_stop_enabled", True))
-            img_latch = latches.get("image_engine") if isinstance(latches.get("image_engine"), dict) else None
-            img_local_fused = bool(img_ov.get("hard_stop_triggered", False))
-            img_fused = bool(img_local_fused or img_latch)
-            img_reason = ""
-            img_source = ""
-            if img_latch:
-                img_source = "upstream_quota"
-                img_reason = f"上游生图接口返回额度不足（{img_latch.get('detail') or '余额耗尽'}）"
-            elif img_local_fused:
-                img_source = "local_floor"
-                rem_s = f"${img_rem:.4f}" if img_rem is not None else "$0.0000"
-                img_reason = f"剩余可用余额 {rem_s} ≤ 安全熔断阈值 ${img_floor:.2f}"
+                raw_exhausted = False
+                reason = ""
+                trigger_src = ""
+                if not is_standby_exempt:
+                    if latch:
+                        raw_exhausted = True
+                        trigger_src = "upstream_quota"
+                        reason = str(latch.get("detail") or pr.get("detail") or "上游接口返回余额不足 / 额度耗尽")
+                    elif p_status in ("exhausted", "auth_error"):
+                        raw_exhausted = True
+                        trigger_src = "upstream_probe"
+                        reason = str(pr.get("detail") or "上游实测余额已耗尽或密钥受限")
+                    elif b_mode == "direct_usd" and rem_v is not None and float(rem_v) <= fl_v:
+                        raw_exhausted = True
+                        trigger_src = "upstream_direct_balance"
+                        reason = f"上游直读剩余余额 ${float(rem_v):.4f} ≤ 熔断阈值 ${fl_v:.2f}"
+
+                if is_standby_exempt:
+                    status_code = "standby" if (has_k or key_disp != "未配置") else "unconfigured"
+                    st_txt = "🔵 备用待命（免余额上限 · 仅主生图异常时替补）" if status_code == "standby" else "⚪ 未配置备用密钥"
+                    det_txt = str(pr.get("detail") or "自用备用生图接口，默认不使用，不设上限且永久免熔断")
+                    rem_out = None
+                elif raw_exhausted:
+                    status_code = "exhausted"
+                    rem_out = float(rem_v) if (b_mode == "direct_usd" and rem_v is not None) else 0.0
+                    st_txt = f"🔴 ${rem_out:.2f} · 上游额度已耗尽"
+                    det_txt = reason
+                elif p_status == "ok":
+                    status_code = "ok"
+                    rem_out = round(float(rem_v), 4) if (b_mode == "direct_usd" and rem_v is not None) else None
+                    if rem_out is not None:
+                        suf = f" / ${float(grant_v):.2f}" if grant_v else ""
+                        st_txt = f"🟢 ${rem_out:.4f}{suf}（上游直读）"
+                    else:
+                        st_txt = "🟢 上游实测可用"
+                    det_txt = str(pr.get("detail") or "上游实时探针校验通过")
+                elif p_status == "unconfigured":
+                    status_code = "unconfigured"
+                    rem_out = None
+                    st_txt = "⚪ 未配置密钥"
+                    det_txt = str(pr.get("detail") or "环境变量未配置该通道 API Key")
+                else:
+                    status_code = "pending"
+                    rem_out = None
+                    st_txt = "⏳ 待首次上游探测..."
+                    det_txt = str(pr.get("detail") or "点击右上角「立即同步上游真实状态」或等待自动探针完成")
+
+                fused = bool(guard_on and raw_exhausted)
+                row_out: dict[str, Any] = {
+                    "pool_key": pk,
+                    "pool_label": self._POOL_DISPLAY_NAMES[pk],
+                    "role_tag": role_tag,
+                    "api_base": api_base,
+                    "api_key_masked": key_disp,
+                    "models": models_l,
+                    "enabled": True,
+                    "guard_enabled": guard_on,
+                    "is_standby_exempt": is_standby_exempt,
+                    "status": status_code,
+                    "status_text": st_txt,
+                    "balance_mode": b_mode,
+                    "remaining_usd": rem_out,
+                    "granted_usd": round(float(grant_v), 4) if grant_v is not None else None,
+                    "upstream_used_usd": round(float(used_v), 4) if used_v is not None else None,
+                    "floor_usd": round(fl_v, 2),
+                    "raw_exhausted": raw_exhausted,
+                    "fused": fused,
+                    "trigger_source": trigger_src,
+                    "reason": reason or det_txt,
+                    "detail": det_txt,
+                    "latency_ms": int(lat_ms) if lat_ms is not None else None,
+                    "probed_at_utc": probed_at,
+                }
+                if pk == "openai_llm":
+                    row_out["daily_free_tier"] = dft
+                return row_out
 
             all_pools: list[dict[str, Any]] = [
-                {
-                    "pool_key": "openai_llm",
-                    "pool_label": self._POOL_DISPLAY_NAMES["openai_llm"],
-                    "enabled": oai_en,
-                    "hard_stop_enabled": oai_hs_on,
-                    "remaining_usd": round(oai_rem, 4),
-                    "floor_usd": round(oai_floor, 2),
-                    "fused": oai_fused,
-                    "trigger_source": oai_source,
-                    "reason": oai_reason,
-                },
-                {
-                    "pool_key": "anthropic_llm",
-                    "pool_label": self._POOL_DISPLAY_NAMES["anthropic_llm"],
-                    "enabled": True,
-                    "hard_stop_enabled": anth_hs_on,
-                    "remaining_usd": round(anth_rem, 4),
-                    "floor_usd": round(anth_floor, 2),
-                    "fused": anth_fused,
-                    "trigger_source": anth_source,
-                    "reason": anth_reason,
-                },
-                {
-                    "pool_key": "image_engine",
-                    "pool_label": self._POOL_DISPLAY_NAMES["image_engine"],
-                    "enabled": True,
-                    "hard_stop_enabled": img_hs_on,
-                    "remaining_usd": round(img_rem, 4) if img_rem is not None else None,
-                    "floor_usd": round(img_floor, 2),
-                    "fused": img_fused,
-                    "trigger_source": img_source,
-                    "reason": img_reason,
-                },
+                _build_channel_row(
+                    "openai_llm",
+                    role_tag="主力推理 + 默认主生图",
+                    default_base=oai_base,
+                    has_k=oai_has_k,
+                    masked_k=oai_mask,
+                    default_floor=0.30,
+                    is_standby_exempt=False,
+                ),
+                _build_channel_row(
+                    "anthropic_llm",
+                    role_tag="圆桌联席 + 专席备援",
+                    default_base=anth_base,
+                    has_k=anth_has_k,
+                    masked_k=anth_mask,
+                    default_floor=0.20,
+                    is_standby_exempt=False,
+                ),
+                _build_channel_row(
+                    "openlux_backup",
+                    role_tag="备用生图替补（免监控）",
+                    default_base=olux_base,
+                    has_k=olux_has_k,
+                    masked_k=olux_mask,
+                    default_floor=0.0,
+                    is_standby_exempt=True,
+                ),
             ]
             fused_pools = [p for p in all_pools if p["fused"]]
             active_keys = {p["pool_key"] for p in fused_pools}
 
-            # Prune any previously notified pools that have now recovered so future incidents re-alert cleanly
             prev_notified = [str(k) for k in (st.get("notified_pools") or []) if str(k) in active_keys]
             if prev_notified != list(st.get("notified_pools") or []):
                 st["notified_pools"] = prev_notified
@@ -2711,6 +2884,7 @@ class ZFilmAdminStore:
             "auto_on_quota_fuse": auto_on,
             "manual_enabled": manual_on,
             "manual_reason": manual_reason,
+            "pool_guards": pool_guards,
             "quota_fuse_active": quota_fuse_active,
             "fused_pools": fused_pools,
             "all_pools": all_pools,
@@ -2805,6 +2979,13 @@ class ZFilmAdminStore:
                 st["manual_updated_at"] = _utc_now()
             elif act == "set_auto_fuse":
                 st["auto_on_quota_fuse"] = bool(payload.get("auto_on_quota_fuse", payload.get("enabled", True)))
+            elif act == "set_pool_guard":
+                pk = str(payload.get("pool_key") or "").strip().lower()
+                if pk in ("openai_llm", "anthropic_llm"):
+                    pg = dict(st.get("pool_guards") or {"openai_llm": True, "anthropic_llm": True, "openlux_backup": False})
+                    pg[pk] = bool(payload.get("enabled", True))
+                    pg["openlux_backup"] = False
+                    st["pool_guards"] = pg
             elif act == "clear_latches":
                 target_pool = str(payload.get("pool_key") or "").strip().lower() or None
                 self._clear_upstream_quota_latch_unlocked(conn, target_pool)

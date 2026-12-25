@@ -1578,79 +1578,84 @@ async def _deliver_quota_fuse_alert_email(
     fused_html_items: list[str] = []
     for p in fused_pools:
         lbl = str(p.get("pool_label") or p.get("pool_key") or "算力模块")
-        rem_v = p.get("remaining_usd")
-        fl_v = float(p.get("floor_usd") or 0.0)
-        rem_s = f"${float(rem_v):.4f}" if rem_v is not None else "待校准/上游直报"
-        rsn = str(p.get("reason") or "已触及安全熔断线")
-        fused_text_lines.append(f"  - {lbl}\n    触发原因：{rsn}（当前余量：{rem_s}｜熔断阈值：${fl_v:.2f}）")
+        api_b = str(p.get("api_base") or "")
+        mods_s = " / ".join(str(x) for x in (p.get("models") or [])[:3])
+        st_s = str(p.get("status_text") or "🔴 上游额度已耗尽")
+        rsn = str(p.get("reason") or "上游接口返回余额不足")
+        fused_text_lines.append(
+            f"  - {lbl}\n"
+            f"    API 接口：{api_b} | 绑定模型：{mods_s}\n"
+            f"    上游实测：{st_s} — {rsn}"
+        )
         fused_html_items.append(
             "<div style=\"margin-bottom:10px;padding:12px 14px;background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;\">"
             f"<div style=\"font-size:14px;font-weight:700;color:#991B1B;margin-bottom:4px;\">⚠️ {html.escape(lbl)}</div>"
-            f"<div style=\"font-size:12.5px;color:#7F1D1D;line-height:1.55;\">触发原因：<strong>{html.escape(rsn)}</strong><br/>"
-            f"当前余量：<code style=\"background:#FEE2E2;padding:1px 5px;border-radius:4px;\">{html.escape(rem_s)}</code> · "
-            f"熔断阈值：<code style=\"background:#FEE2E2;padding:1px 5px;border-radius:4px;\">${fl_v:.2f}</code></div>"
+            f"<div style=\"font-size:12.4px;color:#7F1D1D;line-height:1.6;\">"
+            f"API 接口：<code style=\"background:#FEE2E2;padding:1px 5px;border-radius:4px;\">{html.escape(api_b)}</code><br/>"
+            f"绑定模型：{html.escape(mods_s)}<br/>"
+            f"上游实测：<strong>{html.escape(st_s)}</strong>（{html.escape(rsn)}）</div>"
             "</div>"
         )
 
     pool_text_lines: list[str] = []
     pool_html_rows: list[str] = []
     for p in all_pools:
-        lbl = str(p.get("pool_label") or p.get("pool_key") or "")
-        rem_v = p.get("remaining_usd")
-        fl_v = float(p.get("floor_usd") or 0.0)
-        rem_s = f"${float(rem_v):.4f}" if rem_v is not None else "未校准(无限额Key)"
+        lbl = str(p.get("pool_label") or p.get("pool_key") or "").split("（")[0]
+        api_b = str(p.get("api_base") or "--")
+        mods_s = " · ".join(str(x).split(" (")[0] for x in (p.get("models") or [])[:3])
+        st_txt = str(p.get("status_text") or ("🔴 已耗尽" if p.get("fused") else "🟢 正常"))
         is_f = bool(p.get("fused"))
-        st_txt = "🔴 已触发熔断" if is_f else ("⚪ 已手动停用" if not p.get("enabled", True) else "🟢 额度正常")
-        pool_text_lines.append(f"  * {lbl}: {st_txt} | 余量 {rem_s} (阈值 ${fl_v:.2f})")
-        badge_color = "#DC2626" if is_f else ("#6B7280" if not p.get("enabled", True) else "#059669")
+        is_sb = bool(p.get("is_standby_exempt"))
+        pool_text_lines.append(f"  * {lbl} [{api_b}] ({mods_s}) -> {st_txt}")
+        badge_color = "#DC2626" if is_f else ("#2563EB" if is_sb else "#059669")
         pool_html_rows.append(
             "<tr>"
-            f"<td style=\"padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12.5px;color:#111827;\">{html.escape(lbl)}</td>"
-            f"<td style=\"padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12.5px;font-family:Consolas,monospace;color:#111827;\">{html.escape(rem_s)} / ${fl_v:.2f}</td>"
-            f"<td style=\"padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12.5px;font-weight:700;color:{badge_color};\">{html.escape(st_txt)}</td>"
+            f"<td style=\"padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12.4px;color:#111827;font-weight:600;\">{html.escape(lbl)}</td>"
+            f"<td style=\"padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12px;font-family:Consolas,monospace;color:#374151;\">{html.escape(api_b)}<br/><span style=\"color:#6B7280;font-family:sans-serif;\">{html.escape(mods_s)}</span></td>"
+            f"<td style=\"padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12.4px;font-weight:700;color:{badge_color};\">{html.escape(st_txt)}</td>"
             "</tr>"
         )
 
     action_desc = (
-        "（本封为演练测试邮件，站点当前保持正常营业状态，未拦截用户访问。）"
+        "（本封为演练测试邮件，站点状态以实际探针为准。）"
         if is_test
         else "全站现已自动切换至「系统维护升级页面」，并临时拒绝所有用户登录、注册、验证码获取与生成请求，避免用户反复尝试失败。"
     )
     text_body = (
-        f"晚上睡不赵 · ZFilm 额度熔断监控中心\n"
+        f"晚上睡不赵 · ZFilm 上游额度自动巡检与熔断中心\n"
         f"时间：{now_u8}\n\n"
         f"{action_desc}\n\n"
-        f"【触发熔断的算力模块】\n" + "\n".join(fused_text_lines) + "\n\n"
-        f"【全站三大额度池实时快照】\n" + ("\n".join(pool_text_lines) or "  （暂无快照）") + "\n\n"
+        f"【触发熔断的 API 通道】\n" + "\n".join(fused_text_lines) + "\n\n"
+        f"【全站 API 与绑定模型实时状态表】\n" + ("\n".join(pool_text_lines) or "  （暂无快照）") + "\n\n"
         f"【公开维护页展示信息】\n"
         f"  - 站长微信：{ZFilmAdminStore.PUBLIC_WECHAT_ID}\n"
         f"  - GitHub 开源仓库：{ZFilmAdminStore.PUBLIC_GITHUB_URL}\n\n"
-        f"【恢复开放步骤】\n"
-        f"  请访问管理后台 https://zfilm.cc/admin （管理后台不受维护锁影响），充值并点击对应模块的「校准余额」（或清理熔断锁），保存后全站将 0 秒自动解除维护恢复登录。\n"
+        f"【自动恢复说明】\n"
+        f"  系统采用上游真实状态自动同步，无需手工计算余额。当您在对应上游 API 平台完成充值后，系统自动探针（或访问 https://zfilm.cc/admin 点击「立即同步上游真实状态」）检测到恢复可用即 0 秒自动解除维护开放登录。\n"
     )
     html_body = (
         "<div style=\"background:#F3F4F6;padding:24px 12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;color:#111827;\">"
-        "<div style=\"max-width:580px;margin:0 auto;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(15,23,42,0.06);\">"
+        "<div style=\"max-width:600px;margin:0 auto;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(15,23,42,0.06);\">"
         f"<div style=\"background:{'#1E3A8A' if is_test else '#991B1B'};color:#FFFFFF;padding:16px 22px;\">"
-        f"<div style=\"font-size:16px;font-weight:700;\">{'🔔 ZFilm 额度熔断告警通道测试' if is_test else '🚨 ZFilm 额度熔断告警 · 全站已自动进入维护'}</div>"
+        f"<div style=\"font-size:16px;font-weight:700;\">{'🔔 ZFilm 上游 API 额度告警通道测试' if is_test else '🚨 ZFilm 上游 API 额度耗尽 · 全站已自动进入维护'}</div>"
         f"<div style=\"font-size:12px;opacity:0.88;margin-top:3px;\">触发时间：{html.escape(now_u8)}</div>"
         "</div>"
         "<div style=\"padding:20px 22px;\">"
         f"<p style=\"margin:0 0 14px;font-size:13.5px;line-height:1.65;color:#374151;\">{html.escape(action_desc)}</p>"
-        "<div style=\"font-size:13px;font-weight:700;color:#111827;margin-bottom:8px;\">一、触发熔断的额度模块</div>"
+        "<div style=\"font-size:13px;font-weight:700;color:#111827;margin-bottom:8px;\">一、触发熔断的 API 通道</div>"
         + "".join(fused_html_items)
-        + "<div style=\"font-size:13px;font-weight:700;color:#111827;margin:16px 0 8px;\">二、三大算力池实时余量快照</div>"
+        + "<div style=\"font-size:13px;font-weight:700;color:#111827;margin:16px 0 8px;\">二、全站 API 与模型上游实测快照</div>"
         "<table style=\"width:100%;border-collapse:collapse;border:1px solid #E5E7EB;border-radius:8px;overflow:hidden;\">"
         "<thead><tr style=\"background:#F9FAFB;\">"
-        "<th style=\"text-align:left;padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12px;color:#4B5563;\">额度模块</th>"
-        "<th style=\"text-align:left;padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12px;color:#4B5563;\">当前余量 / 阈值</th>"
-        "<th style=\"text-align:left;padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12px;color:#4B5563;\">状态</th>"
+        "<th style=\"text-align:left;padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12px;color:#4B5563;\">业务通道</th>"
+        "<th style=\"text-align:left;padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12px;color:#4B5563;\">API 接口 &amp; 绑定模型</th>"
+        "<th style=\"text-align:left;padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12px;color:#4B5563;\">上游实测状态</th>"
         "</tr></thead><tbody>"
         + "".join(pool_html_rows)
         + "</tbody></table>"
         "<div style=\"margin-top:16px;padding:12px 14px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;font-size:12.5px;color:#1E3A8A;line-height:1.6;\">"
-        "<strong>三、一键恢复开放：</strong>管理后台 <code>/admin</code> 不受全站维护拦截。补充额度并在后台点击对应池的<strong>「校准余额」</strong>后，全站将自动解除维护恢复登录。<br/>"
-        f"公开维护页已同步展示微信 <code>{html.escape(ZFilmAdminStore.PUBLIC_WECHAT_ID)}</code> 与开源地址 <a href=\"{html.escape(ZFilmAdminStore.PUBLIC_GITHUB_URL)}\" style=\"color:#1D4ED8;\">{html.escape(ZFilmAdminStore.PUBLIC_GITHUB_URL)}</a>。"
+        "<strong>三、上游充值即自动恢复：</strong>无需手动填写美金余额。在上游平台补充额度后，自动探针（或在 <code>/admin</code> 点击<strong>「立即同步上游真实状态」</strong>）实测通过即自动解除全站维护。<br/>"
+        f"公开维护页已展示微信 <code>{html.escape(ZFilmAdminStore.PUBLIC_WECHAT_ID)}</code> 与开源仓库 <a href=\"{html.escape(ZFilmAdminStore.PUBLIC_GITHUB_URL)}\" style=\"color:#1D4ED8;\">{html.escape(ZFilmAdminStore.PUBLIC_GITHUB_URL)}</a>。"
         "</div>"
         "</div></div></div>"
     )
@@ -1697,12 +1702,12 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
         async def _maintenance_alert_watchdog() -> None:
             while not stop_evt.is_set():
                 try:
-                    await _fetch_upstream_image_probe(force=False)
+                    await _sync_upstream_probes(force=False)
                     await _maybe_dispatch_quota_fuse_alert()
                 except Exception:
                     pass
                 try:
-                    await asyncio.wait_for(stop_evt.wait(), timeout=45.0)
+                    await asyncio.wait_for(stop_evt.wait(), timeout=60.0)
                 except asyncio.TimeoutError:
                     continue
 
@@ -1812,6 +1817,20 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
                 await client.aclose()
 
     _last_img_probe: dict[str, Any] = {"ts": 0.0, "val": None}
+
+    async def _sync_upstream_probes(force: bool = False) -> dict[str, Any] | None:
+        """Pull real upstream availability/quota probes from backend `:8000` into shared SQLite state."""
+        try:
+            r = await _call_upstream_admin("GET", f"/admin-api/upstream-probes?force={1 if force else 0}")
+            if r.status_code == 200:
+                rj = r.json()
+                probes = rj.get("upstream_probes")
+                if isinstance(probes, dict):
+                    store.save_upstream_probes(probes)
+                    return probes
+        except Exception:
+            pass
+        return None
 
     async def _maybe_dispatch_quota_fuse_alert() -> None:
         """Atomically check if any quota pool newly entered circuit-breaker state and email admin once."""
@@ -2365,36 +2384,6 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
             ok_lim, msg_lim, _, _ = store.check_and_consume_user_daily_limit(int(auth_info["user"]["id"]), consume=True)
             if not ok_lim:
                 return JSONResponse({"ok": False, "detail": msg_lim}, status_code=429)
-
-        # Pre-check visual image engine hard-stop using cached upstream probe (non-blocking fallback)
-        probe_for_check = _last_img_probe["val"]
-        if probe_for_check is None:
-            with contextlib.suppress(Exception):
-                probe_for_check = await _fetch_upstream_image_probe(force=False)
-        img_blocked, img_rem, img_floor = store.check_image_billing_hard_stop(upstream_probe=probe_for_check)
-        if img_blocked:
-            rem_disp = f"${img_rem:.2f}" if img_rem is not None else "$0.00"
-            detail_msg = (
-                f"视觉生图引擎当前剩余额度 ({rem_disp}) 已触及安全熔断阈值 (${img_floor:.2f})，"
-                "已自动暂停生图以防透支，请联系管理员充值或校准额度。"
-            )
-            store.log_request(
-                source=caller_src,
-                route="visual_asset_gen",
-                mode="HARD_STOP_402",
-                batch_size=1,
-                prompt_tokens=0,
-                completion_tokens=0,
-                elapsed_sec=0.01,
-                status="err_402",
-                preview="[/web-api/generate-image] hard-stop triggered",
-                http_status=402,
-                endpoint="/web-api/generate-image",
-                client_ip=client_ip,
-                request_detail="{}",
-                error_detail=detail_msg,
-            )
-            return JSONResponse({"ok": False, "detail": detail_msg}, status_code=402)
 
         try:
             body = json.loads(raw_b.decode("utf-8")) if raw_b else {}
@@ -3032,8 +3021,13 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
     _gw_started_at = time.time()
 
     @app.get("/admin-api/overview", dependencies=[Depends(verify_admin)])
-    async def enriched_overview(force_image_probe: int = 0) -> JSONResponse:
-        ov_path = "/admin-api/overview?force_image_probe=1" if force_image_probe else "/admin-api/overview"
+    async def enriched_overview(force_image_probe: int = 0, force_probe: int = 0) -> JSONResponse:
+        qp = []
+        if force_image_probe:
+            qp.append("force_image_probe=1")
+        if force_probe:
+            qp.append("force_probe=1")
+        ov_path = "/admin-api/overview" + (f"?{'&'.join(qp)}" if qp else "")
         try:
             r = await _call_upstream_admin("GET", ov_path)
             if r.status_code == 200:
@@ -3070,6 +3064,8 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
             _last_img_probe["val"] = up_img_bal
         elif _last_img_probe["val"] is not None:
             up_img_bal = _last_img_probe["val"]
+        if isinstance(data.get("upstream_probes"), dict):
+            store.save_upstream_probes(data["upstream_probes"])
         data["billing"] = store.get_billing_overview(upstream_image_balance=up_img_bal)
         data["image_billing"] = store.get_image_billing_overview(upstream_probe=up_img_bal)
         data["aux_billing"] = store.get_aux_billing_overview()
@@ -3220,6 +3216,12 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
         except Exception:
             raise HTTPException(status_code=400, detail="无效的 JSON 请求体")
         act = str(body_b.get("action") or "").strip().lower()
+        if act == "sync_upstreams":
+            await _sync_upstream_probes(force=True)
+            snap = store.evaluate_site_maintenance(upstream_image_probe=_last_img_probe.get("val"))
+            if snap["admin"].get("quota_fuse_active"):
+                asyncio.create_task(_maybe_dispatch_quota_fuse_alert())
+            return JSONResponse({"ok": True, "action": act, "maintenance": snap["admin"]})
         if act == "send_test_alert":
             snap = store.evaluate_site_maintenance(upstream_image_probe=_last_img_probe.get("val"))
             adm = snap["admin"]

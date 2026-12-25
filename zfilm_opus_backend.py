@@ -7969,26 +7969,38 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                 _, b64p = u.split(",", 1)
                 ref_bytes.append(base64.b64decode(re.sub(r"\s+", "", b64p)))
 
+        openai_key = _get_env("OPENAI_API_KEY").strip()
+        openai_base = _get_openai_base_v1()
         openlux_key = str(cfg.get("openlux_api_key") or _get_env("OPENLUX_API_KEY")).strip()
-        if not openlux_key:
-            raise HTTPException(status_code=400, detail="视觉资产生成服务暂未配置密钥，请联系管理员")
         openlux_base = _get_env("OPENLUX_BASE_URL", "https://api.openlux.ai/v1").rstrip("/")
+        if not openai_key and not openlux_key:
+            raise HTTPException(status_code=400, detail="视觉资产生成服务暂未配置密钥，请联系管理员")
 
         owns_temp_client = state.get("http") is None
         client = _get_http_client()
 
         class _ImageGenUpstreamError(RuntimeError):
-            def __init__(self, status_code: int, raw_body: str, *, retryable: bool) -> None:
+            def __init__(self, status_code: int, raw_body: str, *, retryable: bool, is_safety: bool = False) -> None:
                 self.status_code = int(status_code)
                 self.raw_body = str(raw_body or "")
                 self.retryable = bool(retryable)
+                self.is_safety = bool(is_safety)
                 super().__init__(f"HTTP {self.status_code}: {self.raw_body[:400]}")
 
-        def _extract_clean_image_error(status_code: int, raw_text: str) -> tuple[int, str]:
+        def _is_safety_rejection(raw_text: str) -> bool:
+            return bool(
+                re.search(
+                    r"防护限制|内容安全|内容审核|违反|违规|敏感|裸露|色情|情色|暴力|血腥|"
+                    r"content[_\s-]*policy|safety|moderation|prohibited|image_generation_error|blocked",
+                    str(raw_text or ""),
+                    flags=re.IGNORECASE,
+                )
+            )
+
+        def _extract_clean_image_error(status_code: int, raw_text: str, *, provider_pool: str = "") -> tuple[int, str]:
             """Extract innermost readable error message from upstream JSON and return `(http_status, clean_zh_detail)`."""
             txt = str(raw_text or "").strip()
             msg = txt
-            # Try direct JSON or embedded JSON after `HTTP 400: {...}`
             json_cand = txt
             if not json_cand.startswith("{") and "{" in json_cand:
                 json_cand = json_cand[json_cand.find("{") :]
@@ -8012,26 +8024,21 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                             continue
                 break
             clean_msg = scrub_brand_leaks(msg).strip() or f"上游返回状态码 {status_code}"
-            is_safety = bool(
-                re.search(
-                    r"防护限制|内容安全|内容审核|违反|违规|敏感|裸露|色情|情色|暴力|血腥|"
-                    r"content[_\s-]*policy|safety|moderation|prohibited|image_generation_error|blocked",
-                    clean_msg + " " + txt,
-                    flags=re.IGNORECASE,
-                )
-            )
+            is_safety = _is_safety_rejection(clean_msg + " " + txt)
             is_quota_exhausted = status_code == 402 or bool(
                 re.search(
-                    r"insufficient[_\s-]*user[_\s-]*quota|insufficient[_\s-]*quota|quota[_\s-]*is[_\s-]*not[_\s-]*enough|"
-                    r"余额不足|额度不足|额度已用尽|预扣费.*失败",
+                    r"insufficient[_\s-]*user[_\s-]*quota|insufficient[_\s-]*quota|billing_hard_limit|"
+                    r"quota[_\s-]*is[_\s-]*not[_\s-]*enough|exceeded\s+your\s+current\s+quota|余额不足|额度不足|额度已用尽",
                     clean_msg + " " + txt,
                     flags=re.IGNORECASE,
                 )
             )
             if is_quota_exhausted:
-                with contextlib.suppress(Exception):
-                    admin_store.record_upstream_quota_fuse("image_engine", f"HTTP {status_code}: {clean_msg[:180]}")
-                return 402, f"视觉资产生成引擎额度已耗尽并触发安全熔断：{clean_msg}"
+                # Only primary OpenAI pool participates in site-wide quota circuit-breaker; standby OpenLux never fuses!
+                if provider_pool == "openai_llm":
+                    with contextlib.suppress(Exception):
+                        admin_store.record_upstream_quota_fuse("openai_llm", f"HTTP {status_code}: {clean_msg[:180]}")
+                return 402, f"视觉资产生成引擎额度不足：{clean_msg}"
             if status_code in (400, 422):
                 if is_safety:
                     suffix = "" if ("调整" in clean_msg or "修改" in clean_msg or "重试" in clean_msg) else "请调整提示词后重试。"
@@ -8043,7 +8050,13 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
                 return 429, f"视觉资产生成当前并发繁忙，请稍后重试：{clean_msg}"
             return 502, f"视觉资产生成调用失败：{clean_msg}"
 
-        async def _call_openlux_once(target_model: str) -> dict[str, Any]:
+        async def _call_image_provider_once(
+            *,
+            api_base: str,
+            api_key: str,
+            target_model: str,
+            provider_pool: str,
+        ) -> dict[str, Any]:
             fields: dict[str, Any] = {
                 "model": target_model,
                 "prompt": prompt_str,
@@ -8055,17 +8068,17 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
 
             if ref_bytes:
                 raw_body, ctype = _encode_openlux_multipart(fields, ref_bytes)
-                endpoint = f"{openlux_base}/images/edits"
+                endpoint = f"{api_base}/images/edits"
             else:
                 raw_body = json.dumps(fields, ensure_ascii=False).encode("utf-8")
                 ctype = "application/json"
-                endpoint = f"{openlux_base}/images/generations"
+                endpoint = f"{api_base}/images/generations"
 
             resp = await client.post(
                 endpoint,
                 content=raw_body,
                 headers={
-                    "Authorization": f"Bearer {openlux_key}",
+                    "Authorization": f"Bearer {api_key}",
                     "Content-Type": ctype,
                     "User-Agent": "ZFilmStudio/2.0",
                 },
@@ -8073,40 +8086,99 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
             )
             if resp.status_code >= 400:
                 body_txt = resp.text[:1500]
-                # ONLY transient/capacity errors (`429`, `5xx`) may retry fallback_model!
-                # Deterministic `400`/`422` (content policy / invalid params) MUST fail fast immediately!
-                is_transient = resp.status_code in (429, 500, 502, 503, 504)
-                raise _ImageGenUpstreamError(resp.status_code, body_txt, retryable=is_transient)
+                safety_hit = resp.status_code in (400, 422) and _is_safety_rejection(body_txt)
+                if provider_pool == "openai_llm" and (
+                    resp.status_code == 402
+                    or re.search(
+                        r"insufficient_quota|billing_hard_limit_reached|exceeded\s+your\s+current\s+quota",
+                        body_txt,
+                        re.IGNORECASE,
+                    )
+                ):
+                    with contextlib.suppress(Exception):
+                        admin_store.record_upstream_quota_fuse(
+                            "openai_llm",
+                            scrub_brand_leaks(f"HTTP {resp.status_code}: {body_txt[:180]}"),
+                        )
+                # Retryable onto backup OpenLux on transient/capacity/quota errors, NEVER on content-safety 400!
+                can_failover = (not safety_hit) and (resp.status_code not in (400, 422))
+                raise _ImageGenUpstreamError(resp.status_code, body_txt, retryable=can_failover, is_safety=safety_hit)
             res_json = resp.json()
             item = (res_json.get("data") or [{}])[0]
             if item.get("b64_json"):
-                return {"data_url": f"data:image/png;base64,{item['b64_json']}", "model": "zfilm-image"}
+                return {"data_url": f"data:image/png;base64,{item['b64_json']}", "model": "zfilm-image", "_provider": provider_pool}
             if item.get("url"):
                 ir = await client.get(str(item["url"]), headers={"User-Agent": "Mozilla/5.0"}, timeout=120.0)
                 ir.raise_for_status()
                 b64 = base64.b64encode(ir.content).decode("ascii")
-                return {"data_url": f"data:image/png;base64,{b64}", "model": "zfilm-image"}
+                return {"data_url": f"data:image/png;base64,{b64}", "model": "zfilm-image", "_provider": provider_pool}
             raise _ImageGenUpstreamError(502, "生图接口未返回有效图像数据", retryable=True)
+
+        # Primary: Official OpenAI (`gpt-image-*`); Standby Backup: OpenLux (`OPENLUX_API_KEY`, default unused, fallback only!)
+        can_use_openai_primary = bool(openai_key) and resolved_model.startswith("gpt-image")
+        active_provider_pool = "openai_llm" if can_use_openai_primary else "openlux_backup"
 
         try:
             t_img = time.time()
-            try:
-                img_out = await _call_openlux_once(resolved_model)
-            except _ImageGenUpstreamError as img_exc:
-                if img_exc.retryable and fallback_model:
-                    img_out = await _call_openlux_once(fallback_model)
-                else:
-                    raise
-            except (httpx.TimeoutException, httpx.TransportError):
-                if fallback_model:
-                    img_out = await _call_openlux_once(fallback_model)
-                else:
-                    raise
+            img_out: dict[str, Any] | None = None
+            if can_use_openai_primary:
+                try:
+                    img_out = await _call_image_provider_once(
+                        api_base=openai_base,
+                        api_key=openai_key,
+                        target_model=resolved_model,
+                        provider_pool="openai_llm",
+                    )
+                except _ImageGenUpstreamError as primary_exc:
+                    if primary_exc.is_safety or not openlux_key or not primary_exc.retryable:
+                        raise
+                    active_provider_pool = "openlux_backup"
+                except (httpx.TimeoutException, httpx.TransportError):
+                    if not openlux_key:
+                        raise
+                    active_provider_pool = "openlux_backup"
+
+            if img_out is None:
+                active_provider_pool = "openlux_backup"
+                if not openlux_key:
+                    raise HTTPException(status_code=502, detail="备用视觉生成接口未配置密钥")
+                try:
+                    img_out = await _call_image_provider_once(
+                        api_base=openlux_base,
+                        api_key=openlux_key,
+                        target_model=resolved_model,
+                        provider_pool="openlux_backup",
+                    )
+                except _ImageGenUpstreamError as bk_exc:
+                    if bk_exc.retryable and fallback_model:
+                        img_out = await _call_image_provider_once(
+                            api_base=openlux_base,
+                            api_key=openlux_key,
+                            target_model=fallback_model,
+                            provider_pool="openlux_backup",
+                        )
+                    else:
+                        raise
+                except (httpx.TimeoutException, httpx.TransportError):
+                    if fallback_model:
+                        img_out = await _call_image_provider_once(
+                            api_base=openlux_base,
+                            api_key=openlux_key,
+                            target_model=fallback_model,
+                            provider_pool="openlux_backup",
+                        )
+                    else:
+                        raise
             dt_img = round(time.time() - t_img, 1)
+            img_out.pop("_provider", None)
             img_out["model"] = "zfilm-image"
             return JSONResponse({"ok": True, **img_out, "elapsed_seconds": dt_img})
         except _ImageGenUpstreamError as img_exc:
-            out_code, out_detail = _extract_clean_image_error(img_exc.status_code, img_exc.raw_body)
+            out_code, out_detail = _extract_clean_image_error(
+                img_exc.status_code,
+                img_exc.raw_body,
+                provider_pool=active_provider_pool,
+            )
             raise HTTPException(status_code=out_code, detail=out_detail) from img_exc
         except httpx.TimeoutException as exc:
             raise HTTPException(status_code=504, detail="视觉资产生成响应超时，请稍后重试或简化提示词。") from exc
@@ -8220,11 +8292,12 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
         cli = _get_http_client()
         quota_per_unit = 500000.0
         try:
-            # 1. Primary probe: GET {root}/api/usage/token (exact quota & unlimited_quota detection)
+            # 1. Primary probe: GET {root}/api/usage/token/ (with trailing slash & redirects)
             try:
                 tr = await cli.get(
-                    f"{root_base}/api/usage/token",
+                    f"{root_base}/api/usage/token/",
                     headers={"Authorization": f"Bearer {img_key}"},
+                    follow_redirects=True,
                     timeout=3.0,
                 )
                 if tr.status_code == 200:
@@ -8326,6 +8399,390 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
         _img_bal_cache["val"] = None
         return None
 
+    _upstream_probes_cache: dict[str, Any] = {"ts": 0.0, "val": None}
+
+    async def _probe_all_upstreams(force: bool = False) -> dict[str, dict[str, Any]]:
+        """Auto-probe real upstream API availability & quota across OpenAI (Primary LLM+Image),
+        Anthropic (Roundtable/Subagent), and OpenLux (Standby Unlimited Image Backup)."""
+        now_t = time.time()
+        if (
+            not force
+            and isinstance(_upstream_probes_cache.get("val"), dict)
+            and (now_t - float(_upstream_probes_cache.get("ts") or 0.0) < 600.0)
+        ):
+            return _upstream_probes_cache["val"]
+
+        from datetime import datetime as _dt, timezone as _tz
+        now_utc_s = _dt.now(_tz.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+
+        oai_key = _get_env("OPENAI_API_KEY").strip()
+        oai_base = _get_openai_base_v1()
+        anth_key = _get_env("ANTHROPIC_API_KEY").strip()
+        anth_base = _get_env("ANTHROPIC_BASE_URL", "https://api.anthropic.com").rstrip("/")
+        raw_cfg = admin_store.get_settings()
+        olux_key = str(raw_cfg.get("image_api_key") or raw_cfg.get("openlux_api_key") or _get_env("OPENLUX_API_KEY")).strip()
+        olux_base = _get_env("OPENLUX_BASE_URL", "https://api.openlux.ai/v1").rstrip("/")
+
+        oai_models = [
+            f"{_get_env('ZFILM_L3_ASTRA_MODEL', 'gpt-6.3-astra')} (L3主编导)",
+            f"{_get_env('ZFILM_L2_FREE_MODEL', 'gpt-5.4')} 日免1M → {_get_env('ZFILM_L2_MODEL', 'gpt-6.2-sol')} (L2)",
+            f"{_get_env('ZFILM_L1_FREE_MODEL', 'gpt-5.4-mini')} 日免10M → {_get_env('ZFILM_L1_MODEL', 'gpt-6-luna')} (L1)",
+            "gpt-image-2.6-sunburst / flare (默认主生图)",
+        ]
+        anth_models = [
+            f"{_get_env('ZFILM_OPUS_MODEL', _get_env('ANTHROPIC_MODEL', 'claude-opus-5-5'))} (L3圆桌/专席)",
+            f"{_get_env('ZFILM_L2_ANTHROPIC_MODEL', 'claude-sonnet-5-5')} (L2备援)",
+            f"{_get_env('ZFILM_L1_ANTHROPIC_MODEL', 'claude-haiku-5-5')} (L1备援)",
+        ]
+        olux_models = [
+            "gpt-image-2.6-sunburst / flare (主生图故障时自动替补)",
+            "doubao-seedream-5.0 / gemini-3-pro-image",
+        ]
+
+        async def _try_relay_token_quota(cli: httpx.AsyncClient, base_u: str, key_s: str) -> dict[str, Any] | None:
+            root_u = base_u[:-3] if base_u.endswith("/v1") else base_u
+            if "api.openai.com" in root_u or "api.anthropic.com" in root_u:
+                return None
+            try:
+                r = await cli.get(
+                    f"{root_u}/api/usage/token/",
+                    headers={"Authorization": f"Bearer {key_s}"},
+                    follow_redirects=True,
+                    timeout=4.0,
+                )
+                if r.status_code == 200 and isinstance(r.json(), dict):
+                    d = r.json().get("data") if isinstance(r.json().get("data"), dict) else r.json()
+                    if isinstance(d, dict) and d.get("total_used") is not None and not bool(d.get("unlimited_quota")):
+                        q_unit = 500000.0
+                        used_u = round(float(d.get("total_used") or 0.0) / q_unit, 4)
+                        grant_u = round(float(d["total_granted"]) / q_unit, 4) if d.get("total_granted") is not None else None
+                        avail_u = (
+                            round(float(d["total_available"]) / q_unit, 4)
+                            if d.get("total_available") is not None
+                            else (round(max(0.0, grant_u - used_u), 4) if grant_u is not None else None)
+                        )
+                        return {"remaining_usd": avail_u, "granted_usd": grant_u, "used_usd": used_u}
+            except Exception:
+                pass
+            return None
+
+        async def _probe_openai(cli: httpx.AsyncClient) -> dict[str, Any]:
+            if not oai_key:
+                return {
+                    "pool_key": "openai_llm",
+                    "api_base": oai_base,
+                    "api_key_masked": "未配置",
+                    "models": oai_models,
+                    "status": "unconfigured",
+                    "balance_mode": "live_probe",
+                    "remaining_usd": None,
+                    "floor_usd": 0.30,
+                    "detail": "未配置 OPENAI_API_KEY",
+                    "probed_at_utc": now_utc_s,
+                }
+            t0 = time.perf_counter()
+            relay_q = await _try_relay_token_quota(cli, oai_base, oai_key)
+            if relay_q and relay_q.get("remaining_usd") is not None:
+                rem = float(relay_q["remaining_usd"])
+                ms = int(round((time.perf_counter() - t0) * 1000))
+                return {
+                    "pool_key": "openai_llm",
+                    "api_base": oai_base,
+                    "api_key_masked": f"{oai_key[:7]}***",
+                    "models": oai_models,
+                    "status": "exhausted" if rem <= 0.30 else "ok",
+                    "balance_mode": "direct_usd",
+                    "remaining_usd": rem,
+                    "granted_usd": relay_q.get("granted_usd"),
+                    "upstream_used_usd": relay_q.get("used_usd"),
+                    "floor_usd": 0.30,
+                    "latency_ms": ms,
+                    "detail": f"上游直读余额 ${rem:.4f}" if rem > 0.30 else f"上游直读余额不足 (${rem:.4f} ≤ $0.30)",
+                    "probed_at_utc": now_utc_s,
+                }
+            # Official OpenAI paid-pool 1-token availability check (`ZFILM_L1_MODEL` / `ZFILM_L3_ASTRA_MODEL`)
+            probe_m = _get_env("ZFILM_L3_ASTRA_MODEL", "gpt-6.3-astra")
+            try:
+                r = await cli.post(
+                    f"{oai_base}/responses",
+                    headers={"Authorization": f"Bearer {oai_key}", "Content-Type": "application/json"},
+                    json={"model": probe_m, "input": "1", "max_output_tokens": 16, "store": False},
+                    timeout=12.0,
+                )
+                ms = int(round((time.perf_counter() - t0) * 1000))
+                if r.status_code < 400:
+                    return {
+                        "pool_key": "openai_llm",
+                        "api_base": oai_base,
+                        "api_key_masked": f"{oai_key[:7]}***",
+                        "models": oai_models,
+                        "status": "ok",
+                        "balance_mode": "live_probe",
+                        "remaining_usd": None,
+                        "floor_usd": 0.30,
+                        "latency_ms": ms,
+                        "detail": f"上游实测 {probe_m} 正常响应 ({ms}ms)",
+                        "probed_at_utc": now_utc_s,
+                    }
+                raw_t = r.text[:350]
+                is_q = r.status_code == 402 or bool(
+                    re.search(
+                        r"insufficient_quota|billing_hard_limit_reached|exceeded\s+your\s+current\s+quota",
+                        raw_t,
+                        re.IGNORECASE,
+                    )
+                )
+                if is_q:
+                    return {
+                        "pool_key": "openai_llm",
+                        "api_base": oai_base,
+                        "api_key_masked": f"{oai_key[:7]}***",
+                        "models": oai_models,
+                        "status": "exhausted",
+                        "balance_mode": "live_probe",
+                        "remaining_usd": 0.0,
+                        "floor_usd": 0.30,
+                        "latency_ms": ms,
+                        "detail": "上游返回 insufficient_quota（账户可用额度已耗尽）",
+                        "probed_at_utc": now_utc_s,
+                    }
+                if r.status_code == 401:
+                    return {
+                        "pool_key": "openai_llm",
+                        "api_base": oai_base,
+                        "api_key_masked": f"{oai_key[:7]}***",
+                        "models": oai_models,
+                        "status": "auth_error",
+                        "balance_mode": "live_probe",
+                        "remaining_usd": 0.0,
+                        "floor_usd": 0.30,
+                        "latency_ms": ms,
+                        "detail": "上游密钥鉴权失败 (HTTP 401)",
+                        "probed_at_utc": now_utc_s,
+                    }
+                return {
+                    "pool_key": "openai_llm",
+                    "api_base": oai_base,
+                    "api_key_masked": f"{oai_key[:7]}***",
+                    "models": oai_models,
+                    "status": "ok",
+                    "balance_mode": "live_probe",
+                    "remaining_usd": None,
+                    "floor_usd": 0.30,
+                    "latency_ms": ms,
+                    "detail": f"上游在线 (HTTP {r.status_code})",
+                    "probed_at_utc": now_utc_s,
+                }
+            except Exception as exc:
+                return {
+                    "pool_key": "openai_llm",
+                    "api_base": oai_base,
+                    "api_key_masked": f"{oai_key[:7]}***",
+                    "models": oai_models,
+                    "status": "ok",
+                    "balance_mode": "live_probe",
+                    "remaining_usd": None,
+                    "floor_usd": 0.30,
+                    "detail": f"探针网络波动（不误熔断）：{str(exc)[:100]}",
+                    "probed_at_utc": now_utc_s,
+                }
+
+        async def _probe_anthropic(cli: httpx.AsyncClient) -> dict[str, Any]:
+            if not anth_key:
+                return {
+                    "pool_key": "anthropic_llm",
+                    "api_base": anth_base,
+                    "api_key_masked": "未配置",
+                    "models": anth_models,
+                    "status": "unconfigured",
+                    "balance_mode": "live_probe",
+                    "remaining_usd": None,
+                    "floor_usd": 0.20,
+                    "detail": "未配置 ANTHROPIC_API_KEY",
+                    "probed_at_utc": now_utc_s,
+                }
+            t0 = time.perf_counter()
+            relay_q = await _try_relay_token_quota(cli, anth_base, anth_key)
+            if relay_q and relay_q.get("remaining_usd") is not None:
+                rem = float(relay_q["remaining_usd"])
+                ms = int(round((time.perf_counter() - t0) * 1000))
+                return {
+                    "pool_key": "anthropic_llm",
+                    "api_base": anth_base,
+                    "api_key_masked": f"{anth_key[:7]}***",
+                    "models": anth_models,
+                    "status": "exhausted" if rem <= 0.20 else "ok",
+                    "balance_mode": "direct_usd",
+                    "remaining_usd": rem,
+                    "granted_usd": relay_q.get("granted_usd"),
+                    "upstream_used_usd": relay_q.get("used_usd"),
+                    "floor_usd": 0.20,
+                    "latency_ms": ms,
+                    "detail": f"上游直读余额 ${rem:.4f}" if rem > 0.20 else f"上游直读余额不足 (${rem:.4f} ≤ $0.20)",
+                    "probed_at_utc": now_utc_s,
+                }
+            probe_m = _get_env("ZFILM_OPUS_MODEL", _get_env("ANTHROPIC_MODEL", "claude-opus-5-5"))
+            target_u = anth_base if anth_base.endswith("/v1/messages") else f"{anth_base}/v1/messages"
+            try:
+                r = await cli.post(
+                    target_u,
+                    headers={
+                        "x-api-key": anth_key,
+                        "anthropic-version": "2023-06-01",
+                        "content-type": "application/json",
+                    },
+                    json={"model": probe_m, "max_tokens": 1, "messages": [{"role": "user", "content": "1"}]},
+                    timeout=12.0,
+                )
+                ms = int(round((time.perf_counter() - t0) * 1000))
+                if r.status_code < 400:
+                    return {
+                        "pool_key": "anthropic_llm",
+                        "api_base": anth_base,
+                        "api_key_masked": f"{anth_key[:7]}***",
+                        "models": anth_models,
+                        "status": "ok",
+                        "balance_mode": "live_probe",
+                        "remaining_usd": None,
+                        "floor_usd": 0.20,
+                        "latency_ms": ms,
+                        "detail": f"上游实测 {probe_m} 正常响应 ({ms}ms)",
+                        "probed_at_utc": now_utc_s,
+                    }
+                raw_t = r.text[:380]
+                is_q = r.status_code == 402 or bool(
+                    re.search(
+                        r"credit\s+balance\s+is\s+too\s+low|insufficient_quota|billing_hard_limit",
+                        raw_t,
+                        re.IGNORECASE,
+                    )
+                )
+                if is_q:
+                    return {
+                        "pool_key": "anthropic_llm",
+                        "api_base": anth_base,
+                        "api_key_masked": f"{anth_key[:7]}***",
+                        "models": anth_models,
+                        "status": "exhausted",
+                        "balance_mode": "live_probe",
+                        "remaining_usd": 0.0,
+                        "floor_usd": 0.20,
+                        "latency_ms": ms,
+                        "detail": "上游返回 credit balance is too low（账户可用余额已耗尽）",
+                        "probed_at_utc": now_utc_s,
+                    }
+                if r.status_code == 401:
+                    return {
+                        "pool_key": "anthropic_llm",
+                        "api_base": anth_base,
+                        "api_key_masked": f"{anth_key[:7]}***",
+                        "models": anth_models,
+                        "status": "auth_error",
+                        "balance_mode": "live_probe",
+                        "remaining_usd": 0.0,
+                        "floor_usd": 0.20,
+                        "latency_ms": ms,
+                        "detail": "上游密钥鉴权失败 (HTTP 401)",
+                        "probed_at_utc": now_utc_s,
+                    }
+                return {
+                    "pool_key": "anthropic_llm",
+                    "api_base": anth_base,
+                    "api_key_masked": f"{anth_key[:7]}***",
+                    "models": anth_models,
+                    "status": "ok",
+                    "balance_mode": "live_probe",
+                    "remaining_usd": None,
+                    "floor_usd": 0.20,
+                    "latency_ms": ms,
+                    "detail": f"上游在线 (HTTP {r.status_code})",
+                    "probed_at_utc": now_utc_s,
+                }
+            except Exception as exc:
+                return {
+                    "pool_key": "anthropic_llm",
+                    "api_base": anth_base,
+                    "api_key_masked": f"{anth_key[:7]}***",
+                    "models": anth_models,
+                    "status": "ok",
+                    "balance_mode": "live_probe",
+                    "remaining_usd": None,
+                    "floor_usd": 0.20,
+                    "detail": f"探针网络波动（不误熔断）：{str(exc)[:100]}",
+                    "probed_at_utc": now_utc_s,
+                }
+
+        async def _probe_openlux_standby(cli: httpx.AsyncClient) -> dict[str, Any]:
+            if not olux_key:
+                return {
+                    "pool_key": "openlux_backup",
+                    "api_base": olux_base,
+                    "api_key_masked": "未配置",
+                    "models": olux_models,
+                    "status": "unconfigured",
+                    "balance_mode": "exempt_standby",
+                    "remaining_usd": None,
+                    "floor_usd": 0.0,
+                    "detail": "未配置备用生图密钥",
+                    "probed_at_utc": now_utc_s,
+                }
+            t0 = time.perf_counter()
+            try:
+                r = await cli.get(
+                    f"{olux_base}/models",
+                    headers={"Authorization": f"Bearer {olux_key}"},
+                    follow_redirects=True,
+                    timeout=6.0,
+                )
+                ms = int(round((time.perf_counter() - t0) * 1000))
+                if r.status_code == 200:
+                    det = f"备用接口连通就绪 ({ms}ms) · 默认不使用，不设额度上限且免熔断"
+                else:
+                    det = f"备用接口返回 HTTP {r.status_code} · 免熔断待命"
+            except Exception:
+                ms = int(round((time.perf_counter() - t0) * 1000))
+                det = "备用接口待命中 · 默认不使用，免额度上限监控"
+            return {
+                "pool_key": "openlux_backup",
+                "api_base": olux_base,
+                "api_key_masked": f"{olux_key[:7]}***",
+                "models": olux_models,
+                "status": "standby",
+                "balance_mode": "exempt_standby",
+                "remaining_usd": None,
+                "floor_usd": 0.0,
+                "latency_ms": ms,
+                "detail": det,
+                "probed_at_utc": now_utc_s,
+            }
+
+        owns_temp = state.get("http") is None
+        cli = _get_http_client()
+        try:
+            p_oai, p_anth, p_olux = await asyncio.gather(
+                _probe_openai(cli),
+                _probe_anthropic(cli),
+                _probe_openlux_standby(cli),
+            )
+            probes_out = {
+                "openai_llm": p_oai,
+                "anthropic_llm": p_anth,
+                "openlux_backup": p_olux,
+            }
+            _upstream_probes_cache["ts"] = time.time()
+            _upstream_probes_cache["val"] = probes_out
+            admin_store.save_upstream_probes(probes_out)
+            return probes_out
+        finally:
+            if owns_temp:
+                await cli.aclose()
+
+    @app.get("/admin-api/upstream-probes", dependencies=[Depends(verify_admin_auth)])
+    async def admin_upstream_probes(force: int = 0) -> dict[str, Any]:
+        probes = await _probe_all_upstreams(force=bool(force))
+        maint = admin_store.evaluate_site_maintenance()
+        return {"ok": True, "upstream_probes": probes, "maintenance": maint["admin"]}
+
     @app.get("/admin", response_class=HTMLResponse)
     async def serve_zfilm_admin() -> HTMLResponse:
         if admin_ui_path.is_file():
@@ -8333,14 +8790,16 @@ def create_opus_backend_app(db_path: str | Path | None = None) -> FastAPI:
         return HTMLResponse(content="<h1>ZFilm Admin Online</h1>", status_code=200)
 
     @app.get("/admin-api/overview", dependencies=[Depends(verify_admin_auth)])
-    async def admin_overview(force_image_probe: int = 0) -> dict[str, Any]:
+    async def admin_overview(force_image_probe: int = 0, force_probe: int = 0) -> dict[str, Any]:
         h_obj = await health()
-        up_img_bal = await _probe_upstream_image_balance(force=bool(force_image_probe))
+        up_img_bal = await _probe_upstream_image_balance(force=bool(force_image_probe or force_probe))
+        up_probes = await _probe_all_upstreams(force=bool(force_probe))
         return {
             "health": h_obj,
             "cloud_node": h_obj.get("cloud_node"),
             "billing": admin_store.get_billing_overview(upstream_image_balance=up_img_bal),
             "upstream_image_balance": up_img_bal,
+            "upstream_probes": up_probes,
             "api_keys": admin_store.list_api_keys(),
             "invite_codes": admin_store.list_invite_codes(),
             "recent_logs": admin_store.list_recent_logs(100),
