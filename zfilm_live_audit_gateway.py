@@ -3551,6 +3551,7 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
             out: dict[str, Any] = {"ok": True, "user": user_obj}
             if new_pk is not None:
                 out["new_personal_key"] = new_pk
+                out["personal_key"] = new_pk
             return JSONResponse(out)
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -3996,6 +3997,18 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
         if status_code == 202 or resp_obj is None:
             return Response(status_code=202)
         return JSONResponse(resp_obj, status_code=status_code)
+
+    @app.get("/admin-api/calendar-telemetry", dependencies=[Depends(verify_admin)])
+    async def admin_get_calendar_telemetry(month: str | None = None, username: str = "") -> JSONResponse:
+        try:
+            payload = store.get_calendar_telemetry(
+                month=month,
+                username=username,
+                upstream_image_probe=_last_img_probe.get("val"),
+            )
+            return JSONResponse(payload, headers={"Cache-Control": "no-store"})
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     @app.get("/admin-api/billing", dependencies=[Depends(verify_admin)])
     async def admin_get_billing() -> JSONResponse:

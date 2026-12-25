@@ -7,7 +7,12 @@
 <meta name="description" content="赵立豪（Mario Zhao Fan / 晚上睡不赵）：AIGC 导演、实拍影视制片人（新片场 17 部商业代表作）、Skill 架构师、ZFilm AI 影视创作台研发者。开源 19 个影视工作流与 Skill 仓库。" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E3A8A'/%3E%3Cstop offset='55%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%236366F1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='url(%23g)'/%3E%3Cpath d='M24.6 8.8a11.4 11.4 0 1 0 7.1 17.9 9.2 9.2 0 0 1-7.1-17.9Z' fill='%23FFFFFF' fill-opacity='.18'/%3E%3Cpath d='M12.5 13.8h14.8L14.8 26.5h13.2' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='29.5' cy='11.8' r='1.5' fill='%23BFDBFE'/%3E%3C/svg%3E" />
 <link rel="preload" href="/assets/newsreader-latin.woff2?v=10.8" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="/assets/zfilm_optics_worker.js?v=12.0" as="script" />
+<script defer src="/assets/zfilm_rb_v13_nav_dock.js?v=13.0"></script>
+<script defer src="/assets/zfilm_rb_v13_hero_deck.js?v=13.0"></script>
+<script defer src="/assets/zfilm_rb_v13_magic_bento.js?v=13.0"></script>
+<script defer src="/assets/zfilm_rb_v13_workbench_lab.js?v=13.0"></script>
+<script defer src="/assets/zfilm_rb_v13_skills_explorer.js?v=13.0"></script>
+<script defer src="/assets/zfilm_rb_v13_works_axioms.js?v=13.0"></script>
 <style>
   @font-face {
     font-family: "Newsreader";
@@ -538,9 +543,27 @@
   }
   .hero-spatial-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.36fr) minmax(0, 0.84fr);
-    gap: 24px;
+    grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.96fr);
+    gap: 28px;
     align-items: center;
+  }
+  .hero-lens-wrap {
+    margin: 4px 0 11px;
+    max-width: 100%;
+  }
+  .hero-deck-mount {
+    position: relative;
+    min-width: 0;
+    width: 100%;
+    min-height: 336px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  @media (max-width: 768px) {
+    .hero-deck-mount {
+      min-height: 290px;
+    }
   }
   .hero-copy-col {
     min-width: 0;
@@ -2560,8 +2583,8 @@
   <div class="aura-orb mist"></div>
 </div>
 
-<!-- Floating Liquid-Glass Navigation Capsule -->
-<div class="nav-shell" role="banner">
+<!-- ReactBits CardNav 3-Card Spring Header Root (with Zero-CLS Instant Fallback Shell) -->
+<header id="zfCardNavRoot" class="nav-shell" role="banner">
   <div class="nav-capsule">
     <a href="#top" class="brand">
       <span class="brand-emblem"><svg><use href="#zfBrandLogo"/></svg></span>
@@ -2574,10 +2597,10 @@
     <nav class="nav-links" id="mainNavLinks" aria-label="主导航">
       <span class="nav-active-pill" id="navActivePill" aria-hidden="true"></span>
       <a href="#capabilities" data-nav-sec="capabilities">能力闭环</a>
-      <a href="#workbench" data-nav-sec="workbench">ZFilm 创作台</a>
+      <a href="#workbench" data-nav-sec="workbench">ZFilm 沙盒</a>
       <a href="#skills" data-nav-sec="skills">18 开源 Skill</a>
-      <a href="#works" data-nav-sec="works">原创作品集</a>
-      <a href="#contact" data-nav-sec="contact">合作联系</a>
+      <a href="#works" data-nav-sec="works">弧形作品展</a>
+      <a href="#contact" data-nav-sec="contact">合作直联</a>
     </nav>
 
     <div class="nav-right">
@@ -2586,17 +2609,17 @@
         <span class="cmdk-label">快搜</span>
         <kbd class="cmdk-kbd">⌘K</kbd>
       </button>
-      <a class="pill-btn nav-cta" data-magnetic href="https://github.com/mariozhaofan-pixel" target="_blank" rel="noopener noreferrer">
+      <a class="pill-btn nav-cta" href="https://github.com/mariozhaofan-pixel" target="_blank" rel="noopener noreferrer">
         <span>GitHub</span>
         <svg class="ico arrow-diag"><use href="#ico-arrow-up-right"/></svg>
       </a>
-      <a id="navStudioBtn" class="pill-btn primary nav-cta rb-star-border" data-magnetic href="/studio">
+      <a id="navStudioBtn" class="pill-btn primary nav-cta" href="/studio">
         <span id="navStudioDot" class="live-dot"></span>
-        <span id="navStudioLabel" class="rb-shiny-text">进入创作台</span>
+        <span id="navStudioLabel">进入创作台</span>
       </a>
     </div>
   </div>
-</div>
+</header>
 
 <main id="top" class="wrap">
 
@@ -2629,7 +2652,7 @@
     </div>
   </div>
 
-  <!-- ==================== Editorial Spatial Hero (Restrained Typography + Hairline Ledger + Anodized Optics) ==================== -->
+  <!-- ==================== Editorial Spatial Hero + ReactBits RubberSegment Lens & 3D CardSwap Studio Pass Deck ==================== -->
   <section class="hero" data-anim-content>
     <div class="hero-spatial-grid">
       <div class="hero-copy-col">
@@ -2646,8 +2669,10 @@
           从商业实拍剧组现场到多模态系统工程，将电影视听控制力锻造为可复现、可局部返修的 AI 影视生产管线。
         </p>
 
-        <p class="hero-prose">
-          2018 年起深耕商业广告、文旅宣传片与 MV 实拍制片现场（新片场实名认证制片人，主导及参与福建文旅、《和平精英》× 张远 MV、圣戈班、万科等 17 部商业影视作品）；进而将一线剧组视听调度与底层代码深度融合，自研开源 18 套专项 Skill 与创作工具、ZFilm 多模协同工作台、垂类微调飞轮及程序化音画渲染引擎。
+        <div id="zfHeroLensSegment" class="hero-lens-wrap" aria-label="创作与工程身份切换"></div>
+
+        <p id="heroLensNote" class="hero-prose">
+          2018 年起深耕商业广告、文旅宣传片与 MV 实拍制片现场（新片场实名认证制片人，主导及参与福建文旅、《和平精英》× 张远 MV、圣戈班、万科等 17 部商业影视作品）；进而将一线剧组视听调度与底层代码深度融合，自研开源 18 套专项 Skill 与创作工具、ZFilm 多模协同工作台与垂类微调飞轮。
         </p>
 
         <div class="hero-metrics-grid" id="heroMetricsGrid" aria-label="核心实绩">
@@ -2678,568 +2703,62 @@
         </div>
 
         <div class="hero-actions">
-          <a id="heroStudioBtn" class="pill-btn primary rb-star-border" data-magnetic href="/studio">
+          <a id="heroStudioBtn" class="pill-btn primary" href="/studio">
             <span id="heroStudioDot" class="live-dot"></span>
-            <span id="heroStudioLabel" class="rb-shiny-text">进入 ZFilm 影视创作台</span>
+            <span id="heroStudioLabel">进入 ZFilm 影视创作台</span>
             <svg class="ico arrow-right"><use href="#ico-arrow-right"/></svg>
           </a>
-          <a class="pill-btn" data-magnetic href="https://github.com/mariozhaofan-pixel?tab=repositories" target="_blank" rel="noopener noreferrer">
+          <a class="pill-btn" href="https://github.com/mariozhaofan-pixel?tab=repositories" target="_blank" rel="noopener noreferrer">
             <span>GitHub · 19 开源仓库</span>
             <svg class="ico arrow-diag"><use href="#ico-arrow-up-right"/></svg>
           </a>
-          <button type="button" class="pill-btn" data-magnetic data-copy="mariozhaofan@gmail.com">
+          <button type="button" class="pill-btn" data-copy="mariozhaofan@gmail.com">
             <span class="copy-lbl">mariozhaofan@gmail.com</span>
             <svg class="ico"><use href="#ico-copy"/></svg>
           </button>
-          <button type="button" class="pill-btn" data-magnetic data-copy="MARIOZHAOFAN">
+          <button type="button" class="pill-btn" data-copy="MARIOZHAOFAN">
             <span class="copy-lbl">微信 MARIOZHAOFAN</span>
             <svg class="ico"><use href="#ico-copy"/></svg>
           </button>
         </div>
       </div>
 
-      <!-- OffscreenCanvas Matte-Black Anodized Möbius & Optical Crystal Sculpture (With Instant Zero-Blank Underlayer) -->
-      <div class="hero-atrium" id="heroAtrium">
-        <div class="atrium-instant-poster" aria-hidden="true">
-          <svg viewBox="0 0 220 220" fill="none">
-            <defs>
-              <linearGradient id="mbRing" x1="20" y1="20" x2="195" y2="195" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#2A3140" />
-                <stop offset="48%" stop-color="#11151E" />
-                <stop offset="100%" stop-color="#252D3D" />
-              </linearGradient>
-              <radialGradient id="optLens" cx="44%" cy="38%" r="60%">
-                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
-                <stop offset="56%" stop-color="#DBEAFE" stop-opacity="0.62" />
-                <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.34" />
-              </radialGradient>
-            </defs>
-            <ellipse cx="110" cy="112" rx="76" ry="50" transform="rotate(-24 110 112)" stroke="url(#mbRing)" stroke-width="19" />
-            <ellipse cx="110" cy="112" rx="76" ry="50" transform="rotate(-24 110 112)" stroke="#93C5FD" stroke-opacity="0.35" stroke-width="1.2" />
-            <circle cx="110" cy="110" r="40" fill="url(#optLens)" stroke="#FFFFFF" stroke-width="1.6" />
-            <ellipse cx="96" cy="95" rx="14" ry="7" transform="rotate(-32 96 95)" fill="#FFFFFF" fill-opacity="0.82" />
-          </svg>
-        </div>
-        <canvas id="zfHeroSculpture" class="hero-webgl-canvas" aria-label="极简哑黑阳极氧化莫比乌斯环与光学水晶雕塑"></canvas>
-        <span class="atrium-hud">Matte Anodized Optics · Drag to Orbit</span>
-      </div>
-    </div>
-
-    <div class="profile-glass-bar">
-      <div class="meta-cell">
-        <div class="meta-cell-k">Role &amp; Practice</div>
-        <div class="meta-cell-v">AIGC 导演 · 影视制片人 (2018–) · Skill 架构</div>
-      </div>
-      <div class="meta-cell">
-        <div class="meta-cell-k">Studio &amp; Stack</div>
-        <div class="meta-cell-v">ZFilm 主理 · Astra 6.3 × Opus 5.5 · BF16 LoRA</div>
-      </div>
-      <div class="meta-cell">
-        <div class="meta-cell-k">Education</div>
-        <div class="meta-cell-v">福建师范大学 · 本科</div>
-      </div>
-      <div class="meta-cell">
-        <div class="meta-cell-k">Base</div>
-        <div class="meta-cell-v">福州 · 厦门 · 杭州 · 泰国 · 日本</div>
-      </div>
+      <!-- ReactBits 3D Perspective CardSwap Studio Pass & Filmography Deck -->
+      <div id="zfHeroDeckRoot" class="hero-deck-mount" aria-label="主理人身份凭证与代表作 3D 卡片组"></div>
     </div>
   </section>
 
-  <!-- ==================== 01. Full-Width 3x2 Raised-Porcelain Capability Bento ==================== -->
+  <!-- ==================== 01. ReactBits Asymmetric MagicBento (6 Live Interactive Film-Engineering Visuals) ==================== -->
   <section id="capabilities" class="section">
     <div class="sec-bar" data-anim-content>
       <div class="sec-bar-left">
-        <span class="sec-index">01 / Capabilities</span>
-        <h2 class="sec-heading">视听判断 × 底层工程六维闭环</h2>
-        <span class="sec-sub-inline">每一层技术栈均服务于让戏真正演得出来、局部改得精准</span>
+        <span class="sec-index">01 / Magic Bento Architecture</span>
+        <h2 class="sec-heading">视听判断 × 底层工程六维交互闭环</h2>
+        <span class="sec-sub-inline">滑动曲线、点选机位焦段、拨动网关开关或重放编译流水线 · 每一层架构均服务于精准局部改戏</span>
       </div>
     </div>
-
-    <div class="bento-cap-grid proximity-grid" data-proximity-grid data-anim-stagger>
-      <article class="prox-card cap-card" data-anim-item data-tilt-max="5">
-        <div>
-          <div class="cap-top">
-            <span class="glass-icon porcelain-tile icon-tile" data-glass-tone="cobalt"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-aperture"/></svg></span></span>
-            <span class="cap-meta-right"><span class="cap-num">01</span><span class="cap-tag" data-decrypt-text="Directing &amp; Staging">Directing &amp; Staging</span></span>
-          </div>
-          <h3 class="cap-title">电影化导演调度与剧作开发</h3>
-          <p class="cap-desc">独立贯通故事钩子、潜台词博弈到分场剧本与成片剪辑。严守可信焦距透视、180° 视线轴线、真实肤质纹理与环境拟音留白，拒绝塑料磨皮与无动机运镜。</p>
-        </div>
-      </article>
-
-      <article class="prox-card cap-card" data-anim-item data-tilt-max="5">
-        <div>
-          <div class="cap-top">
-            <span class="glass-icon porcelain-tile icon-tile" data-glass-tone="indigo"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-bolt"/></svg></span></span>
-            <span class="cap-meta-right"><span class="cap-num">02</span><span class="cap-tag" data-decrypt-text="Skill Compiler · 18 Tools">Skill Compiler · 18 Tools</span></span>
-          </div>
-          <h3 class="cap-title">Skill 架构编译与参考图解耦</h3>
-          <p class="cap-desc">开源 18 套专项 Skill 与创作工具，将导演试戏、编剧窄修、翻唱拆段、角色设定板、十机位场景锁与声音设计代码化；隔离面部、姿态与空间参考职责。</p>
-        </div>
-      </article>
-
-      <article class="prox-card cap-card" data-anim-item data-tilt-max="5">
-        <div>
-          <div class="cap-top">
-            <span class="glass-icon porcelain-tile icon-tile" data-glass-tone="cyan"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-layers"/></svg></span></span>
-            <span class="cap-meta-right"><span class="cap-num">03</span><span class="cap-tag" data-decrypt-text="Multi-Agent &amp; 6-Layer CV">Multi-Agent &amp; 6-Layer CV</span></span>
-          </div>
-          <h3 class="cap-title">多模协同工作台与 CV 防串染</h3>
-          <p class="cap-desc">研发多模圆桌会审、专席子 Agent、实名设定维基、段落版本锁定（v1→v2）与本地目录直连同步；自研六层 CV 算法自动遮挡三格角色板正面小头根治特写漂移。</p>
-        </div>
-      </article>
-
-      <article class="prox-card cap-card" data-anim-item data-tilt-max="5">
-        <div>
-          <div class="cap-top">
-            <span class="glass-icon porcelain-tile icon-tile" data-glass-tone="violet"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-cpu"/></svg></span></span>
-            <span class="cap-meta-right"><span class="cap-num">04</span><span class="cap-tag" data-decrypt-text="BF16 LoRA · SFT &amp; DPO">BF16 LoRA · SFT &amp; DPO</span></span>
-          </div>
-          <h3 class="cap-title">垂类多模态微调与评估数据飞轮</h3>
-          <p class="cap-desc">构建影视编导专属数据清洗与蒸馏闭环（自动沉淀 SFT 语料、DPO 纠偏偏好对与 Badcase 样本），结合视觉局部裁切审片在云端 H100 落地原生 BF16 LoRA 微调与盲测。</p>
-        </div>
-      </article>
-
-      <article class="prox-card cap-card" data-anim-item data-tilt-max="5">
-        <div>
-          <div class="cap-top">
-            <span class="glass-icon porcelain-tile icon-tile" data-glass-tone="royal"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-cube"/></svg></span></span>
-            <span class="cap-meta-right"><span class="cap-num">05</span><span class="cap-tag" data-decrypt-text="WebGL2 / GLSL · DSP · 3D">WebGL2 / GLSL · DSP · 3D</span></span>
-          </div>
-          <h3 class="cap-title">程序化确定性音画与三维空间探索</h3>
-          <p class="cap-desc">研发帧索引驱动的全代码渲染管线（双通道裸眼 3D 视差、自定义 GLSL 着色器与 Python DSP 锁帧原声合成），推进 <code class="inline-code">.cube</code> 3D LUT 解算、Blender 与 WebGPU 深度估计。</p>
-        </div>
-      </article>
-
-      <article class="prox-card cap-card" data-anim-item data-tilt-max="5">
-        <div>
-          <div class="cap-top">
-            <span class="glass-icon porcelain-tile icon-tile" data-glass-tone="teal"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-shield"/></svg></span></span>
-            <span class="cap-meta-right"><span class="cap-num">06</span><span class="cap-tag" data-decrypt-text="Native Desktop &amp; Gateway">Native Desktop &amp; Gateway</span></span>
-          </div>
-          <h3 class="cap-title">原生桌面跨端自动化与高可用网关</h3>
-          <p class="cap-desc">研发 C# / WebView2 托盘桌面端 + Playwright/分片续传双通道生产力套件（多画幅精裁与数据回流），运维 7×24h Linux 流式推理网关、共享前缀缓存与超分弹性唤醒。</p>
-        </div>
-      </article>
-    </div>
+    <div id="zfMagicBentoRoot"></div>
   </section>
 
-  <!-- ==================== 02. Flagship Open-Source System: ZFilm Workbench ==================== -->
-  <section id="workbench" class="section" data-anim-content>
-    <div class="studio-island-wrap">
-      <div class="studio-island" id="studioIsland">
-        <div class="studio-compact-grid">
-          <div class="studio-copy-col">
-            <div class="studio-head-row">
-              <div class="sec-bar-left">
-                <span class="sec-index">02 / Flagship System</span>
-                <h2 class="sec-heading">晚上睡不赵 · ZFilm 影视创作台</h2>
-              </div>
-              <div class="studio-cta-group">
-                <a id="cardStudioBtn" class="pill-btn primary nav-cta rb-star-border" data-magnetic href="/studio">
-                  <span id="cardStudioDot" class="live-dot"></span>
-                  <span id="cardStudioLabel" class="rb-shiny-text">进入在线创作台</span>
-                  <svg class="ico arrow-right"><use href="#ico-arrow-right"/></svg>
-                </a>
-                <a class="pill-btn nav-cta" data-magnetic href="https://github.com/mariozhaofan-pixel/zfilm" target="_blank" rel="noopener noreferrer">
-                  <span>开源仓 zfilm</span>
-                  <svg class="ico arrow-diag"><use href="#ico-arrow-up-right"/></svg>
-                </a>
-              </div>
-            </div>
-
-            <p class="studio-desc">
-              围绕真实 AI 剧集生产痛点持续迭代并开源的一体化 Web 制片系统。打通立项、剧本、实名资产维基、三格定妆板到五栏视频分镜全链路，支持本地工作区双向同步与 <code class="inline-code">.zip</code> 工程包流转，局部改戏绝不推翻已过审镜头。
-            </p>
-
-            <div class="studio-metrics-bar">
-              <div class="studio-badges">
-                <span class="studio-badge">Astra 6.3 × Opus 5.5 联席圆桌</span>
-                <span class="studio-badge">1360+ 影视导演知识卡</span>
-                <span class="studio-badge">六层 CV 角色板遮挡</span>
-                <span class="studio-badge">段落级 v1→v2 锁定</span>
-              </div>
-            </div>
-
-            <div class="stepper-track" id="pipelineStepper" role="tablist">
-              <div class="true-focus-frame" id="pipelineTrueFocus" data-true-focus aria-hidden="true">
-                <span class="tf-corner tl"></span>
-                <span class="tf-corner tr"></span>
-                <span class="tf-corner bl"></span>
-                <span class="tf-corner br"></span>
-              </div>
-              <button type="button" class="step-node active is-tf-focused" data-step="0" role="tab" aria-selected="true"><span class="step-idx">01</span><span>剧本诊断</span></button>
-              <button type="button" class="step-node" data-step="1" role="tab" aria-selected="false"><span class="step-idx">02</span><span>实名维基</span></button>
-              <button type="button" class="step-node" data-step="2" role="tab" aria-selected="false"><span class="step-idx">03</span><span>角色板定妆</span></button>
-              <button type="button" class="step-node" data-step="3" role="tab" aria-selected="false"><span class="step-idx">04</span><span>圆桌五栏分镜</span></button>
-              <button type="button" class="step-node" data-step="4" role="tab" aria-selected="false"><span class="step-idx">05</span><span>段落版本窄修</span></button>
-            </div>
-
-            <div class="step-detail-pane" id="stepDetailPane">
-              <div class="step-detail-head">
-                <div class="step-detail-title" id="stepDetailTitle">中文剧本结构打磨与场景表演质感校验</div>
-                <div class="step-detail-meta" id="stepDetailMeta">Screenplay Compiler · v24</div>
-              </div>
-              <div class="step-detail-body" id="stepDetailBody">内置最新版爆款编剧方法卡与自动格式校验器，从一句钩子或大纲推演人物弧光、潜台词博弈与可拍动作调度。</div>
-            </div>
-          </div>
-
-          <div class="studio-optical-card" id="studioOpticalCard">
-            <img src="/assets/zfilm_bento_optics_v12.webp?v=12.0" width="960" height="640" decoding="async" loading="lazy" alt="ZFilm 哑黑电影变形宽银幕镜头组与蓝宝石棱镜胶片折射视觉" />
-            <span class="optical-card-badge" id="studioOpticalBadge">ZFilm Workbench · Anamorphic &amp; Optics</span>
-          </div>
-        </div>
-      </div>
-    </div>
+  <!-- ==================== 02. ReactBits Interactive ZFilm Studio Sandbox (Stepper + AgentRelay + Playable RewriteDiff) ==================== -->
+  <section id="workbench" class="section">
+    <div id="zfWorkbenchLabRoot"></div>
   </section>
 
-  <!-- ==================== 03. All 18 Open-Source Skills & Creative Tools Porcelain Bento Matrix ==================== -->
+  <!-- ==================== 03. ReactBits 3D Folder Packs + RubberSegment + Split FlowingMenu 18-Skill Explorer ==================== -->
   <section id="skills" class="section">
     <div class="sec-bar" data-anim-content>
       <div class="sec-bar-left">
         <span class="sec-index">03 / Open-Source Ecosystem</span>
-        <h2 class="sec-heading">18 个公开 Skill 与影视工具矩阵</h2>
-        <span class="sec-sub-inline">把前中后期的高频创作难题拆解为可独立安装、可版本追踪的模块化开源仓库</span>
+        <h2 class="sec-heading">18 个公开 Skill 与影视工具交互展台</h2>
+        <span class="sec-sub-inline">点击 3D 技能档案夹或划过流式目录，实时检视三段式编译管线、一键复制克隆命令并直达仓库</span>
       </div>
-      <a class="pill-btn nav-cta" data-magnetic href="https://github.com/mariozhaofan-pixel?tab=repositories" target="_blank" rel="noopener noreferrer">
+      <a class="pill-btn nav-cta" href="https://github.com/mariozhaofan-pixel?tab=repositories" target="_blank" rel="noopener noreferrer">
         <span>GitHub 全部 19 仓库</span>
         <svg class="ico arrow-diag"><use href="#ico-arrow-up-right"/></svg>
       </a>
     </div>
-
-    <div class="skills-toolbar" data-anim-content>
-      <div class="filter-rail" id="skillFilterBar">
-        <div class="filter-glider" id="filterGlider"></div>
-        <button type="button" class="filter-tab active" data-cat="all"><span>全部</span><span class="filter-cnt">18</span></button>
-        <button type="button" class="filter-tab" data-cat="directing"><span>导演与镜头调度</span><span class="filter-cnt">4</span></button>
-        <button type="button" class="filter-tab" data-cat="story"><span>剧作与拉片反推</span><span class="filter-cnt">3</span></button>
-        <button type="button" class="filter-tab" data-cat="visual"><span>角色与视觉一致性</span><span class="filter-cnt">5</span></button>
-        <button type="button" class="filter-tab" data-cat="post"><span>声音·调色与媒体</span><span class="filter-cnt">3</span></button>
-        <button type="button" class="filter-tab" data-cat="ops"><span>发布·维权与基建</span><span class="filter-cnt">3</span></button>
-      </div>
-
-      <div class="skills-search-right">
-        <label class="skill-quick-filter" aria-label="即时检索公开 Skill">
-          <svg class="ico" style="width:13.5px;height:13.5px;color:var(--ink-muted);"><use href="#ico-search"/></svg>
-          <input type="text" id="skillInlineSearch" placeholder="检索仓库或能力关键词..." autocomplete="off" />
-        </label>
-      </div>
-    </div>
-
-    <div class="skills-matrix-grid proximity-grid" id="skillsGrid" data-proximity-grid data-anim-stagger>
-      <!-- I. Directing & Camera Staging (4) -->
-      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="directing" href="https://github.com/mariozhaofan-pixel/director-seedance-prompt" target="_blank" rel="noopener noreferrer">
-        <div class="skill-head">
-          <div class="skill-title-group">
-            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-aperture"/></svg></span></span>
-            <div class="skill-title-stack">
-              <span class="skill-name-zh">导演 Seedance Prompt</span>
-              <span class="skill-slug">director-seedance-prompt</span>
-            </div>
-          </div>
-          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#01">#01</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
-        </div>
-        <div class="skill-meta-row">
-          <span class="skill-io-pill" data-decrypt-text="Script → 5-Col CUT">Script → 5-Col CUT</span>
-        </div>
-        <p class="skill-summary">核心导演编译引擎：覆盖导演提案、分镜试戏、成片诊断、角色板预制、微表演与对白动作调度及续写修尾。</p>
-      </a>
-
-      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="directing" href="https://github.com/mariozhaofan-pixel/cover-performance-director" target="_blank" rel="noopener noreferrer">
-        <div class="skill-head">
-          <div class="skill-title-group">
-            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-mic"/></svg></span></span>
-            <div class="skill-title-stack">
-              <span class="skill-name-zh">翻唱表演导演</span>
-              <span class="skill-slug">cover-performance-director</span>
-            </div>
-          </div>
-          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#02">#02</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
-        </div>
-        <div class="skill-meta-row">
-          <span class="skill-io-pill" data-decrypt-text="Song → ≤30s Shots">Song → ≤30s Shots</span>
-        </div>
-        <p class="skill-summary">自动分离歌曲人声与伴奏、识别歌词并按乐句拆分为 ≤30 秒段落，结合角色场景编译清唱、弹唱与翻唱提示词。</p>
-      </a>
-
-      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="directing" href="https://github.com/mariozhaofan-pixel/product-showcase-tvc-seedance-prompt" target="_blank" rel="noopener noreferrer">
-        <div class="skill-head">
-          <div class="skill-title-group">
-            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-cube"/></svg></span></span>
-            <div class="skill-title-stack">
-              <span class="skill-name-zh">单品展示 TVC 导演</span>
-              <span class="skill-slug">product-showcase-tvc-seedance-prompt</span>
-            </div>
-          </div>
-          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#03">#03</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
-        </div>
-        <div class="skill-meta-row">
-          <span class="skill-io-pill" data-decrypt-text="Packshot → 30s TVC">Packshot → 30s TVC</span>
-        </div>
-        <p class="skill-summary">将单张或多角度产品图编译为产品本体绝对主导的 30 秒商业展示型 TVC 提示词，覆盖微距材质与 Hero Shot。</p>
-      </a>
-
-      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="directing" href="https://github.com/mariozhaofan-pixel/universal-transformation-director" target="_blank" rel="noopener noreferrer">
-        <div class="skill-head">
-          <div class="skill-title-group">
-            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-sparkles"/></svg></span></span>
-            <div class="skill-title-stack">
-              <span class="skill-name-zh">通用变身与变形导演</span>
-              <span class="skill-slug">universal-transformation-director</span>
-            </div>
-          </div>
-          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#04">#04</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
-        </div>
-        <div class="skill-meta-row">
-          <span class="skill-io-pill" data-decrypt-text="Morph → VFX Sequence">Morph → VFX Sequence</span>
-        </div>
-        <p class="skill-summary">锁定变身前后目标形态参考图，自动匹配机械重组、纳米附着、液态塑形等物理机制拆解连续变形分镜。</p>
-      </a>
-
-      <!-- II. Screenwriting, Reverse-Storyboard & Narrative (3) -->
-      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="story" href="https://github.com/mariozhaofan-pixel/screenplay-generator-skill" target="_blank" rel="noopener noreferrer">
-        <div class="skill-head">
-          <div class="skill-title-group">
-            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-script"/></svg></span></span>
-            <div class="skill-title-stack">
-              <span class="skill-name-zh">爆款编剧 Skill</span>
-              <span class="skill-slug">screenplay-generator-skill</span>
-            </div>
-          </div>
-          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#05">#05</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
-        </div>
-        <div class="skill-meta-row">
-          <span class="skill-io-pill" data-decrypt-text="Hook → Screenplay">Hook → Screenplay</span>
-        </div>
-        <p class="skill-summary">将口述创意或大纲发展为可演的中文 Markdown 剧本，聚焦人物动机、反转与表演细节，支持窄修与飞书协同。</p>
-      </a>
-
-      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="story" href="https://github.com/mariozhaofan-pixel/video-reverse-storyboard" target="_blank" rel="noopener noreferrer">
-        <div class="skill-head">
-          <div class="skill-title-group">
-            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-film"/></svg></span></span>
-            <div class="skill-title-stack">
-              <span class="skill-name-zh">视频全帧反推与剧本交付</span>
-              <span class="skill-slug">video-reverse-storyboard</span>
-            </div>
-          </div>
-          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#06">#06</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
-        </div>
-        <div class="skill-meta-row">
-          <span class="skill-io-pill" data-decrypt-text="Full Frame → Script">Full Frame → Script</span>
-        </div>
-        <p class="skill-summary">以持久账本全帧审阅画面并完整听析音轨，拒绝抽帧猜测，按摄影机视锥内可见构图还原拉片分镜与标准剧本。</p>
-      </a>
-
-      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="story" href="https://github.com/mariozhaofan-pixel/horror-dialogue" target="_blank" rel="noopener noreferrer">
-        <div class="skill-head">
-          <div class="skill-title-group">
-            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-chat-film"/></svg></span></span>
-            <div class="skill-title-stack">
-              <span class="skill-name-zh">恐怖对话短片引擎</span>
-              <span class="skill-slug">horror-dialogue</span>
-            </div>
-          </div>
-          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#07">#07</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
-        </div>
-        <div class="skill-meta-row">
-          <span class="skill-io-pill" data-decrypt-text="Dialogue → UI Film">Dialogue → UI Film</span>
-        </div>
-        <p class="skill-summary">将对白点子编译为聊天界面、朋友圈、群聊与手机录屏叙事悬疑短片，自带深色界面、打字拟音与本地渲染器。</p>
-      </a>
-
-      <!-- III. Character Boards, Scene Consistency & Visual Assets (5) -->
-      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="visual" href="https://github.com/mariozhaofan-pixel/scene-image-consistency-skill" target="_blank" rel="noopener noreferrer">
-        <div class="skill-head">
-          <div class="skill-title-group">
-            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-layers"/></svg></span></span>
-            <div class="skill-title-stack">
-              <span class="skill-name-zh">十机位场景一致性 Skill</span>
-              <span class="skill-slug">scene-image-consistency-skill</span>
-            </div>
-          </div>
-          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#08">#08</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
-        </div>
-        <div class="skill-meta-row">
-          <span class="skill-io-pill" data-decrypt-text="2×Anchor → 10 Cams">2×Anchor → 10 Cams</span>
-        </div>
-        <p class="skill-summary">基于双母图空间锚定与十个独立摄影机视角路由，锁定房间陈设、朝向与光影结构，确保跨镜头环境连续不穿帮。</p>
-      </a>
-
-      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="visual" href="https://github.com/mariozhaofan-pixel/four-grid-character-board" target="_blank" rel="noopener noreferrer">
-        <div class="skill-head">
-          <div class="skill-title-group">
-            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-grid"/></svg></span></span>
-            <div class="skill-title-stack">
-              <span class="skill-name-zh">四宫格角色设定板 Skill</span>
-              <span class="skill-slug">four-grid-character-board</span>
-            </div>
-          </div>
-          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#09">#09</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
-        </div>
-        <div class="skill-meta-row">
-          <span class="skill-io-pill" data-decrypt-text="4-View Identity Lock">4-View Identity Lock</span>
-        </div>
-        <p class="skill-summary">标准化高一致性四宫格角色定妆板工作流：统一中性影棚光比，一次锁定正面/侧颜骨相与正背面全身服装细节。</p>
-      </a>
-
-      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="visual" href="https://github.com/mariozhaofan-pixel/script-visual-asset-compiler" target="_blank" rel="noopener noreferrer">
-        <div class="skill-head">
-          <div class="skill-title-group">
-            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-bolt"/></svg></span></span>
-            <div class="skill-title-stack">
-              <span class="skill-name-zh">剧本视觉资产编译器</span>
-              <span class="skill-slug">script-visual-asset-compiler</span>
-            </div>
-          </div>
-          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#10">#10</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
-        </div>
-        <div class="skill-meta-row">
-          <span class="skill-io-pill" data-decrypt-text="Script → Asset Specs">Script → Asset Specs</span>
-        </div>
-        <p class="skill-summary">从分场剧本自动抽取并归并全剧角色、场景与关键道具清单，编译符合定妆与空间一致性规范的视觉资产提示词。</p>
-      </a>
-
-      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="visual" href="https://github.com/mariozhaofan-pixel/anime-to-real" target="_blank" rel="noopener noreferrer">
-        <div class="skill-head">
-          <div class="skill-title-group">
-            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-user-focus"/></svg></span></span>
-            <div class="skill-title-stack">
-              <span class="skill-name-zh">动漫转写实摄影人像</span>
-              <span class="skill-slug">anime-to-real</span>
-            </div>
-          </div>
-          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#11">#11</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
-        </div>
-        <div class="skill-meta-row">
-          <span class="skill-io-pill" data-decrypt-text="2D Cel → Real Portrait">2D Cel → Real Portrait</span>
-        </div>
-        <p class="skill-summary">将二次元或动漫角色转化为真实摄影级头肩肖像，在重建自然皮肤毛发材质的同时精准保留原角色五官辨识度。</p>
-      </a>
-
-      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="visual" href="https://github.com/mariozhaofan-pixel/grid-collage-tool" target="_blank" rel="noopener noreferrer">
-        <div class="skill-head">
-          <div class="skill-title-group">
-            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-grid"/></svg></span></span>
-            <div class="skill-title-stack">
-              <span class="skill-name-zh">宫格拼图与画幅精裁工具</span>
-              <span class="skill-slug">grid-collage-tool</span>
-            </div>
-          </div>
-          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#12">#12</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
-        </div>
-        <div class="skill-meta-row">
-          <span class="skill-io-pill" data-decrypt-text="Multi-Aspect Collage">Multi-Aspect Collage</span>
-        </div>
-        <p class="skill-summary">轻量级桌面拼图与构图裁切工具，支持拖拽多选参考图、自定义宫格布局、画幅焦点微调与高分辨率无损导出。</p>
-      </a>
-
-      <!-- IV. Sound Direction, Color Grading & Audio Tools (3) -->
-      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="post" href="https://github.com/mariozhaofan-pixel/slate-maple" target="_blank" rel="noopener noreferrer">
-        <div class="skill-head">
-          <div class="skill-title-group">
-            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-wave"/></svg></span></span>
-            <div class="skill-title-stack">
-              <span class="skill-name-zh">短片声音导演 · Slate MAPLE</span>
-              <span class="skill-slug">slate-maple · short-film-sound-director</span>
-            </div>
-          </div>
-          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#13">#13</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
-        </div>
-        <div class="skill-meta-row">
-          <span class="skill-io-pill" data-decrypt-text="ADR · Foley · SRT">ADR · Foley · SRT</span>
-        </div>
-        <p class="skill-summary">涵盖叙事留白设计、角色配音 ADR、环境动作拟音、MAPLE 声音总索引、分轨混音及实听校时的无标点 SRT 交付。</p>
-      </a>
-
-      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="post" href="https://github.com/mariozhaofan-pixel/reference-lut-generator" target="_blank" rel="noopener noreferrer">
-        <div class="skill-head">
-          <div class="skill-title-group">
-            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-palette"/></svg></span></span>
-            <div class="skill-title-stack">
-              <span class="skill-name-zh">参考色彩 LUT 生成器</span>
-              <span class="skill-slug">reference-lut-generator</span>
-            </div>
-          </div>
-          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#14">#14</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
-        </div>
-        <div class="skill-meta-row">
-          <span class="skill-io-pill" data-decrypt-text="Ref Frame → .cube LUT">Ref Frame → .cube LUT</span>
-        </div>
-        <p class="skill-summary">从参考影片或剧照提取色彩影调，自动解算可复用 <code class="inline-code">.cube</code> 3D LUT 并输出参考/原片/效果三栏实片对比包。</p>
-      </a>
-
-      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="post" href="https://github.com/mariozhaofan-pixel/mgg-to-mp3" target="_blank" rel="noopener noreferrer">
-        <div class="skill-head">
-          <div class="skill-title-group">
-            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-mic"/></svg></span></span>
-            <div class="skill-title-stack">
-              <span class="skill-name-zh">离线音频批量解码工具</span>
-              <span class="skill-slug">mgg-to-mp3</span>
-            </div>
-          </div>
-          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#15">#15</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
-        </div>
-        <div class="skill-meta-row">
-          <span class="skill-io-pill" data-decrypt-text="Local Batch Decoder">Local Batch Decoder</span>
-        </div>
-        <p class="skill-summary">Windows 免安装图形界面批量音频解码转 MP3 实用工具，纯本地离线处理，支持同名防覆盖保护与异常容错跳过。</p>
-      </a>
-
-      <!-- V. Publishing, Copyright Guard & Network Infra (3) -->
-      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="ops" href="https://github.com/mariozhaofan-pixel/douyin-publishing-cover" target="_blank" rel="noopener noreferrer">
-        <div class="skill-head">
-          <div class="skill-title-group">
-            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-douyin"/></svg></span></span>
-            <div class="skill-title-stack">
-              <span class="skill-name-zh">抖音发布包与双画幅封面</span>
-              <span class="skill-slug">douyin-publishing-cover</span>
-            </div>
-          </div>
-          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#16">#16</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
-        </div>
-        <div class="skill-meta-row">
-          <span class="skill-io-pill" data-decrypt-text="3:4 + 4:3 Dual Cover">3:4 + 4:3 Dual Cover</span>
-        </div>
-        <p class="skill-summary">从剧本、角色资产或成片推导系列视觉识别体系，四轮共创标题简介、Tag 及独立构图的 3:4 与 4:3 双封面。</p>
-      </a>
-
-      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="ops" href="https://github.com/mariozhaofan-pixel/douyin-rights-guard" target="_blank" rel="noopener noreferrer">
-        <div class="skill-head">
-          <div class="skill-title-group">
-            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-shield"/></svg></span></span>
-            <div class="skill-title-stack">
-              <span class="skill-name-zh">抖音原创维权守护</span>
-              <span class="skill-slug">douyin-rights-guard</span>
-            </div>
-          </div>
-          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#17">#17</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
-        </div>
-        <div class="skill-meta-row">
-          <span class="skill-io-pill" data-decrypt-text="Evidence &amp; Takedown">Evidence &amp; Takedown</span>
-        </div>
-        <p class="skill-summary">自动化整理原创权属截图，跨抖音、快手、B 站检索搬运侵权，批量生成画面对照证据与标准化维权统计材料。</p>
-      </a>
-
-      <a class="prox-card skill-card" data-anim-item data-tilt-max="3.6" data-cat="ops" href="https://github.com/mariozhaofan-pixel/dns-proxy-guard" target="_blank" rel="noopener noreferrer">
-        <div class="skill-head">
-          <div class="skill-title-group">
-            <span class="glass-icon porcelain-tile icon-tile"><span class="glass-icon-back" aria-hidden="true"></span><span class="glass-icon-front"><svg class="ico"><use href="#ico-cpu"/></svg></span></span>
-            <div class="skill-title-stack">
-              <span class="skill-name-zh">DNS 与 WebRTC 双项防漏验收</span>
-              <span class="skill-slug">dns-proxy-guard</span>
-            </div>
-          </div>
-          <span class="skill-head-right"><span class="skill-idx-tag" data-decrypt-text="#18">#18</span><svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg></span>
-        </div>
-        <div class="skill-meta-row">
-          <span class="skill-io-pill" data-decrypt-text="DNS / WebRTC Audit">DNS / WebRTC Audit</span>
-        </div>
-        <p class="skill-summary">检测并修复 Clash Verge / Mihomo 环境下的 DNS、WebRTC 与 UDP 泄漏，结合真实出口与连接链核实跨节点分流保护。</p>
-      </a>
-
-      <div class="skills-empty" id="skillsEmptyHint">未找到匹配的 Skill 仓库，请清空筛选词重试</div>
-    </div>
+    <div id="zfSkillsExplorerRoot"></div>
   </section>
 
   <!-- ==================== 04. 60fps Curved Arc Cinema Gallery (8 Viral Douyin Works + 8 Xinpianchang Commercial Credits) ==================== -->
@@ -3332,85 +2851,12 @@
       <a href="https://www.xinpianchang.com/u11257154" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;white-space:nowrap;">查看全部 17 部实拍作品 ↗</a>
     </div>
 
-    <!-- ReactBits TrueFocus 4-Column Delivery Axioms Ribbon -->
-    <div class="axioms-ribbon" id="axiomsTrueFocusWrap" data-anim-content>
-      <div class="true-focus-frame" id="axiomsTrueFocus" data-true-focus aria-hidden="true">
-        <span class="tf-corner tl"></span>
-        <span class="tf-corner tr"></span>
-        <span class="tf-corner bl"></span>
-        <span class="tf-corner br"></span>
-      </div>
-      <div class="axiom-cell is-tf-focused" data-axiom-idx="0">
-        <strong><span class="axiom-idx">01</span>单变量精确窄修</strong>
-        换装则严守骨相与光线，改词则保留动作因果，绝不无故推翻已过审镜头。
-      </div>
-      <div class="axiom-cell" data-axiom-idx="1">
-        <strong><span class="axiom-idx">02</span>参考图职责解耦</strong>
-        严格隔离面部、服装姿态与空间环境参考职责，从源头切断多图混取漂移。
-      </div>
-      <div class="axiom-cell" data-axiom-idx="2">
-        <strong><span class="axiom-idx">03</span>物理透视高于磨皮</strong>
-        区分画面裁切与重架摄影机位，优先修正遮挡关系、视线轴线与真实光比。
-      </div>
-      <div class="axiom-cell" data-axiom-idx="3">
-        <strong><span class="axiom-idx">04</span>同素材成片率选型</strong>
-        拒绝脱离场景的空洞跑分，在真实剧集素材上按动作自洽度与返修工时选型。
-      </div>
-    </div>
+    <!-- ReactBits 4-Panel Interactive AccordionGallery Director Delivery Axioms -->
+    <div id="zfAxiomsAccordionRoot"></div>
 
-    <!-- ReactBits Gaussian Proximity-Magnification Contact Dock with Floating Tooltips -->
-    <div id="contact" class="connect-strip" data-anim-content>
-      <div>
-        <div class="connect-copy-title">开放技术交流、团队岗位沟通与项目合作</div>
-        <div class="connect-copy-sub">AIGC 导演 · AI 影视工作流研发 · Skill / Agent 工程岗位与管线定制</div>
-      </div>
-
-      <div class="mag-dock" id="magDock" data-rb-dock>
-        <button type="button" class="dock-item" data-copy="mariozhaofan@gmail.com">
-          <span class="dock-tooltip" aria-hidden="true">点击复制直联邮箱</span>
-          <div>
-            <span class="dock-k">Email · 点击复制</span>
-            <span class="dock-v copy-lbl">mariozhaofan@gmail.com</span>
-          </div>
-          <svg class="ico" style="color:var(--accent);"><use href="#ico-copy"/></svg>
-        </button>
-
-        <button type="button" class="dock-item" data-copy="MARIOZHAOFAN">
-          <span class="dock-tooltip" aria-hidden="true">点击复制微信号</span>
-          <div>
-            <span class="dock-k">WeChat · 点击复制</span>
-            <span class="dock-v copy-lbl">MARIOZHAOFAN</span>
-          </div>
-          <svg class="ico" style="color:var(--accent);"><use href="#ico-copy"/></svg>
-        </button>
-
-        <a class="dock-item" href="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" target="_blank" rel="noopener noreferrer">
-          <span class="dock-tooltip" aria-hidden="true">抖音 138.9万获赞 · 35部AI短片</span>
-          <div>
-            <span class="dock-k">Douyin · AI成片</span>
-            <span class="dock-v">@晚上睡不赵</span>
-          </div>
-          <svg class="ico" style="color:var(--accent);"><use href="#ico-arrow-up-right"/></svg>
-        </a>
-
-        <a class="dock-item" href="https://www.xinpianchang.com/u11257154" target="_blank" rel="noopener noreferrer">
-          <span class="dock-tooltip" aria-hidden="true">新片场实名制片人 · 17部商业代表作</span>
-          <div>
-            <span class="dock-k">新片场 · 17部实拍</span>
-            <span class="dock-v">赵立豪</span>
-          </div>
-          <svg class="ico" style="color:var(--accent);"><use href="#ico-arrow-up-right"/></svg>
-        </a>
-
-        <a class="dock-item" href="https://github.com/mariozhaofan-pixel" target="_blank" rel="noopener noreferrer">
-          <span class="dock-tooltip" aria-hidden="true">GitHub · 19个公开开源仓库</span>
-          <div>
-            <span class="dock-k">GitHub · 19 Repos</span>
-            <span class="dock-v">@mariozhaofan-pixel</span>
-          </div>
-          <svg class="ico" style="color:var(--accent);"><use href="#ico-arrow-up-right"/></svg>
-        </a>
-      </div>
+    <!-- ReactBits Cosine-Squared Spring Magnification Contact Dock & Studio Colophon -->
+    <div id="contact">
+      <div id="zfContactDockRoot"></div>
     </div>
 
     <footer class="foot">
@@ -3479,25 +2925,31 @@
     return Promise.resolve(fallbackCopy(val));
   }
 
-  // Tactile In-Place State Morphing Copy Buttons
-  document.querySelectorAll("[data-copy]").forEach((el) => {
-    el.addEventListener("click", async () => {
-      const v = el.getAttribute("data-copy") || "";
-      const ok = await copyText(v);
-      showToast(ok ? `已复制 ${v}` : `请手动复制：${v}`);
-      const lbl = el.querySelector(".copy-lbl");
-      if (ok && lbl && !el.dataset.copyBusy) {
-        const orig = lbl.textContent;
-        el.dataset.copyBusy = "1";
-        el.classList.add("copied-flash");
-        lbl.textContent = `已复制 ✓`;
-        setTimeout(() => {
-          lbl.textContent = orig;
-          el.classList.remove("copied-flash");
-          delete el.dataset.copyBusy;
-        }, 1650);
-      }
-    });
+  // Global Copy Helper + Delegated Tactile In-Place State Morphing Copy Buttons
+  window.zfCopyText = async function(val, triggerEl) {
+    if (!val) return false;
+    const ok = await copyText(val);
+    showToast(ok ? `已复制 ${val}` : `请手动复制：${val}`);
+    if (ok && triggerEl && !triggerEl.dataset.copyBusy) {
+      triggerEl.dataset.copyBusy = "1";
+      triggerEl.classList.add("copied-flash");
+      const lbl = triggerEl.querySelector(".copy-lbl");
+      const orig = lbl ? lbl.textContent : "";
+      if (lbl) lbl.textContent = "已复制 ✓";
+      setTimeout(() => {
+        if (lbl) lbl.textContent = orig;
+        triggerEl.classList.remove("copied-flash");
+        delete triggerEl.dataset.copyBusy;
+      }, 1650);
+    }
+    return ok;
+  };
+
+  document.addEventListener("click", (e) => {
+    const el = e.target && e.target.closest ? e.target.closest("[data-copy]") : null;
+    if (!el) return;
+    const v = el.getAttribute("data-copy") || "";
+    if (v) window.zfCopyText(v, el);
   });
 
   // Top Optical Scroll Hairline (Single-Node GPU Compositor Transform, Zero :root RecalcStyle!)
@@ -3783,218 +3235,6 @@
   }
   mountAnimatedContentEngine();
 
-  // 3. ReactBits SpotlightCard (Pointer + Mobile Ambient Orbital Cruise) + TiltedCard (±5deg Desktop Spring) + Magnetic Pull + Dock
-  const finePointer = window.matchMedia("(pointer: fine)").matches;
-  const proxGrids = Array.from(document.querySelectorAll("[data-proximity-grid]")).map((grid, gIdx) => ({
-    grid,
-    cards: Array.from(grid.querySelectorAll(".prox-card")),
-    cardBoxes: [],
-    gw: 0,
-    gh: 0,
-    hovered: false,
-    inView: gIdx === 0,
-    phase: gIdx * 2.1
-  }));
-
-  function cacheProxGridMetrics() {
-    for (const g of proxGrids) {
-      g.gw = g.grid.offsetWidth;
-      g.gh = g.grid.offsetHeight;
-      g.cardBoxes = g.cards.map((c) => ({
-        card: c,
-        ox: c.offsetLeft,
-        oy: c.offsetTop,
-        vis: c.style.display !== "none"
-      }));
-    }
-  }
-  requestAnimationFrame(cacheProxGridMetrics);
-  window.addEventListener("resize", cacheProxGridMetrics, { passive: true });
-  window.addEventListener("load", cacheProxGridMetrics, { once: true });
-
-  if ("IntersectionObserver" in window && proxGrids.length) {
-    const gio = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        const found = proxGrids.find((g) => g.grid === en.target);
-        if (found) found.inView = en.isIntersecting;
-      });
-    }, { threshold: 0.02 });
-    proxGrids.forEach((g) => gio.observe(g.grid));
-  }
-
-  proxGrids.forEach((g) => {
-    if (finePointer) {
-      g.grid.addEventListener("pointerenter", () => {
-        g.hovered = true;
-        cacheProxGridMetrics();
-      }, { passive: true });
-      g.grid.addEventListener("pointerleave", () => { g.hovered = false; }, { passive: true });
-      g.grid.addEventListener("pointermove", (e) => {
-        g.hovered = true;
-        const gr = g.grid.getBoundingClientRect();
-        const gx = e.clientX - gr.left;
-        const gy = e.clientY - gr.top;
-        for (const cb of g.cardBoxes) {
-          if (!cb.vis) continue;
-          cb.card.style.setProperty("--sx", `${(gx - cb.ox).toFixed(1)}px`);
-          cb.card.style.setProperty("--sy", `${(gy - cb.oy).toFixed(1)}px`);
-        }
-      }, { passive: true });
-    }
-  });
-
-  if (finePointer && !reducedMotion) {
-    // Subtle magnetic response on primary buttons only (restrained amplitude)
-    document.querySelectorAll("[data-magnetic]").forEach((btn) => {
-      btn.addEventListener("pointermove", (e) => {
-        if (window.innerWidth <= 960) return;
-        const r = btn.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width * 0.5)) * 0.10;
-        const dy = (e.clientY - (r.top + r.height * 0.5)) * 0.14;
-        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 0.8).toFixed(1)}px, 0)`;
-      });
-      btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
-    });
-
-    // Subtle micro-parallax on ZFilm Workbench optical photograph only
-    const optCard = $("studioOpticalCard");
-    if (optCard) {
-      const optImg = optCard.querySelector("img");
-      optCard.addEventListener("pointermove", (e) => {
-        if (window.innerWidth <= 960) return;
-        const r = optCard.getBoundingClientRect();
-        const nx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
-        const ny = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
-        if (optImg) optImg.style.transform = `scale(1.04) translate3d(${(-nx * 6).toFixed(1)}px, ${(-ny * 4.5).toFixed(1)}px, 0)`;
-      }, { passive: true });
-      optCard.addEventListener("pointerleave", () => {
-        if (optImg) optImg.style.transform = "";
-      }, { passive: true });
-    }
-  }
-
-  // Helper: ReactBits TrueFocus 4-Corner Optical Reticle Positioner
-  function syncTrueFocusReticle(container, frame, targetEl, pad) {
-    if (!container || !frame || !targetEl) return;
-    const w = targetEl.offsetWidth;
-    const h = targetEl.offsetHeight;
-    if (w < 6 || h < 6) return;
-    const p = pad !== undefined ? pad : 2.5;
-    const x = Math.max(0, targetEl.offsetLeft - p);
-    const y = Math.max(0, targetEl.offsetTop - p);
-    const maxW = Math.max(w, container.scrollWidth - x);
-    const fw = Math.min(w + p * 2, maxW);
-    const fh = h + p * 2;
-    frame.style.width = `${fw.toFixed(1)}px`;
-    frame.style.height = `${fh.toFixed(1)}px`;
-    frame.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-    frame.classList.add("is-ready");
-  }
-
-  // 4. Auto-Cycling Interactive ZFilm 5-Step Pipeline Deck + ReactBits TrueFocus Reticle
-  const PIPELINE_STEPS = [
-    {
-      title: "中文剧本结构打磨与场景表演质感校验",
-      body: "内置最新版爆款编剧方法卡与自动格式校验器，从一句钩子或大纲推演人物弧光、潜台词博弈与可拍动作调度。",
-      meta: "Screenplay Compiler · v24",
-      badge: "01 · Screenplay Structure & Subtext"
-    },
-    {
-      title: "全剧实名资产台账与项目设定维基沉淀",
-      body: "自动从剧本抽取角色骨相、服装演变、核心场景与关键道具建立结构化维基，跨场次生成持续锁定身份锚点。",
-      meta: "Project Wiki & Ledger",
-      badge: "02 · Canonical Identity Wiki"
-    },
-    {
-      title: "零文字三格角色板与六层 CV 防漂移遮挡",
-      body: "一键生成左大头 + 中正面全身 + 右背面全身定妆板，自动运行六层 CV 算法精准遮挡中间正面小头，消除多图参考冲突。",
-      meta: "6-Layer CV Head Mask",
-      badge: "03 · 6-Layer CV Anti-Drift Mask"
-    },
-    {
-      title: "双模联席圆桌会审与五栏导演分镜编译",
-      body: "主创编导席与联席监制席独立提案、交叉挑刺视线轴线与动机漏洞后合议定稿，结合 1360+ 知识卡直出五栏视频分镜。",
-      meta: "Astra 6.3 × Opus 5.5 · v44",
-      badge: "04 · Dual-Model 5-Col Storyboard"
-    },
-    {
-      title: "段落级版本锁定（v1 → v2）与无损局部返修",
-      body: "勾选任意单段或多段分镜定点返修，自动维护历史版本快照与全集总合稿重算，彻底解决“改一镜毁全片”痛点。",
-      meta: "Delta Version Lock",
-      badge: "05 · Lossless Delta Version Lock"
-    }
-  ];
-
-  const stepper = $("pipelineStepper");
-  const pipelineTF = $("pipelineTrueFocus");
-  const detailPane = $("stepDetailPane");
-  const studioIsland = $("studioIsland");
-  const stepButtons = stepper ? Array.from(stepper.querySelectorAll(".step-node")) : [];
-  let activeStep = 0;
-  let hoveredStep = -1;
-  let studioHovered = false;
-
-  function focusPipelineReticle(stepIdx, centerScroll) {
-    const targetBtn = stepButtons[stepIdx];
-    if (!stepper || !targetBtn) return;
-    stepButtons.forEach((b, i) => b.classList.toggle("is-tf-focused", i === stepIdx));
-    syncTrueFocusReticle(stepper, pipelineTF, targetBtn, 2.5);
-    if (centerScroll && stepper.scrollWidth > stepper.clientWidth + 4) {
-      const targetLeft = Math.max(0, targetBtn.offsetLeft - (stepper.clientWidth - targetBtn.offsetWidth) * 0.5);
-      stepper.scrollTo({ left: targetLeft, behavior: reducedMotion ? "auto" : "smooth" });
-    }
-  }
-
-  function selectPipelineStep(idx, userTriggered) {
-    activeStep = ((idx % PIPELINE_STEPS.length) + PIPELINE_STEPS.length) % PIPELINE_STEPS.length;
-    const info = PIPELINE_STEPS[activeStep];
-    stepButtons.forEach((b, i) => {
-      const on = i === activeStep;
-      b.classList.remove("active");
-      if (on) {
-        void b.offsetWidth;
-        b.classList.add("active");
-      }
-      b.setAttribute("aria-selected", on ? "true" : "false");
-    });
-    focusPipelineReticle(hoveredStep >= 0 ? hoveredStep : activeStep, Boolean(userTriggered));
-    if ($("studioOpticalBadge") && info.badge) {
-      $("studioOpticalBadge").textContent = info.badge;
-    }
-    if (detailPane) {
-      detailPane.classList.add("switching");
-      setTimeout(() => {
-        if ($("stepDetailTitle")) $("stepDetailTitle").textContent = info.title;
-        if ($("stepDetailBody")) $("stepDetailBody").textContent = info.body;
-        if ($("stepDetailMeta")) $("stepDetailMeta").textContent = info.meta;
-        detailPane.classList.remove("switching");
-      }, 115);
-    }
-  }
-
-  if (stepper && stepButtons.length) {
-    stepButtons.forEach((btn, i) => {
-      btn.addEventListener("click", () => selectPipelineStep(i, true));
-    });
-  }
-  if (studioIsland) {
-    studioIsland.addEventListener("pointerenter", () => { studioHovered = true; });
-    studioIsland.addEventListener("pointerleave", () => { studioHovered = false; });
-    if (!reducedMotion) {
-      setInterval(() => {
-        if (!studioHovered && !document.hidden) selectPipelineStep(activeStep + 1, false);
-      }, 4600);
-    }
-  }
-
-  // 5. Scroll-Safe Pill Glider + AnimatedContent Tab Re-Stagger for 18 Open-Source Skills
-  const filterBar = $("skillFilterBar");
-  const filterGlider = $("filterGlider");
-  const skillCards = Array.from(document.querySelectorAll("#skillsGrid .skill-card"));
-  const inlineSearch = $("skillInlineSearch");
-  const emptyHint = $("skillsEmptyHint");
-  let currentCat = "all";
-
   function syncRailGlider(railEl, gliderEl, centerScroll) {
     if (!railEl || !gliderEl) return;
     const activeTab = railEl.querySelector(".filter-tab.active");
@@ -4008,59 +3248,6 @@
       const targetLeft = Math.max(0, activeTab.offsetLeft - (railEl.clientWidth - w) * 0.5);
       railEl.scrollTo({ left: targetLeft, behavior: reducedMotion ? "auto" : "smooth" });
     }
-  }
-
-  function applySkillFilters(animate) {
-    const q = (inlineSearch ? inlineSearch.value : "").trim().toLowerCase();
-    let shown = 0;
-    skillCards.forEach((card) => {
-      const catMatch = currentCat === "all" || card.getAttribute("data-cat") === currentCat;
-      const textMatch = !q || card.textContent.toLowerCase().includes(q);
-      card.classList.remove("tab-switching-in");
-      if (card._tabTimer) {
-        clearTimeout(card._tabTimer);
-        card._tabTimer = null;
-      }
-      if (catMatch && textMatch) {
-        card.style.display = "flex";
-        card.classList.add("item-visible", "item-settled");
-        if (animate && !reducedMotion) {
-          const sIdx = Math.min(shown, 10);
-          card.style.setProperty("--stagger-idx", String(sIdx));
-          card.classList.remove("item-settled");
-          void card.offsetWidth;
-          card.classList.add("tab-switching-in");
-          card._tabTimer = setTimeout(() => {
-            card.classList.remove("tab-switching-in");
-            card.classList.add("item-settled");
-          }, 560 + sIdx * 54);
-        }
-        shown++;
-      } else {
-        card.style.display = "none";
-      }
-    });
-    if (emptyHint) emptyHint.style.display = shown === 0 ? "block" : "none";
-    cacheProxGridMetrics();
-    updateScrollProgress(true);
-    refreshNavSectionOffsets();
-  }
-
-  if (filterBar) {
-    filterBar.querySelectorAll(".filter-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        currentCat = btn.getAttribute("data-cat") || "all";
-        filterBar.querySelectorAll(".filter-tab").forEach((b) => b.classList.toggle("active", b === btn));
-        syncRailGlider(filterBar, filterGlider, true);
-        applySkillFilters(true);
-      });
-    });
-    window.addEventListener("resize", () => syncRailGlider(filterBar, filterGlider, false), { passive: true });
-    requestAnimationFrame(() => syncRailGlider(filterBar, filterGlider, false));
-    setTimeout(() => syncRailGlider(filterBar, filterGlider, false), 160);
-  }
-  if (inlineSearch) {
-    inlineSearch.addEventListener("input", () => applySkillFilters(false));
   }
 
   // 6. 60fps Physical-Inertia Curved Arc Cinema Gallery (React Bits Circular Gallery Spec: bend=3, itemAspect=0.78, gap=0.26, wave=1, snap=true, intro=true)
@@ -4686,18 +3873,27 @@
   startArcPhysicsLoop();
 
   // Dual-Track Switcher (Douyin Viral AI Works [8] <-> Xinpianchang Commercial Credits [17])
+  window.zfSwitchWorksTrack = function(trackKey) {
+    const tr = trackKey === "xpc" ? "xpc" : "aigc";
+    if (tr === arcState.trackKey) return;
+    if (workTrackBar) {
+      workTrackBar.querySelectorAll(".filter-tab").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-wtrack") === tr);
+      });
+      syncRailGlider(workTrackBar, workTrackGlider, true);
+    }
+    if (aigcStrip) aigcStrip.classList.toggle("show", tr === "aigc");
+    if (xpcStrip) xpcStrip.classList.toggle("show", tr === "xpc");
+    buildArcTrackDOM(tr, true);
+    updateScrollProgress(true);
+    refreshNavSectionOffsets();
+  };
+
   if (workTrackBar) {
     workTrackBar.querySelectorAll(".filter-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         const tr = btn.getAttribute("data-wtrack") || "aigc";
-        if (tr === arcState.trackKey) return;
-        workTrackBar.querySelectorAll(".filter-tab").forEach((b) => b.classList.toggle("active", b === btn));
-        syncRailGlider(workTrackBar, workTrackGlider, true);
-        if (aigcStrip) aigcStrip.classList.toggle("show", tr === "aigc");
-        if (xpcStrip) xpcStrip.classList.toggle("show", tr === "xpc");
-        buildArcTrackDOM(tr, true);
-        updateScrollProgress(true);
-        refreshNavSectionOffsets();
+        window.zfSwitchWorksTrack(tr);
       });
     });
     window.addEventListener("resize", () => syncRailGlider(workTrackBar, workTrackGlider, false), { passive: true });
@@ -4706,21 +3902,41 @@
   }
 
   // 7. Cmd+K / Ctrl+K Quick Command Palette (All 19 Public Repos + All 16 Direct Video Works + Contacts)
+  const CMD_SKILLS = [
+    ["#01 · 导演 Seedance Prompt", "director-seedance-prompt"],
+    ["#02 · 翻唱表演导演", "cover-performance-director"],
+    ["#03 · 单品展示 TVC 导演", "product-showcase-tvc-seedance-prompt"],
+    ["#04 · 通用变身与变形导演", "universal-transformation-director"],
+    ["#05 · 爆款编剧 Skill", "screenplay-generator-skill"],
+    ["#06 · 视频全帧反推与剧本交付", "video-reverse-storyboard"],
+    ["#07 · 恐怖对话短片引擎", "horror-dialogue"],
+    ["#08 · 十机位场景一致性 Skill", "scene-image-consistency-skill"],
+    ["#09 · 四宫格角色设定板 Skill", "four-grid-character-board"],
+    ["#10 · 剧本视觉资产编译器", "script-visual-asset-compiler"],
+    ["#11 · 动漫转写实摄影人像", "anime-to-real"],
+    ["#12 · 宫格拼图与画幅精裁工具", "grid-collage-tool"],
+    ["#13 · 短片声音导演 · Slate MAPLE", "slate-maple"],
+    ["#14 · 参考色彩 LUT 生成器", "reference-lut-generator"],
+    ["#15 · 离线音频批量解码工具", "mgg-to-mp3"],
+    ["#16 · 抖音发布包与双画幅封面", "douyin-publishing-cover"],
+    ["#17 · 抖音原创维权守护", "douyin-rights-guard"],
+    ["#18 · DNS 与 WebRTC 双项防漏验收", "dns-proxy-guard"]
+  ];
   const cmdkMask = $("cmdkMask");
   const cmdkInput = $("cmdkInput");
   const cmdkList = $("cmdkList");
   const CMD_ITEMS = [
-    { label: "进入 ZFilm 影视创作台", sub: "/studio", run: () => $("navStudioBtn") && $("navStudioBtn").click() },
+    { label: "进入 ZFilm 影视创作台", sub: "/studio", run: () => $("navStudioBtn") ? $("navStudioBtn").click() : (window.location.href = "/studio") },
     { label: "访问抖音主页 · 138.9万获赞 (@晚上睡不赵)", sub: "douyin.com · MARIOZHAOFAN", run: () => window.open("https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU", "_blank") },
     { label: "访问新片场主页 · 17 部实拍商业代表作 (赵立豪)", sub: "xinpianchang.com/u11257154", run: () => window.open("https://www.xinpianchang.com/u11257154", "_blank") },
-    { label: "复制邮箱 mariozhaofan@gmail.com", sub: "Copy Email", run: () => copyText("mariozhaofan@gmail.com").then(() => showToast("已复制 mariozhaofan@gmail.com")) },
-    { label: "复制微信 MARIOZHAOFAN", sub: "Copy WeChat", run: () => copyText("MARIOZHAOFAN").then(() => showToast("已复制 MARIOZHAOFAN")) },
+    { label: "复制邮箱 mariozhaofan@gmail.com", sub: "Copy Email", run: () => window.zfCopyText("mariozhaofan@gmail.com") },
+    { label: "复制微信 MARIOZHAOFAN", sub: "Copy WeChat", run: () => window.zfCopyText("MARIOZHAOFAN") },
     { label: "访问 GitHub 主页 (@mariozhaofan-pixel)", sub: "19 Public Repos", run: () => window.open("https://github.com/mariozhaofan-pixel?tab=repositories", "_blank") },
     { label: "00 · ZFilm AI 影视创作台主仓库", sub: "zfilm", run: () => window.open("https://github.com/mariozhaofan-pixel/zfilm", "_blank") },
-    ...skillCards.map((t) => ({
-      label: `${t.querySelector(".skill-idx-tag")?.textContent || ""} · ${t.querySelector(".skill-name-zh")?.textContent || ""}`,
-      sub: t.querySelector(".skill-slug")?.textContent || "Skill Repo",
-      run: () => window.open(t.href, "_blank")
+    ...CMD_SKILLS.map(([lbl, slug]) => ({
+      label: lbl,
+      sub: slug,
+      run: () => window.open(`https://github.com/mariozhaofan-pixel/${slug}`, "_blank")
     })),
     ...ARC_TRACKS.aigc.map((w) => ({
       label: `抖音原片 · ${w.title}`,
@@ -4767,8 +3983,12 @@
     }
   }
   function closeCmdk() { if (cmdkMask) cmdkMask.classList.remove("open"); }
+  window.zfOpenCmdk = openCmdk;
 
-  if ($("cmdkOpenBtn")) $("cmdkOpenBtn").addEventListener("click", openCmdk);
+  document.addEventListener("click", (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest("#cmdkOpenBtn") : null;
+    if (btn) openCmdk();
+  });
   if (cmdkMask) cmdkMask.addEventListener("click", (e) => { if (e.target === cmdkMask) closeCmdk(); });
   if (cmdkInput) {
     cmdkInput.addEventListener("input", () => {
@@ -4796,162 +4016,21 @@
     }
   });
 
-  // 8. Zero-Jank OffscreenCanvas Web Worker Launcher (Probes Offscreen WebGL2 + Mobile High-DPR Cap + Instant Fallback)
-  function mountOffscreenOptics() {
-    const canvas = $("zfHeroSculpture");
-    const atrium = $("heroAtrium");
-    if (!canvas) return;
-    const getDpr = () => {
-      const raw = window.devicePixelRatio || 1;
-      return window.innerWidth <= 768 ? Math.min(raw, 1.4) : Math.min(raw, 1.75);
-    };
-    const markReady = () => {
-      canvas.classList.add("is-ready");
-      if (atrium) atrium.classList.add("webgl-live");
-    };
-
-    const bindInteractions = (send) => {
-      let dragging = false, pid = null, lx = 0, ly = 0, sx0 = 0, sy0 = 0;
-      window.addEventListener("pointermove", (e) => {
-        send({ type: "pointer", x: (e.clientX / Math.max(1, window.innerWidth)) - 0.5, y: (e.clientY / Math.max(1, window.innerHeight)) - 0.5 });
-      }, { passive: true });
-      canvas.addEventListener("pointerenter", () => send({ type: "hover", v: 1 }), { passive: true });
-      canvas.addEventListener("pointerleave", () => send({ type: "hover", v: 0 }), { passive: true });
-      canvas.addEventListener("pointerdown", (e) => {
-        if (e.button !== 0 && e.pointerType === "mouse") return;
-        dragging = true; pid = e.pointerId; lx = sx0 = e.clientX; ly = sy0 = e.clientY;
-        const r = canvas.getBoundingClientRect();
-        const nx = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
-        const ny = (e.clientY - r.top) / Math.max(1, r.height);
-        try { canvas.setPointerCapture(e.pointerId); } catch {}
-        send({ type: "dragStart", x: nx, y: ny });
-      });
-      canvas.addEventListener("pointermove", (e) => {
-        if (!dragging || e.pointerId !== pid) return;
-        send({ type: "dragMove", dx: e.clientX - lx, dy: e.clientY - ly });
-        lx = e.clientX; ly = e.clientY;
-      });
-      const endDrag = (e) => {
-        if (!dragging || (pid !== null && e && e.pointerId !== undefined && e.pointerId !== pid)) return;
-        const moved = e && e.clientX !== undefined ? Math.hypot(e.clientX - sx0, e.clientY - sy0) : 99;
-        dragging = false; pid = null; send({ type: "dragEnd" });
-        if (moved < 8) {
-          const r = canvas.getBoundingClientRect();
-          const nx = e && e.clientX !== undefined ? ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1 : 0;
-          const ny = e && e.clientY !== undefined ? (e.clientY - r.top) / Math.max(1, r.height) : 0.5;
-          send({ type: "pulse", x: nx, y: ny });
-        }
-      };
-      canvas.addEventListener("pointerup", endDrag);
-      canvas.addEventListener("pointercancel", endDrag);
-      window.addEventListener("pointerup", endDrag, { passive: true });
-      canvas.addEventListener("click", (e) => {
-        const r = canvas.getBoundingClientRect();
-        const nx = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
-        const ny = (e.clientY - r.top) / Math.max(1, r.height);
-        send({ type: "pulse", x: nx, y: ny });
-      });
-      window.addEventListener("scroll", () => {
-        send({ type: "scroll", v: Math.min(1, Math.max(0, window.scrollY / cachedMaxScroll)) });
-      }, { passive: true });
-
-      let inView = true;
-      if ("IntersectionObserver" in window) {
-        const cio = new IntersectionObserver((entries) => {
-          entries.forEach((en) => {
-            if (en.target === canvas) { inView = en.isIntersecting; send({ type: "vis", hidden: document.hidden, inView }); }
-          });
-        }, { threshold: 0.01 });
-        cio.observe(canvas);
-      }
-      document.addEventListener("visibilitychange", () => send({ type: "vis", hidden: document.hidden, inView }));
-      if ("ResizeObserver" in window) {
-        const ro = new ResizeObserver(() => send({
-          type: "resize",
-          width: canvas.clientWidth || 360,
-          height: canvas.clientHeight || 185,
-          dpr: getDpr()
-        }));
-        ro.observe(canvas);
-      }
-    };
-
-    // Probe OffscreenCanvas WebGL2 support BEFORE calling transferControlToOffscreen() so fallback is never blocked
-    let canOffscreenGL2 = false;
-    if (typeof OffscreenCanvas === "function" && typeof canvas.transferControlToOffscreen === "function" && typeof Worker === "function") {
-      try {
-        const probe = new OffscreenCanvas(2, 2);
-        canOffscreenGL2 = Boolean(probe.getContext("webgl2"));
-      } catch {
-        canOffscreenGL2 = false;
-      }
-    }
-
-    if (canOffscreenGL2) {
-      try {
-        const off = canvas.transferControlToOffscreen();
-        const worker = new Worker("/assets/zfilm_optics_worker.js?v=12.0");
-        worker.onmessage = (ev) => { if (ev.data && ev.data.type === "ready") markReady(); };
-        worker.postMessage({
-          type: "init",
-          canvas: off,
-          width: canvas.clientWidth || 360,
-          height: canvas.clientHeight || 185,
-          dpr: getDpr(),
-          reduced: reducedMotion
-        }, [off]);
-        bindInteractions((msg) => worker.postMessage(msg));
-        return;
-      } catch {}
-    }
-
-    const s = document.createElement("script");
-    s.src = "/assets/zfilm_optics_worker.js?v=12.0";
-    s.async = true;
-    s.onload = () => {
-      if (typeof window.__bootZFilmOpticsFallback !== "function") return;
-      const eng = window.__bootZFilmOpticsFallback(canvas, markReady);
-      if (!eng) return;
-      eng.state.reduced = reducedMotion;
-      eng.applySize(canvas.clientWidth || 360, canvas.clientHeight || 185, getDpr());
-      eng.start();
-      bindInteractions((m) => {
-        const st = eng.state;
-        if (m.type === "resize") eng.applySize(m.width, m.height, m.dpr);
-        else if (m.type === "pointer") { st.targetPx = m.x; st.targetPy = m.y; }
-        else if (m.type === "hover") {
-          const nh = m.v ? 1 : 0;
-          if (nh === 1 && st.targetHover === 0 && typeof eng.pulse === "function") eng.pulse(0.32);
-          st.targetHover = nh;
-        }
-        else if (m.type === "pulse") { if (typeof eng.pulse === "function") eng.pulse(1.0, m.x, m.y); }
-        else if (m.type === "dragStart") {
-          st.dragging = true; st.targetHover = 1;
-          if (typeof eng.pulse === "function") eng.pulse(0.76, m.x, m.y);
-        }
-        else if (m.type === "dragMove") { st.targetDragY += m.dx * 0.008; st.targetDragX = Math.max(-0.85, Math.min(0.85, st.targetDragX + m.dy * 0.007)); }
-        else if (m.type === "dragEnd") { st.dragging = false; st.targetDragX = 0; st.targetDragY = 0; }
-        else if (m.type === "scroll") st.targetScroll = m.v;
-        else if (m.type === "vis") { st.hidden = Boolean(m.hidden); if (m.inView !== undefined) st.inView = Boolean(m.inView); }
-      });
-    };
-    document.head.appendChild(s);
-  }
-  mountOffscreenOptics();
-
-  // 9. Unified Live Maintenance State Sync
-  let isMaint = Boolean(window.__ZFILM_MAINTENANCE__ && window.__ZFILM_MAINTENANCE__.active);
+  // 8. Unified Live Maintenance State Sync (Delegated for Dynamically Mounted v13 ReactBits Controls)
+  let currentMaintObj = window.__ZFILM_MAINTENANCE__ || { active: false };
+  let isMaint = Boolean(currentMaintObj && currentMaintObj.active);
 
   function applyMaintenanceUI(maintObj) {
-    isMaint = Boolean(maintObj && maintObj.active);
+    if (maintObj) currentMaintObj = maintObj;
+    isMaint = Boolean(currentMaintObj && currentMaintObj.active);
     const wrap = $("maintNoticeWrap");
     if (wrap) wrap.classList.toggle("active", isMaint);
-    if (isMaint && maintObj) {
-      if (maintObj.public_title && $("maintBannerHeading")) {
-        $("maintBannerHeading").textContent = `ZFilm 在线创作台 · ${maintObj.public_title}（暂停在线登录）`;
+    if (isMaint && currentMaintObj) {
+      if (currentMaintObj.public_title && $("maintBannerHeading")) {
+        $("maintBannerHeading").textContent = `ZFilm 在线创作台 · ${currentMaintObj.public_title}（暂停在线登录）`;
       }
-      if (maintObj.public_message && $("maintBannerText")) {
-        $("maintBannerText").textContent = `${maintObj.public_message} 维护期间欢迎直接浏览本页原创作品与全部 19 个公开开源仓库，或拉取代码本地部署。`;
+      if (currentMaintObj.public_message && $("maintBannerText")) {
+        $("maintBannerText").textContent = `${currentMaintObj.public_message} 维护期间欢迎直接浏览本页原创作品与全部 19 个公开开源仓库，或拉取代码本地部署。`;
       }
     }
     const studioBtns = [
@@ -4967,20 +4046,18 @@
       if (lbl) lbl.textContent = isMaint ? maintTxt : openTxt;
     });
   }
+  window.zfSyncMaintenanceUI = () => applyMaintenanceUI(currentMaintObj);
 
-  ["navStudioBtn", "heroStudioBtn", "cardStudioBtn"].forEach((id) => {
-    const el = $(id);
-    if (!el) return;
-    el.addEventListener("click", (e) => {
-      if (!isMaint) return;
-      e.preventDefault();
-      const wrap = $("maintNoticeWrap");
-      if (wrap) {
-        wrap.classList.add("active");
-        wrap.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-      showToast("在线创作台正在补给算力，已暂停登录；欢迎浏览 19 个开源项目或联系微信 MARIOZHAOFAN");
-    });
+  document.addEventListener("click", (e) => {
+    const studioTrigger = e.target && e.target.closest ? e.target.closest("#navStudioBtn, #heroStudioBtn, #cardStudioBtn") : null;
+    if (!studioTrigger || !isMaint) return;
+    e.preventDefault();
+    const wrap = $("maintNoticeWrap");
+    if (wrap) {
+      wrap.classList.add("active");
+      wrap.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    showToast("在线创作台正在补给算力，已暂停登录；欢迎浏览 19 个开源项目或联系微信 MARIOZHAOFAN");
   });
 
   if ($("recheckStudioBtn")) {
@@ -5008,7 +4085,18 @@
     });
   }
 
-  applyMaintenanceUI(window.__ZFILM_MAINTENANCE__ || { active: false });
+  applyMaintenanceUI(currentMaintObj);
+  document.addEventListener("DOMContentLoaded", () => {
+    applyMaintenanceUI(currentMaintObj);
+    mountNavActivePill();
+    updateScrollProgress(true);
+  });
+  window.addEventListener("load", () => {
+    applyMaintenanceUI(currentMaintObj);
+    mountNavActivePill();
+    updateScrollProgress(true);
+  });
+
   fetch("/web-api/maintenance", { cache: "no-store" })
     .then((r) => r.ok ? r.json() : null)
     .then((d) => { if (d && d.maintenance) applyMaintenanceUI(d.maintenance); })

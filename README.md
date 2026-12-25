@@ -1,8 +1,8 @@
-# ZFilm Studio — AI 影视承制全栈工作台（v12.0 · 半教学式开源参考工程）
+# ZFilm Studio — AI 影视承制全栈工作台（v13.0 · 半教学式开源参考工程）
 
-![Version](https://img.shields.io/badge/Version-v12.0%20Astra%206.3%20%C3%97%20Opus%205.5-2563eb?style=flat-square)
+![Version](https://img.shields.io/badge/Version-v13.0%20Astra%206.3%20%C3%97%20Opus%205.5-2563eb?style=flat-square)
 ![FreePool](https://img.shields.io/badge/Free%20Pool-11M%20Tokens%2FDay%20Smart%20Routing-0d9488?style=flat-square)
-![UI](https://img.shields.io/badge/UI-ReactBits%2060fps%20%C2%B7%20Full%20Responsive-4f46e5?style=flat-square)
+![UI](https://img.shields.io/badge/UI-ReactBits%20v13%20Spatial%20144fps%20%C2%B7%20Full%20Responsive-4f46e5?style=flat-square)
 ![Guide](https://img.shields.io/badge/Style-%E5%8D%8A%E6%95%99%E5%AD%A6%E5%BC%8F%E5%85%A8%E6%A0%88%E5%8F%82%E8%80%83%E5%B7%A5%E7%A8%8B-0891b2?style=flat-square)
 ![License](https://img.shields.io/badge/License-Non--Commercial%20(Auth%20Required)-dc2626?style=flat-square)
 ![WeChat](https://img.shields.io/badge/WeChat-%E5%90%88%E4%BD%9C%E4%B8%8E%E6%8E%88%E6%9D%83%3A%20MARIOZHAOFAN-16a34a?style=flat-square)
@@ -35,8 +35,8 @@
      - ✍️ 爆款编剧与九维剧本评估 Skill：[**`mariozhaofan-pixel/screenplay-generator-skill`**](https://github.com/mariozhaofan-pixel/screenplay-generator-skill)
 5. **📚 1,360+ 活水知识库 RAG（零外部向量库依赖 + 100% 兼容前缀缓存）**：
    - 基于 SQLite WAL + FTS5（CJK Bigram `<15ms` 毫秒级检索）构建 **1,360+ 张**高密度影视视听规则卡（基础种子层 + `/admin` 永久隔离保护的自定义规则卡层 + 运行时飞轮沉淀层，配套 `cold_vault/` **201 套** Skill 与 **5,050 条** 85 分类提示词语料）；命中卡片仅以 `<zfilm_kb_reference>` 追加至当轮 `user` 消息尾部，绝不破坏上游 `1h / 5m` Prompt Prefix Cache。
-6. **✨ 克制日光白瓷美学、弧形图库品牌主页与 `< 1ms` 零冷启动网关**：
-   - `/` 承载个人品牌与 19 仓开源矩阵主页（[`zfilm_showcase_ui.html`](zfilm_showcase_ui.html)），以高对比衬线排版、无框细线实绩账本、WebGL2 `OffscreenCanvas` 日光丝绸背景、哑黑阳极氧化光学雕塑、同色系白瓷微浮雕图标与双轨 16 海报 **60fps 物理惯性弧形图库（Curved Arc Cinema Gallery）** 呈现克制高级感，配套 `/studio` 工作台的 `Signal Orb` 协同呼吸球与 **2.4x `Focus Lens` 角色板光学审片放大镜**；
+6. **✨ ReactBits v13 空间交互架构、144fps 弧形图库主页与 `< 1ms` 零冷启动网关**：
+   - `/` 承载个人品牌与 19 仓开源矩阵主页（[`zfilm_showcase_ui.html`](zfilm_showcase_ui.html)），以日光白瓷（Daylight Porcelain）统一设计系统重构全站交互范式：`CardNav` 三栏弹簧抽屉导航、首屏 `RubberSegment` 身份切换与 3D 透视 `CardSwap` 主理人身份卡叠、非对称六维实时交互可视化 `MagicBento`、`AgentRelay` 光路路由 + `RewriteDiff` 单变量窄修在线沙盒、5 组 3D `Folder` 档案夹 + `FlowingMenu` 分栏 18 Skill 交互展台、双轨 16 海报 **144fps 物理惯性弧形图库（Circular Gallery）** + 四面板 `AccordionGallery` 交付准则，以及底部余弦弹簧 `Dock`；
    - 网关内置 **`_prewarm_static_ram_cache()` 启动预热引擎**，在服务启动瞬间非阻塞将三大 HTML 与 `assets/` 下全部 `.js` / `.woff2` / `.webp` 高压缩比预压入纯内存 `_STATIC_RAM_CACHE`（配强 ETag `304 Not Modified` 与 `?v=` `immutable` 长效缓存），服务重启后的第 1 位访客亦享 **`< 1ms` 纯内存零磁盘 I/O 秒开**。
 7. **📱 桌面 / 平板 / 手机全端响应式支持（零横向溢出 & 国内蜂窝网络秒开）**：
    - `/` 个人主页、`/studio` 影视创作台与 `/admin` 管理审计后台全面适配桌面端（`1440px+`）、平板端（`768px~960px`）与移动端（`360px` / `390px` / `430px`）：手机端配备毛玻璃抽屉导航、单行触控滑块胶囊、五栏分镜宽表与审计宽表卡片内独立横滑、`>=16px` 输入控件防 iOS 自动放大，并统一采用本地 `/assets/newsreader-latin.woff2` + 系统字体栈消除第三方字体外链阻塞。
@@ -108,13 +108,18 @@ ZFilm 的知识库由 [`zfilm_kb_engine.py`](zfilm_kb_engine.py) 驱动（纯 Py
 
 ```text
 .
-├── zfilm_showcase_ui.html         # ⭐ 个人品牌与开源矩阵主页（/）：ReactBits 光学动效体系 + 双轨 16 海报 60fps 弧形图库
-├── zfilm_web_ui.html              # ⭐ 主影视创作工作台（/studio）：4 档 Agent 协同、五步共创、角色板遮挡预览、全端响应式
-├── zfilm_admin_ui.html            # ⭐ 运营与审计中枢（/admin）：双池账本、1,100 万日免池监控、熔断告警、活水 KB 管理
-├── assets/                        # 零外链本地高性能静态资产（WebGL2 丝绸着色器、哑黑光学雕塑 Worker、审片镜、WebP/Woff2）
+├── zfilm_showcase_ui.html         # ⭐ 个人品牌与开源矩阵主页（/）：ReactBits v13 空间交互组件体系 + 双轨 16 海报 144fps 弧形图库
+├── zfilm_web_ui.html              # ⭐ 主影视创作工作台（/studio）：MagicBento 导演启动台、RubberSegment 4 档协同、角色板遮挡预览
+├── zfilm_admin_ui.html            # ⭐ 运营与审计中枢（/admin）：RubberSegment 分栏、双池账本、1,100 万日免池监控、活水 KB 管理
+├── assets/                        # 零外链本地高性能静态资产（ReactBits v13 交互模块、WebGL2 丝绸着色器、审片镜、WebP/Woff2）
+│   ├── zfilm_rb_v13_nav_dock.js   #   ReactBits CardNav 三栏弹簧抽屉顶栏与底部余弦弹簧 Contact Dock
+│   ├── zfilm_rb_v13_hero_deck.js  #   首屏 RubberSegment 视角切换与 3D 透视 CardSwap 主理人凭证卡叠
+│   ├── zfilm_rb_v13_magic_bento.js#   非对称六维实时交互可视化 MagicBento（可拖拽曲线/双指针分镜/编译流水线/焦段直方图）
+│   ├── zfilm_rb_v13_workbench_lab.js # 在线可试玩的 Stepper + AgentRelay 光路路由 + RewriteDiff 单变量窄修沙盒
+│   ├── zfilm_rb_v13_skills_explorer.js # 5 组 3D 弹簧档案夹（Folder）+ FlowingMenu 分栏 18 套开源 Skill 架构检视台
+│   ├── zfilm_rb_v13_works_axioms.js  # 弧形展厅 RubberSegment 轨道切换与 4 面板 AccordionGallery 交付准则
 │   ├── zfilm_iridescence_bg.js    #   WebGL2 OffscreenCanvas 日光白瓷丝绸背景着色器
-│   ├── zfilm_optics_worker.js     #   首屏哑黑阳极氧化莫比乌斯环与光学水晶内核 Web Worker 渲染器
-│   ├── zfilm_rb_studio_micro.js   #   工作台 AI 协同呼吸球（Signal Orb）、2.4x 角色板光学审片放大镜（Focus Lens）与快门脉冲
+│   ├── zfilm_rb_studio_micro.js   #   工作台 AI 协同呼吸球（Signal Orb）、2.4x 角色板光学审片放大镜（Focus Lens）
 │   └── *.webp / *.woff2           #   16 张弧形图库本地高清封面、光学主视觉图与本地 Newsreader 字体（国内移动网零阻塞）
 ├── zfilm_live_audit_gateway.py    # 统一零冷启动网关（:18000）：_STATIC_RAM_CACHE 启动预热（<1ms 零I/O）、强 ETag 304、鉴权、KB 尾注、MCP
 ├── zfilm_opus_backend.py          # 核心多模型推理后端（:8000）：Astra 6.3 × Opus 5.5 协同、11M 日免滑移、三跳维基工具、delegate_subagent

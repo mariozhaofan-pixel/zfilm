@@ -1,0 +1,3953 @@
+/**
+ * ZFilm v13.0 — Form-Free Visual Calendar Spend, Quota & User Activity Board
+ * Pure zero-dependency Vanilla ES6 + Scoped Daylight-Porcelain CSS (`#zf-admin-calendar-board-css`).
+ *
+ * Public API:
+ *   - window.mountZFilmAdminCalendarBoard(rootSelector = '#zfAdminCalendarBoardRoot')
+ *   - window.zfAdminCalendarFilterUser(username)
+ *   - window.zfAdminCalendarRefresh(options)
+ *
+ * Strict UX & Performance Invariants:
+ *   - ZERO form inputs (<input>, <select>, <textarea>, <form>) anywhere inside this board.
+ *   - Pure white #FFFFFF porcelain cards on #F6F8FC canvas, hairline 1px solid rgba(15, 23, 42, 0.075).
+ *   - Zero backdrop-filter on cards and zero lingering filter: blur(...) (filter: none at rest).
+ *   - Demand-driven 240Hz RubberSegment spring physics stopping rAF (raf = 0) immediately on settle.
+ *   - Responsive across 1440x940, 768x1024, 390x844, and 360x800 with strict docW === vw.
+ */
+(function () {
+  'use strict';
+
+  const STYLE_ID = 'zf-admin-calendar-board-css';
+  const ADM_SESSION_KEY = 'zfilm_admin_session_v2';
+  const DEFAULT_ROOT_SELECTOR = '#zfAdminCalendarBoardRoot';
+
+  const WEEKDAYS_ZH = ['日', '一', '二', '三', '四', '五', '六'];
+
+  const LENS_ITEMS = [
+    { value: 'cost', label: '耗资 $', shortLabel: '耗资 $' },
+    { value: 'users', label: '活跃人数', shortLabel: '活跃' },
+    { value: 'tasks', label: '调用次数', shortLabel: '调用' },
+    { value: 'saved', label: '缓存/日免省流', shortLabel: '省流 $' }
+  ];
+
+  // 1:1 Sapphire-to-Cobalt-to-Mineral palette matching 1924102c.png SVG Donut
+  const DONUT_PALETTE = [
+    '#0F3C8A', // Deep Navy Sapphire
+    '#165DFF', // Vivid Electric Cobalt
+    '#4E86F7', // Periwinkle Cobalt
+    '#82AEFC', // Sky Ice Cobalt
+    '#86909C'  // Cool Mineral Slate
+  ];
+
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+
+  function prefersReducedMotion() {
+    return Boolean(
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function toNum(v, fallback = 0) {
+    const n = Number(v);
+    return Number.isFinite(n) ? n : fallback;
+  }
+
+  function getUtc8NowParts() {
+    const now = new Date(Date.now() + 8 * 3600 * 1000);
+    const y = now.getUTCFullYear();
+    const m = String(now.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(now.getUTCDate()).padStart(2, '0');
+    const hh = String(now.getUTCHours()).padStart(2, '0');
+    const mm = String(now.getUTCMinutes()).padStart(2, '0');
+    const ss = String(now.getUTCSeconds()).padStart(2, '0');
+    return {
+      month: `${y}-${m}`,
+      today: `${y}-${m}-${d}`,
+      time: `${hh}:${mm}:${ss}`
+    };
+  }
+
+  function fmtLocalSyncClock() {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, '0');
+    return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  }
+
+  function fmtInt(v) {
+    return Math.round(toNum(v, 0)).toLocaleString('en-US');
+  }
+
+  function fmtUsdHero(v) {
+    const n = toNum(v, 0);
+    const abs = Math.abs(n);
+    const sign = n < -1e-6 ? '-' : '';
+    if (abs < 1e-6) return '$0.00';
+    if (abs >= 100) {
+      return sign + '$' + abs.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    if (abs >= 1) {
+      return sign + '$' + abs.toFixed(2);
+    }
+    if (abs >= 0.01) {
+      return sign + '$' + abs.toFixed(3);
+    }
+    return sign + '$' + abs.toFixed(4);
+  }
+
+  function fmtUsdExact(v, decimals = 4) {
+    const n = toNum(v, 0);
+    const abs = Math.abs(n);
+    const sign = n < -1e-6 ? '-' : '';
+    if (abs < 1e-6) return '$0.00';
+    if (abs >= 10 && decimals > 2) {
+      return sign + '$' + abs.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    return sign + '$' + abs.toFixed(decimals);
+  }
+
+  function fmtUsdMicro(v) {
+    const n = Math.max(0, toNum(v, 0));
+    if (n < 0.0001) return '';
+    if (n >= 100) return '$' + Math.round(n);
+    if (n >= 10) return '$' + n.toFixed(1);
+    if (n >= 1) return '$' + n.toFixed(2);
+    if (n >= 0.01) return '$' + n.toFixed(2);
+    return '$' + n.toFixed(3);
+  }
+
+  function fmtElapsed(sec) {
+    const s = Math.max(0, toNum(sec, 0));
+    if (s < 0.005) return '0.0s';
+    if (s >= 60) {
+      const m = Math.floor(s / 60);
+      const rem = Math.round(s % 60);
+      return `${m}m ${rem}s`;
+    }
+    if (s >= 10) return `${s.toFixed(1)}s`;
+    return `${s.toFixed(2)}s`;
+  }
+
+  function fmtTokensShort(toks) {
+    const n = Math.max(0, toNum(toks, 0));
+    if (n >= 1_000_000) return (n / 1_000_000).toFixed(2).replace(/\.00$/, '') + 'M';
+    if (n >= 1_000) return (n / 1_000).toFixed(1).replace(/\.0$/, '') + 'K';
+    return String(Math.round(n));
+  }
+
+  function parseMonthParts(monthStr) {
+    const m = /^(\d{4})-(\d{2})$/.exec(String(monthStr || '').trim());
+    if (!m) {
+      const cur = getUtc8NowParts().month.split('-');
+      return { year: Number(cur[0]), month: Number(cur[1]) };
+    }
+    return { year: Number(m[1]), month: clamp(Number(m[2]), 1, 12) };
+  }
+
+  function shiftMonth(monthStr, deltaMonths) {
+    const { year, month } = parseMonthParts(monthStr);
+    const d = new Date(Date.UTC(year, month - 1 + deltaMonths, 1));
+    const ny = d.getUTCFullYear();
+    const nm = String(d.getUTCMonth() + 1).padStart(2, '0');
+    return `${ny}-${nm}`;
+  }
+
+  function formatMonthZh(monthStr) {
+    const { year, month } = parseMonthParts(monthStr);
+    return `${year}年${month}月`;
+  }
+
+  function formatDateZhShort(dateStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ''));
+    if (!m) return String(dateStr || '');
+    const dt = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+    const wd = WEEKDAYS_ZH[dt.getUTCDay()] || '';
+    return `${Number(m[2])}月${Number(m[3])}日（周${wd}）`;
+  }
+
+  function formatMmDd(dateStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ''));
+    return m ? `${m[2]}-${m[3]}` : String(dateStr || '');
+  }
+
+  function enumerateDateRange(startStr, endStr) {
+    const a = startStr <= endStr ? startStr : endStr;
+    const b = startStr <= endStr ? endStr : startStr;
+    const ma = /^(\d{4})-(\d{2})-(\d{2})$/.exec(a);
+    const mb = /^(\d{4})-(\d{2})-(\d{2})$/.exec(b);
+    if (!ma || !mb) return [a];
+    const cur = new Date(Date.UTC(Number(ma[1]), Number(ma[2]) - 1, Number(ma[3])));
+    const end = new Date(Date.UTC(Number(mb[1]), Number(mb[2]) - 1, Number(mb[3])));
+    const out = [];
+    let guard = 0;
+    while (cur <= end && guard < 92) {
+      const y = cur.getUTCFullYear();
+      const m = String(cur.getUTCMonth() + 1).padStart(2, '0');
+      const d = String(cur.getUTCDate()).padStart(2, '0');
+      out.push(`${y}-${m}-${d}`);
+      cur.setUTCDate(cur.getUTCDate() + 1);
+      guard++;
+    }
+    return out;
+  }
+
+  /**
+   * Build 42-cell (7x6, Sunday-first) calendar matrix for YYYY-MM, matching 816d6a73.png
+   */
+  function buildCalendarCells42(monthStr) {
+    const { year, month } = parseMonthParts(monthStr);
+    const firstUtc = new Date(Date.UTC(year, month - 1, 1));
+    const startWeekday = firstUtc.getUTCDay(); // 0 = Sunday .. 6 = Saturday
+    const gridStart = new Date(Date.UTC(year, month - 1, 1 - startWeekday));
+    const cells = [];
+    for (let i = 0; i < 42; i++) {
+      const dt = new Date(gridStart.getTime() + i * 86400000);
+      const cy = dt.getUTCFullYear();
+      const cm = dt.getUTCMonth() + 1;
+      const cd = dt.getUTCDate();
+      const mm = String(cm).padStart(2, '0');
+      const dd = String(cd).padStart(2, '0');
+      const fullDate = `${cy}-${mm}-${dd}`;
+      cells.push({
+        date: fullDate,
+        dayNum: cd,
+        mmdd: `${mm}-${dd}`,
+        inMonth: cy === year && cm === month,
+        weekday: dt.getUTCDay()
+      });
+    }
+    return cells;
+  }
+
+  /* ==========================================================================
+     1. Scoped Daylight-Porcelain Minimalist Stylesheet Injection
+     ========================================================================== */
+  function injectStyles() {
+    if (typeof document === 'undefined' || document.getElementById(STYLE_ID)) return;
+    const style = document.createElement('style');
+    style.id = STYLE_ID;
+    style.textContent = `
+      .zfc-board-shell {
+        --zfc-canvas: #F6F8FC;
+        --zfc-card: #FFFFFF;
+        --zfc-ink: #0F172A;
+        --zfc-ink-2: #475569;
+        --zfc-ink-3: #64748B;
+        --zfc-ink-muted: #94A3B8;
+        --zfc-cobalt: #2563EB;
+        --zfc-cobalt-deep: #1D4ED8;
+        --zfc-cobalt-bar: #5B8FF9;
+        --zfc-cobalt-active: #165DFF;
+        --zfc-emerald: #059669;
+        --zfc-border: rgba(15, 23, 42, 0.075);
+        --zfc-divider: rgba(15, 23, 42, 0.06);
+        --zfc-font-sans: 'Plus Jakarta Sans', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+        --zfc-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        font-family: var(--zfc-font-sans);
+        color: var(--zfc-ink);
+        font-variant-numeric: tabular-nums;
+        padding: 4px 0 12px;
+        filter: none;
+      }
+
+      .zfc-board-shell *,
+      .zfc-board-shell *::before,
+      .zfc-board-shell *::after {
+        box-sizing: border-box;
+      }
+
+      /* Top Minimalist Toolbar */
+      .zfc-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px 14px;
+        margin-bottom: 14px;
+        min-width: 0;
+      }
+
+      .zfc-toolbar-left {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .zfc-scope-heading {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #1E293B;
+        letter-spacing: -0.01em;
+        margin: 0;
+      }
+
+      .zfc-scope-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--zfc-cobalt);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        flex-shrink: 0;
+      }
+
+      .zfc-chip-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(37, 99, 235, 0.22);
+        background: #EFF6FF;
+        color: var(--zfc-cobalt-deep);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+      }
+
+      .zfc-chip-btn:hover {
+        background: #DBEAFE;
+        border-color: rgba(37, 99, 235, 0.36);
+      }
+
+      .zfc-chip-btn:active {
+        transform: scale(0.97);
+      }
+
+      .zfc-chip-btn--user {
+        background: #F0F7FF;
+        border-color: rgba(29, 78, 216, 0.25);
+        color: #1E40AF;
+      }
+
+      .zfc-toolbar-right {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .zfc-rs-scroll-guard {
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .zfc-rs-scroll-guard::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* ReactBits RubberSegment — Daylight Porcelain Edition */
+      .zfc-rs {
+        --rs-track: #EEF2F8;
+        --rs-thumb: #FFFFFF;
+        --rs-ink: #475569;
+        --rs-ink-active: #0F172A;
+        --rs-radius: 11px;
+        --rs-inset: 3px;
+        --rs-thumb-radius: 8px;
+        --rs-h: 34px;
+        --rs-font: 12.5px;
+        --rs-pad: 12px;
+
+        position: relative;
+        display: inline-grid;
+        grid-auto-flow: column;
+        grid-auto-columns: auto;
+        vertical-align: middle;
+        padding: var(--rs-inset);
+        border-radius: var(--rs-radius);
+        background: var(--rs-track);
+        box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.065);
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .zfc-rs-plate {
+        position: absolute;
+        top: var(--rs-inset);
+        bottom: var(--rs-inset);
+        left: var(--rs-inset);
+        width: 0;
+        border-radius: var(--rs-thumb-radius);
+        background: var(--rs-thumb);
+        box-shadow:
+          0 1px 3px rgba(15, 23, 42, 0.08),
+          0 0 0 1px rgba(15, 23, 42, 0.055);
+        pointer-events: none;
+        will-change: transform, width;
+      }
+
+      .zfc-rs-item {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        height: calc(var(--rs-h) - var(--rs-inset) * 2);
+        min-width: 42px;
+        margin: 0;
+        padding: 0 var(--rs-pad);
+        border: 0;
+        border-radius: var(--rs-thumb-radius);
+        background: none;
+        color: var(--rs-ink);
+        opacity: 0.84;
+        font-family: inherit;
+        font-size: var(--rs-font);
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        cursor: pointer;
+        outline: none;
+        transition: opacity 150ms ease, transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .zfc-rs-item[aria-checked="true"] {
+        cursor: grab;
+      }
+
+      .zfc-rs[data-held] .zfc-rs-item {
+        cursor: grabbing;
+      }
+
+      .zfc-rs-item[data-pressed] {
+        transform: scale(0.96);
+      }
+
+      .zfc-rs-item:focus-visible {
+        outline: 1.5px solid var(--zfc-cobalt);
+        outline-offset: 2px;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .zfc-rs-item[aria-checked="false"]:hover {
+          opacity: 1;
+          color: #1E293B;
+        }
+      }
+
+      .zfc-rs-thumb {
+        position: absolute;
+        inset: var(--rs-inset);
+        z-index: 2;
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: auto;
+        background: transparent;
+        color: var(--rs-ink-active);
+        pointer-events: none;
+      }
+
+      .zfc-rs-copy {
+        color: #1D4ED8;
+        font-weight: 600;
+        opacity: 1;
+        cursor: default;
+      }
+
+      .zfc-sync-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--zfc-ink-3);
+        white-space: nowrap;
+      }
+
+      .zfc-refresh-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        border: 1px solid var(--zfc-border);
+        background: #FFFFFF;
+        color: var(--zfc-ink-2);
+        cursor: pointer;
+        padding: 0;
+        transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
+      }
+
+      .zfc-refresh-btn:hover {
+        color: var(--zfc-cobalt);
+        border-color: rgba(37, 99, 235, 0.28);
+        background: #F8FAFF;
+      }
+
+      .zfc-refresh-btn[data-loading="1"] svg {
+        animation: zfcSpin 0.75s linear infinite;
+      }
+
+      @keyframes zfcSpin {
+        to { transform: rotate(360deg); }
+      }
+
+      /* Base Porcelain Card */
+      .zfc-card {
+        position: relative;
+        background: var(--zfc-card);
+        border: 1px solid var(--zfc-border);
+        border-radius: 16px;
+        box-shadow:
+          0 1px 2px rgba(15, 23, 42, 0.025),
+          0 10px 26px -18px rgba(15, 23, 42, 0.06);
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
+        filter: none;
+        transition: border-color 180ms ease, box-shadow 180ms ease;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .zfc-card:hover {
+          border-color: rgba(37, 99, 235, 0.18);
+          box-shadow:
+            0 2px 6px rgba(15, 23, 42, 0.035),
+            0 14px 32px -18px rgba(37, 99, 235, 0.09);
+        }
+      }
+
+      /* Row 1 — 5 Ultra-Clean KPI Cards (1:1 1924102c.png) */
+      .zfc-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 14px;
+        min-width: 0;
+      }
+
+      .zfc-kpi-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 18px 18px 15px;
+        min-height: 188px;
+      }
+
+      .zfc-kpi-card--active {
+        background: linear-gradient(180deg, #F5F9FF 0%, #EEF5FF 100%);
+        border: 1.5px solid #93C5FD;
+        box-shadow:
+          0 2px 6px rgba(37, 99, 235, 0.05),
+          0 12px 26px -16px rgba(37, 99, 235, 0.18);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .zfc-kpi-card--active:hover {
+          border-color: #60A5FA;
+        }
+      }
+
+      .zfc-kpi-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .zfc-kpi-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: #475569;
+        border-bottom: 1px dashed rgba(100, 116, 139, 0.35);
+        padding-bottom: 1px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .zfc-kpi-icon {
+        color: #94A3B8;
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .zfc-kpi-card--active .zfc-kpi-icon {
+        color: #60A5FA;
+      }
+
+      .zfc-kpi-head-link {
+        border: 0;
+        background: none;
+        padding: 0;
+        color: var(--zfc-cobalt);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .zfc-kpi-head-link:hover {
+        text-decoration: underline;
+      }
+
+      .zfc-kpi-hero {
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        color: var(--zfc-ink);
+        margin-bottom: 10px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .zfc-kpi-hero--cobalt {
+        color: #165DFF;
+      }
+
+      .zfc-kpi-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 12px;
+        line-height: 1.4;
+        color: var(--zfc-ink-3);
+      }
+
+      .zfc-kpi-peak-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        align-self: flex-start;
+        margin-top: 2px;
+        padding: 1px 0;
+        border: 0;
+        background: none;
+        color: #165DFF;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: left;
+      }
+
+      .zfc-kpi-peak-btn:hover {
+        text-decoration: underline;
+      }
+
+      .zfc-kpi-foot {
+        margin-top: 10px;
+        padding-top: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        font-size: 12.5px;
+      }
+
+      .zfc-kpi-foot-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        border: 0;
+        background: none;
+        padding: 0;
+        color: #1E293B;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .zfc-kpi-foot-btn:hover {
+        color: var(--zfc-cobalt);
+      }
+
+      .zfc-kpi-foot-btn--emerald {
+        color: var(--zfc-emerald);
+      }
+
+      .zfc-kpi-foot-btn--emerald:hover {
+        color: #047857;
+      }
+
+      .zfc-kpi-split {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding-top: 11px;
+        margin-top: 6px;
+        border-top: 1px solid var(--zfc-divider);
+      }
+
+      .zfc-kpi-split-col {
+        min-width: 0;
+      }
+
+      .zfc-kpi-split-col + .zfc-kpi-split-col {
+        padding-left: 10px;
+        border-left: 1px solid var(--zfc-divider);
+      }
+
+      .zfc-kpi-split-lbl {
+        font-size: 11.5px;
+        color: var(--zfc-ink-3);
+        margin-bottom: 3px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .zfc-kpi-split-val {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--zfc-ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* Card 5 Mini Model Latency Bars (1:1 1924102c.png bottom of Card 5) */
+      .zfc-mini-lat-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 10px;
+      }
+
+      .zfc-mini-lat-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 42px auto;
+        align-items: center;
+        gap: 8px;
+        font-size: 11.5px;
+      }
+
+      .zfc-mini-lat-name {
+        color: var(--zfc-ink-3);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .zfc-mini-lat-track {
+        display: block;
+        width: 100%;
+        height: 4.5px;
+        border-radius: 999px;
+        background: #E2E8F0;
+        overflow: hidden;
+      }
+
+      .zfc-mini-lat-fill {
+        display: block;
+        height: 100%;
+        border-radius: 999px;
+        background: #2563EB;
+      }
+
+      .zfc-mini-lat-val {
+        font-weight: 600;
+        color: var(--zfc-ink);
+        white-space: nowrap;
+      }
+
+      /* Row 2 — 12-Col Analytics Bento Grid */
+      .zfc-analytics-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 14px;
+        min-width: 0;
+      }
+
+      .zfc-col-cal { grid-column: span 5; }
+      .zfc-col-bar { grid-column: span 7; }
+      .zfc-col-donut { grid-column: span 6; }
+      .zfc-col-acct { grid-column: span 6; }
+
+      .zfc-panel {
+        padding: 20px 20px 18px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .zfc-panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+        min-width: 0;
+      }
+
+      .zfc-panel-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .zfc-panel-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--zfc-ink);
+        letter-spacing: -0.015em;
+        margin: 0;
+        white-space: nowrap;
+      }
+
+      /* Card A — Monthly Visual Calendar (816d6a73.png) */
+      .zfc-cal-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .zfc-step-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        height: 28px;
+        padding: 0 7px;
+        border-radius: 8px;
+        border: 1px solid var(--zfc-border);
+        background: #FFFFFF;
+        color: var(--zfc-ink-2);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+      }
+
+      .zfc-step-btn:hover {
+        background: #F1F5F9;
+        color: var(--zfc-ink);
+      }
+
+      .zfc-step-btn[data-active="1"] {
+        background: #EFF6FF;
+        border-color: #93C5FD;
+        color: #1D4ED8;
+      }
+
+      .zfc-cal-weekdays {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        margin-bottom: 6px;
+        text-align: center;
+      }
+
+      .zfc-cal-wd {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--zfc-ink-3);
+        padding: 4px 0;
+      }
+
+      .zfc-cal-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 4px 2px;
+        flex: 1;
+      }
+
+      .zfc-day-cell {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 48px;
+        padding: 2px 1px;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        color: var(--zfc-ink);
+        font-family: inherit;
+        cursor: pointer;
+        min-width: 0;
+        outline: none;
+        transition: background 140ms ease, transform 120ms ease;
+      }
+
+      .zfc-day-cell:hover {
+        background: #F1F5F9;
+      }
+
+      .zfc-day-cell:focus-visible {
+        box-shadow: inset 0 0 0 2px var(--zfc-cobalt);
+      }
+
+      .zfc-day-cell--muted {
+        opacity: 0.42;
+      }
+
+      .zfc-day-cell--in-range {
+        background: #EFF6FF;
+        border-radius: 8px;
+      }
+
+      .zfc-day-orb {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        max-width: 100%;
+        border-radius: 999px;
+        transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
+      }
+
+      .zfc-day-cell--today:not(.zfc-day-cell--selected) .zfc-day-orb {
+        box-shadow: inset 0 0 0 1.5px rgba(37, 99, 235, 0.45);
+        background: rgba(37, 99, 235, 0.04);
+      }
+
+      /* Exact solid cobalt circle from 816d6a73.png day 26 */
+      .zfc-day-cell--selected .zfc-day-orb {
+        background: #1664D9;
+        color: #FFFFFF;
+        box-shadow: 0 4px 12px -3px rgba(22, 100, 217, 0.45);
+      }
+
+      .zfc-day-num {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.15;
+        color: inherit;
+      }
+
+      .zfc-day-sub {
+        font-size: 9.5px;
+        font-weight: 500;
+        line-height: 1.1;
+        margin-top: 1px;
+        color: var(--zfc-ink-muted);
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: clip;
+      }
+
+      .zfc-day-cell--has-val:not(.zfc-day-cell--selected) .zfc-day-sub {
+        color: #2563EB;
+        font-weight: 600;
+      }
+
+      .zfc-day-cell--has-val[data-lens="saved"]:not(.zfc-day-cell--selected) .zfc-day-sub {
+        color: var(--zfc-emerald);
+      }
+
+      .zfc-day-cell--selected .zfc-day-sub {
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .zfc-day-heat {
+        position: absolute;
+        bottom: 2px;
+        left: 50%;
+        transform: translateX(-50%);
+        height: 2.5px;
+        border-radius: 999px;
+        background: #3B82F6;
+        pointer-events: none;
+      }
+
+      .zfc-day-cell[data-lens="saved"] .zfc-day-heat {
+        background: #10B981;
+      }
+
+      .zfc-day-cell--selected .zfc-day-heat {
+        display: none;
+      }
+
+      .zfc-cal-foot {
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid var(--zfc-divider);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px;
+        font-size: 11.5px;
+        color: var(--zfc-ink-3);
+      }
+
+      /* Card B — 14-Day Cobalt Vertical Bar Chart (1924102c.png bottom-left) */
+      .zfc-pill-toggle {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px;
+        border-radius: 999px;
+        background: #F1F5F9;
+        border: 1px solid rgba(15, 23, 42, 0.06);
+      }
+
+      .zfc-pill-toggle-btn {
+        border: 0;
+        background: transparent;
+        color: var(--zfc-ink-3);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 11px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
+      }
+
+      .zfc-pill-toggle-btn[aria-pressed="true"] {
+        background: #FFFFFF;
+        color: var(--zfc-ink);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      }
+
+      .zfc-bars-stage {
+        display: grid;
+        grid-template-columns: repeat(14, minmax(0, 1fr));
+        align-items: end;
+        gap: 6px;
+        height: 214px;
+        min-height: 214px;
+        padding: 18px 2px 4px;
+        flex: 1 0 auto;
+        min-width: 0;
+      }
+
+      .zfc-bar-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        height: 100%;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        cursor: pointer;
+        min-width: 0;
+        outline: none;
+      }
+
+      .zfc-bar-track {
+        width: 100%;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        padding-bottom: 8px;
+      }
+
+      .zfc-bar-fill {
+        display: block;
+        width: clamp(10px, 56%, 22px);
+        min-height: 5px;
+        border-radius: 6px 6px 3px 3px;
+        background: linear-gradient(180deg, #6698FA 0%, #5386F7 100%);
+        transition: height 240ms cubic-bezier(0.23, 1, 0.32, 1), background 160ms ease, transform 140ms ease;
+      }
+
+      .zfc-bar-col[data-zero="1"] .zfc-bar-fill {
+        background: #E2E8F0;
+      }
+
+      .zfc-bar-col[data-lens="saved"]:not([data-zero="1"]) .zfc-bar-fill {
+        background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
+      }
+
+      .zfc-bar-col:hover .zfc-bar-fill {
+        transform: scaleX(1.08);
+        background: #2563EB;
+      }
+
+      .zfc-bar-col[data-selected="1"] .zfc-bar-fill {
+        background: #165DFF;
+        box-shadow: 0 6px 14px -4px rgba(22, 93, 255, 0.42);
+      }
+
+      .zfc-bar-date {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--zfc-ink-3);
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+
+      .zfc-bar-col[data-selected="1"] .zfc-bar-date {
+        color: #165DFF;
+        font-weight: 700;
+      }
+
+      /* Compact Visual Detail List (when toggled from 图表 -> 明细, zero forms!) */
+      .zfc-compact-days {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        max-height: 214px;
+        overflow-y: auto;
+        padding-right: 2px;
+        flex: 1;
+      }
+
+      .zfc-compact-row {
+        display: grid;
+        grid-template-columns: 52px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 10px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        background: #F8FAFC;
+        font-family: inherit;
+        font-size: 12px;
+        text-align: left;
+        cursor: pointer;
+        transition: background 140ms ease, border-color 140ms ease;
+      }
+
+      .zfc-compact-row:hover {
+        background: #EFF6FF;
+      }
+
+      .zfc-compact-row[data-selected="1"] {
+        background: #EFF6FF;
+        border-color: #93C5FD;
+      }
+
+      .zfc-compact-bar-wrap {
+        display: block;
+        width: 100%;
+        height: 6px;
+        border-radius: 999px;
+        background: #E2E8F0;
+        overflow: hidden;
+      }
+
+      .zfc-compact-bar-fill {
+        display: block;
+        height: 100%;
+        border-radius: 999px;
+        background: #3B82F6;
+      }
+
+      .zfc-bars-foot {
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid var(--zfc-divider);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 12.5px;
+        color: var(--zfc-ink-3);
+      }
+
+      .zfc-bars-foot strong {
+        color: var(--zfc-ink);
+        font-weight: 700;
+      }
+
+      /* Card C — SVG Donut Ring Chart & Legend (1924102c.png bottom-center) */
+      .zfc-donut-body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex: 1;
+      }
+
+      .zfc-donut-stage {
+        position: relative;
+        width: 176px;
+        height: 176px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .zfc-donut-svg {
+        width: 176px;
+        height: 176px;
+        transform: rotate(-90deg);
+        overflow: visible;
+      }
+
+      .zfc-donut-seg {
+        fill: none;
+        cursor: pointer;
+        transition: stroke-width 160ms cubic-bezier(0.23, 1, 0.32, 1), opacity 160ms ease;
+      }
+
+      .zfc-donut-seg:hover,
+      .zfc-donut-seg[data-active="1"] {
+        stroke-width: 24;
+      }
+
+      .zfc-donut-center {
+        position: absolute;
+        inset: 28px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        pointer-events: none;
+      }
+
+      .zfc-donut-center-kicker {
+        font-size: 11.5px;
+        color: var(--zfc-ink-3);
+        max-width: 112px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .zfc-donut-center-val {
+        font-size: 19px;
+        font-weight: 700;
+        color: var(--zfc-ink);
+        line-height: 1.25;
+        margin: 2px 0;
+      }
+
+      .zfc-donut-center-sub {
+        font-size: 11px;
+        color: var(--zfc-ink-muted);
+      }
+
+      .zfc-donut-legend {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .zfc-legend-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        padding: 5px 8px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        font-family: inherit;
+        text-align: left;
+        cursor: pointer;
+        min-width: 0;
+        transition: background 140ms ease;
+      }
+
+      .zfc-legend-row:hover,
+      .zfc-legend-row[data-active="1"] {
+        background: #F8FAFC;
+      }
+
+      .zfc-legend-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .zfc-legend-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        flex-shrink: 0;
+      }
+
+      .zfc-legend-name {
+        font-size: 12.5px;
+        font-weight: 500;
+        color: #1E293B;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .zfc-legend-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: #F1F5F9;
+        color: #475569;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.2;
+        flex-shrink: 0;
+      }
+
+      .zfc-legend-tag--free {
+        background: #ECFDF5;
+        color: #059669;
+      }
+
+      .zfc-legend-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+        font-size: 12.5px;
+      }
+
+      .zfc-legend-pct {
+        color: var(--zfc-ink-3);
+        min-width: 34px;
+        text-align: right;
+      }
+
+      .zfc-legend-usd {
+        font-weight: 600;
+        color: var(--zfc-ink);
+        min-width: 58px;
+        text-align: right;
+      }
+
+      /* Card D — Account Balance Well (1924102c.png bottom-right) + Active Creators */
+      .zfc-acct-well {
+        background: #F1F4F9;
+        border-radius: 12px;
+        padding: 15px 16px;
+        margin-bottom: 12px;
+      }
+
+      .zfc-acct-hero-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      .zfc-acct-balance {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--zfc-ink);
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+      }
+
+      .zfc-acct-status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        background: #ECFDF5;
+        color: #059669;
+      }
+
+      .zfc-acct-status-pill--maint {
+        background: #FEF3C7;
+        color: #B45309;
+      }
+
+      .zfc-acct-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .zfc-micro-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 8px;
+        border-radius: 6px;
+        background: #FFFFFF;
+        border: 1px solid rgba(15, 23, 42, 0.06);
+        color: #475569;
+        font-size: 11.5px;
+        font-weight: 500;
+        line-height: 1.25;
+      }
+
+      .zfc-dark-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        height: 40px;
+        border: 0;
+        border-radius: 10px;
+        background: #14161A;
+        color: #FFFFFF;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 150ms ease, transform 130ms ease;
+      }
+
+      .zfc-dark-cta:hover {
+        background: #23272F;
+      }
+
+      .zfc-dark-cta:active {
+        transform: scale(0.99);
+      }
+
+      .zfc-creators-zone {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--zfc-divider);
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .zfc-creators-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .zfc-creators-title {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--zfc-ink);
+      }
+
+      .zfc-creators-hint {
+        font-size: 11.5px;
+        color: var(--zfc-ink-muted);
+      }
+
+      .zfc-creators-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        max-height: 196px;
+        overflow-y: auto;
+        padding-right: 2px;
+      }
+
+      .zfc-creator-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 9px;
+        border-radius: 11px;
+        border: 1px solid rgba(15, 23, 42, 0.045);
+        background: #FAFBFD;
+        min-width: 0;
+        transition: background 140ms ease, border-color 140ms ease;
+      }
+
+      .zfc-creator-item:hover {
+        background: #F1F6FF;
+        border-color: rgba(37, 99, 235, 0.22);
+      }
+
+      .zfc-creator-item[data-active="1"] {
+        background: #EFF6FF;
+        border-color: #60A5FA;
+      }
+
+      .zfc-creator-main-btn {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        background: none;
+        padding: 0;
+        font-family: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .zfc-avatar {
+        width: 30px;
+        height: 30px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 100%);
+        border: 1px solid rgba(37, 99, 235, 0.2);
+        color: #1D4ED8;
+        font-size: 12px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .zfc-creator-info {
+        display: block;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .zfc-creator-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        margin-bottom: 4px;
+      }
+
+      .zfc-creator-handle {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--zfc-ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .zfc-creator-role {
+        font-size: 10px;
+        font-weight: 600;
+        padding: 1px 5px;
+        border-radius: 5px;
+        background: #EEF2F6;
+        color: #475569;
+        text-transform: uppercase;
+        margin-left: 4px;
+      }
+
+      .zfc-creator-metrics {
+        font-size: 11.5px;
+        color: var(--zfc-ink-2);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .zfc-creator-metrics strong {
+        color: var(--zfc-ink);
+        font-weight: 700;
+      }
+
+      .zfc-creator-bar {
+        display: block;
+        width: 100%;
+        height: 4.5px;
+        border-radius: 999px;
+        background: #E2E8F0;
+        overflow: hidden;
+      }
+
+      .zfc-creator-bar-fill {
+        display: block;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #3B82F6 0%, #1D4ED8 100%);
+      }
+
+      .zfc-creator-space-btn {
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        background: #FFFFFF;
+        color: var(--zfc-ink-2);
+        border-radius: 7px;
+        padding: 4px 7px;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        flex-shrink: 0;
+        white-space: nowrap;
+        transition: color 140ms ease, border-color 140ms ease, background 140ms ease;
+      }
+
+      .zfc-creator-space-btn:hover {
+        color: var(--zfc-cobalt);
+        border-color: rgba(37, 99, 235, 0.3);
+        background: #F8FAFF;
+      }
+
+      .zfc-empty-note {
+        padding: 18px 10px;
+        text-align: center;
+        font-size: 12px;
+        color: var(--zfc-ink-muted);
+      }
+
+      /* Floating Viewport-Clamped Porcelain Popover */
+      .zfc-popover {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9990;
+        pointer-events: none;
+        background: #FFFFFF;
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        border-radius: 11px;
+        padding: 9px 12px;
+        box-shadow:
+          0 10px 28px -8px rgba(15, 23, 42, 0.16),
+          0 2px 6px rgba(15, 23, 42, 0.06);
+        font-family: var(--zfc-font-sans);
+        font-size: 11.5px;
+        line-height: 1.45;
+        color: var(--zfc-ink);
+        max-width: min(260px, calc(100vw - 16px));
+        display: none;
+        filter: none;
+      }
+
+      .zfc-popover-date {
+        font-weight: 700;
+        color: #0F172A;
+        margin-bottom: 3px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .zfc-popover-grid {
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        gap: 2px 12px;
+        color: #475569;
+      }
+
+      .zfc-popover-grid strong {
+        color: #0F172A;
+      }
+
+      /* Responsive Breakpoints (Strict docW === vw across 1440, 768, 390, 360) */
+      @media (max-width: 1119px) {
+        .zfc-kpi-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+        .zfc-kpi-card:first-child {
+          grid-column: 1 / -1;
+          min-height: 156px;
+        }
+        .zfc-col-cal { grid-column: span 6; }
+        .zfc-col-donut { grid-column: span 6; }
+        .zfc-col-bar { grid-column: span 12; }
+        .zfc-col-acct { grid-column: span 12; }
+      }
+
+      @media (max-width: 767px) {
+        .zfc-kpi-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+        .zfc-kpi-card {
+          padding: 14px 13px 12px;
+          min-height: 158px;
+        }
+        .zfc-kpi-card:first-child {
+          grid-column: 1 / -1;
+        }
+        .zfc-kpi-hero {
+          font-size: 22px;
+        }
+        .zfc-kpi-split {
+          gap: 6px;
+        }
+        .zfc-kpi-split-col + .zfc-kpi-split-col {
+          padding-left: 6px;
+        }
+        .zfc-kpi-split-val {
+          font-size: 12px;
+        }
+        .zfc-mini-lat-row {
+          grid-template-columns: minmax(0, 1fr) 32px auto;
+          gap: 5px;
+        }
+        .zfc-col-cal,
+        .zfc-col-bar,
+        .zfc-col-donut,
+        .zfc-col-acct {
+          grid-column: span 12;
+        }
+        .zfc-panel {
+          padding: 16px 14px 14px;
+        }
+        .zfc-rs {
+          --rs-h: 32px;
+          --rs-font: 11.5px;
+          --rs-pad: 9px;
+        }
+        .zfc-rs-item {
+          min-width: 36px;
+        }
+        .zfc-day-cell {
+          height: 44px;
+        }
+        .zfc-day-orb {
+          width: 36px;
+          height: 36px;
+        }
+        .zfc-day-num {
+          font-size: 13px;
+        }
+        .zfc-day-sub {
+          font-size: 8.8px;
+        }
+        .zfc-bars-stage {
+          gap: 4px;
+          height: 186px;
+          min-height: 186px;
+        }
+        .zfc-bar-date {
+          font-size: 9.5px;
+        }
+        /* Show clean even slots (2,4,6,8,10,12,14) on narrow mobile so all 7 labels end cleanly on col 14 without overlap */
+        .zfc-bar-col:nth-child(odd):not([data-selected="1"]) .zfc-bar-date {
+          visibility: hidden;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .zfc-board-shell *,
+        .zfc-rs-item,
+        .zfc-bar-fill,
+        .zfc-donut-seg,
+        .zfc-card {
+          transition: none !important;
+          animation: none !important;
+          filter: none !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  /* ==========================================================================
+     2. Vanilla ES6 Port of ReactBits RubberSegment (240Hz Demand-Driven Spring)
+     ========================================================================== */
+  function createRubberSegment(mountEl, { items, initialValue, onChange, ariaLabel = '指标透镜切换' }) {
+    const DILATE = 0.19;
+    const HANDOFF = 0.105;
+    const FLICK = 110;
+    const MAX_VEL = 2000;
+    const DEADZONE = 4;
+    const SLOP = 10;
+    const RUBBER = 0.55;
+    const SQUASH = 3;
+    const STRETCH = 95;
+    const INSET = 3;
+
+    let currentVal = initialValue || items[0].value;
+    let committedIdx = Math.max(0, items.findIndex((it) => it.value === currentVal));
+
+    const track = document.createElement('div');
+    track.className = 'zfc-rs';
+    track.setAttribute('role', 'radiogroup');
+    track.setAttribute('aria-label', ariaLabel);
+
+    const plate = document.createElement('div');
+    plate.className = 'zfc-rs-plate';
+    plate.setAttribute('aria-hidden', 'true');
+    track.appendChild(plate);
+
+    const btnEls = [];
+    const isCompactViewport = () => typeof window !== 'undefined' && window.innerWidth <= 430;
+
+    items.forEach((it, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'zfc-rs-item';
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', idx === committedIdx ? 'true' : 'false');
+      btn.tabIndex = idx === committedIdx ? 0 : -1;
+      btn.dataset.val = it.value;
+      btn.textContent = isCompactViewport() && it.shortLabel ? it.shortLabel : it.label;
+      track.appendChild(btn);
+      btnEls.push(btn);
+    });
+
+    const thumb = document.createElement('div');
+    thumb.className = 'zfc-rs-thumb';
+    thumb.setAttribute('aria-hidden', 'true');
+    const copyEls = items.map((it) => {
+      const sp = document.createElement('span');
+      sp.className = 'zfc-rs-item zfc-rs-copy';
+      sp.textContent = isCompactViewport() && it.shortLabel ? it.shortLabel : it.label;
+      thumb.appendChild(sp);
+      return sp;
+    });
+    track.appendChild(thumb);
+
+    mountEl.innerHTML = '';
+    mountEl.appendChild(track);
+
+    let slots = [];
+    let innerW = 0;
+    let boxRect = null;
+    let edgeL = 0;
+    let edgeR = 0;
+    let velL = 0;
+    let velR = 0;
+    let targetL = 0;
+    let targetR = 0;
+    let omegaL = 26;
+    let zetaL = 1.0;
+    let omegaR = 26;
+    let zetaR = 1.0;
+    let rafId = 0;
+    let lastTs = 0;
+    let handoffTimer = 0;
+    let relaxTimer = 0;
+    let drag = null;
+
+    function applyVisualEdges() {
+      const l = Math.max(0, edgeL);
+      const r = Math.min(innerW, Math.max(l, edgeR));
+      const rightInset = Math.max(0, innerW - r);
+      plate.style.transform = `translate3d(${l.toFixed(2)}px, 0, 0)`;
+      plate.style.width = `${Math.max(0, r - l).toFixed(2)}px`;
+      thumb.style.clipPath = `inset(0 ${rightInset.toFixed(2)}px 0 ${l.toFixed(2)}px round 8px)`;
+    }
+
+    function stopLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastTs = 0;
+    }
+
+    function stepLoop(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.064, Math.max(0.001, (ts - lastTs) / 1000));
+      lastTs = ts;
+      const subStep = 1 / 240;
+      let rem = dt;
+      while (rem > 1e-6) {
+        const h = Math.min(subStep, rem);
+        const accL = -omegaL * omegaL * (edgeL - targetL) - 2 * zetaL * omegaL * velL;
+        velL += accL * h;
+        edgeL += velL * h;
+
+        const accR = -omegaR * omegaR * (edgeR - targetR) - 2 * zetaR * omegaR * velR;
+        velR += accR * h;
+        edgeR += velR * h;
+        rem -= h;
+      }
+      applyVisualEdges();
+
+      const settled =
+        Math.abs(edgeL - targetL) < 0.15 &&
+        Math.abs(edgeR - targetR) < 0.15 &&
+        Math.abs(velL) < 1.2 &&
+        Math.abs(velR) < 1.2;
+
+      if (settled) {
+        edgeL = targetL;
+        edgeR = targetR;
+        velL = 0;
+        velR = 0;
+        applyVisualEdges();
+        rafId = 0;
+        lastTs = 0;
+        return;
+      }
+      rafId = requestAnimationFrame(stepLoop);
+    }
+
+    function startSpring(toL, toR, { oL = 25, zL = 1.0, oR = 25, zR = 1.0 } = {}) {
+      if (prefersReducedMotion()) {
+        stopLoop();
+        edgeL = targetL = toL;
+        edgeR = targetR = toR;
+        velL = velR = 0;
+        applyVisualEdges();
+        return;
+      }
+      targetL = toL;
+      targetR = toR;
+      omegaL = oL;
+      zetaL = zL;
+      omegaR = oR;
+      zetaR = zR;
+      if (!rafId) {
+        lastTs = 0;
+        rafId = requestAnimationFrame(stepLoop);
+      }
+    }
+
+    function jumpTo(idx) {
+      clearTimeout(handoffTimer);
+      clearTimeout(relaxTimer);
+      stopLoop();
+      const s = slots[idx];
+      if (!s) return;
+      edgeL = targetL = s.l;
+      edgeR = targetR = s.r;
+      velL = velR = 0;
+      applyVisualEdges();
+    }
+
+    function syncResponsiveLabels() {
+      const compact = isCompactViewport();
+      items.forEach((it, idx) => {
+        const txt = compact && it.shortLabel ? it.shortLabel : it.label;
+        if (btnEls[idx] && btnEls[idx].textContent !== txt) btnEls[idx].textContent = txt;
+        if (copyEls[idx] && copyEls[idx].textContent !== txt) copyEls[idx].textContent = txt;
+      });
+    }
+
+    function measure() {
+      syncResponsiveLabels();
+      const rect = track.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      boxRect = rect;
+      innerW = Math.max(0, rect.width - INSET * 2);
+      slots = btnEls.map((el) => {
+        const r = el.getBoundingClientRect();
+        return {
+          l: r.left - rect.left - INSET,
+          r: r.right - rect.left - INSET
+        };
+      });
+      if (!drag && !rafId) {
+        jumpTo(committedIdx);
+      }
+    }
+
+    function syncAria() {
+      btnEls.forEach((btn, idx) => {
+        const active = idx === committedIdx;
+        btn.setAttribute('aria-checked', active ? 'true' : 'false');
+        btn.tabIndex = active ? 0 : -1;
+      });
+    }
+
+    function land(toIdx, initV = null, isFlick = false, withSquash = true) {
+      const b = slots[toIdx];
+      if (!b) return;
+      clearTimeout(handoffTimer);
+      clearTimeout(relaxTimer);
+      if (prefersReducedMotion()) {
+        jumpTo(toIdx);
+        return;
+      }
+      const dir = Math.sign((b.l + b.r) / 2 - (edgeL + edgeR) / 2) || 1;
+      if (initV !== null) {
+        const cv = clamp(initV, -MAX_VEL, MAX_VEL);
+        velL = cv;
+        velR = cv;
+      }
+      const leadO = isFlick ? 21 : 26;
+      const leadZ = isFlick ? 0.76 : 1.0;
+      const squashOffset = withSquash ? dir * SQUASH : 0;
+
+      if (dir > 0) {
+        startSpring(b.l + squashOffset, b.r, { oL: 26, zL: 1.0, oR: leadO, zR: leadZ });
+      } else {
+        startSpring(b.l, b.r + squashOffset, { oL: leadO, zL: leadZ, oR: 26, zR: 1.0 });
+      }
+
+      if (withSquash) {
+        relaxTimer = setTimeout(() => {
+          startSpring(b.l, b.r, { oL: 34, zL: 1.0, oR: 34, zR: 1.0 });
+        }, 165);
+      }
+    }
+
+    function travel(fromIdx, toIdx) {
+      const a = slots[fromIdx];
+      const b = slots[toIdx];
+      if (!a || !b) return;
+      clearTimeout(handoffTimer);
+      clearTimeout(relaxTimer);
+      if (prefersReducedMotion()) {
+        jumpTo(toIdx);
+        return;
+      }
+      const u = STRETCH / (100 * Math.sqrt(Math.abs(toIdx - fromIdx) || 1));
+      const dilateL = b.l + (Math.min(a.l, b.l) - b.l) * u;
+      const dilateR = b.r + (Math.max(a.r, b.r) - b.r) * u;
+      startSpring(dilateL, dilateR, { oL: 30, zL: 1.0, oR: 30, zR: 1.0 });
+      handoffTimer = setTimeout(() => land(toIdx, null, false, true), HANDOFF * 1000);
+    }
+
+    function commitIndex(nextIdx, notify = true) {
+      const prev = committedIdx;
+      committedIdx = clamp(nextIdx, 0, items.length - 1);
+      currentVal = items[committedIdx].value;
+      syncAria();
+      if (notify && prev !== committedIdx) {
+        onChange?.(currentVal, committedIdx);
+      }
+      return prev;
+    }
+
+    const rubber = (over, dim) => (over * dim * RUBBER) / (dim + RUBBER * Math.abs(over));
+    const localX = (e) => e.clientX - (boxRect ? boxRect.left : 0) - INSET;
+
+    function velocityOf(hist, now) {
+      const recent = hist.filter(([t]) => now - t <= 100);
+      if (recent.length < 2) return 0;
+      const [t0, x0] = recent[0];
+      const [t1, x1] = recent[recent.length - 1];
+      return t1 - t0 >= 8 ? ((x1 - x0) / (t1 - t0)) * 1000 : 0;
+    }
+
+    function nearestSlot(x) {
+      let best = 0;
+      for (let i = 1; i < slots.length; i++) {
+        const dCur = Math.abs((slots[i].l + slots[i].r) / 2 - x);
+        const dBest = Math.abs((slots[best].l + slots[best].r) / 2 - x);
+        if (dCur < dBest) best = i;
+      }
+      return best;
+    }
+
+    btnEls.forEach((btn, idx) => {
+      btn.addEventListener('pointerdown', (e) => {
+        if (drag || e.button !== 0) return;
+        measure();
+        try {
+          btn.setPointerCapture(e.pointerId);
+        } catch (_) {}
+        const x = localX(e);
+        const onThumb = x >= edgeL && x <= edgeR;
+        drag = {
+          id: e.pointerId,
+          x0: x,
+          slot: idx,
+          onThumb,
+          live: false,
+          offset: 0,
+          w: 0,
+          hist: [[e.timeStamp, x]]
+        };
+        if (onThumb) {
+          clearTimeout(handoffTimer);
+          clearTimeout(relaxTimer);
+          stopLoop();
+        } else if (!prefersReducedMotion()) {
+          btn.dataset.pressed = '';
+        }
+      });
+
+      btn.addEventListener('click', (e) => {
+        if (e.detail !== 0 || idx === committedIdx) return;
+        const from = commitIndex(idx, true);
+        travel(from, idx);
+      });
+
+      btn.addEventListener('keydown', (e) => {
+        let next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = clamp(committedIdx + 1, 0, items.length - 1);
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = clamp(committedIdx - 1, 0, items.length - 1);
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = items.length - 1;
+        if (next === null) return;
+        e.preventDefault();
+        if (next === committedIdx) return;
+        const from = commitIndex(next, true);
+        travel(from, next);
+        btnEls[next]?.focus();
+      });
+    });
+
+    track.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id || !drag.onThumb) return;
+      const x = localX(e);
+      drag.hist.push([e.timeStamp, x]);
+      if (drag.hist.length > 8) drag.hist.shift();
+      if (!drag.live) {
+        if (Math.abs(x - drag.x0) < DEADZONE) return;
+        drag.live = true;
+        drag.offset = drag.x0 - edgeL;
+        drag.w = Math.max(24, edgeR - edgeL);
+        track.dataset.held = '';
+      }
+      const l = x - drag.offset;
+      const maxL = Math.max(0, innerW - drag.w);
+      if (prefersReducedMotion()) {
+        edgeL = clamp(l, 0, maxL);
+        edgeR = edgeL + drag.w;
+      } else if (l < 0) {
+        edgeL = 0;
+        edgeR = drag.w - rubber(-l, drag.w);
+      } else if (l > maxL) {
+        edgeR = innerW;
+        edgeL = maxL + rubber(l - maxL, drag.w);
+      } else {
+        edgeL = l;
+        edgeR = l + drag.w;
+      }
+      applyVisualEdges();
+    });
+
+    function finishPointer(e, cancelled) {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag;
+      drag = null;
+      delete track.dataset.held;
+      if (btnEls[d.slot]) delete btnEls[d.slot].dataset.pressed;
+
+      if (cancelled) {
+        if (d.onThumb) land(committedIdx, null, false, false);
+        return;
+      }
+      const x = localX(e);
+      if (!d.live) {
+        if (Math.abs(x - d.x0) <= SLOP && d.slot !== committedIdx) {
+          const from = commitIndex(d.slot, true);
+          travel(from, d.slot);
+        } else if (d.onThumb) {
+          land(committedIdx, null, false, false);
+        }
+        return;
+      }
+      const v = velocityOf(d.hist, e.timeStamp);
+      const isFlick = Math.abs(v) > FLICK;
+      const proj = ((v / 1000) * 0.88) / 0.12;
+      let to = nearestSlot((edgeL + edgeR) / 2 + proj * 0.14);
+      if (isFlick && to === committedIdx) {
+        to = clamp(to + Math.sign(v), 0, items.length - 1);
+      }
+      commitIndex(to, true);
+      land(to, v, isFlick, isFlick);
+    }
+
+    track.addEventListener('pointerup', (e) => finishPointer(e, false));
+    track.addEventListener('pointercancel', (e) => finishPointer(e, true));
+    track.addEventListener('lostpointercapture', (e) => finishPointer(e, true));
+
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => measure()) : null;
+    if (ro) ro.observe(track);
+    requestAnimationFrame(() => measure());
+
+    return {
+      setValue(nextVal, { animate = true, notify = false } = {}) {
+        const idx = items.findIndex((it) => it.value === nextVal);
+        if (idx < 0 || idx === committedIdx) return;
+        measure();
+        const from = commitIndex(idx, notify);
+        if (animate) travel(from, idx);
+        else jumpTo(idx);
+      },
+      getValue() {
+        return currentVal;
+      },
+      measure,
+      destroy() {
+        clearTimeout(handoffTimer);
+        clearTimeout(relaxTimer);
+        stopLoop();
+        if (ro) ro.disconnect();
+      }
+    };
+  }
+
+  /* ==========================================================================
+     3. Auth Session Inspection & Graceful Fallback Telemetry Synthesizer
+     ========================================================================== */
+  function readSavedAdminToken() {
+    try {
+      const raw = (localStorage.getItem(ADM_SESSION_KEY) || '').trim();
+      if (!raw) return String(window.__zfAdminToken || '').trim();
+      if (raw.startsWith('{')) {
+        const parsed = JSON.parse(raw);
+        return String(parsed?.token || window.__zfAdminToken || '').trim();
+      }
+      return raw;
+    } catch (_) {
+      return String(window.__zfAdminToken || '').trim();
+    }
+  }
+
+  function isAdminGateLocked() {
+    if (typeof document === 'undefined') return false;
+    if (document.body && document.body.classList.contains('admin-auth-locked')) return true;
+    const mask = document.getElementById('loginMask');
+    if (mask && !mask.classList.contains('hidden')) {
+      const cs = getComputedStyle(mask);
+      if (cs.display !== 'none' && cs.visibility !== 'hidden') return true;
+    }
+    return false;
+  }
+
+  /**
+   * Synthesize full calendar-telemetry structure from window.__zfLastOverviewData
+   * when running in standalone preview or before backend endpoint responds.
+   */
+  function synthesizeFallbackTelemetry(monthStr, usernameFilter = '') {
+    const nowParts = getUtc8NowParts();
+    const month = monthStr || nowParts.month;
+    const today = nowParts.today;
+    const ov = (typeof window !== 'undefined' && window.__zfLastOverviewData) || {};
+    const b = ov.billing || {};
+    const ab = ov.aux_billing || b.aux_billing || {};
+    const ib = ov.image_billing || b.image_billing || {};
+
+    const spentToday = Math.max(0, toNum(b.spent_today_usd ?? b.today_spent_usd, 0));
+    const spentCycle = Math.max(spentToday, toNum(b.spent_usd ?? b.cycle_spent_usd, 0));
+    const savedCache = Math.max(0, toNum(b.saved_by_cache_usd ?? b.cache_gross_saved_usd, 0));
+    const savedFree = Math.max(0, toNum(ab.estimated_saved_usd, 0));
+    const totalSaved = savedCache + savedFree;
+
+    const anthRem = Math.max(0, toNum(b.remaining_usd, 0));
+    const anthBudget = Math.max(anthRem, toNum(b.budget_usd, 0));
+    const oaiRem = Math.max(0, toNum(ab.remaining_usd ?? ab.credit_remaining_usd, 0));
+    const oaiBudget = Math.max(oaiRem, toNum(ab.budget_usd ?? ab.credit_total_usd, 0));
+    const imgRemRaw = ib.remaining_usd;
+    const imgRem = (imgRemRaw != null && toNum(imgRemRaw, -1) >= 0 && toNum(imgRemRaw, 0) < 1e7) ? toNum(imgRemRaw, 0) : 0;
+
+    const { year, month: mNum } = parseMonthParts(month);
+    const daysInMonth = new Date(Date.UTC(year, mNum, 0)).getUTCDate();
+    const days = {};
+    for (let d = 1; d <= daysInMonth; d++) {
+      const ds = `${month}-${String(d).padStart(2, '0')}`;
+      const isToday = ds === today;
+      days[ds] = {
+        date: ds,
+        cost_usd: isToday ? spentToday : 0,
+        saved_usd: isToday ? totalSaved : 0,
+        task_count: 0,
+        ok_count: 0,
+        err_count: 0,
+        success_rate: 100,
+        text_count: 0,
+        image_count: 0,
+        active_user_count: 0,
+        total_tokens: 0,
+        avg_elapsed_sec: 0,
+        avg_ttft_ms: 0,
+        models: [],
+        users: []
+      };
+    }
+
+    const endAnchor = month === nowParts.month ? today : `${month}-${String(daysInMonth).padStart(2, '0')}`;
+    const anchorParts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(endAnchor);
+    const anchorUtc = anchorParts
+      ? new Date(Date.UTC(Number(anchorParts[1]), Number(anchorParts[2]) - 1, Number(anchorParts[3])))
+      : new Date();
+    const trend14 = [];
+    for (let i = 13; i >= 0; i--) {
+      const dt = new Date(anchorUtc.getTime() - i * 86400000);
+      const y = dt.getUTCFullYear();
+      const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
+      const dd = String(dt.getUTCDate()).padStart(2, '0');
+      const ds = `${y}-${mm}-${dd}`;
+      const rec = days[ds] || { cost_usd: 0, saved_usd: 0, task_count: 0, active_user_count: 0 };
+      trend14.push({
+        date: ds,
+        mmdd: `${mm}-${dd}`,
+        cost_usd: rec.cost_usd,
+        saved_usd: rec.saved_usd,
+        task_count: rec.task_count,
+        active_user_count: rec.active_user_count
+      });
+    }
+
+    const t14Total = trend14.reduce((acc, x) => acc + toNum(x.cost_usd, 0), 0);
+
+    return {
+      ok: true,
+      synthetic: true,
+      month,
+      today,
+      username_filter: usernameFilter,
+      available_months: [month],
+      period_kpis: {
+        cost_usd: spentCycle,
+        saved_usd: totalSaved,
+        prev_cost_usd: 0,
+        delta_cost_usd: spentCycle,
+        delta_pct: 0,
+        daily_avg_usd: daysInMonth > 0 ? spentCycle / daysInMonth : 0,
+        peak_date: spentToday > 0 ? formatMmDd(today) : '--',
+        peak_full_date: spentToday > 0 ? today : '',
+        peak_cost_usd: spentToday,
+        task_count: toNum(ov.error_summary?.total_logs, 0),
+        prev_task_count: 0,
+        task_delta_pct: 0,
+        text_tasks: toNum(ov.error_summary?.total_logs, 0),
+        image_tasks: toNum(ib.total_ok, 0),
+        ok_tasks: Math.max(0, toNum(ov.error_summary?.total_logs, 0) - toNum(ov.error_summary?.error_logs, 0)),
+        err_tasks: toNum(ov.error_summary?.error_logs, 0),
+        success_rate_pct: 100,
+        avg_cost_per_task: 0,
+        text_avg_cost: 0,
+        image_avg_cost: 0,
+        avg_elapsed_sec: 0,
+        text_avg_elapsed_sec: 0,
+        image_avg_elapsed_sec: 0,
+        avg_ttft_ms: 0,
+        dau_today: 0,
+        mau_month: 0,
+        top_latency_models: []
+      },
+      days,
+      trend_14d: trend14,
+      trend_14d_total_usd: t14Total,
+      trend_14d_avg_usd: t14Total / 14,
+      model_distribution: [],
+      active_users_ranking: [],
+      account_balance: {
+        total_remaining_usd: anthRem + oaiRem + imgRem,
+        anthropic_remaining_usd: anthRem,
+        anthropic_budget_usd: anthBudget,
+        openai_remaining_usd: oaiRem,
+        openai_budget_usd: oaiBudget,
+        daily_free_used_tokens: toNum(ab.daily_free_used_tokens ?? ab.used_today_tokens, 0),
+        daily_free_limit_tokens: toNum(ab.daily_free_limit_tokens ?? ab.daily_limit_tokens, 11_000_000),
+        image_remaining_usd: imgRem,
+        openlux_backup_unlimited: true,
+        maintenance_active: Boolean(ov.maintenance?.enabled)
+      }
+    };
+  }
+
+  /**
+   * Normalize backend payload & safely handle both array and object shapes
+   */
+  function normalizeTelemetryPayload(raw, fallbackMonth, usernameFilter) {
+    if (!raw || typeof raw !== 'object') {
+      return synthesizeFallbackTelemetry(fallbackMonth, usernameFilter);
+    }
+    const nowParts = getUtc8NowParts();
+    const month = String(raw.month || fallbackMonth || nowParts.month);
+    const today = String(raw.today || nowParts.today);
+    const days = raw.days && typeof raw.days === 'object' ? raw.days : {};
+
+    let trendList = [];
+    let trendTotal = toNum(raw.trend_14d_total_usd, NaN);
+    let trendAvg = toNum(raw.trend_14d_avg_usd, NaN);
+    if (Array.isArray(raw.trend_14d)) {
+      trendList = raw.trend_14d;
+    } else if (raw.trend_14d && Array.isArray(raw.trend_14d.items)) {
+      trendList = raw.trend_14d.items;
+      if (!Number.isFinite(trendTotal)) trendTotal = toNum(raw.trend_14d.total_usd, NaN);
+      if (!Number.isFinite(trendAvg)) trendAvg = toNum(raw.trend_14d.avg_usd, NaN);
+    }
+
+    if (!Number.isFinite(trendTotal)) {
+      trendTotal = trendList.reduce((acc, x) => acc + toNum(x.cost_usd, 0), 0);
+    }
+    if (!Number.isFinite(trendAvg)) {
+      trendAvg = trendList.length > 0 ? trendTotal / trendList.length : 0;
+    }
+
+    return {
+      ok: true,
+      synthetic: Boolean(raw.synthetic),
+      month,
+      today,
+      username_filter: String(raw.username_filter ?? usernameFilter ?? ''),
+      available_months: Array.isArray(raw.available_months) && raw.available_months.length
+        ? raw.available_months
+        : [month],
+      period_kpis: raw.period_kpis && typeof raw.period_kpis === 'object' ? raw.period_kpis : {},
+      days,
+      trend_14d: trendList,
+      trend_14d_total_usd: trendTotal,
+      trend_14d_avg_usd: trendAvg,
+      model_distribution: Array.isArray(raw.model_distribution) ? raw.model_distribution : [],
+      active_users_ranking: Array.isArray(raw.active_users_ranking) ? raw.active_users_ranking : [],
+      account_balance: raw.account_balance && typeof raw.account_balance === 'object' ? raw.account_balance : {}
+    };
+  }
+
+  /* ==========================================================================
+     4. Scope Aggregation Engine (Full Month vs. Single Day vs. Custom Range)
+     ========================================================================== */
+  function computeActiveScopeView(data, state) {
+    const pk = data.period_kpis || {};
+    const daysMap = data.days || {};
+
+    // Case 1: Full Month Scope
+    if (state.scopeMode === 'month' || !state.selectedDate) {
+      const taskCount = toNum(pk.task_count, 0);
+      const okTasks = toNum(pk.ok_tasks, taskCount);
+      const errTasks = toNum(pk.err_tasks, Math.max(0, taskCount - okTasks));
+      const srPct = taskCount > 0
+        ? toNum(pk.success_rate_pct, (okTasks / taskCount) * 100)
+        : 100;
+
+      const topLat = Array.isArray(pk.top_latency_models) && pk.top_latency_models.length
+        ? pk.top_latency_models
+        : (data.model_distribution || [])
+            .filter((m) => toNum(m.avg_elapsed_sec, 0) > 0)
+            .slice(0, 2);
+
+      return {
+        mode: 'month',
+        heading: `核心指标 · ${formatMonthZh(data.month)}`,
+        costTitle: '本期耗资',
+        creatorsTitle: '本月活跃创作者',
+        donutTitle: '模型消耗分布',
+        costUsd: toNum(pk.cost_usd, 0),
+        savedUsd: toNum(pk.saved_usd, 0),
+        deltaLine: buildDeltaLine(toNum(pk.cost_usd, 0), toNum(pk.prev_cost_usd, 0), pk.delta_pct, '较上月'),
+        subStatLine: `已统计 ${fmtInt(taskCount)} 次 · 日均 ${fmtUsdExact(toNum(pk.daily_avg_usd, 0), 2)}`,
+        peakDateMmDd: pk.peak_date || '',
+        peakFullDate: pk.peak_full_date || '',
+        peakCostUsd: toNum(pk.peak_cost_usd, 0),
+        taskCount,
+        taskCompareLine: buildCountDeltaLine(taskCount, toNum(pk.prev_task_count, 0), pk.task_delta_pct),
+        textTasks: toNum(pk.text_tasks, taskCount),
+        imageTasks: toNum(pk.image_tasks, 0),
+        activeUsersCount: toNum(pk.mau_month ?? (data.active_users_ranking || []).length, 0),
+        dauToday: toNum(pk.dau_today, 0),
+        okTasks,
+        errTasks,
+        successRatePct: clamp(srPct, 0, 100),
+        slaCompareLine: taskCount > 0 ? '全链路网关 SLA 稳定在线' : '本周期暂无调用记录',
+        avgCostPerTask: toNum(pk.avg_cost_per_task, taskCount > 0 ? toNum(pk.cost_usd, 0) / taskCount : 0),
+        textAvgCost: toNum(pk.text_avg_cost, 0),
+        imageAvgCost: toNum(pk.image_avg_cost, 0),
+        avgElapsedSec: toNum(pk.avg_elapsed_sec, 0),
+        textAvgElapsedSec: toNum(pk.text_avg_elapsed_sec, toNum(pk.avg_elapsed_sec, 0)),
+        imageAvgElapsedSec: toNum(pk.image_avg_elapsed_sec, 0),
+        avgTtftMs: toNum(pk.avg_ttft_ms, 0),
+        topLatencyModels: topLat.slice(0, 2),
+        models: data.model_distribution || [],
+        users: data.active_users_ranking || []
+      };
+    }
+
+    // Case 2 & 3: Single Day or Custom Date Range Drilldown
+    const dateList = state.scopeMode === 'range' && state.rangeStart && state.rangeEnd
+      ? enumerateDateRange(state.rangeStart, state.rangeEnd)
+      : [state.selectedDate];
+
+    const isSingle = dateList.length === 1;
+    let costUsd = 0;
+    let savedUsd = 0;
+    let taskCount = 0;
+    let okTasks = 0;
+    let errTasks = 0;
+    let textTasks = 0;
+    let imageTasks = 0;
+    let weightedElapsed = 0;
+    let weightedTtft = 0;
+    let ttftWeight = 0;
+    let peakFullDate = '';
+    let peakCostUsd = -1;
+
+    const modelAgg = new Map();
+    const userAgg = new Map();
+
+    dateList.forEach((ds) => {
+      const d = daysMap[ds] || {};
+      const dc = toNum(d.cost_usd, 0);
+      const dsav = toNum(d.saved_usd, 0);
+      const dtc = toNum(d.task_count, 0);
+      const dok = toNum(d.ok_count, dtc);
+      const derr = toNum(d.err_count, Math.max(0, dtc - dok));
+      costUsd += dc;
+      savedUsd += dsav;
+      taskCount += dtc;
+      okTasks += dok;
+      errTasks += derr;
+      textTasks += toNum(d.text_count, 0);
+      imageTasks += toNum(d.image_count, 0);
+      weightedElapsed += toNum(d.avg_elapsed_sec, 0) * dtc;
+      if (toNum(d.avg_ttft_ms, 0) > 0 && dtc > 0) {
+        weightedTtft += toNum(d.avg_ttft_ms, 0) * dtc;
+        ttftWeight += dtc;
+      }
+      if (dc > peakCostUsd) {
+        peakCostUsd = dc;
+        peakFullDate = ds;
+      }
+
+      (Array.isArray(d.models) ? d.models : []).forEach((m) => {
+        const key = String(m.model || m.label || 'unknown');
+        const cur = modelAgg.get(key) || {
+          model: key,
+          label: String(m.label || key),
+          tag: String(m.tag || '标准'),
+          cost_usd: 0,
+          saved_usd: 0,
+          task_count: 0,
+          elapsedSum: 0
+        };
+        const cnt = toNum(m.count ?? m.task_count, 0);
+        cur.cost_usd += toNum(m.cost_usd, 0);
+        cur.saved_usd += toNum(m.saved_usd, 0);
+        cur.task_count += cnt;
+        cur.elapsedSum += toNum(m.avg_elapsed_sec, 0) * cnt;
+        modelAgg.set(key, cur);
+      });
+
+      (Array.isArray(d.users) ? d.users : []).forEach((u) => {
+        const uname = String(u.username || '').trim();
+        if (!uname) return;
+        const cur = userAgg.get(uname) || {
+          username: uname,
+          display_name: String(u.display_name || uname),
+          role: String(u.role || 'free'),
+          cost_usd: 0,
+          saved_usd: 0,
+          task_count: 0,
+          tokens: 0,
+          active_days: 0,
+          last_active: String(u.last_active || ''),
+          top_model: String(u.top_model || '')
+        };
+        cur.cost_usd += toNum(u.cost_usd, 0);
+        cur.saved_usd += toNum(u.saved_usd, 0);
+        cur.task_count += toNum(u.task_count, 0);
+        cur.tokens += toNum(u.tokens, 0);
+        cur.active_days += 1;
+        if (String(u.last_active || '') > cur.last_active) cur.last_active = String(u.last_active || '');
+        userAgg.set(uname, cur);
+      });
+    });
+
+    const models = Array.from(modelAgg.values())
+      .map((m) => ({
+        model: m.model,
+        label: m.label,
+        tag: m.tag,
+        cost_usd: m.cost_usd,
+        saved_usd: m.saved_usd,
+        task_count: m.task_count,
+        avg_elapsed_sec: m.task_count > 0 ? m.elapsedSum / m.task_count : 0,
+        share_pct: costUsd > 0
+          ? (m.cost_usd / costUsd) * 100
+          : (taskCount > 0 ? (m.task_count / taskCount) * 100 : 0)
+      }))
+      .sort((a, b) => (b.cost_usd - a.cost_usd) || (b.task_count - a.task_count));
+
+    const users = Array.from(userAgg.values())
+      .sort((a, b) => (b.cost_usd - a.cost_usd) || (b.task_count - a.task_count));
+
+    const singleRec = isSingle ? (daysMap[dateList[0]] || {}) : null;
+    const activeUsersCount = isSingle
+      ? Math.max(users.length, toNum(singleRec?.active_user_count, 0))
+      : users.length;
+
+    const avgElapsedSec = taskCount > 0 ? weightedElapsed / taskCount : 0;
+    const avgTtftMs = ttftWeight > 0 ? Math.round(weightedTtft / ttftWeight) : 0;
+    const monthDailyAvg = toNum(pk.daily_avg_usd, 0);
+    const monthTotalCost = toNum(pk.cost_usd, 0);
+    const monthTotalTasks = toNum(pk.task_count, 0);
+
+    // Estimate text vs image average cost in drilldown
+    let imgCostSum = 0;
+    models.forEach((m) => {
+      if (m.tag === '生图' || /image|visual|生图/i.test(m.model + ' ' + m.label)) {
+        imgCostSum += m.cost_usd;
+      }
+    });
+    const txtCostSum = Math.max(0, costUsd - imgCostSum);
+
+    const topLat = models
+      .filter((m) => m.avg_elapsed_sec > 0)
+      .sort((a, b) => b.avg_elapsed_sec - a.avg_elapsed_sec)
+      .slice(0, 2);
+
+    if (isSingle) {
+      const ds = dateList[0];
+      return {
+        mode: 'day',
+        heading: `单日明细 · ${formatDateZhShort(ds)}`,
+        costTitle: `${formatMmDd(ds)} 当日耗资`,
+        creatorsTitle: `${formatMmDd(ds)} 活跃创作者`,
+        donutTitle: `${formatMmDd(ds)} 模型消耗分布`,
+        costUsd,
+        savedUsd,
+        deltaLine: buildDeltaLine(costUsd, monthDailyAvg, null, '较本月日均'),
+        subStatLine: monthTotalCost > 0
+          ? `当日 ${fmtInt(taskCount)} 次 · 占本月 ${((costUsd / monthTotalCost) * 100).toFixed(1)}%`
+          : `当日已统计 ${fmtInt(taskCount)} 次调用`,
+        peakDateMmDd: pk.peak_date || '',
+        peakFullDate: pk.peak_full_date || '',
+        peakCostUsd: toNum(pk.peak_cost_usd, 0),
+        isAlreadyPeak: Boolean(pk.peak_full_date && pk.peak_full_date === ds && costUsd > 0),
+        taskCount,
+        taskCompareLine: monthTotalTasks > 0
+          ? `占全月调用量 ${((taskCount / monthTotalTasks) * 100).toFixed(1)}%`
+          : '单日实时请求切片',
+        textTasks,
+        imageTasks,
+        activeUsersCount,
+        dauToday: activeUsersCount,
+        okTasks,
+        errTasks,
+        successRatePct: taskCount > 0 ? clamp((okTasks / taskCount) * 100, 0, 100) : 100,
+        slaCompareLine: taskCount > 0 ? `当日成功 ${fmtInt(okTasks)} 单` : '当日无异常请求',
+        avgCostPerTask: taskCount > 0 ? costUsd / taskCount : 0,
+        textAvgCost: textTasks > 0 ? txtCostSum / textTasks : 0,
+        imageAvgCost: imageTasks > 0 ? imgCostSum / imageTasks : 0,
+        avgElapsedSec,
+        textAvgElapsedSec: avgElapsedSec,
+        imageAvgElapsedSec: toNum(pk.image_avg_elapsed_sec, 0),
+        avgTtftMs,
+        topLatencyModels: topLat,
+        models,
+        users
+      };
+    }
+
+    const d0 = dateList[0];
+    const d1 = dateList[dateList.length - 1];
+    return {
+      mode: 'range',
+      heading: `区间明细 · ${formatMmDd(d0)} 至 ${formatMmDd(d1)}（共 ${dateList.length} 天）`,
+      costTitle: `区间耗资（${dateList.length}天）`,
+      creatorsTitle: `区间活跃创作者`,
+      donutTitle: `区间模型消耗分布`,
+      costUsd,
+      savedUsd,
+      deltaLine: `区间日均 ${fmtUsdExact(costUsd / dateList.length, 2)}`,
+      subStatLine: monthTotalCost > 0
+        ? `共 ${fmtInt(taskCount)} 次 · 占整月 ${((costUsd / monthTotalCost) * 100).toFixed(1)}%`
+        : `区间累计 ${fmtInt(taskCount)} 次调用`,
+      peakDateMmDd: peakFullDate ? formatMmDd(peakFullDate) : '',
+      peakFullDate,
+      peakCostUsd: Math.max(0, peakCostUsd),
+      taskCount,
+      taskCompareLine: `日均 ${(taskCount / dateList.length).toFixed(1)} 次调用`,
+      textTasks,
+      imageTasks,
+      activeUsersCount,
+      dauToday: activeUsersCount,
+      okTasks,
+      errTasks,
+      successRatePct: taskCount > 0 ? clamp((okTasks / taskCount) * 100, 0, 100) : 100,
+      slaCompareLine: `连续 ${dateList.length} 日聚合表现`,
+      avgCostPerTask: taskCount > 0 ? costUsd / taskCount : 0,
+      textAvgCost: textTasks > 0 ? txtCostSum / textTasks : 0,
+      imageAvgCost: imageTasks > 0 ? imgCostSum / imageTasks : 0,
+      avgElapsedSec,
+      textAvgElapsedSec: avgElapsedSec,
+      imageAvgElapsedSec: toNum(pk.image_avg_elapsed_sec, 0),
+      avgTtftMs,
+      topLatencyModels: topLat,
+      models,
+      users
+    };
+  }
+
+  function buildDeltaLine(cur, base, explicitPct, prefixLabel) {
+    if (base <= 1e-6) {
+      return cur > 0 ? `${prefixLabel} +${fmtUsdExact(cur, 2)}（基线首期）` : `${prefixLabel} 持平 ($0.00)`;
+    }
+    const diff = cur - base;
+    const pct = explicitPct != null && Number.isFinite(Number(explicitPct))
+      ? Number(explicitPct)
+      : (diff / base) * 100;
+    const sign = diff >= 0 ? '+' : '-';
+    const pctSign = pct >= 0 ? '+' : '';
+    return `${prefixLabel} ${sign}${fmtUsdExact(Math.abs(diff), 2)} (${pctSign}${pct.toFixed(1)}%)`;
+  }
+
+  function buildCountDeltaLine(cur, prev, explicitPct) {
+    if (prev <= 0) {
+      return cur > 0 ? `本期累计执行 ${fmtInt(cur)} 单` : '等待新创作请求接入';
+    }
+    const diff = cur - prev;
+    const pct = explicitPct != null && Number.isFinite(Number(explicitPct))
+      ? Number(explicitPct)
+      : (diff / prev) * 100;
+    const sign = diff >= 0 ? '+' : '';
+    return `较上期 ${sign}${fmtInt(diff)} 次 (${sign}${pct.toFixed(1)}%)`;
+  }
+
+  /* ==========================================================================
+     5. Metric Lens Formatting Helpers (耗资 $ | 活跃人数 | 调用次数 | 缓存/日免省流)
+     ========================================================================== */
+  function extractDayMetric(dayRec, lens) {
+    if (!dayRec) return 0;
+    if (lens === 'users') return toNum(dayRec.active_user_count, 0);
+    if (lens === 'tasks') return toNum(dayRec.task_count, 0);
+    if (lens === 'saved') return toNum(dayRec.saved_usd, 0);
+    return toNum(dayRec.cost_usd, 0);
+  }
+
+  function formatDayMicroCell(dayRec, lens) {
+    const val = extractDayMetric(dayRec, lens);
+    if (val <= 0) return '';
+    if (lens === 'users') return `${Math.round(val)}人`;
+    if (lens === 'tasks') return `${Math.round(val)}次`;
+    if (lens === 'saved') {
+      const s = fmtUsdMicro(val);
+      return s ? `省${s}` : '';
+    }
+    return fmtUsdMicro(val);
+  }
+
+  function getTrendTitle(lens) {
+    if (lens === 'users') return '近 14 日每日活跃创作者';
+    if (lens === 'tasks') return '近 14 日每日调用次数';
+    if (lens === 'saved') return '近 14 日每日缓存与日免省流';
+    return '近 14 日每日消耗';
+  }
+
+  /* ==========================================================================
+     6. Main Board Controller & DOM Mounting
+     ========================================================================== */
+  const mountedBoards = new WeakMap();
+  let primaryBoardController = null;
+
+  function triggerQuotaCalibrationModal() {
+    if (typeof window.zfOpenQuotaCalibrationModal === 'function') {
+      window.zfOpenQuotaCalibrationModal();
+      return;
+    }
+    const modal = document.getElementById('zfQuotaCalibModal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.setAttribute('aria-hidden', 'false');
+      modal.dataset.open = '1';
+      return;
+    }
+    window.dispatchEvent(new CustomEvent('zfilm:open-quota-calibration'));
+  }
+
+  function triggerUserInspector(username) {
+    const clean = String(username || '').replace(/^@/, '').trim();
+    if (!clean) return;
+    if (typeof window.zfOpenUserInspector === 'function') {
+      window.zfOpenUserInspector(clean);
+      return;
+    }
+    const accessTab = document.querySelector('#secTabsBar .sec-tab[data-sec="access"]');
+    if (accessTab) accessTab.click();
+    window.dispatchEvent(new CustomEvent('zfilm:open-user-inspector', { detail: { username: clean } }));
+  }
+
+  function mountZFilmAdminCalendarBoard(rootSelector = DEFAULT_ROOT_SELECTOR) {
+    if (typeof document === 'undefined') return null;
+    injectStyles();
+
+    const root = typeof rootSelector === 'string'
+      ? document.querySelector(rootSelector)
+      : rootSelector;
+    if (!root) return null;
+
+    const prev = mountedBoards.get(root);
+    if (prev && typeof prev.destroy === 'function') {
+      prev.destroy();
+    }
+
+    const nowParts = getUtc8NowParts();
+    const state = {
+      month: nowParts.month,
+      lens: 'cost', // 'cost' | 'users' | 'tasks' | 'saved'
+      usernameFilter: '',
+      scopeMode: 'month', // 'month' | 'day' | 'range'
+      selectedDate: '',
+      rangeStart: '',
+      rangeEnd: '',
+      rangeSelectArmed: false,
+      rangePendingStart: '',
+      trendView: 'bars', // 'bars' | 'list'
+      hoveredModelIdx: -1,
+      syncTime: fmtLocalSyncClock(),
+      loading: false,
+      data: synthesizeFallbackTelemetry(nowParts.month, '')
+    };
+
+    root.innerHTML = `
+      <div class="zfc-board-shell" data-zfc-board="1">
+        <!-- Top Minimalist Toolbar -->
+        <div class="zfc-toolbar">
+          <div class="zfc-toolbar-left" data-ref="toolbarLeft"></div>
+          <div class="zfc-toolbar-right">
+            <div class="zfc-rs-scroll-guard" data-ref="lensMount"></div>
+            <div class="zfc-sync-meta">
+              <span data-ref="syncLabel">数据截至 ${esc(state.syncTime)}</span>
+              <button type="button" class="zfc-refresh-btn" data-ref="refreshBtn" title="刷新日历遥测数据" aria-label="刷新日历遥测数据">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                  <polyline points="21 3 21 9 15 9"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 1: 5 Ultra-Clean Interactive KPI Cards (1:1 1924102c.png) -->
+        <div class="zfc-kpi-grid" data-ref="kpiGrid"></div>
+
+        <!-- Row 2: 12-Col Analytics Grid (Calendar + 14d Bars + SVG Donut + Balance & Creators) -->
+        <div class="zfc-analytics-grid">
+          <section class="zfc-card zfc-panel zfc-col-cal" data-ref="calCard" aria-label="月度可视化耗资与活跃日历"></section>
+          <section class="zfc-card zfc-panel zfc-col-bar" data-ref="barCard" aria-label="近 14 日每日消耗趋势"></section>
+          <section class="zfc-card zfc-panel zfc-col-donut" data-ref="donutCard" aria-label="模型消耗分布"></section>
+          <section class="zfc-card zfc-panel zfc-col-acct" data-ref="acctCard" aria-label="全平台账户余额与活跃创作者"></section>
+        </div>
+      </div>
+    `;
+
+    // Shared viewport-clamped porcelain popover
+    const popover = document.createElement('div');
+    popover.className = 'zfc-popover';
+    popover.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(popover);
+
+    const refs = {
+      toolbarLeft: root.querySelector('[data-ref="toolbarLeft"]'),
+      lensMount: root.querySelector('[data-ref="lensMount"]'),
+      syncLabel: root.querySelector('[data-ref="syncLabel"]'),
+      refreshBtn: root.querySelector('[data-ref="refreshBtn"]'),
+      kpiGrid: root.querySelector('[data-ref="kpiGrid"]'),
+      calCard: root.querySelector('[data-ref="calCard"]'),
+      barCard: root.querySelector('[data-ref="barCard"]'),
+      donutCard: root.querySelector('[data-ref="donutCard"]'),
+      acctCard: root.querySelector('[data-ref="acctCard"]')
+    };
+
+    const rubberSeg = createRubberSegment(refs.lensMount, {
+      items: LENS_ITEMS,
+      initialValue: state.lens,
+      ariaLabel: '日历指标透镜切换',
+      onChange(nextLens) {
+        state.lens = nextLens;
+        renderAll();
+      }
+    });
+
+    function hidePopover() {
+      popover.style.display = 'none';
+    }
+
+    function showDayPopover(anchorEl, dateStr) {
+      if (!anchorEl || !dateStr) return;
+      const d = (state.data.days && state.data.days[dateStr]) || findTrendDayFallback(dateStr);
+      const cost = toNum(d?.cost_usd, 0);
+      const saved = toNum(d?.saved_usd, 0);
+      const users = toNum(d?.active_user_count, 0);
+      const tasks = toNum(d?.task_count, 0);
+
+      popover.innerHTML = `
+        <div class="zfc-popover-date">
+          <span>${esc(dateStr)}</span>
+          <span style="color:#2563EB;font-weight:600;">${esc(dateStr === state.data.today ? '今日' : '点击下钻')}</span>
+        </div>
+        <div class="zfc-popover-grid">
+          <span>耗资 <strong>${esc(fmtUsdExact(cost, 4))}</strong></span>
+          <span>已省 <strong style="color:#059669;">${esc(fmtUsdExact(saved, 2))}</strong></span>
+          <span>活跃 <strong>${esc(fmtInt(users))} 人</strong></span>
+          <span>任务 <strong>${esc(fmtInt(tasks))} 次</strong></span>
+        </div>
+      `;
+      popover.style.display = 'block';
+
+      const ar = anchorEl.getBoundingClientRect();
+      const pr = popover.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const left = clamp(ar.left + ar.width / 2 - pr.width / 2, 8, Math.max(8, vw - pr.width - 8));
+      let top = ar.top - pr.height - 8;
+      if (top < 8) {
+        top = Math.min(window.innerHeight - pr.height - 8, ar.bottom + 8);
+      }
+      popover.style.left = `${Math.round(left)}px`;
+      popover.style.top = `${Math.round(top)}px`;
+    }
+
+    function findTrendDayFallback(dateStr) {
+      return (state.data.trend_14d || []).find((x) => x.date === dateStr) || null;
+    }
+
+    function isDateInActiveRange(dateStr) {
+      if (state.scopeMode !== 'range' || !state.rangeStart || !state.rangeEnd) return false;
+      const a = state.rangeStart <= state.rangeEnd ? state.rangeStart : state.rangeEnd;
+      const b = state.rangeStart <= state.rangeEnd ? state.rangeEnd : state.rangeStart;
+      return dateStr >= a && dateStr <= b;
+    }
+
+    function isDateSelectedEndpoint(dateStr) {
+      if (state.scopeMode === 'day') return dateStr === state.selectedDate;
+      if (state.scopeMode === 'range') {
+        return dateStr === state.rangeStart || dateStr === state.rangeEnd;
+      }
+      if (state.rangeSelectArmed && state.rangePendingStart) {
+        return dateStr === state.rangePendingStart;
+      }
+      return false;
+    }
+
+    function resetToFullMonth() {
+      state.scopeMode = 'month';
+      state.selectedDate = '';
+      state.rangeStart = '';
+      state.rangeEnd = '';
+      state.rangeSelectArmed = false;
+      state.rangePendingStart = '';
+      hidePopover();
+      renderAll();
+    }
+
+    function handleDateSelection(dateStr, shiftKey = false) {
+      if (!dateStr) return;
+      hidePopover();
+
+      // If user clicked an out-of-month date while not doing a range select, switch to that month & drill in
+      const clickedMonth = dateStr.slice(0, 7);
+
+      // 1. Shift+Click range selection (desktop quick range)
+      if (shiftKey && (state.selectedDate || state.rangePendingStart || state.rangeStart)) {
+        const anchor = state.rangePendingStart || state.selectedDate || state.rangeStart;
+        if (anchor && anchor !== dateStr) {
+          state.scopeMode = 'range';
+          state.rangeStart = anchor <= dateStr ? anchor : dateStr;
+          state.rangeEnd = anchor <= dateStr ? dateStr : anchor;
+          state.selectedDate = dateStr;
+          state.rangeSelectArmed = false;
+          state.rangePendingStart = '';
+          renderAll();
+          return;
+        }
+      }
+
+      // 2. Explicit 2-tap Range Selection Mode (mobile & touch friendly)
+      if (state.rangeSelectArmed) {
+        if (!state.rangePendingStart) {
+          state.rangePendingStart = dateStr;
+          state.selectedDate = dateStr;
+          state.scopeMode = 'day';
+          renderAll();
+          return;
+        }
+        const a = state.rangePendingStart <= dateStr ? state.rangePendingStart : dateStr;
+        const b = state.rangePendingStart <= dateStr ? dateStr : state.rangePendingStart;
+        state.rangePendingStart = '';
+        state.rangeSelectArmed = false;
+        if (a === b) {
+          state.scopeMode = 'day';
+          state.selectedDate = a;
+        } else {
+          state.scopeMode = 'range';
+          state.rangeStart = a;
+          state.rangeEnd = b;
+          state.selectedDate = b;
+        }
+        renderAll();
+        return;
+      }
+
+      // 3. Clicking the already-selected single day toggles cleanly back to Full Month Overview
+      if (state.scopeMode === 'day' && state.selectedDate === dateStr) {
+        resetToFullMonth();
+        return;
+      }
+
+      // 4. Drill into Single Day (switching month if clicked an adjacent-month cell/bar)
+      state.scopeMode = 'day';
+      state.selectedDate = dateStr;
+      state.rangeStart = '';
+      state.rangeEnd = '';
+      if (clickedMonth && clickedMonth !== state.month) {
+        state.month = clickedMonth;
+        fetchTelemetry();
+        return;
+      }
+      renderAll();
+    }
+
+    /* ------------------------------------------------------------------------
+       Render Sections
+       ------------------------------------------------------------------------ */
+    function renderToolbarLeft(scope) {
+      const chips = [];
+      if (state.usernameFilter) {
+        chips.push(`
+          <button type="button" class="zfc-chip-btn zfc-chip-btn--user" data-act="clear-user" title="清除创作者筛选，恢复全站视角">
+            <span>@${esc(state.usernameFilter)}</span>
+            <span aria-hidden="true">✕ 查看全站</span>
+          </button>
+        `);
+      }
+      if (scope.mode !== 'month') {
+        chips.push(`
+          <button type="button" class="zfc-chip-btn" data-act="back-month">
+            <span aria-hidden="true">↺</span>
+            <span>返回整月总览</span>
+          </button>
+        `);
+      }
+      refs.toolbarLeft.innerHTML = `
+        <h2 class="zfc-scope-heading">
+          <span class="zfc-scope-dot" aria-hidden="true"></span>
+          <span>${esc(scope.heading)}</span>
+        </h2>
+        ${chips.join('')}
+      `;
+    }
+
+    function renderKpiRow(scope) {
+      const activeCardIdx =
+        state.lens === 'tasks' ? 2
+        : state.lens === 'saved' ? 3
+        : state.lens === 'users' ? 2
+        : 1;
+
+      const peakHtml = scope.peakFullDate && scope.peakCostUsd > 0
+        ? (scope.isAlreadyPeak
+            ? `<span class="zfc-kpi-peak-btn" style="cursor:default;">★ 当日即本月峰值 ${esc(fmtUsdHero(scope.peakCostUsd))}</span>`
+            : `<button type="button" class="zfc-kpi-peak-btn" data-act="jump-peak" data-date="${esc(scope.peakFullDate)}">峰值 ${esc(scope.peakDateMmDd || formatMmDd(scope.peakFullDate))} ${esc(fmtUsdHero(scope.peakCostUsd))}</button>`)
+        : `<span style="font-size:12px;color:#94A3B8;">峰值待产生调用后记录</span>`;
+
+      const card1Foot = scope.mode === 'month'
+        ? `<button type="button" class="zfc-kpi-foot-btn" data-act="toggle-detail-list"><span>分日账单明细</span><span aria-hidden="true">›</span></button>`
+        : `<button type="button" class="zfc-kpi-foot-btn" data-act="back-month" style="color:#165DFF;"><span>↺ 返回整月总览</span></button>`;
+
+      // Top 2 latency models mini bars for Card 5 (1:1 1924102c.png)
+      const latModels = scope.topLatencyModels && scope.topLatencyModels.length
+        ? scope.topLatencyModels
+        : [
+            { label: 'Astra 6.3 旗舰', avg_elapsed_sec: scope.avgElapsedSec || 0 },
+            { label: 'GPT-5.4 日免速审', avg_elapsed_sec: scope.avgElapsedSec > 0 ? scope.avgElapsedSec * 0.52 : 0 }
+          ];
+      const maxLat = Math.max(1, ...latModels.map((m) => toNum(m.avg_elapsed_sec, 0)));
+      const latBarsHtml = latModels.slice(0, 2).map((m) => {
+        const sec = toNum(m.avg_elapsed_sec, 0);
+        const pct = sec > 0 ? clamp((sec / maxLat) * 86, 14, 100) : 0;
+        return `
+          <div class="zfc-mini-lat-row">
+            <span class="zfc-mini-lat-name" title="${esc(m.label)}">${esc(m.label)}</span>
+            <span class="zfc-mini-lat-track"><span class="zfc-mini-lat-fill" style="width:${pct.toFixed(1)}%;"></span></span>
+            <span class="zfc-mini-lat-val">${esc(sec > 0 ? fmtElapsed(sec) : '--')}</span>
+          </div>
+        `;
+      }).join('');
+
+      const modelCount = Math.max(0, (scope.models || []).length);
+
+      refs.kpiGrid.innerHTML = `
+        <!-- KPI 1: 本期耗资 / 当日耗资 -->
+        <article class="zfc-card zfc-kpi-card ${activeCardIdx === 1 ? 'zfc-kpi-card--active' : ''}">
+          <div>
+            <div class="zfc-kpi-head">
+              <span class="zfc-kpi-title">${esc(scope.costTitle)}</span>
+              <span class="zfc-kpi-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="10" cy="10" r="6"/><path d="M14.5 13.5a6 6 0 1 1-5 5"/>
+                </svg>
+              </span>
+            </div>
+            <div class="zfc-kpi-hero ${activeCardIdx === 1 ? 'zfc-kpi-hero--cobalt' : ''}">${esc(fmtUsdHero(scope.costUsd))}</div>
+            <div class="zfc-kpi-meta">
+              <span>${esc(scope.deltaLine)}</span>
+              <span>${esc(scope.subStatLine)}</span>
+              ${peakHtml}
+            </div>
+          </div>
+          <div class="zfc-kpi-foot">
+            ${card1Foot}
+          </div>
+        </article>
+
+        <!-- KPI 2: 调用任务数 -->
+        <article class="zfc-card zfc-kpi-card ${activeCardIdx === 2 ? 'zfc-kpi-card--active' : ''}">
+          <div>
+            <div class="zfc-kpi-head">
+              <span class="zfc-kpi-title">调用任务数</span>
+              <span class="zfc-kpi-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="5" y="3" width="14" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="12" y2="16"/>
+                </svg>
+              </span>
+            </div>
+            <div class="zfc-kpi-hero ${activeCardIdx === 2 ? 'zfc-kpi-hero--cobalt' : ''}">${esc(fmtInt(scope.taskCount))}</div>
+            <div class="zfc-kpi-meta">
+              <span>${esc(scope.taskCompareLine)}</span>
+              <span>对话 ${esc(fmtInt(scope.textTasks))} · 生图 ${esc(fmtInt(scope.imageTasks))}</span>
+            </div>
+          </div>
+          <div class="zfc-kpi-foot">
+            <button type="button" class="zfc-kpi-foot-btn" data-act="focus-creators">
+              <span>活跃创作者 ${esc(fmtInt(scope.activeUsersCount))} 人</span>
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- KPI 3: 任务成功率 -->
+        <article class="zfc-card zfc-kpi-card ${activeCardIdx === 3 ? 'zfc-kpi-card--active' : ''}">
+          <div>
+            <div class="zfc-kpi-head">
+              <span class="zfc-kpi-title">任务成功率</span>
+              <span class="zfc-kpi-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </span>
+            </div>
+            <div class="zfc-kpi-hero ${activeCardIdx === 3 ? 'zfc-kpi-hero--cobalt' : ''}">${esc(scope.successRatePct.toFixed(2))}%</div>
+            <div class="zfc-kpi-meta">
+              <span>${esc(scope.slaCompareLine)}</span>
+              <span>成功 ${esc(fmtInt(scope.okTasks))} · 异常 ${esc(fmtInt(scope.errTasks))}</span>
+            </div>
+          </div>
+          <div class="zfc-kpi-foot">
+            <button type="button" class="zfc-kpi-foot-btn zfc-kpi-foot-btn--emerald" data-act="switch-saved-lens">
+              <span>日免+缓存已省 ${esc(fmtUsdHero(scope.savedUsd))}</span>
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- KPI 4: 单次均耗 -->
+        <article class="zfc-card zfc-kpi-card">
+          <div>
+            <div class="zfc-kpi-head">
+              <span class="zfc-kpi-title">单次均耗</span>
+              <span class="zfc-kpi-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.3"/>
+                </svg>
+              </span>
+            </div>
+            <div class="zfc-kpi-hero">${esc(fmtUsdExact(scope.avgCostPerTask, 4))}</div>
+          </div>
+          <div class="zfc-kpi-split">
+            <div class="zfc-kpi-split-col">
+              <div class="zfc-kpi-split-lbl">对话均耗</div>
+              <div class="zfc-kpi-split-val">${esc(fmtUsdExact(scope.textAvgCost, 4))}</div>
+            </div>
+            <div class="zfc-kpi-split-col">
+              <div class="zfc-kpi-split-lbl">生图均耗</div>
+              <div class="zfc-kpi-split-val">${esc(scope.imageTasks > 0 || scope.imageAvgCost > 0 ? fmtUsdExact(scope.imageAvgCost, 4) : '$0.00')}</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- KPI 5: 平均响应耗时 -->
+        <article class="zfc-card zfc-kpi-card">
+          <div>
+            <div class="zfc-kpi-head">
+              <span class="zfc-kpi-title">平均响应耗时</span>
+              <button type="button" class="zfc-kpi-head-link" data-act="focus-donut">按模型 (${esc(String(modelCount))})</button>
+            </div>
+            <div class="zfc-kpi-hero">${esc(fmtElapsed(scope.avgElapsedSec))}</div>
+            <div class="zfc-kpi-split" style="padding-top:8px;margin-top:4px;">
+              <div class="zfc-kpi-split-col">
+                <div class="zfc-kpi-split-lbl">首字 TTFT</div>
+                <div class="zfc-kpi-split-val">${esc(scope.avgTtftMs > 0 ? `${Math.round(scope.avgTtftMs)}ms` : '--')}</div>
+              </div>
+              <div class="zfc-kpi-split-col">
+                <div class="zfc-kpi-split-lbl">对话 / 生图</div>
+                <div class="zfc-kpi-split-val">${esc(fmtElapsed(scope.textAvgElapsedSec))}</div>
+              </div>
+            </div>
+          </div>
+          <div class="zfc-mini-lat-list">
+            ${latBarsHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCalendarCard() {
+      const cells = buildCalendarCells42(state.month);
+      const daysMap = state.data.days || {};
+
+      let maxMetric = 0;
+      let activeDaysCount = 0;
+      cells.forEach((c) => {
+        if (!c.inMonth) return;
+        const rec = daysMap[c.date];
+        const m = extractDayMetric(rec, state.lens);
+        if (m > maxMetric) maxMetric = m;
+        if (rec && (toNum(rec.task_count, 0) > 0 || toNum(rec.cost_usd, 0) > 0)) {
+          activeDaysCount += 1;
+        }
+      });
+
+      const wdHtml = WEEKDAYS_ZH.map((w) => `<div class="zfc-cal-wd">${w}</div>`).join('');
+
+      const cellsHtml = cells.map((c) => {
+        const rec = daysMap[c.date] || findTrendDayFallback(c.date);
+        const val = extractDayMetric(rec, state.lens);
+        const subText = formatDayMicroCell(rec, state.lens);
+        const isToday = c.date === state.data.today;
+        const isSelected = isDateSelectedEndpoint(c.date);
+        const inRange = isDateInActiveRange(c.date) && !isSelected;
+
+        const heatPct = maxMetric > 0 && val > 0 && c.inMonth
+          ? clamp((val / maxMetric) * 68, 16, 68)
+          : 0;
+
+        const cls = [
+          'zfc-day-cell',
+          !c.inMonth ? 'zfc-day-cell--muted' : '',
+          isToday ? 'zfc-day-cell--today' : '',
+          isSelected ? 'zfc-day-cell--selected' : '',
+          inRange ? 'zfc-day-cell--in-range' : '',
+          subText ? 'zfc-day-cell--has-val' : ''
+        ].filter(Boolean).join(' ');
+
+        return `
+          <button
+            type="button"
+            class="${cls}"
+            data-cal-date="${esc(c.date)}"
+            data-lens="${esc(state.lens)}"
+            aria-pressed="${isSelected ? 'true' : 'false'}"
+            aria-label="${esc(c.date)} ${esc(subText || '无消耗')}"
+          >
+            <span class="zfc-day-orb">
+              <span class="zfc-day-num">${c.dayNum}</span>
+              <span class="zfc-day-sub">${esc(subText || (isToday ? '今日' : ''))}</span>
+            </span>
+            ${heatPct > 0 ? `<span class="zfc-day-heat" style="width:${heatPct.toFixed(0)}%;"></span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      const rangeBtnLabel = state.rangeSelectArmed
+        ? (state.rangePendingStart ? `选终点 (${formatMmDd(state.rangePendingStart)}→)` : '点选起点…')
+        : '区间选日';
+
+      refs.calCard.innerHTML = `
+        <div class="zfc-panel-head">
+          <div class="zfc-panel-title-wrap">
+            <h3 class="zfc-panel-title">${esc(formatMonthZh(state.month))}</h3>
+            <button
+              type="button"
+              class="zfc-step-btn"
+              data-act="toggle-range-mode"
+              data-active="${state.rangeSelectArmed || state.scopeMode === 'range' ? '1' : '0'}"
+              title="点击两次日期可框选任意多日区间（桌面端亦支持 Shift+点击）"
+            >${esc(rangeBtnLabel)}</button>
+          </div>
+          <div class="zfc-cal-nav">
+            ${state.scopeMode !== 'month' ? `<button type="button" class="zfc-step-btn" data-act="back-month" data-active="1" title="返回整月总览">整月</button>` : ''}
+            <button type="button" class="zfc-step-btn" data-act="prev-month" aria-label="上个月" title="上个月">◀</button>
+            <button type="button" class="zfc-step-btn" data-act="jump-today" title="回到本月与今日">今</button>
+            <button type="button" class="zfc-step-btn" data-act="next-month" aria-label="下个月" title="下个月">▶</button>
+          </div>
+        </div>
+        <div class="zfc-cal-weekdays" aria-hidden="true">${wdHtml}</div>
+        <div class="zfc-cal-grid" role="grid">${cellsHtml}</div>
+        <div class="zfc-cal-foot">
+          <span>点击日期下钻单日 · Shift/区间框选多日</span>
+          <span>本月活跃 <strong>${esc(String(activeDaysCount))}</strong> 天</span>
+        </div>
+      `;
+    }
+
+    function renderBarChartCard() {
+      const list = Array.isArray(state.data.trend_14d) ? state.data.trend_14d : [];
+      const lens = state.lens;
+      const vals = list.map((it) => extractDayMetric(it, lens));
+      const maxVal = Math.max(0, ...vals);
+      const sumVal = vals.reduce((a, b) => a + b, 0);
+      const avgVal = list.length > 0 ? sumVal / list.length : 0;
+
+      let footSummaryHtml = '';
+      if (lens === 'users') {
+        footSummaryHtml = `<span>近 14 日累计活跃 <strong>${esc(fmtInt(sumVal))} 人次</strong> · 日均 <strong>${esc(avgVal.toFixed(1))} 人</strong></span>`;
+      } else if (lens === 'tasks') {
+        footSummaryHtml = `<span>近 14 日累计调用 <strong>${esc(fmtInt(sumVal))} 次</strong> · 日均 <strong>${esc(avgVal.toFixed(1))} 次</strong></span>`;
+      } else if (lens === 'saved') {
+        footSummaryHtml = `<span>近 14 日累计省流 <strong>${esc(fmtUsdHero(sumVal))}</strong> · 日均 <strong>${esc(fmtUsdExact(avgVal, 3))}</strong></span>`;
+      } else {
+        footSummaryHtml = `<span>近 14 日累计 <strong>${esc(fmtUsdHero(sumVal))}</strong> · 日均 <strong>${esc(fmtUsdExact(avgVal, 2))}</strong></span>`;
+      }
+
+      let bodyHtml = '';
+      if (state.trendView === 'bars') {
+        const colsHtml = list.map((it, idx) => {
+          const v = vals[idx];
+          const pct = maxVal > 0 && v > 0 ? clamp((v / maxVal) * 94, 8, 96) : 3;
+          const isSelected = isDateSelectedEndpoint(it.date) || isDateInActiveRange(it.date);
+          const mmdd = it.mmdd || formatMmDd(it.date);
+          return `
+            <button
+              type="button"
+              class="zfc-bar-col"
+              data-bar-date="${esc(it.date)}"
+              data-selected="${isSelected ? '1' : '0'}"
+              data-zero="${v <= 0 ? '1' : '0'}"
+              data-lens="${esc(lens)}"
+              aria-label="${esc(it.date)}"
+            >
+              <span class="zfc-bar-track">
+                <span class="zfc-bar-fill" style="height:${pct.toFixed(1)}%;"></span>
+              </span>
+              <span class="zfc-bar-date">${esc(mmdd)}</span>
+            </button>
+          `;
+        }).join('');
+        bodyHtml = `<div class="zfc-bars-stage">${colsHtml}</div>`;
+      } else {
+        const rowsHtml = list.slice().reverse().map((it) => {
+          const v = extractDayMetric(it, lens);
+          const pct = maxVal > 0 && v > 0 ? clamp((v / maxVal) * 100, 4, 100) : 0;
+          const isSelected = isDateSelectedEndpoint(it.date) || isDateInActiveRange(it.date);
+          return `
+            <button
+              type="button"
+              class="zfc-compact-row"
+              data-bar-date="${esc(it.date)}"
+              data-selected="${isSelected ? '1' : '0'}"
+            >
+              <strong style="color:${isSelected ? '#165DFF' : '#0F172A'};">${esc(it.mmdd || formatMmDd(it.date))}</strong>
+              <span class="zfc-compact-bar-wrap"><span class="zfc-compact-bar-fill" style="width:${pct.toFixed(1)}%;"></span></span>
+              <span style="color:#334155;white-space:nowrap;">
+                <strong>${esc(fmtUsdExact(toNum(it.cost_usd, 0), 4))}</strong>
+                <span style="color:#64748B;"> · ${esc(fmtInt(toNum(it.task_count, 0)))}次 · ${esc(fmtInt(toNum(it.active_user_count, 0)))}人</span>
+              </span>
+            </button>
+          `;
+        }).join('');
+        bodyHtml = `<div class="zfc-compact-days">${rowsHtml}</div>`;
+      }
+
+      refs.barCard.innerHTML = `
+        <div class="zfc-panel-head">
+          <div class="zfc-panel-title-wrap">
+            <h3 class="zfc-panel-title">${esc(getTrendTitle(lens))}</h3>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="zfc-pill-toggle" role="group" aria-label="近 14 日视图模式">
+              <button type="button" class="zfc-pill-toggle-btn" data-trend-view="bars" aria-pressed="${state.trendView === 'bars' ? 'true' : 'false'}">图表</button>
+              <button type="button" class="zfc-pill-toggle-btn" data-trend-view="list" aria-pressed="${state.trendView === 'list' ? 'true' : 'false'}">紧凑明细</button>
+            </div>
+            ${state.scopeMode !== 'month' ? `<button type="button" class="zfc-kpi-head-link" data-act="back-month">整月总览 ↺</button>` : ''}
+          </div>
+        </div>
+        ${bodyHtml}
+        <div class="zfc-bars-foot">
+          ${footSummaryHtml}
+          <span style="font-size:11.5px;">点击柱体联动日历单日明细</span>
+        </div>
+      `;
+    }
+
+    function renderDonutCard(scope) {
+      const rawModels = Array.isArray(scope.models) ? scope.models : [];
+      const totalModelCount = rawModels.length;
+
+      // Group into top 4 + aggregated "其他 K 个模型" just like 1924102c.png
+      let displayModels = [];
+      if (rawModels.length <= 5) {
+        displayModels = rawModels.map((m, idx) => ({ ...m, color: DONUT_PALETTE[idx % DONUT_PALETTE.length] }));
+      } else {
+        const top4 = rawModels.slice(0, 4).map((m, idx) => ({ ...m, color: DONUT_PALETTE[idx] }));
+        const rest = rawModels.slice(4);
+        const restCost = rest.reduce((s, x) => s + toNum(x.cost_usd, 0), 0);
+        const restSaved = rest.reduce((s, x) => s + toNum(x.saved_usd, 0), 0);
+        const restTasks = rest.reduce((s, x) => s + toNum(x.task_count ?? x.count, 0), 0);
+        const restShare = rest.reduce((s, x) => s + toNum(x.share_pct, 0), 0);
+        displayModels = [
+          ...top4,
+          {
+            model: '__others__',
+            label: `其他 ${rest.length} 个模型`,
+            tag: '聚合',
+            cost_usd: restCost,
+            saved_usd: restSaved,
+            task_count: restTasks,
+            share_pct: restShare,
+            color: DONUT_PALETTE[4]
+          }
+        ];
+      }
+
+      const useSavedMetric = state.lens === 'saved';
+      const useTaskFallback = !useSavedMetric && scope.costUsd <= 1e-6 && scope.taskCount > 0;
+
+      const sliceValues = displayModels.map((m) => {
+        if (useSavedMetric) return Math.max(0, toNum(m.saved_usd, 0));
+        if (useTaskFallback) return Math.max(0, toNum(m.task_count ?? m.count, 0));
+        return Math.max(0, toNum(m.cost_usd, 0));
+      });
+      const totalSliceVal = sliceValues.reduce((a, b) => a + b, 0);
+
+      // SVG Donut geometry
+      const R = 66;
+      const CIRC = 2 * Math.PI * R;
+      const nonZeroCount = sliceValues.filter((v) => v > 0).length;
+      const gapPx = nonZeroCount > 1 ? 2.6 : 0;
+
+      let offsetAcc = 0;
+      const circlesSvg = [];
+      if (totalSliceVal <= 0) {
+        circlesSvg.push(`<circle cx="90" cy="90" r="${R}" fill="none" stroke="#E5E9F2" stroke-width="20"/>`);
+      } else {
+        displayModels.forEach((m, idx) => {
+          const v = sliceValues[idx];
+          if (v <= 0) return;
+          const frac = v / totalSliceVal;
+          const segLen = Math.max(1.5, frac * CIRC - gapPx);
+          const dashArray = `${segLen.toFixed(2)} ${(CIRC - segLen).toFixed(2)}`;
+          const dashOffset = (-offsetAcc).toFixed(2);
+          offsetAcc += frac * CIRC;
+          const isHovered = state.hoveredModelIdx === idx;
+          circlesSvg.push(`
+            <circle
+              class="zfc-donut-seg"
+              cx="90"
+              cy="90"
+              r="${R}"
+              stroke="${m.color}"
+              stroke-width="${isHovered ? '23.5' : '20'}"
+              stroke-dasharray="${dashArray}"
+              stroke-dashoffset="${dashOffset}"
+              data-donut-idx="${idx}"
+              data-active="${isHovered ? '1' : '0'}"
+            />
+          `);
+        });
+      }
+
+      const activeSlice = state.hoveredModelIdx >= 0 && displayModels[state.hoveredModelIdx]
+        ? displayModels[state.hoveredModelIdx]
+        : null;
+
+      const centerKicker = activeSlice
+        ? activeSlice.label
+        : (useSavedMetric ? '总计省流' : '总消耗');
+      const centerVal = activeSlice
+        ? fmtUsdHero(useSavedMetric ? activeSlice.saved_usd : activeSlice.cost_usd)
+        : fmtUsdHero(useSavedMetric ? scope.savedUsd : scope.costUsd);
+      const centerSub = activeSlice
+        ? `${fmtInt(toNum(activeSlice.task_count ?? activeSlice.count, 0))} 次调用`
+        : `${totalModelCount} 个模型 · USD`;
+
+      const legendHtml = displayModels.length > 0
+        ? displayModels.map((m, idx) => {
+            const v = sliceValues[idx];
+            const pct = totalSliceVal > 0
+              ? Math.round((v / totalSliceVal) * 100)
+              : Math.round(toNum(m.share_pct, 0));
+            const tag = String(m.tag || '');
+            const isFree = /日免|\$0|free/i.test(tag + ' ' + m.label);
+            const rightUsd = useSavedMetric
+              ? `省 ${fmtUsdExact(toNum(m.saved_usd, 0), 3)}`
+              : (toNum(m.cost_usd, 0) > 0
+                  ? fmtUsdExact(toNum(m.cost_usd, 0), 4)
+                  : `$0.00 (${fmtInt(toNum(m.task_count ?? m.count, 0))}次)`);
+            return `
+              <button
+                type="button"
+                class="zfc-legend-row"
+                data-donut-idx="${idx}"
+                data-active="${state.hoveredModelIdx === idx ? '1' : '0'}"
+              >
+                <span class="zfc-legend-left">
+                  <span class="zfc-legend-dot" style="background:${m.color};"></span>
+                  <span class="zfc-legend-name" title="${esc(m.label)}">${esc(m.label)}</span>
+                  ${tag ? `<span class="zfc-legend-tag ${isFree ? 'zfc-legend-tag--free' : ''}">${esc(tag)}</span>` : ''}
+                </span>
+                <span class="zfc-legend-right">
+                  <span class="zfc-legend-pct">${pct}%</span>
+                  <span class="zfc-legend-usd">${esc(rightUsd)}</span>
+                </span>
+              </button>
+            `;
+          }).join('')
+        : `<div class="zfc-empty-note">当前周期暂无模型消耗记录，发起创作后实时点亮环形分布</div>`;
+
+      refs.donutCard.innerHTML = `
+        <div class="zfc-panel-head">
+          <h3 class="zfc-panel-title">${esc(scope.donutTitle)}</h3>
+          <span style="font-size:12px;color:#64748B;">多通道智能路由 · USD</span>
+        </div>
+        <div class="zfc-donut-body">
+          <div class="zfc-donut-stage">
+            <svg class="zfc-donut-svg" viewBox="0 0 180 180" aria-label="模型消耗环形图">
+              ${circlesSvg.join('')}
+            </svg>
+            <div class="zfc-donut-center">
+              <span class="zfc-donut-center-kicker" data-ref="donutKicker">${esc(centerKicker)}</span>
+              <span class="zfc-donut-center-val" data-ref="donutVal">${esc(centerVal)}</span>
+              <span class="zfc-donut-center-sub" data-ref="donutSub">${esc(centerSub)}</span>
+            </div>
+          </div>
+          <div class="zfc-donut-legend">${legendHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderAccountAndCreatorsCard(scope) {
+      const ab = state.data.account_balance || {};
+      const totalRem = Math.max(0, toNum(ab.total_remaining_usd, 0));
+      const oaiRem = Math.max(0, toNum(ab.openai_remaining_usd, 0));
+      const anthRem = Math.max(0, toNum(ab.anthropic_remaining_usd, 0));
+      const freeUsed = Math.max(0, toNum(ab.daily_free_used_tokens, 0));
+      const freeLimit = Math.max(1, toNum(ab.daily_free_limit_tokens, 11_000_000));
+      const freeRemPct = clamp(100 - (freeUsed / freeLimit) * 100, 0, 100);
+      const maintOn = Boolean(ab.maintenance_active);
+
+      const users = Array.isArray(scope.users) ? scope.users : [];
+      const creatorMetric = (u) => {
+        if (state.lens === 'tasks' || state.lens === 'users') return toNum(u.task_count, 0);
+        if (state.lens === 'saved') return toNum(u.saved_usd, 0);
+        return toNum(u.cost_usd, 0) > 0 ? toNum(u.cost_usd, 0) : toNum(u.task_count, 0) * 0.001;
+      };
+      const maxCreatorVal = Math.max(1e-6, ...users.map(creatorMetric));
+
+      const creatorsHtml = users.length > 0
+        ? users.slice(0, 12).map((u) => {
+            const uname = String(u.username || '').trim();
+            const dname = String(u.display_name || '').trim();
+            const role = String(u.role || 'free').toLowerCase();
+            const isActiveFilter = state.usernameFilter && state.usernameFilter.toLowerCase() === uname.toLowerCase();
+            const barPct = clamp((creatorMetric(u) / maxCreatorVal) * 100, 8, 100);
+            const monogram = (dname || uname || 'U').slice(0, 1).toUpperCase();
+            return `
+              <div class="zfc-creator-item" data-active="${isActiveFilter ? '1' : '0'}">
+                <button
+                  type="button"
+                  class="zfc-creator-main-btn"
+                  data-creator-filter="${esc(uname)}"
+                  title="点击查看 @${esc(uname)} 的个人日历轨迹（再次点击恢复全站）"
+                >
+                  <span class="zfc-avatar">${esc(monogram)}</span>
+                  <span class="zfc-creator-info">
+                    <span class="zfc-creator-top">
+                      <span class="zfc-creator-handle">
+                        @${esc(uname)}${dname && dname !== uname ? ` · ${esc(dname)}` : ''}
+                        <span class="zfc-creator-role">${esc(role)}</span>
+                      </span>
+                      <span class="zfc-creator-metrics">
+                        ${esc(fmtInt(toNum(u.task_count, 0)))} 次 · <strong>${esc(fmtUsdExact(toNum(u.cost_usd, 0), 3))}</strong>
+                      </span>
+                    </span>
+                    <span class="zfc-creator-bar">
+                      <span class="zfc-creator-bar-fill" style="width:${barPct.toFixed(1)}%;"></span>
+                    </span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  class="zfc-creator-space-btn"
+                  data-creator-inspect="${esc(uname)}"
+                  title="打开 @${esc(uname)} 的权限与配额空间"
+                >用户空间 ›</button>
+              </div>
+            `;
+          }).join('')
+        : `<div class="zfc-empty-note">当前范围暂无活跃创作者记录</div>`;
+
+      refs.acctCard.innerHTML = `
+        <!-- Top: 全平台账户余额 (1:1 1924102c.png bottom-right) -->
+        <div class="zfc-panel-head" style="margin-bottom:10px;">
+          <h3 class="zfc-panel-title">全平台账户余额</h3>
+          <span class="zfc-acct-status-pill ${maintOn ? 'zfc-acct-status-pill--maint' : ''}">
+            ${maintOn ? '● 维护熔断保护中' : '● 算力池健康在线'}
+          </span>
+        </div>
+        <div class="zfc-acct-well">
+          <div class="zfc-acct-hero-row">
+            <span class="zfc-acct-balance">${esc(fmtUsdExact(totalRem, 2))}</span>
+            <span style="font-size:11.5px;color:#64748B;">可用总额度 · USD</span>
+          </div>
+          <div class="zfc-acct-pills">
+            <span class="zfc-micro-pill">OpenAI <strong>${esc(fmtUsdExact(oaiRem, 2))}</strong></span>
+            <span class="zfc-micro-pill">Anthropic <strong>${esc(fmtUsdExact(anthRem, 2))}</strong></span>
+            <span class="zfc-micro-pill">日免 ${esc(fmtTokensShort(freeLimit))} 池 <strong style="color:#059669;">余 ${freeRemPct.toFixed(0)}%</strong></span>
+            ${ab.openlux_backup_unlimited !== false ? `<span class="zfc-micro-pill">OpenLux <strong>备用无限额</strong></span>` : ''}
+          </div>
+        </div>
+        <button type="button" class="zfc-dark-cta" id="zfCalOpenQuotaModalBtn" data-act="open-quota-modal">
+          <span>查看与校准账户额度</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+
+        <!-- Bottom: 当日 / 本月活跃创作者热度榜 (Zero Forms!) -->
+        <div class="zfc-creators-zone" data-ref="creatorsZone">
+          <div class="zfc-creators-head">
+            <span class="zfc-creators-title">${esc(scope.creatorsTitle)}</span>
+            ${state.usernameFilter
+              ? `<button type="button" class="zfc-kpi-head-link" data-act="clear-user">✕ 清除 @${esc(state.usernameFilter)}</button>`
+              : `<span class="zfc-creators-hint">点击创作者筛选个人轨迹</span>`}
+          </div>
+          <div class="zfc-creators-list">${creatorsHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      const scope = computeActiveScopeView(state.data, state);
+      refs.syncLabel.textContent = `数据截至 ${state.syncTime}`;
+      renderToolbarLeft(scope);
+      renderKpiRow(scope);
+      renderCalendarCard();
+      renderBarChartCard();
+      renderDonutCard(scope);
+      renderAccountAndCreatorsCard(scope);
+    }
+
+    /* ------------------------------------------------------------------------
+       Delegated Event Handling (Zero Inline onclick Attributes!)
+       ------------------------------------------------------------------------ */
+    function onRootClick(e) {
+      const target = e.target.closest('button');
+      if (!target || !root.contains(target)) return;
+
+      // Calendar Day Cell
+      if (target.dataset.calDate) {
+        handleDateSelection(target.dataset.calDate, e.shiftKey);
+        return;
+      }
+
+      // 14-Day Bar or Compact Row
+      if (target.dataset.barDate) {
+        handleDateSelection(target.dataset.barDate, e.shiftKey);
+        return;
+      }
+
+      // Trend Chart | Compact Detail toggle
+      if (target.dataset.trendView) {
+        state.trendView = target.dataset.trendView;
+        hidePopover();
+        renderBarChartCard();
+        return;
+      }
+
+      // Donut Slice / Legend Row click
+      if (target.dataset.donutIdx !== undefined) {
+        const idx = Number(target.dataset.donutIdx);
+        state.hoveredModelIdx = state.hoveredModelIdx === idx ? -1 : idx;
+        renderDonutCard(computeActiveScopeView(state.data, state));
+        return;
+      }
+
+      // Creator Trajectory Filter
+      if (target.dataset.creatorFilter) {
+        const uname = target.dataset.creatorFilter;
+        if (e.shiftKey) {
+          triggerUserInspector(uname);
+          return;
+        }
+        const nextUser = state.usernameFilter.toLowerCase() === uname.toLowerCase() ? '' : uname;
+        setUserFilter(nextUser);
+        return;
+      }
+
+      // Creator Space Inspector
+      if (target.dataset.creatorInspect) {
+        triggerUserInspector(target.dataset.creatorInspect);
+        return;
+      }
+
+      // Named Actions
+      const act = target.dataset.act;
+      if (!act) return;
+
+      if (act === 'back-month') {
+        resetToFullMonth();
+      } else if (act === 'clear-user') {
+        setUserFilter('');
+      } else if (act === 'prev-month') {
+        state.month = shiftMonth(state.month, -1);
+        state.scopeMode = 'month';
+        state.selectedDate = '';
+        state.rangeStart = '';
+        state.rangeEnd = '';
+        fetchTelemetry();
+      } else if (act === 'next-month') {
+        state.month = shiftMonth(state.month, 1);
+        state.scopeMode = 'month';
+        state.selectedDate = '';
+        state.rangeStart = '';
+        state.rangeEnd = '';
+        fetchTelemetry();
+      } else if (act === 'jump-today') {
+        const cur = getUtc8NowParts();
+        const monthChanged = state.month !== cur.month;
+        state.month = cur.month;
+        state.scopeMode = 'day';
+        state.selectedDate = cur.today;
+        state.rangeStart = '';
+        state.rangeEnd = '';
+        state.rangeSelectArmed = false;
+        state.rangePendingStart = '';
+        if (monthChanged) fetchTelemetry();
+        else renderAll();
+      } else if (act === 'toggle-range-mode') {
+        if (state.rangeSelectArmed) {
+          state.rangeSelectArmed = false;
+          state.rangePendingStart = '';
+        } else {
+          state.rangeSelectArmed = true;
+          state.rangePendingStart = state.scopeMode === 'day' ? state.selectedDate : '';
+        }
+        renderCalendarCard();
+      } else if (act === 'jump-peak' && target.dataset.date) {
+        handleDateSelection(target.dataset.date, false);
+      } else if (act === 'toggle-detail-list') {
+        state.trendView = state.trendView === 'list' ? 'bars' : 'list';
+        renderBarChartCard();
+        refs.barCard.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+      } else if (act === 'focus-creators') {
+        const cz = refs.acctCard.querySelector('[data-ref="creatorsZone"]') || refs.acctCard;
+        cz.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+      } else if (act === 'focus-donut') {
+        refs.donutCard.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+      } else if (act === 'switch-saved-lens') {
+        state.lens = 'saved';
+        rubberSeg.setValue('saved', { animate: true, notify: false });
+        renderAll();
+      } else if (act === 'open-quota-modal') {
+        triggerQuotaCalibrationModal();
+      }
+    }
+
+    function onRootPointerOver(e) {
+      const dayEl = e.target.closest('[data-cal-date], [data-bar-date]');
+      if (dayEl && root.contains(dayEl)) {
+        const ds = dayEl.dataset.calDate || dayEl.dataset.barDate;
+        showDayPopover(dayEl, ds);
+        return;
+      }
+      const donutEl = e.target.closest('[data-donut-idx]');
+      if (donutEl && root.contains(donutEl)) {
+        const idx = Number(donutEl.dataset.donutIdx);
+        if (Number.isFinite(idx) && state.hoveredModelIdx !== idx) {
+          state.hoveredModelIdx = idx;
+          renderDonutCard(computeActiveScopeView(state.data, state));
+        }
+      }
+    }
+
+    function onRootPointerOut(e) {
+      const dayEl = e.target.closest('[data-cal-date], [data-bar-date]');
+      if (dayEl) {
+        const rel = e.relatedTarget;
+        if (!rel || !dayEl.contains(rel)) hidePopover();
+      }
+    }
+
+    function onDonutLeave() {
+      if (state.hoveredModelIdx !== -1) {
+        state.hoveredModelIdx = -1;
+        renderDonutCard(computeActiveScopeView(state.data, state));
+      }
+    }
+
+    refs.refreshBtn.addEventListener('click', () => fetchTelemetry());
+    root.addEventListener('click', onRootClick);
+    root.addEventListener('pointerover', onRootPointerOver);
+    root.addEventListener('pointerout', onRootPointerOut);
+    refs.donutCard.addEventListener('pointerleave', onDonutLeave);
+    window.addEventListener('scroll', hidePopover, { passive: true });
+
+    /* ------------------------------------------------------------------------
+       Network Fetch + Auth-Gate Coordination (Zero Unauthenticated 401 Noise!)
+       ------------------------------------------------------------------------ */
+    let fetchGen = 0;
+
+    async function fetchTelemetry() {
+      if (isAdminGateLocked()) {
+        state.data = synthesizeFallbackTelemetry(state.month, state.usernameFilter);
+        renderAll();
+        return state.data;
+      }
+
+      const myGen = ++fetchGen;
+      state.loading = true;
+      refs.refreshBtn.dataset.loading = '1';
+
+      const qs = new URLSearchParams({ month: state.month });
+      if (state.usernameFilter) qs.set('username', state.usernameFilter);
+
+      const token = readSavedAdminToken();
+      const headers = { Accept: 'application/json' };
+      if (token) headers['X-ZFilm-Admin'] = token;
+
+      try {
+        const resp = await fetch(`/admin-api/calendar-telemetry?${qs.toString()}`, {
+          method: 'GET',
+          credentials: 'same-origin',
+          headers
+        });
+
+        if (myGen !== fetchGen) return state.data;
+
+        if (resp.ok) {
+          const json = await resp.json();
+          state.data = normalizeTelemetryPayload(json, state.month, state.usernameFilter);
+          state.syncTime = fmtLocalSyncClock();
+        } else {
+          state.data = synthesizeFallbackTelemetry(state.month, state.usernameFilter);
+          state.syncTime = fmtLocalSyncClock();
+        }
+      } catch (_) {
+        if (myGen !== fetchGen) return state.data;
+        state.data = synthesizeFallbackTelemetry(state.month, state.usernameFilter);
+        state.syncTime = fmtLocalSyncClock();
+      } finally {
+        if (myGen === fetchGen) {
+          state.loading = false;
+          delete refs.refreshBtn.dataset.loading;
+          renderAll();
+          requestAnimationFrame(() => rubberSeg.measure());
+        }
+      }
+      return state.data;
+    }
+
+    function setUserFilter(username) {
+      const clean = String(username || '').replace(/^@/, '').trim();
+      state.usernameFilter = clean;
+      state.scopeMode = 'month';
+      state.selectedDate = '';
+      state.rangeStart = '';
+      state.rangeEnd = '';
+      state.rangeSelectArmed = false;
+      state.rangePendingStart = '';
+
+      // Ensure the Calendar section tab is visible if triggered from User Space
+      const hostSec = root.closest('.sec-block');
+      if (hostSec && hostSec.classList.contains('hidden-sec')) {
+        const calTab =
+          document.querySelector('#secTabsBar .sec-tab[data-sec="calendar"]') ||
+          document.querySelector('#secTabsBar .sec-tab[data-sec="billing"]') ||
+          document.querySelector('#secTabsBar .sec-tab[data-sec="all"]');
+        if (calTab) calTab.click();
+      }
+
+      fetchTelemetry();
+    }
+
+    // Watch Admin Login Gate unlock & global sync label updates so data populates immediately after login
+    let wasLocked = isAdminGateLocked();
+    const authObserver = typeof MutationObserver !== 'undefined'
+      ? new MutationObserver(() => {
+          const lockedNow = isAdminGateLocked();
+          if (wasLocked && !lockedNow) {
+            wasLocked = false;
+            fetchTelemetry();
+          } else {
+            wasLocked = lockedNow;
+          }
+        })
+      : null;
+
+    if (authObserver && document.body) {
+      authObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      const loginMask = document.getElementById('loginMask');
+      if (loginMask) authObserver.observe(loginMask, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    const syncEl = document.getElementById('lastSyncTimeLabel');
+    let lastObservedSyncText = syncEl ? syncEl.textContent : '';
+    const syncObserver = typeof MutationObserver !== 'undefined' && syncEl
+      ? new MutationObserver(() => {
+          const txt = syncEl.textContent || '';
+          if (txt && txt !== lastObservedSyncText && !isAdminGateLocked() && !state.loading) {
+            lastObservedSyncText = txt;
+            fetchTelemetry();
+          }
+        })
+      : null;
+    if (syncObserver && syncEl) {
+      syncObserver.observe(syncEl, { childList: true, characterData: true, subtree: true });
+    }
+
+    renderAll();
+    if (!wasLocked) {
+      fetchTelemetry();
+    }
+
+    const controller = {
+      root,
+      refresh: () => fetchTelemetry(),
+      filterUser: (uname) => {
+        setUserFilter(uname);
+        root.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      },
+      getState: () => ({ ...state }),
+      destroy() {
+        hidePopover();
+        if (popover.parentNode) popover.parentNode.removeChild(popover);
+        rubberSeg.destroy();
+        if (authObserver) authObserver.disconnect();
+        if (syncObserver) syncObserver.disconnect();
+        root.removeEventListener('click', onRootClick);
+        root.removeEventListener('pointerover', onRootPointerOver);
+        root.removeEventListener('pointerout', onRootPointerOut);
+        refs.donutCard.removeEventListener('pointerleave', onDonutLeave);
+        window.removeEventListener('scroll', hidePopover);
+        mountedBoards.delete(root);
+        if (primaryBoardController === controller) {
+          primaryBoardController = null;
+        }
+      }
+    };
+
+    mountedBoards.set(root, controller);
+    primaryBoardController = controller;
+    return controller;
+  }
+
+  /* ==========================================================================
+     7. Global Exports & Auto-Mount Hook
+     ========================================================================== */
+  function ensurePrimaryController() {
+    if (primaryBoardController && document.body.contains(primaryBoardController.root)) {
+      return primaryBoardController;
+    }
+    return mountZFilmAdminCalendarBoard(DEFAULT_ROOT_SELECTOR);
+  }
+
+  window.mountZFilmAdminCalendarBoard = mountZFilmAdminCalendarBoard;
+
+  window.zfAdminCalendarFilterUser = function zfAdminCalendarFilterUser(username) {
+    const ctrl = ensurePrimaryController();
+    if (ctrl) ctrl.filterUser(username);
+  };
+
+  window.zfAdminCalendarRefresh = function zfAdminCalendarRefresh() {
+    const ctrl = ensurePrimaryController();
+    if (ctrl) return ctrl.refresh();
+    return Promise.resolve(null);
+  };
+
+  function tryAutoMount() {
+    if (typeof document !== 'undefined' && document.querySelector(DEFAULT_ROOT_SELECTOR)) {
+      mountZFilmAdminCalendarBoard(DEFAULT_ROOT_SELECTOR);
+    }
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', tryAutoMount, { once: true });
+    } else {
+      tryAutoMount();
+    }
+  }
+})();

@@ -1,15 +1,19 @@
 /**
- * ZFilm Studio ReactBits Micro-Interaction Suite (v12.0)
+ * ZFilm Studio ReactBits Micro-Interaction Suite (v13.0)
  * File: /assets/zfilm_rb_studio_micro.js
  *
  * Non-invasive progressive enhancement plugin for ZFilm Studio (/studio):
- *  1. Signal Orb + Agent Relay — 18x18px 2D Canvas multi-ring phase-breathing optical orb
- *     (Cobalt idle breath -> Cobalt x Violet counter-rotating Agent Relay -> Emerald completion pulse)
+ *  1. Signal Orb + Agent Relay — 18x18px 2D Canvas multi-ring optical orb (demand-driven:
+ *     0% idle CPU at rest -> Cobalt x Violet counter-rotating Agent Relay -> Emerald completion pulse)
  *  2. Focus Lens — 150x150px 2.4x cinema optical inspection loupe with reticle, vernier ticks &
  *     pixel sampling for character sheets, skin/hair texture & mask_front_head cut-line QA
  *     (Desktop Alt+Move or top-right frosted-glass "🔍 审片镜" toggle; zero click interference when off)
  *  3. Fold Send / Optical Shutter Sweep — 420ms Cobalt -> Indigo-Violet top-rim optical shutter sweep
  *     across #composerBox on Send button click or Enter submission
+ *  4. RubberSegment — 240Hz elastic leading/trailing edge stretch-and-squash collaboration mode pill bar
+ *     (#welcomeCollabSegment) synced bidirectionally with ZFilm's active collaboration engine
+ *  5. MagicBento — 240Hz demand-driven cursor-proximity radial border glow (--mb-x, --mb-y, --mb-near)
+ *     and 0.985 spring press physics on #welcomeStarterGrid
  */
 (function () {
   "use strict";
@@ -574,12 +578,33 @@
         drawSingleOrb(orbInstances[i], now);
       }
 
+      // Demand-driven idle rest: once streaming/completion blends decay to 0, stop rAF for 0% idle CPU
+      if (orbState === "idle" && relayBlend < 0.004 && completeBlend < 0.004 && !orbHovered) {
+        relayBlend = 0;
+        completeBlend = 0;
+        orbLastTs = 0;
+        return;
+      }
+
       orbRaf = window.requestAnimationFrame(tickOrbs);
+    }
+
+    var orbHovered = false;
+    var collabWrapForOrb = document.getElementById("composerCollabWrap");
+    if (collabWrapForOrb) {
+      listen(collabWrapForOrb, "pointerenter", function (ev) {
+        if (ev.pointerType === "touch") return;
+        orbHovered = true;
+        ensureOrbLoop();
+      });
+      listen(collabWrapForOrb, "pointerleave", function () {
+        orbHovered = false;
+      });
     }
 
     function ensureOrbLoop() {
       if (!orbInstances.length) return;
-      if (isReducedMotion()) {
+      if (isReducedMotion() || shouldPauseOrbAnim()) {
         if (orbRaf) {
           window.cancelAnimationFrame(orbRaf);
           orbRaf = 0;
@@ -587,8 +612,7 @@
         renderAllOrbsStatic();
         return;
       }
-      if (shouldPauseOrbAnim()) {
-        // Render one clean static frame so orb is ready the moment workspace unlocks
+      if (orbState === "idle" && relayBlend < 0.004 && completeBlend < 0.004 && !orbHovered) {
         if (!orbRaf) renderAllOrbsStatic();
         return;
       }
@@ -1257,7 +1281,782 @@
     });
 
     // =========================================================================
-    // 4. Lightweight Coalesced DOM & Lifecycle Observers
+    // 4. ReactBits RubberSegment (240Hz Elastic Stretch-and-Squash Pill Bar)
+    // =========================================================================
+    var rsCleanups = [];
+    var mbCleanups = [];
+
+    // Analytical cubic-bezier(0.23, 1, 0.32, 1) solver matching ReactBits RubberSegment EASE_OUT
+    function evalBezier(p1x, p1y, p2x, p2y, x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      var cx = 3 * p1x;
+      var bx = 3 * (p2x - p1x) - cx;
+      var ax = 1 - cx - bx;
+      var cy = 3 * p1y;
+      var by = 3 * (p2y - p1y) - cy;
+      var ay = 1 - cy - by;
+      var t = x;
+      for (var i = 0; i < 6; i++) {
+        var xEst = ((ax * t + bx) * t + cx) * t - x;
+        if (Math.abs(xEst) < 1e-5) break;
+        var dx = (3 * ax * t + 2 * bx) * t + cx;
+        if (Math.abs(dx) < 1e-5) break;
+        t -= xEst / dx;
+      }
+      t = clamp(t, 0, 1);
+      return ((ay * t + by) * t + cy) * t;
+    }
+
+    function rsRubber(over, dim) {
+      var R_COEFF = 0.55;
+      return (over * dim * R_COEFF) / (dim + R_COEFF * Math.abs(over));
+    }
+
+    function rsProject(v, glide) {
+      var d = 1 - 0.1 * Math.pow(0.05, glide / 100);
+      return ((v / 1000) * d) / (1 - d);
+    }
+
+    function rsVelocityOf(hist, now) {
+      var recent = [];
+      for (var i = 0; i < hist.length; i++) {
+        if (now - hist[i][0] <= 100) recent.push(hist[i]);
+      }
+      if (recent.length < 2) return 0;
+      var t0 = recent[0][0], x0 = recent[0][1];
+      var t1 = recent[recent.length - 1][0], x1 = recent[recent.length - 1][1];
+      return t1 - t0 >= 8 ? ((x1 - x0) / (t1 - t0)) * 1000 : 0;
+    }
+
+    function rsNearestSlot(slots, x) {
+      var best = 0;
+      for (var i = 1; i < slots.length; i++) {
+        var midI = (slots[i].l + slots[i].r) * 0.5;
+        var midB = (slots[best].l + slots[best].r) * 0.5;
+        if (Math.abs(midI - x) < Math.abs(midB - x)) best = i;
+      }
+      return best;
+    }
+
+    function readActiveCollabMode() {
+      if (typeof window.zfGetCollabMode === "function") {
+        return String(window.zfGetCollabMode() || "auto");
+      }
+      var actMenuBtn = document.querySelector("#composerCollabMenu .mode-dd-item.active[data-collab]");
+      if (actMenuBtn) return String(actMenuBtn.dataset.collab || "auto");
+      return "auto";
+    }
+
+    function writeActiveCollabMode(nextMode) {
+      if (typeof window.zfSetCollabMode === "function") {
+        window.zfSetCollabMode(nextMode);
+        return;
+      }
+      var item = document.querySelector('#composerCollabMenu .mode-dd-item[data-collab="' + nextMode + '"]');
+      if (item) item.click();
+    }
+
+    function mountWelcomeRubberSegment(trackEl) {
+      if (!trackEl || trackEl.dataset.zfRsMounted === "1") return;
+      trackEl.dataset.zfRsMounted = "1";
+
+      var itemEls = Array.prototype.slice.call(trackEl.querySelectorAll("button.rubber-segment__item[data-collab-seg]"));
+      var pillBg = trackEl.querySelector(".rubber-segment__pill-bg");
+      var thumbEl = trackEl.querySelector(".rubber-segment__thumb");
+      if (!itemEls.length || !thumbEl) return;
+
+      var values = itemEls.map(function (el) { return String(el.dataset.collabSeg || "auto"); });
+      var DILATE = 0.19;
+      var HANDOFF = 0.105;
+      var FLICK = 110;
+      var MAX_VEL = 2000;
+      var DEADZONE = 4;
+      var SLOP = 10;
+      var STRETCH = 92;
+      var SQUASH = 3.5;
+      var GLIDE = 75;
+
+      // Read inset & thumb-radius dynamically from computed style so mobile media queries stay pixel-exact
+      var insetPx = 3.5;
+      var thumbRadiusPx = 9.5;
+      var innerW = 0;
+      var slots = itemEls.map(function () { return { l: 0, r: 0 }; });
+      var boxRect = null;
+
+      var initialMode = readActiveCollabMode();
+      var committed = Math.max(0, values.indexOf(initialMode));
+      var gen = 0;
+      var handoffTimer = 0;
+      var drag = null;
+      var rsRaf = 0;
+      var rsLastTs = 0;
+      var measuredOnce = false;
+
+      var L = { pos: 0, vel: 0, anim: null };
+      var R = { pos: 0, vel: 0, anim: null };
+
+      function syncAria(idx) {
+        for (var i = 0; i < itemEls.length; i++) {
+          var isSel = i === idx;
+          itemEls[i].setAttribute("aria-checked", isSel ? "true" : "false");
+          itemEls[i].tabIndex = isSel ? 0 : -1;
+        }
+      }
+      syncAria(committed);
+
+      function renderThumb() {
+        var l = Math.max(0, L.pos);
+        var r = Math.min(innerW, Math.max(l, R.pos));
+        var rightInset = Math.max(0, innerW - r);
+        var clipStr = "inset(0 " + rightInset.toFixed(2) + "px 0 " + l.toFixed(2) + "px round " + thumbRadiusPx.toFixed(1) + "px)";
+        thumbEl.style.clipPath = clipStr;
+        thumbEl.style.webkitClipPath = clipStr;
+        if (pillBg) {
+          pillBg.style.transform = "translate3d(" + l.toFixed(2) + "px,0,0)";
+          pillBg.style.width = Math.max(0, r - l).toFixed(2) + "px";
+        }
+      }
+
+      function stopAnims() {
+        if (handoffTimer) {
+          clearTimeout(handoffTimer);
+          handoffTimer = 0;
+        }
+        L.anim = null;
+        R.anim = null;
+        L.vel = 0;
+        R.vel = 0;
+        if (rsRaf) {
+          window.cancelAnimationFrame(rsRaf);
+          rsRaf = 0;
+        }
+        rsLastTs = 0;
+      }
+
+      function jumpTo(idx) {
+        var s = slots[idx];
+        if (!s || (s.r - s.l) <= 0.5) return;
+        stopAnims();
+        gen += 1;
+        L.pos = s.l;
+        R.pos = s.r;
+        renderThumb();
+      }
+
+      function measure() {
+        if (!trackEl.isConnected) return;
+        var cs = window.getComputedStyle(trackEl);
+        var parsedInset = parseFloat(cs.paddingLeft || "3.5");
+        if (!isNaN(parsedInset) && parsedInset >= 0) insetPx = parsedInset;
+        var parsedRad = parseFloat(cs.borderTopLeftRadius || "13");
+        if (!isNaN(parsedRad)) thumbRadiusPx = Math.max(0, parsedRad - insetPx);
+
+        var rect = trackEl.getBoundingClientRect();
+        if (rect.width <= 8) return; // Still hidden under body.auth-locked
+        boxRect = rect;
+        innerW = Math.max(0, rect.width - insetPx * 2);
+        for (var i = 0; i < itemEls.length; i++) {
+          var ir = itemEls[i].getBoundingClientRect();
+          slots[i] = {
+            l: ir.left - rect.left - insetPx,
+            r: ir.right - rect.left - insetPx
+          };
+        }
+        measuredOnce = true;
+        if (!drag && !L.anim && !R.anim) {
+          jumpTo(committed);
+        } else {
+          renderThumb();
+        }
+      }
+
+      function wakeRs() {
+        if (!rsRaf) {
+          rsLastTs = 0;
+          rsRaf = window.requestAnimationFrame(stepRs);
+        }
+      }
+
+      function stepChannel(ch, dt) {
+        var anim = ch.anim;
+        if (!anim) return false;
+        if (anim.kind === "tween") {
+          anim.elapsed += dt;
+          var p = clamp(anim.elapsed / Math.max(0.001, anim.duration), 0, 1);
+          var eased = evalBezier(0.23, 1, 0.32, 1, p);
+          var nextPos = anim.from + (anim.to - anim.from) * eased;
+          ch.vel = dt > 1e-4 ? (nextPos - ch.pos) / dt : 0;
+          ch.pos = nextPos;
+          if (p >= 1) {
+            ch.pos = anim.to;
+            ch.vel = 0;
+            ch.anim = null;
+            return false;
+          }
+          return true;
+        }
+        // 240Hz sub-stepped spring physics
+        var steps = Math.max(1, Math.ceil(dt / (1 / 240)));
+        var h = dt / steps;
+        for (var s = 0; s < steps; s++) {
+          var acc = anim.stiffness * (anim.to - ch.pos) - anim.damping * ch.vel;
+          ch.vel += acc * h;
+          ch.pos += ch.vel * h;
+        }
+        if (Math.abs(anim.to - ch.pos) < 0.08 && Math.abs(ch.vel) < 1.2) {
+          ch.pos = anim.to;
+          ch.vel = 0;
+          ch.anim = null;
+          if (anim.onDone) anim.onDone();
+          return Boolean(ch.anim);
+        }
+        return true;
+      }
+
+      function stepRs(now) {
+        rsRaf = 0;
+        if (!trackEl.isConnected) return;
+        var dt = rsLastTs ? clamp((now - rsLastTs) * 0.001, 0.001, 0.05) : (1 / 60);
+        rsLastTs = now;
+
+        var busyL = stepChannel(L, dt);
+        var busyR = stepChannel(R, dt);
+        renderThumb();
+
+        if (busyL || busyR) {
+          rsRaf = window.requestAnimationFrame(stepRs);
+        } else {
+          rsLastTs = 0;
+        }
+      }
+
+      function startTween(ch, to, durationSec) {
+        ch.anim = {
+          kind: "tween",
+          from: ch.pos,
+          to: to,
+          elapsed: 0,
+          duration: durationSec
+        };
+      }
+
+      function startSpring(ch, to, stiffness, damping, initVel, onDone) {
+        if (typeof initVel === "number") {
+          ch.vel = clamp(initVel, -MAX_VEL, MAX_VEL);
+        } else {
+          ch.vel = clamp(ch.vel, -MAX_VEL, MAX_VEL);
+        }
+        ch.anim = {
+          kind: "spring",
+          to: to,
+          stiffness: stiffness,
+          damping: damping,
+          onDone: onDone || null
+        };
+      }
+
+      function land(toIdx, explicitVel, isFlick, withSquash) {
+        var b = slots[toIdx];
+        if (!b) return;
+        var g = ++gen;
+        var dir = Math.sign((b.l + b.r) * 0.5 - (L.pos + R.pos) * 0.5) || 1;
+        var lead = dir > 0 ? R : L;
+        var leadTo = dir > 0 ? b.r : b.l;
+        var trail = dir > 0 ? L : R;
+        var trailTo = dir > 0 ? b.l : b.r;
+
+        // SPRING_MOMENTUM (340, 24) on flick vs SPRING_UI (440, 42) on click/snap
+        startSpring(
+          lead,
+          leadTo,
+          isFlick ? 340 : 440,
+          isFlick ? 24 : 42,
+          explicitVel !== null ? explicitVel : null,
+          null
+        );
+
+        if (!withSquash || SQUASH <= 0) {
+          startSpring(trail, trailTo, 440, 42, explicitVel !== null ? explicitVel : null, null);
+        } else {
+          startSpring(trail, trailTo + dir * SQUASH, 440, 42, explicitVel !== null ? explicitVel : null, function () {
+            if (gen === g) {
+              // SPRING_RELAX (900, 60) settles squash cushion cleanly back to exact slot edge
+              startSpring(trail, trailTo, 900, 60, null, null);
+              wakeRs();
+            }
+          });
+        }
+        wakeRs();
+      }
+
+      function travel(fromIdx, toIdx) {
+        if (!measuredOnce) measure();
+        var a = slots[fromIdx];
+        var b = slots[toIdx];
+        if (!a || !b || (b.r - b.l) <= 0.5) return;
+        if (handoffTimer) {
+          clearTimeout(handoffTimer);
+          handoffTimer = 0;
+        }
+        gen += 1;
+        if (isReducedMotion()) {
+          jumpTo(toIdx);
+          return;
+        }
+        var u = STRETCH / (100 * Math.sqrt(Math.abs(toIdx - fromIdx) || 1));
+        startTween(L, b.l + (Math.min(a.l, b.l) - b.l) * u, DILATE);
+        startTween(R, b.r + (Math.max(a.r, b.r) - b.r) * u, DILATE);
+        wakeRs();
+        handoffTimer = setTimeout(function () {
+          handoffTimer = 0;
+          land(toIdx, null, false, true);
+        }, Math.round(HANDOFF * 1000));
+      }
+
+      function commitSlot(nextIdx, emitChange) {
+        var prev = committed;
+        committed = nextIdx;
+        syncAria(nextIdx);
+        if (emitChange && prev !== nextIdx) {
+          writeActiveCollabMode(values[nextIdx]);
+        }
+      }
+
+      function localX(ev) {
+        var left = boxRect ? boxRect.left : trackEl.getBoundingClientRect().left;
+        return ev.clientX - left - insetPx;
+      }
+
+      function onItemPointerDown(ev, idx) {
+        if (drag || (typeof ev.button === "number" && ev.button !== 0)) return;
+        measure();
+        if (!boxRect) return;
+        try { ev.currentTarget.setPointerCapture(ev.pointerId); } catch (_) {}
+        var x = localX(ev);
+        var onThumb = x >= L.pos - 2 && x <= R.pos + 2;
+        drag = {
+          id: ev.pointerId,
+          x0: x,
+          slot: idx,
+          onThumb: onThumb,
+          live: false,
+          offset: 0,
+          w: 0,
+          hist: [[ev.timeStamp || performance.now(), x]]
+        };
+        if (onThumb) {
+          stopAnims();
+          gen += 1;
+        } else if (!isReducedMotion()) {
+          ev.currentTarget.setAttribute("data-pressed", "");
+        }
+      }
+
+      function onTrackPointerMove(ev) {
+        if (!drag || ev.pointerId !== drag.id || !drag.onThumb) return;
+        var x = localX(ev);
+        drag.hist.push([ev.timeStamp || performance.now(), x]);
+        if (drag.hist.length > 8) drag.hist.shift();
+        if (!drag.live) {
+          if (Math.abs(x - drag.x0) < DEADZONE) return;
+          drag.live = true;
+          drag.offset = drag.x0 - L.pos;
+          drag.w = Math.max(24, R.pos - L.pos);
+          trackEl.setAttribute("data-held", "");
+        }
+        var l = x - drag.offset;
+        var maxL = Math.max(0, innerW - drag.w);
+        if (isReducedMotion()) {
+          var c = clamp(l, 0, maxL);
+          L.pos = c;
+          R.pos = c + drag.w;
+        } else if (l < 0) {
+          L.pos = 0;
+          R.pos = drag.w - rsRubber(-l, drag.w);
+        } else if (l > maxL) {
+          R.pos = innerW;
+          L.pos = maxL + rsRubber(l - maxL, drag.w);
+        } else {
+          L.pos = l;
+          R.pos = l + drag.w;
+        }
+        renderThumb();
+      }
+
+      function releaseDrag() {
+        var d = drag;
+        drag = null;
+        trackEl.removeAttribute("data-held");
+        if (d && itemEls[d.slot]) {
+          itemEls[d.slot].removeAttribute("data-pressed");
+        }
+        return d;
+      }
+
+      function onTrackPointerUp(ev) {
+        if (!drag || ev.pointerId !== drag.id) return;
+        var d = releaseDrag();
+        var x = localX(ev);
+        if (!d.live) {
+          if (Math.abs(x - d.x0) <= SLOP && d.slot !== committed) {
+            var from = committed;
+            commitSlot(d.slot, true);
+            travel(from, d.slot);
+          } else if (d.onThumb) {
+            if (isReducedMotion()) jumpTo(committed);
+            else land(committed, null, false, false);
+          }
+          return;
+        }
+        var v = rsVelocityOf(d.hist, ev.timeStamp || performance.now());
+        var flick = Math.abs(v) > FLICK;
+        var projectedMid = (L.pos + R.pos) * 0.5 + rsProject(v, GLIDE);
+        var to = rsNearestSlot(slots, projectedMid);
+        if (flick && to === committed) {
+          to = clamp(to + Math.sign(v), 0, values.length - 1);
+        }
+        var changed = to !== committed;
+        commitSlot(to, changed);
+        if (isReducedMotion()) jumpTo(to);
+        else land(to, v, flick, flick);
+      }
+
+      function onTrackPointerCancel(ev) {
+        if (!drag || ev.pointerId !== drag.id) return;
+        var d = releaseDrag();
+        if (!d.onThumb) return;
+        if (isReducedMotion()) jumpTo(committed);
+        else land(committed, null, false, false);
+      }
+
+      function onItemKeyDown(ev) {
+        var last = values.length - 1;
+        var next = null;
+        if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
+          next = clamp(committed + 1, 0, last);
+        } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
+          next = clamp(committed - 1, 0, last);
+        } else if (ev.key === "Home") {
+          next = 0;
+        } else if (ev.key === "End") {
+          next = last;
+        }
+        if (next === null) return;
+        ev.preventDefault();
+        if (next === committed) return;
+        var prev = committed;
+        commitSlot(next, true);
+        travel(prev, next);
+        if (itemEls[next]) itemEls[next].focus();
+      }
+
+      var localOffs = [];
+      function bindLocal(el, evt, fn, opts) {
+        if (!el) return;
+        el.addEventListener(evt, fn, opts);
+        localOffs.push(function () {
+          try { el.removeEventListener(evt, fn, opts); } catch (_) {}
+        });
+      }
+
+      for (var k = 0; k < itemEls.length; k++) {
+        (function (idx, btn) {
+          bindLocal(btn, "pointerdown", function (ev) { onItemPointerDown(ev, idx); });
+          bindLocal(btn, "keydown", onItemKeyDown);
+          bindLocal(btn, "click", function (ev) {
+            // Pointer taps & drags already commit in onTrackPointerUp; only handle detail===0 (programmatic/AT click)
+            if (ev.detail !== 0 || idx === committed) return;
+            var prev = committed;
+            commitSlot(idx, true);
+            travel(prev, idx);
+          });
+        })(k, itemEls[k]);
+      }
+
+      bindLocal(trackEl, "pointermove", onTrackPointerMove);
+      bindLocal(trackEl, "pointerup", onTrackPointerUp);
+      bindLocal(trackEl, "pointercancel", onTrackPointerCancel);
+      bindLocal(trackEl, "lostpointercapture", onTrackPointerCancel);
+
+      // External bidirectional sync when collaboration mode is switched via #composerCollabBtn or API
+      function onExternalCollabModeChange(ev) {
+        if (!trackEl.isConnected) return;
+        var nextMode = (ev && ev.detail && ev.detail.mode) ? String(ev.detail.mode) : readActiveCollabMode();
+        var nextIdx = values.indexOf(nextMode);
+        if (nextIdx < 0 || nextIdx === committed) return;
+        var prev = committed;
+        commitSlot(nextIdx, false);
+        if (!drag) {
+          if (measuredOnce && trackEl.getBoundingClientRect().width > 8) {
+            travel(prev, nextIdx);
+          } else {
+            jumpTo(nextIdx);
+          }
+        }
+        updateOrbTooltips();
+      }
+      bindLocal(window, "zfilm:collab-mode-change", onExternalCollabModeChange);
+
+      var ro = null;
+      if (typeof ResizeObserver !== "undefined") {
+        ro = new ResizeObserver(function () { measure(); });
+        try { ro.observe(trackEl); } catch (_) {}
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { measure(); }).catch(function () {});
+      }
+
+      measure();
+
+      rsCleanups.push(function () {
+        stopAnims();
+        if (ro) { try { ro.disconnect(); } catch (_) {} }
+        while (localOffs.length) {
+          var fn = localOffs.pop();
+          if (fn) fn();
+        }
+        delete trackEl.dataset.zfRsMounted;
+      });
+    }
+
+    // =========================================================================
+    // 5. ReactBits MagicBento (240Hz Proximity Border Glow & 0.985 Spring Press)
+    // =========================================================================
+    function mountWelcomeMagicBento(gridEl) {
+      if (!gridEl || gridEl.dataset.zfMbMounted === "1") return;
+      gridEl.dataset.zfMbMounted = "1";
+
+      var cards = Array.prototype.slice.call(gridEl.querySelectorAll(".starter-card.magic-bento__card"));
+      if (!cards.length) return;
+
+      var states = cards.map(function () {
+        return { hot: 0, press: 1, vpress: 0, cache: {} };
+      });
+      var pointer = { x: -9999, y: -9999, inside: false, down: -1, isTouch: false };
+      var light = { x: -9999, y: -9999, near: 0, primed: false };
+      var rects = [];
+      var bounds = null;
+      var dirty = true;
+      var mbRaf = 0;
+      var mbLastTs = 0;
+
+      function writeVar(card, st, prop, val) {
+        if (st.cache[prop] === val) return;
+        st.cache[prop] = val;
+        card.style.setProperty(prop, val);
+      }
+
+      function measureBento() {
+        if (!gridEl.isConnected) return;
+        var gr = gridEl.getBoundingClientRect();
+        if (gr.width <= 8) return;
+        bounds = gr;
+        rects = cards.map(function (c) { return c.getBoundingClientRect(); });
+        dirty = false;
+      }
+
+      function stepBento(now) {
+        mbRaf = 0;
+        if (!gridEl.isConnected) return;
+        if (dirty || !bounds) measureBento();
+        if (!bounds) return;
+
+        var dt = mbLastTs ? clamp((now - mbLastTs) * 0.001, 0.001, 0.05) : (1 / 60);
+        mbLastTs = now;
+        var motion = !isReducedMotion();
+        var busy = false;
+
+        if (!light.primed && pointer.inside) {
+          light.x = pointer.x;
+          light.y = pointer.y;
+          light.primed = true;
+        } else if (pointer.inside) {
+          var follow = motion ? 1 - Math.exp(-dt / 0.075) : 1;
+          light.x += (pointer.x - light.x) * follow;
+          light.y += (pointer.y - light.y) * follow;
+          if (Math.abs(pointer.x - light.x) + Math.abs(pointer.y - light.y) > 0.35) busy = true;
+        }
+
+        // Compute proximity to grid bounding box (quiet 0 on touch or when pointer leaves)
+        var nearTarget = 0;
+        if (pointer.inside && !pointer.isTouch) {
+          var PROX = 160;
+          var dx = pointer.x < bounds.left ? (bounds.left - pointer.x) : (pointer.x > bounds.right ? (pointer.x - bounds.right) : 0);
+          var dy = pointer.y < bounds.top ? (bounds.top - pointer.y) : (pointer.y > bounds.bottom ? (pointer.y - bounds.bottom) : 0);
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          nearTarget = clamp(1 - dist / PROX, 0, 1);
+        }
+        var fadeK = 1 - Math.exp(-dt / (nearTarget > light.near ? 0.14 : 0.26));
+        light.near += (nearTarget - light.near) * fadeK;
+        if (Math.abs(nearTarget - light.near) < 0.002) {
+          light.near = nearTarget;
+        } else {
+          busy = true;
+        }
+
+        var steps = Math.max(1, Math.ceil(dt / (1 / 240)));
+        var h = dt / steps;
+
+        for (var i = 0; i < cards.length; i++) {
+          var card = cards[i];
+          var r = rects[i];
+          if (!card || !r) continue;
+          var st = states[i];
+          var lx = light.x - r.left;
+          var ly = light.y - r.top;
+          var px = pointer.x - r.left;
+          var py = pointer.y - r.top;
+          var insideCard = pointer.inside && !pointer.isTouch && px >= 0 && py >= 0 && px <= r.width && py <= r.height;
+
+          var hotTarget = insideCard ? 1 : 0;
+          st.hot += (hotTarget - st.hot) * (1 - Math.exp(-dt / (hotTarget > st.hot ? 0.13 : 0.28)));
+          if (Math.abs(hotTarget - st.hot) < 0.002) {
+            st.hot = hotTarget;
+          } else {
+            busy = true;
+          }
+
+          var pressTarget = (pointer.down === i && motion) ? 0.985 : 1;
+          if (motion) {
+            for (var s = 0; s < steps; s++) {
+              st.vpress += (420 * (pressTarget - st.press) - 28 * st.vpress) * h;
+              st.press += st.vpress * h;
+            }
+            if (Math.abs(pressTarget - st.press) < 0.0002 && Math.abs(st.vpress) < 0.001) {
+              st.press = pressTarget;
+              st.vpress = 0;
+            } else {
+              busy = true;
+            }
+          } else {
+            st.press = 1;
+            st.vpress = 0;
+          }
+
+          writeVar(card, st, "--mb-x", lx.toFixed(1) + "px");
+          writeVar(card, st, "--mb-y", ly.toFixed(1) + "px");
+          writeVar(card, st, "--mb-near", light.near.toFixed(3));
+          writeVar(card, st, "--mb-hot", st.hot.toFixed(3));
+          writeVar(card, st, "--mb-press", st.press.toFixed(4));
+        }
+
+        if (busy) {
+          mbRaf = window.requestAnimationFrame(stepBento);
+        } else {
+          mbLastTs = 0;
+          if (!pointer.inside) light.primed = false;
+        }
+      }
+
+      function wakeBento() {
+        if (!mbRaf) {
+          mbLastTs = 0;
+          mbRaf = window.requestAnimationFrame(stepBento);
+        }
+      }
+
+      function cardIdxFromTarget(t) {
+        if (!t || !t.closest) return -1;
+        var c = t.closest(".starter-card.magic-bento__card");
+        return c ? cards.indexOf(c) : -1;
+      }
+
+      var mbOffs = [];
+      function bindMb(el, evt, fn, opts) {
+        if (!el) return;
+        el.addEventListener(evt, fn, opts);
+        mbOffs.push(function () {
+          try { el.removeEventListener(evt, fn, opts); } catch (_) {}
+        });
+      }
+
+      bindMb(gridEl, "pointerenter", function (ev) {
+        pointer.isTouch = ev.pointerType === "touch";
+        if (pointer.isTouch) return;
+        dirty = true;
+        pointer.x = ev.clientX;
+        pointer.y = ev.clientY;
+        pointer.inside = true;
+        wakeBento();
+      }, { passive: true });
+
+      bindMb(gridEl, "pointermove", function (ev) {
+        pointer.isTouch = ev.pointerType === "touch";
+        if (pointer.isTouch) return;
+        pointer.x = ev.clientX;
+        pointer.y = ev.clientY;
+        pointer.inside = true;
+        wakeBento();
+      }, { passive: true });
+
+      bindMb(gridEl, "pointerleave", function () {
+        pointer.inside = false;
+        pointer.down = -1;
+        wakeBento();
+      }, { passive: true });
+
+      bindMb(gridEl, "pointerdown", function (ev) {
+        pointer.isTouch = ev.pointerType === "touch";
+        dirty = true;
+        pointer.x = ev.clientX;
+        pointer.y = ev.clientY;
+        if (!pointer.isTouch) pointer.inside = true;
+        pointer.down = cardIdxFromTarget(ev.target);
+        wakeBento();
+      }, { passive: true });
+
+      function onReleasePress() {
+        if (pointer.down < 0) return;
+        pointer.down = -1;
+        wakeBento();
+      }
+      bindMb(window, "pointerup", onReleasePress, { passive: true });
+      bindMb(window, "pointercancel", onReleasePress, { passive: true });
+      bindMb(window, "resize", function () { dirty = true; }, { passive: true });
+      if (chatScroll) {
+        bindMb(chatScroll, "scroll", function () { dirty = true; }, { passive: true });
+      }
+
+      mbCleanups.push(function () {
+        if (mbRaf) {
+          window.cancelAnimationFrame(mbRaf);
+          mbRaf = 0;
+        }
+        while (mbOffs.length) {
+          var fn = mbOffs.pop();
+          if (fn) fn();
+        }
+        delete gridEl.dataset.zfMbMounted;
+      });
+    }
+
+    function pruneDisconnectedWelcomeMounts() {
+      // If a previous #agentWelcome was replaced on project switch, keep memory clean
+      var curSeg = document.getElementById("welcomeCollabSegment");
+      if (!curSeg && rsCleanups.length) {
+        while (rsCleanups.length) { var f1 = rsCleanups.pop(); if (f1) f1(); }
+      }
+      var curGrid = document.getElementById("welcomeStarterGrid");
+      if (!curGrid && mbCleanups.length) {
+        while (mbCleanups.length) { var f2 = mbCleanups.pop(); if (f2) f2(); }
+      }
+    }
+
+    function hydrateWelcome(rootEl) {
+      pruneDisconnectedWelcomeMounts();
+      var host = rootEl || document.getElementById("agentWelcome");
+      if (!host) return;
+      var segEl = host.querySelector("#welcomeCollabSegment");
+      if (segEl) mountWelcomeRubberSegment(segEl);
+      var gridEl = host.querySelector("#welcomeStarterGrid");
+      if (gridEl) mountWelcomeMagicBento(gridEl);
+    }
+
+    hydrateWelcome(document.getElementById("agentWelcome"));
+
+    // =========================================================================
+    // 6. Lightweight Coalesced DOM & Lifecycle Observers
     // =========================================================================
     var syncScheduled = false;
     var enqueueMicro = typeof queueMicrotask === "function"
@@ -1270,6 +2069,7 @@
         syncScheduled = false;
         mountComposerOrb();
         refreshOrbState();
+        hydrateWelcome(document.getElementById("agentWelcome"));
 
         // Auto-surface "🔍 审片镜" pill when Deliverable Viewer Modal opens an image (great for mobile & mask_front_head QA)
         if (dvModal && !dvModal.classList.contains("hidden")) {
@@ -1338,7 +2138,7 @@
     }
 
     var api = {
-      version: "12.0",
+      version: "13.0",
       getState: function () {
         return {
           mounted: true,
@@ -1346,7 +2146,9 @@
           orbCount: orbInstances.length,
           lensVisible: lensVisible,
           lensPinned: lensPinned,
-          reducedMotion: isReducedMotion()
+          reducedMotion: isReducedMotion(),
+          hasRubberSegment: Boolean(document.querySelector('#welcomeCollabSegment[data-zf-rs-mounted="1"]')),
+          hasMagicBento: Boolean(document.querySelector('#welcomeStarterGrid[data-zf-mb-mounted="1"]'))
         };
       },
       setOrbMode: function (mode) {
@@ -1354,6 +2156,7 @@
         refreshOrbState();
         return orbState;
       },
+      hydrateWelcome: hydrateWelcome,
       triggerShutterSweep: triggerShutterSweep,
       openLensForImage: openFocusLens,
       closeLens: closeFocusLens,
@@ -1365,6 +2168,8 @@
         if (pillHideTimer) { clearTimeout(pillHideTimer); pillHideTimer = 0; }
         if (shutterResetTimer) { clearTimeout(shutterResetTimer); shutterResetTimer = 0; }
         if (completeRevertTimer) { clearTimeout(completeRevertTimer); completeRevertTimer = 0; }
+        while (rsCleanups.length) { var rfn = rsCleanups.pop(); if (rfn) rfn(); }
+        while (mbCleanups.length) { var mfn = mbCleanups.pop(); if (mfn) mfn(); }
         while (offs.length) {
           var fn = offs.pop();
           if (fn) fn();

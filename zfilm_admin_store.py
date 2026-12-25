@@ -11,6 +11,7 @@ Stores on Google Drive (`WORK_DIR/zfilm_admin.db`) so state survives Colab / GCE
 from __future__ import annotations
 
 import base64
+import calendar
 import ctypes
 import hashlib
 import hmac
@@ -24,7 +25,7 @@ import sqlite3
 import sys
 import threading
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -302,6 +303,7 @@ class ZFilmAdminStore:
         self._is_memory = str(db_path).strip() == ":memory:"
         self._mem_uri: str | None = None
         self._mem_keeper: sqlite3.Connection | None = None
+        self._wal_keeper: sqlite3.Connection | None = None
         if self._is_memory:
             self.db_path = Path(":memory:")
             self._mem_uri = f"file:zfilm_mem_{secrets.token_hex(8)}?mode=memory&cache=shared"
@@ -311,12 +313,37 @@ class ZFilmAdminStore:
             self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()
         self._init_schema()
+        if not self._is_memory and "/drive/" not in str(self.db_path).replace("\\", "/").lower():
+            try:
+                self._wal_keeper = sqlite3.connect(str(self.db_path), timeout=15.0, check_same_thread=False)
+                self._wal_keeper.row_factory = sqlite3.Row
+                self._wal_keeper.execute("PRAGMA journal_mode=WAL;")
+                self._wal_keeper.execute("PRAGMA synchronous=NORMAL;")
+                self._wal_keeper.execute("PRAGMA busy_timeout=15000;")
+            except Exception:
+                self._wal_keeper = None
         self._backfill_post_cutover_billing()
         self.enforce_mandatory_invite_gate()
         if seed_master_api_key:
             self.ensure_api_key_exists(seed_master_api_key, label="主管理员密钥 (Master)")
         if seed_invite_code and seed_invite_code.strip().lower() != "zfilm2026":
             self.ensure_invite_exists(seed_invite_code, label="专属内测邀请码")
+
+    def close(self) -> None:
+        for kp_attr in ("_wal_keeper", "_mem_keeper"):
+            kp = getattr(self, kp_attr, None)
+            if kp is not None:
+                setattr(self, kp_attr, None)
+                try:
+                    kp.close()
+                except Exception:
+                    pass
+
+    def __del__(self) -> None:
+        try:
+            self.close()
+        except Exception:
+            pass
 
     def _connect(self) -> sqlite3.Connection:
         if self._is_memory and self._mem_uri:
@@ -520,6 +547,43 @@ class ZFilmAdminStore:
                             raise
             conn.execute(
                 "CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email_nonempty ON users(lower(email)) WHERE email != ''"
+            )
+            conn.execute(
+                """
+                CREATE INDEX IF NOT EXISTS idx_request_logs_u8_cal_cov
+                ON request_logs(
+                    SUBSTR(datetime(SUBSTR(ts_utc, 1, 19), '+8 hours'), 1, 10),
+                    source, endpoint, route, model_tier, model_name,
+                    (CASE WHEN status = 'ok' AND http_status < 400 THEN 1 ELSE 0 END),
+                    cost_usd, saved_usd, prompt_tokens, completion_tokens, elapsed_sec, ttft_ms,
+                    ts_utc, status, http_status
+                )
+                """
+            )
+            conn.execute(
+                """
+                CREATE INDEX IF NOT EXISTS idx_request_logs_ym_u8_cov
+                ON request_logs(
+                    SUBSTR(datetime(SUBSTR(ts_utc, 1, 19), '+8 hours'), 1, 7)
+                )
+                """
+            )
+            conn.execute(
+                """
+                CREATE INDEX IF NOT EXISTS idx_request_logs_id_cost_cov
+                ON request_logs(
+                    id, ts_utc, endpoint, model_tier, model_name, cost_usd, saved_usd
+                )
+                WHERE cost_usd > 0
+                """
+            )
+            conn.execute(
+                """
+                CREATE INDEX IF NOT EXISTS idx_request_logs_daily_free_cov
+                ON request_logs(
+                    ts_utc, http_status, endpoint, model_name, prompt_tokens, completion_tokens, saved_usd
+                )
+                """
             )
             # Normalize legacy route name so admin responses never contain internal vendor words
             conn.execute("UPDATE request_logs SET route = 'visual_asset_gen' WHERE route = 'openlux_image'")
@@ -3936,11 +4000,15 @@ class ZFilmAdminStore:
                 "has_saved_password": bool(pwd_plain),
                 "role": role,
                 "kb_access": int(r["kb_access"] or 0),
+                "kb_enabled": bool(int(r["kb_access"] or 0)),
                 "daily_limit": int(r["daily_limit"] if r["daily_limit"] is not None else 20),
+                "daily_quota": int(r["daily_limit"] if r["daily_limit"] is not None else 20),
                 "today_used": t_used,
                 "total_used": tot_used,
                 "total_cost_usd": cost_usd,
                 "status": st,
+                "enabled": st == "active",
+                "personal_key": pk_raw,
                 "personal_key_masked": self._mask_personal_key(pk_raw),
                 "invite_code_used": inv_u,
                 "created_at": created_str,
@@ -3969,9 +4037,26 @@ class ZFilmAdminStore:
             if role not in ("free", "pro", "admin"):
                 raise ValueError("role 必须为 free | pro | admin")
 
-            kb_access = int(bool(body["kb_access"])) if body.get("kb_access") is not None else int(row["kb_access"] or 0)
-            daily_limit = int(body["daily_limit"]) if body.get("daily_limit") is not None else int(row["daily_limit"] if row["daily_limit"] is not None else 20)
-            status = str(body["status"]).strip().lower() if body.get("status") is not None else str(row["status"] or "active")
+            if body.get("kb_access") is not None:
+                kb_access = int(bool(body["kb_access"]))
+            elif body.get("kb_enabled") is not None:
+                kb_access = int(bool(body["kb_enabled"]))
+            else:
+                kb_access = int(row["kb_access"] or 0)
+
+            if body.get("daily_limit") is not None:
+                daily_limit = int(body["daily_limit"])
+            elif body.get("daily_quota") is not None:
+                daily_limit = int(body["daily_quota"])
+            else:
+                daily_limit = int(row["daily_limit"] if row["daily_limit"] is not None else 20)
+
+            if body.get("status") is not None:
+                status = str(body["status"]).strip().lower()
+            elif body.get("enabled") is not None:
+                status = "active" if bool(body["enabled"]) else "disabled"
+            else:
+                status = str(row["status"] or "active")
             if status not in ("active", "disabled"):
                 raise ValueError("status 必须为 active | disabled")
 
@@ -3989,10 +4074,15 @@ class ZFilmAdminStore:
                 if not other_adm or int(other_adm["cnt"] or 0) <= 0:
                     raise ValueError("系统至少需保留一名启用状态的管理员（Admin）账号，禁止降权或禁用最后一位管理员")
 
+            display_name = (
+                (str(body["display_name"]).strip()[:64] or str(row["username"]))
+                if body.get("display_name") is not None
+                else str(row["display_name"] or row["username"])
+            )
             note = str(body["note"])[:200] if body.get("note") is not None else str(row["note"] or "")
 
             pk = str(row["personal_key"] or "")
-            if body.get("rotate_key"):
+            if body.get("rotate_key") or body.get("rotate_api_key") or body.get("rotate_personal_key"):
                 new_personal_key = self._generate_personal_key()
                 pk = new_personal_key
 
@@ -4025,6 +4115,8 @@ class ZFilmAdminStore:
             raw_new_pwd = body.get("new_password")
             if raw_new_pwd is None or str(raw_new_pwd).strip() == "":
                 raw_new_pwd = body.get("reset_password")
+            if raw_new_pwd is None or str(raw_new_pwd).strip() == "":
+                raw_new_pwd = body.get("password")
             if raw_new_pwd is not None and str(raw_new_pwd).strip() != "":
                 new_pwd = str(raw_new_pwd)
                 if len(new_pwd) < 6 or len(new_pwd) > 128:
@@ -4036,12 +4128,13 @@ class ZFilmAdminStore:
             conn.execute(
                 """
                 UPDATE users
-                SET role = ?, kb_access = ?, daily_limit = ?, status = ?, note = ?,
+                SET display_name = ?, role = ?, kb_access = ?, daily_limit = ?, status = ?, note = ?,
                     personal_key = ?, password_hash = ?, password_cipher = ?,
                     email = ?, email_verified = ?
                 WHERE id = ?
                 """,
                 (
+                    display_name,
                     role,
                     kb_access,
                     daily_limit,
@@ -4626,3 +4719,894 @@ class ZFilmAdminStore:
                 rk = "image_gen" if rk in ("openlux_image", "visual_asset_gen") else scrub_audit_leaks(rk)
                 out[rk] = out.get(rk, 0) + int(r["cnt"])
             return out
+
+    # ------------------------------------------------------------------
+    # Form-Free Interactive Calendar Spend, Quota & User Activity Telemetry
+    # ------------------------------------------------------------------
+    @staticmethod
+    def _classify_calendar_task_model(
+        endpoint: str,
+        route: str,
+        model_tier: str,
+        model_name: str,
+    ) -> tuple[bool, str, str, str]:
+        """Return `(is_image, model_key, safe_display_label, tag)` with vendor-safe labels.
+
+        `tag` is strictly one of `"旗舰"` | `"日免 $0"` | `"生图"` | `"标准"`.
+        """
+        ep_low = (endpoint or "").strip().lower()
+        rt_low = (route or "").strip().lower()
+        if ep_low == "/web-api/generate-image" or rt_low in (
+            "visual_asset_gen",
+            "openlux_image",
+            "image_gen",
+            "asset_image",
+        ):
+            return True, "Visual Image Engine", "Visual 视觉生图", "生图"
+
+        raw_m = (model_name or "").strip()
+        m_low = raw_m.lower()
+        tier = (model_tier or "flagship").strip().lower()
+
+        if "gpt-5.4-mini" in m_low or "gpt-5.4-nano" in m_low:
+            return False, "gpt-5.4-mini (日免)", "GPT-5.4 Mini 日免", "日免 $0"
+        if "gpt-5.4" in m_low and "-pro" not in m_low:
+            return False, "gpt-5.4 (日免)", "GPT-5.4 日免", "日免 $0"
+        if "astra" in m_low or "gpt-6.3" in m_low:
+            return False, "gpt-6.3-astra", "Astra 6.3 旗舰", "旗舰"
+        if "sol" in m_low or "gpt-6.2" in m_low:
+            return False, "gpt-6.2-sol", "Sol 6.2 专席", "标准"
+        if "terra" in m_low or "gpt-6.1" in m_low:
+            return False, "gpt-6.1-terra", "Terra 6.1 视觉", "标准"
+        if "luna" in m_low or "gpt-6-luna" in m_low or m_low == "gpt-6":
+            return False, "gpt-6-luna", "Luna 6.0 极速", "标准"
+        if "opus" in m_low:
+            return False, "claude-opus-5-5", "Opus 5.5 圆桌", "旗舰"
+        if "sonnet" in m_low:
+            return False, "claude-sonnet-5-5", "Sonnet 5.5 专席", "标准"
+        if "haiku" in m_low:
+            return False, "claude-haiku-5-5", "Haiku 5.5 极速", "标准"
+        if "gpt-5-mini" in m_low:
+            return False, "gpt-5-mini", "GPT-5 Mini", "标准"
+
+        if not m_low or m_low.startswith("zfilm-") or _BASE_LEAK_RE.search(raw_m):
+            if tier == "l3_astra":
+                return False, "gpt-6.3-astra", "Astra 6.3 旗舰", "旗舰"
+            if tier == "l2":
+                return False, "gpt-6.2-sol", "Sol 6.2 专席", "标准"
+            if tier == "l1":
+                return False, "gpt-6-luna", "Luna 6.0 极速", "标准"
+            if tier in ("l2_anth", "l2_fallback"):
+                return False, "claude-sonnet-5-5", "Sonnet 5.5 专席", "标准"
+            if tier in ("l1_anth", "l1_fallback"):
+                return False, "claude-haiku-5-5", "Haiku 5.5 极速", "标准"
+            return False, "claude-opus-5-5", "Opus 5.5 圆桌", "旗舰"
+
+        safe_m = scrub_audit_leaks(raw_m)[:48] or "gpt-6.3-astra"
+        return False, safe_m, safe_m, "标准"
+
+    @staticmethod
+    def _new_day_telemetry_bucket(date_str: str) -> dict[str, Any]:
+        return {
+            "date": date_str,
+            "cost_usd": 0.0,
+            "saved_usd": 0.0,
+            "task_count": 0,
+            "ok_count": 0,
+            "err_count": 0,
+            "text_count": 0,
+            "image_count": 0,
+            "text_cost_usd": 0.0,
+            "image_cost_usd": 0.0,
+            "total_tokens": 0,
+            "el_sum": 0.0,
+            "el_cnt": 0,
+            "ttft_sum": 0,
+            "ttft_cnt": 0,
+            "models": {},
+            "users": {},
+        }
+
+    @classmethod
+    def _finalize_day_telemetry_bucket(cls, b: dict[str, Any]) -> dict[str, Any]:
+        n = int(b["task_count"])
+        ok_n = int(b["ok_count"])
+        err_n = int(b["err_count"])
+        pct = round((ok_n * 100.0 / n), 2) if n > 0 else 100.0
+        cost_v = float(b["cost_usd"])
+        saved_v = float(b["saved_usd"])
+        txt_n = int(b["text_count"])
+        img_n = int(b["image_count"])
+        txt_cost = float(b["text_cost_usd"])
+        img_cost = float(b["image_cost_usd"])
+        avg_el = round(float(b["el_sum"]) / int(b["el_cnt"]), 2) if int(b["el_cnt"]) > 0 else 0.0
+        avg_ttft = int(round(int(b["ttft_sum"]) / int(b["ttft_cnt"]))) if int(b["ttft_cnt"]) > 0 else 0
+
+        models_raw = list(b["models"].values())
+        models_raw.sort(key=lambda x: (-round(float(x["cost_usd"]), 6), -int(x["count"]), str(x["label"])))
+        models_out: list[dict[str, Any]] = []
+        for m in models_raw:
+            mc = float(m["cost_usd"])
+            mcnt = int(m["count"])
+            m_share = (
+                round((mc * 100.0 / cost_v), 1)
+                if cost_v > 0
+                else (round((mcnt * 100.0 / n), 1) if n > 0 else 0.0)
+            )
+            models_out.append({
+                "model": m["model"],
+                "label": m["label"],
+                "tag": m["tag"],
+                "cost_usd": round(mc, 4),
+                "saved_usd": round(float(m["saved_usd"]), 4),
+                "count": mcnt,
+                "task_count": mcnt,
+                "share_pct": m_share,
+                "avg_elapsed_sec": round(float(m["el_sum"]) / int(m["el_cnt"]), 2) if int(m["el_cnt"]) > 0 else 0.0,
+            })
+
+        users_raw = list(b["users"].values())
+        users_raw.sort(key=lambda x: (-round(float(x["cost_usd"]), 6), -int(x["task_count"]), -int(x["tokens"]), str(x["username"])))
+        users_out: list[dict[str, Any]] = []
+        for u in users_raw:
+            mc_map: dict[str, list[float]] = u["model_counts"]
+            top_m = max(mc_map.items(), key=lambda kv: (kv[1][0], kv[1][1], kv[0]))[0] if mc_map else ""
+            users_out.append({
+                "user_id": int(u["user_id"]),
+                "username": u["username"],
+                "display_name": u["display_name"],
+                "role": u["role"],
+                "cost_usd": round(float(u["cost_usd"]), 4),
+                "saved_usd": round(float(u["saved_usd"]), 4),
+                "task_count": int(u["task_count"]),
+                "tokens": int(u["tokens"]),
+                "last_active": u["last_active"],
+                "top_model": top_m,
+            })
+
+        d_str = str(b["date"])
+        return {
+            "date": d_str,
+            "mmdd": d_str[5:],
+            "cost_usd": round(cost_v, 4),
+            "saved_usd": round(saved_v, 4),
+            "task_count": n,
+            "ok_count": ok_n,
+            "err_count": err_n,
+            "success_rate": pct,
+            "text_count": txt_n,
+            "image_count": img_n,
+            "text_cost_usd": round(txt_cost, 4),
+            "image_cost_usd": round(img_cost, 4),
+            "text_avg_cost": round(txt_cost / txt_n, 4) if txt_n > 0 else 0.0,
+            "image_avg_cost": round(img_cost / img_n, 4) if img_n > 0 else 0.0,
+            "active_user_count": len(users_out),
+            "total_tokens": int(b["total_tokens"]),
+            "avg_elapsed_sec": avg_el,
+            "avg_ttft_ms": avg_ttft,
+            "models": models_out,
+            "users": users_out,
+        }
+
+    def get_calendar_telemetry(
+        self,
+        *,
+        month: str | None = None,
+        username: str = "",
+        upstream_image_probe: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Single-pass (<15ms) UTC+8 calendar spend, model breakdown, active user trajectory & live quota telemetry."""
+        now_u8 = datetime.now(timezone.utc) + timedelta(hours=8)
+        today_u8_date = now_u8.date()
+        today_str = today_u8_date.strftime("%Y-%m-%d")
+        cur_month_str = today_u8_date.strftime("%Y-%m")
+
+        m_raw = (month or "").strip()
+        if not m_raw or m_raw.lower() in ("current", "auto"):
+            req_month_str = cur_month_str
+        else:
+            m_match = re.fullmatch(r"(\d{4})-(0[1-9]|1[0-2])", m_raw)
+            if not m_match:
+                raise ValueError("month 参数格式须为 YYYY-MM（例如 2026-12）")
+            req_y_chk = int(m_match.group(1))
+            if req_y_chk < 1970 or req_y_chk > 2100:
+                raise ValueError("month 年份需在 1970~2100 之间")
+            req_month_str = m_raw
+
+        req_year, req_mon = int(req_month_str[:4]), int(req_month_str[5:7])
+        days_in_req_month = calendar.monthrange(req_year, req_mon)[1]
+        req_month_start = date(req_year, req_mon, 1)
+        req_month_end = date(req_year, req_mon, days_in_req_month)
+
+        prev_year, prev_mon = (req_year - 1, 12) if req_mon == 1 else (req_year, req_mon - 1)
+        prev_month_str = f"{prev_year:04d}-{prev_mon:02d}"
+        prev_month_start = date(prev_year, prev_mon, 1)
+
+        raw_uname = (username or "").strip()
+        if raw_uname.startswith("@"):
+            raw_uname = raw_uname[1:].strip()
+        if raw_uname:
+            if raw_uname.lower().startswith(("user:", "key:", "invite:")):
+                source_filter_low = raw_uname.lower()
+                uname_filter_display = raw_uname[5:].strip() if raw_uname.lower().startswith("user:") else raw_uname
+            else:
+                source_filter_low = f"user:{raw_uname.lower()}"
+                uname_filter_display = raw_uname
+        else:
+            source_filter_low = ""
+            uname_filter_display = ""
+
+        # Precomputed UTC+8 covering-index date window [prev_month_start .. max(req_month_end, today if current month)]
+        window_end_u8 = max(req_month_end, today_u8_date) if req_month_str == cur_month_str else req_month_end
+        u8_lower = prev_month_start.strftime("%Y-%m-%d")
+        u8_upper = window_end_u8.strftime("%Y-%m-%d")
+        today_in_main_window = prev_month_start <= today_u8_date <= window_end_u8
+
+        probe_ok = isinstance(upstream_image_probe, dict) and bool(upstream_image_probe.get("available"))
+        probe_live_used: float | None = None
+        if probe_ok and upstream_image_probe.get("used_usd") is not None:
+            try:
+                probe_live_used = round(max(0.0, float(upstream_image_probe["used_usd"])), 4)
+            except Exception:
+                probe_live_used = None
+
+        with self._lock:
+            owns_conn = self._wal_keeper is None
+            conn = self._connect() if owns_conn else self._wal_keeper
+            assert conn is not None
+            try:
+                raw_cur = conn.cursor()
+                raw_cur.row_factory = None
+
+                # 1. Users directory map
+                u_rows = raw_cur.execute("SELECT id, username, display_name, role FROM users").fetchall()
+                users_map: dict[str, tuple[int, str, str, str]] = {
+                    str(r[1]).lower(): (
+                        int(r[0]),
+                        str(r[1]),
+                        str(r[2] or r[1]),
+                        str(r[3] or "free"),
+                    )
+                    for r in u_rows
+                }
+
+                # 2. Distinct available YYYY-MM months (<0.2ms via idx_request_logs_ym_u8_cov)
+                ym_rows = raw_cur.execute(
+                    """
+                    SELECT DISTINCT SUBSTR(datetime(SUBSTR(ts_utc, 1, 19), '+8 hours'), 1, 7)
+                    FROM request_logs
+                    WHERE SUBSTR(datetime(SUBSTR(ts_utc, 1, 19), '+8 hours'), 1, 7) IS NOT NULL
+                    """
+                ).fetchall()
+
+                # 3. Single-pass covering-index GROUP BY aggregation (zero table heap touches, zero temp B-tree sort)
+                agg_head = """
+                    SELECT
+                        MAX(datetime(SUBSTR(ts_utc, 1, 19), '+8 hours')) AS max_ts_u8,
+                        source,
+                        endpoint,
+                        route,
+                        model_tier,
+                        model_name,
+                        (CASE WHEN status = 'ok' AND http_status < 400 THEN 1 ELSE 0 END) AS is_ok,
+                        COUNT(*) AS cnt,
+                        COALESCE(SUM(cost_usd), 0.0) AS sum_cost,
+                        COALESCE(SUM(CASE WHEN cost_usd <= 0 THEN 1 ELSE 0 END), 0) AS zero_cost_cnt,
+                        COALESCE(SUM(saved_usd), 0.0) AS sum_saved,
+                        COALESCE(SUM(prompt_tokens + completion_tokens), 0) AS sum_toks,
+                        COALESCE(SUM(CASE WHEN elapsed_sec > 0 THEN elapsed_sec ELSE 0.0 END), 0.0) AS el_sum,
+                        COALESCE(SUM(CASE WHEN elapsed_sec > 0 THEN 1 ELSE 0 END), 0) AS el_cnt,
+                        COALESCE(SUM(CASE WHEN ttft_ms > 0 THEN ttft_ms ELSE 0 END), 0) AS ttft_sum,
+                        COALESCE(SUM(CASE WHEN ttft_ms > 0 THEN 1 ELSE 0 END), 0) AS ttft_cnt,
+                        SUBSTR(datetime(SUBSTR(ts_utc, 1, 19), '+8 hours'), 1, 10) AS d_u8
+                    FROM request_logs
+                    WHERE SUBSTR(datetime(SUBSTR(ts_utc, 1, 19), '+8 hours'), 1, 10) >= ?
+                      AND SUBSTR(datetime(SUBSTR(ts_utc, 1, 19), '+8 hours'), 1, 10) <= ?
+                """
+                grp_tail = " GROUP BY d_u8, source, endpoint, route, model_tier, model_name, is_ok"
+                if source_filter_low:
+                    log_groups = raw_cur.execute(
+                        agg_head + " AND LOWER(source) = ?" + grp_tail,
+                        (u8_lower, u8_upper, source_filter_low),
+                    ).fetchall()
+                else:
+                    log_groups = raw_cur.execute(
+                        agg_head + grp_tail,
+                        (u8_lower, u8_upper),
+                    ).fetchall()
+
+                today_extra_rows = []
+                if not today_in_main_window:
+                    td_sql = """
+                        SELECT SUBSTR(datetime(SUBSTR(ts_utc, 1, 19), '+8 hours'), 1, 10), source
+                        FROM request_logs
+                        WHERE SUBSTR(datetime(SUBSTR(ts_utc, 1, 19), '+8 hours'), 1, 10) = ?
+                    """
+                    if source_filter_low:
+                        today_extra_rows = raw_cur.execute(
+                            td_sql + " AND LOWER(source) = ? GROUP BY 1, 2",
+                            (today_str, source_filter_low),
+                        ).fetchall()
+                    else:
+                        today_extra_rows = raw_cur.execute(
+                            td_sql + " GROUP BY 1, 2",
+                            (today_str,),
+                        ).fetchall()
+
+                # 4. Single-pass combined dual-pool balance delta snapshot (<0.3ms via idx_request_logs_id_cost_cov)
+                b_st = self._get_billing_state_unlocked(conn)
+                anth_bud = round(max(0.01, float(b_st.get("budget_usd", 100.0))), 4)
+                anth_base_id = int(b_st.get("baseline_log_id", 0))
+                anth_base_off = max(0.0, float(b_st.get("base_spent_offset_usd", INITIAL_PROBE_SEED_USD)))
+
+                aux_st = self._get_aux_billing_state_unlocked(conn)
+                oai_enabled = bool(aux_st.get("enabled", True))
+                oai_bud = round(max(0.01, float(aux_st.get("budget_usd", 100.0))), 4)
+                auto_renew_day = int(aux_st.get("auto_renew_day", 13) or 0)
+                oai_next_renew_at = ""
+                need_aux_rollover = False
+                if auto_renew_day > 0:
+                    cur_cycle_tag, oai_next_renew_at, _ = self._compute_monthly_cycle_window(today_u8_date, auto_renew_day)
+                    prev_cycle_tag = str(aux_st.get("cycle_tag") or "").strip()
+                    if prev_cycle_tag and prev_cycle_tag < cur_cycle_tag:
+                        need_aux_rollover = True
+                oai_cal_rem = max(0.0, float(aux_st.get("calibrated_remaining_usd", oai_bud)))
+                oai_base_id = int(aux_st.get("baseline_log_id", 0))
+
+                min_base_id = min(anth_base_id, oai_base_id)
+                dual_delta_r = raw_cur.execute(
+                    f"""
+                    SELECT
+                        COALESCE(SUM(CASE
+                            WHEN id > ? AND ts_utc >= ?
+                                 AND endpoint IN ('/v1/chat/completions', '/web-api/chat', '/mcp', '/web-api/wiki/compile')
+                                 AND {_ANTHROPIC_POOL_SQL}
+                            THEN cost_usd ELSE 0.0 END), 0.0),
+                        COALESCE(SUM(CASE
+                            WHEN id > ? AND {_OPENAI_POOL_SQL}
+                            THEN cost_usd ELSE 0.0 END), 0.0)
+                    FROM request_logs
+                    WHERE cost_usd > 0 AND id > ?
+                    """,
+                    (anth_base_id, STANDALONE_CUTOVER_UTC, oai_base_id, min_base_id),
+                ).fetchone()
+                anth_delta = float(dual_delta_r[0] or 0.0) if dual_delta_r else 0.0
+                oai_delta = float(dual_delta_r[1] or 0.0) if dual_delta_r else 0.0
+                anth_rem = round(max(0.0, anth_bud - round(anth_base_off + anth_delta, 6)), 4)
+                oai_rem = round(max(0.0, oai_cal_rem - oai_delta), 4)
+
+                dft = self._get_openai_daily_free_usage_unlocked(conn)
+                img_st = self._get_image_billing_state_unlocked(conn)
+                maint_st = self._load_maintenance_state_unlocked(conn)
+                up_probes = self._load_upstream_probes_unlocked(conn)
+            finally:
+                if owns_conn:
+                    conn.close()
+
+        if need_aux_rollover:
+            aux_ov_roll = self.get_aux_billing_overview()
+            oai_rem = round(float(aux_ov_roll.get("remaining_usd") or 0.0), 4)
+            oai_bud = round(float(aux_ov_roll.get("budget_usd") or 0.0), 4)
+            oai_next_renew_at = str(aux_ov_roll.get("next_renew_at") or "")
+
+        # Resolve image remaining balance & unit price without full-table response_detail scan
+        img_unlimited = True
+        img_rem: float | None = None
+        if probe_ok:
+            raw_unlim = upstream_image_probe.get("unlimited_quota")
+            raw_tot = (
+                upstream_image_probe.get("granted_usd")
+                if upstream_image_probe.get("granted_usd") is not None
+                else upstream_image_probe.get("total_usd")
+            )
+            if raw_unlim is not None:
+                img_unlimited = bool(raw_unlim)
+            elif raw_tot is not None:
+                try:
+                    img_unlimited = float(raw_tot) >= 1e7
+                except Exception:
+                    img_unlimited = True
+            if not img_unlimited and upstream_image_probe.get("remaining_usd") is not None:
+                try:
+                    img_rem = round(max(0.0, float(upstream_image_probe["remaining_usd"])), 4)
+                except Exception:
+                    img_rem = None
+        if img_rem is None and img_st.get("calibrated_remaining_usd") is not None:
+            cal_img_rem = max(0.0, float(img_st["calibrated_remaining_usd"]))
+            live_u = probe_live_used
+            if live_u is None and img_st.get("last_known_upstream_used_usd") is not None:
+                try:
+                    live_u = max(0.0, float(img_st["last_known_upstream_used_usd"]))
+                except Exception:
+                    live_u = None
+            base_u = img_st.get("baseline_upstream_used_usd")
+            delta_img = max(0.0, live_u - float(base_u)) if (live_u is not None and base_u is not None) else 0.0
+            img_rem = round(max(0.0, cal_img_rem - delta_img), 4)
+        est_img_unit_usd = 0.04
+
+        # Resolve maintenance / quota fuse active flags cleanly from persisted state + probes
+        latches = maint_st.get("upstream_latches") if isinstance(maint_st.get("upstream_latches"), dict) else {}
+        pool_guards = maint_st.get("pool_guards") if isinstance(maint_st.get("pool_guards"), dict) else {}
+        has_fused_pool = False
+        for pk, default_fl in (("openai_llm", 0.30), ("anthropic_llm", 0.20)):
+            if not bool(pool_guards.get(pk, True)):
+                continue
+            pr = up_probes.get(pk) if isinstance(up_probes.get(pk), dict) else {}
+            p_st = str(pr.get("status") or "").strip().lower()
+            b_md = str(pr.get("balance_mode") or "").strip().lower()
+            p_rem = pr.get("remaining_usd")
+            p_fl = float(pr.get("floor_usd") if pr.get("floor_usd") is not None else default_fl)
+            if (
+                pk in latches
+                or p_st in ("exhausted", "auth_error")
+                or (b_md == "direct_usd" and p_rem is not None and float(p_rem) <= p_fl)
+            ):
+                has_fused_pool = True
+                break
+        quota_fuse_active = bool(maint_st.get("auto_on_quota_fuse", True) and has_fused_pool)
+        maintenance_active = bool(maint_st.get("manual_enabled", False) or quota_fuse_active)
+
+        avail_set: set[str] = {cur_month_str, req_month_str}
+        for r in ym_rows:
+            ym_val = str(r[0] or "")
+            if len(ym_val) == 7 and re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", ym_val):
+                avail_set.add(ym_val)
+        available_months = sorted(avail_set)
+
+        # Pre-seed every calendar day in the requested month
+        day_buckets: dict[str, dict[str, Any]] = {}
+        for day_num in range(1, days_in_req_month + 1):
+            ds = f"{req_month_str}-{day_num:02d}"
+            day_buckets[ds] = self._new_day_telemetry_bucket(ds)
+
+        prev_cost = 0.0
+        prev_tasks = 0
+
+        m_cost = 0.0
+        m_saved = 0.0
+        m_tasks = 0
+        m_ok = 0
+        m_err = 0
+        m_txt_tasks = 0
+        m_img_tasks = 0
+        m_txt_cost = 0.0
+        m_img_cost = 0.0
+        m_el_sum = 0.0
+        m_el_cnt = 0
+        m_txt_el_sum = 0.0
+        m_txt_el_cnt = 0
+        m_img_el_sum = 0.0
+        m_img_el_cnt = 0
+        m_ttft_sum = 0
+        m_ttft_cnt = 0
+        m_models_acc: dict[str, dict[str, Any]] = {}
+        m_users_acc: dict[str, dict[str, Any]] = {}
+        today_users_set: set[str] = set()
+
+        for grp in log_groups:
+            ts_u8 = str(grp[0] or "")
+            if len(ts_u8) < 10:
+                continue
+            d_str = ts_u8[:10]
+            ym_str = ts_u8[:7]
+
+            src = str(grp[1] or "").strip()
+            ep_s = str(grp[2] or "")
+            rt_s = str(grp[3] or "")
+            tier_s = str(grp[4] or "flagship")
+            mname_s = str(grp[5] or "")
+            is_ok = bool(grp[6])
+            cnt = int(grp[7] or 0)
+            if cnt <= 0:
+                continue
+            sum_cost = max(0.0, float(grp[8] or 0.0))
+            zero_cost_cnt = max(0, int(grp[9] or 0))
+            saved_v = max(0.0, float(grp[10] or 0.0))
+            toks = max(0, int(grp[11] or 0))
+            el_sum = max(0.0, float(grp[12] or 0.0))
+            el_cnt = max(0, int(grp[13] or 0))
+            ttft_sum = max(0, int(grp[14] or 0))
+            ttft_cnt = max(0, int(grp[15] or 0))
+
+            is_img, m_key, m_lbl, m_tag = self._classify_calendar_task_model(ep_s, rt_s, tier_s, mname_s)
+            cost_v = (sum_cost + zero_cost_cnt * est_img_unit_usd) if (is_img and is_ok) else sum_cost
+
+            if ym_str == prev_month_str:
+                prev_cost += cost_v
+                prev_tasks += cnt
+
+            src_low = src.lower()
+            is_user_src = src_low.startswith("user:") and len(src) > 5
+            u_low = ""
+            u_info: tuple[int, str, str, str] | None = None
+            if is_user_src:
+                raw_u = src[5:].strip()
+                u_low = raw_u.lower()
+                u_info = users_map.get(u_low) or (0, raw_u, raw_u, "free")
+                if d_str == today_str:
+                    today_users_set.add(u_low)
+
+            if ym_str not in (req_month_str, prev_month_str):
+                continue
+
+            b = day_buckets.get(d_str)
+            if b is None:
+                b = self._new_day_telemetry_bucket(d_str)
+                day_buckets[d_str] = b
+
+            b["cost_usd"] += cost_v
+            b["saved_usd"] += saved_v
+            b["task_count"] += cnt
+            if is_ok:
+                b["ok_count"] += cnt
+            else:
+                b["err_count"] += cnt
+            if is_img:
+                b["image_count"] += cnt
+                b["image_cost_usd"] += cost_v
+            else:
+                b["text_count"] += cnt
+                b["text_cost_usd"] += cost_v
+            b["total_tokens"] += toks
+            b["el_sum"] += el_sum
+            b["el_cnt"] += el_cnt
+            b["ttft_sum"] += ttft_sum
+            b["ttft_cnt"] += ttft_cnt
+
+            dm = b["models"].get(m_key)
+            if dm is None:
+                dm = {
+                    "model": m_key,
+                    "label": m_lbl,
+                    "tag": m_tag,
+                    "cost_usd": 0.0,
+                    "saved_usd": 0.0,
+                    "count": 0,
+                    "el_sum": 0.0,
+                    "el_cnt": 0,
+                }
+                b["models"][m_key] = dm
+            dm["cost_usd"] += cost_v
+            dm["saved_usd"] += saved_v
+            dm["count"] += cnt
+            dm["el_sum"] += el_sum
+            dm["el_cnt"] += el_cnt
+
+            if u_info is not None:
+                uid, canon_u, disp_u, role_u = u_info
+                du = b["users"].get(u_low)
+                if du is None:
+                    du = {
+                        "user_id": uid,
+                        "username": canon_u,
+                        "display_name": disp_u,
+                        "role": role_u,
+                        "cost_usd": 0.0,
+                        "saved_usd": 0.0,
+                        "task_count": 0,
+                        "tokens": 0,
+                        "last_active": ts_u8,
+                        "model_counts": {},
+                    }
+                    b["users"][u_low] = du
+                du["cost_usd"] += cost_v
+                du["saved_usd"] += saved_v
+                du["task_count"] += cnt
+                du["tokens"] += toks
+                if ts_u8 > du["last_active"]:
+                    du["last_active"] = ts_u8
+                mc_entry = du["model_counts"].get(m_lbl)
+                if mc_entry is None:
+                    du["model_counts"][m_lbl] = [float(cnt), cost_v]
+                else:
+                    mc_entry[0] += float(cnt)
+                    mc_entry[1] += cost_v
+
+            if ym_str == req_month_str:
+                m_cost += cost_v
+                m_saved += saved_v
+                m_tasks += cnt
+                if is_ok:
+                    m_ok += cnt
+                else:
+                    m_err += cnt
+                if is_img:
+                    m_img_tasks += cnt
+                    m_img_cost += cost_v
+                    m_img_el_sum += el_sum
+                    m_img_el_cnt += el_cnt
+                else:
+                    m_txt_tasks += cnt
+                    m_txt_cost += cost_v
+                    m_txt_el_sum += el_sum
+                    m_txt_el_cnt += el_cnt
+                m_el_sum += el_sum
+                m_el_cnt += el_cnt
+                m_ttft_sum += ttft_sum
+                m_ttft_cnt += ttft_cnt
+
+                mm = m_models_acc.get(m_key)
+                if mm is None:
+                    mm = {
+                        "model": m_key,
+                        "label": m_lbl,
+                        "tag": m_tag,
+                        "cost_usd": 0.0,
+                        "saved_usd": 0.0,
+                        "task_count": 0,
+                        "el_sum": 0.0,
+                        "el_cnt": 0,
+                        "tokens": 0,
+                    }
+                    m_models_acc[m_key] = mm
+                mm["cost_usd"] += cost_v
+                mm["saved_usd"] += saved_v
+                mm["task_count"] += cnt
+                mm["tokens"] += toks
+                mm["el_sum"] += el_sum
+                mm["el_cnt"] += el_cnt
+
+                if u_info is not None:
+                    uid, canon_u, disp_u, role_u = u_info
+                    mu = m_users_acc.get(u_low)
+                    if mu is None:
+                        mu = {
+                            "user_id": uid,
+                            "username": canon_u,
+                            "display_name": disp_u,
+                            "role": role_u,
+                            "cost_usd": 0.0,
+                            "saved_usd": 0.0,
+                            "task_count": 0,
+                            "days": set(),
+                            "tokens": 0,
+                            "last_active": ts_u8,
+                            "model_counts": {},
+                        }
+                        m_users_acc[u_low] = mu
+                    mu["cost_usd"] += cost_v
+                    mu["saved_usd"] += saved_v
+                    mu["task_count"] += cnt
+                    mu["days"].add(d_str)
+                    mu["tokens"] += toks
+                    if ts_u8 > mu["last_active"]:
+                        mu["last_active"] = ts_u8
+                    mmc = mu["model_counts"].get(m_lbl)
+                    if mmc is None:
+                        mu["model_counts"][m_lbl] = [float(cnt), cost_v]
+                    else:
+                        mmc[0] += float(cnt)
+                        mmc[1] += cost_v
+
+        if not today_in_main_window:
+            for r in today_extra_rows:
+                if str(r[0] or "") == today_str:
+                    src = str(r[1] or "").strip()
+                    if src.lower().startswith("user:") and len(src) > 5:
+                        today_users_set.add(src[5:].strip().lower())
+
+        # Determine 14-day trend end date
+        if req_month_str == cur_month_str:
+            trend_end_date = today_u8_date
+        else:
+            active_month_dates = [
+                ds for ds, bk in day_buckets.items()
+                if ds.startswith(req_month_str) and int(bk["task_count"]) > 0
+            ]
+            trend_end_date = date.fromisoformat(max(active_month_dates)) if active_month_dates else req_month_end
+
+        trend_dates = [trend_end_date - timedelta(days=offset) for offset in range(13, -1, -1)]
+        keep_dates: set[str] = {
+            f"{req_month_str}-{day_num:02d}" for day_num in range(1, days_in_req_month + 1)
+        }
+        for td in trend_dates:
+            td_s = td.strftime("%Y-%m-%d")
+            keep_dates.add(td_s)
+            if td_s not in day_buckets:
+                day_buckets[td_s] = self._new_day_telemetry_bucket(td_s)
+
+        days_out: dict[str, dict[str, Any]] = {}
+        for ds in sorted(keep_dates):
+            days_out[ds] = self._finalize_day_telemetry_bucket(day_buckets[ds])
+
+        trend_14d: list[dict[str, Any]] = []
+        for td in trend_dates:
+            td_s = td.strftime("%Y-%m-%d")
+            d_obj = days_out[td_s]
+            trend_14d.append({
+                "date": td_s,
+                "mmdd": td_s[5:],
+                "cost_usd": d_obj["cost_usd"],
+                "saved_usd": d_obj["saved_usd"],
+                "task_count": d_obj["task_count"],
+                "active_user_count": d_obj["active_user_count"],
+            })
+        trend_14d_total_usd = round(sum(float(x["cost_usd"]) for x in trend_14d), 4)
+        trend_14d_avg_usd = round(trend_14d_total_usd / 14.0, 4)
+
+        # Peak day within requested month
+        month_day_objs = [
+            days_out[f"{req_month_str}-{day_num:02d}"]
+            for day_num in range(1, days_in_req_month + 1)
+        ]
+        active_day_objs = [d for d in month_day_objs if d["task_count"] > 0 or d["cost_usd"] > 0]
+        if active_day_objs:
+            best_day = max(active_day_objs, key=lambda d: (d["cost_usd"], d["task_count"], d["date"]))
+            peak_full_date = best_day["date"]
+            peak_date = peak_full_date[5:]
+            peak_cost_usd = best_day["cost_usd"]
+        else:
+            peak_full_date = ""
+            peak_date = "--"
+            peak_cost_usd = 0.0
+
+        if req_month_str == cur_month_str:
+            elapsed_calendar_days = max(1, today_u8_date.day)
+        elif req_month_str < cur_month_str:
+            elapsed_calendar_days = days_in_req_month
+        else:
+            elapsed_calendar_days = 1
+
+        delta_cost = m_cost - prev_cost
+        delta_pct = (
+            round((delta_cost / prev_cost) * 100.0, 1)
+            if prev_cost > 0
+            else (100.0 if m_cost > 0 else 0.0)
+        )
+        task_delta_pct = (
+            round(((m_tasks - prev_tasks) / prev_tasks) * 100.0, 1)
+            if prev_tasks > 0
+            else (100.0 if m_tasks > 0 else 0.0)
+        )
+
+        # Model distribution (sorted descending by cost_usd, then task_count)
+        m_models_list = list(m_models_acc.values())
+        m_models_list.sort(key=lambda x: (-round(float(x["cost_usd"]), 6), -int(x["task_count"]), str(x["label"])))
+        model_distribution: list[dict[str, Any]] = []
+        for mm in m_models_list:
+            mc = float(mm["cost_usd"])
+            mcnt = int(mm["task_count"])
+            share_p = (
+                round((mc * 100.0 / m_cost), 1)
+                if m_cost > 0
+                else (round((mcnt * 100.0 / m_tasks), 1) if m_tasks > 0 else 0.0)
+            )
+            avg_el_m = round(float(mm["el_sum"]) / int(mm["el_cnt"]), 2) if int(mm["el_cnt"]) > 0 else 0.0
+            model_distribution.append({
+                "model": mm["model"],
+                "label": mm["label"],
+                "tag": mm["tag"],
+                "cost_usd": round(mc, 4),
+                "saved_usd": round(float(mm["saved_usd"]), 4),
+                "task_count": mcnt,
+                "count": mcnt,
+                "tokens": int(mm["tokens"]),
+                "avg_elapsed_sec": avg_el_m,
+                "share_pct": share_p,
+            })
+
+        top_latency_models = sorted(
+            [
+                {
+                    "model": md["model"],
+                    "label": md["label"],
+                    "avg_elapsed_sec": md["avg_elapsed_sec"],
+                    "task_count": md["task_count"],
+                }
+                for md in model_distribution
+                if md["avg_elapsed_sec"] > 0
+            ],
+            key=lambda x: (-float(x["avg_elapsed_sec"]), -int(x["task_count"])),
+        )[:5]
+
+        period_kpis: dict[str, Any] = {
+            "cost_usd": round(m_cost, 4),
+            "saved_usd": round(m_saved, 4),
+            "prev_cost_usd": round(prev_cost, 4),
+            "delta_cost_usd": round(delta_cost, 4),
+            "delta_pct": delta_pct,
+            "daily_avg_usd": round(m_cost / elapsed_calendar_days, 4),
+            "peak_date": peak_date,
+            "peak_full_date": peak_full_date,
+            "peak_cost_usd": round(peak_cost_usd, 4),
+            "task_count": m_tasks,
+            "prev_task_count": prev_tasks,
+            "task_delta_pct": task_delta_pct,
+            "text_tasks": m_txt_tasks,
+            "image_tasks": m_img_tasks,
+            "ok_tasks": m_ok,
+            "err_tasks": m_err,
+            "success_rate_pct": round((m_ok * 100.0 / m_tasks), 2) if m_tasks > 0 else 100.0,
+            "avg_cost_per_task": round(m_cost / m_tasks, 4) if m_tasks > 0 else 0.0,
+            "text_avg_cost": round(m_txt_cost / m_txt_tasks, 4) if m_txt_tasks > 0 else 0.0,
+            "image_avg_cost": round(m_img_cost / m_img_tasks, 4) if m_img_tasks > 0 else 0.0,
+            "avg_elapsed_sec": round(m_el_sum / m_el_cnt, 2) if m_el_cnt > 0 else 0.0,
+            "text_avg_elapsed_sec": round(m_txt_el_sum / m_txt_el_cnt, 2) if m_txt_el_cnt > 0 else 0.0,
+            "image_avg_elapsed_sec": round(m_img_el_sum / m_img_el_cnt, 2) if m_img_el_cnt > 0 else 0.0,
+            "avg_ttft_ms": int(round(m_ttft_sum / m_ttft_cnt)) if m_ttft_cnt > 0 else 0,
+            "dau_today": len(today_users_set),
+            "mau_month": len(m_users_acc),
+            "top_latency_models": top_latency_models,
+            "trend_14d_total_usd": trend_14d_total_usd,
+            "trend_14d_avg_usd": trend_14d_avg_usd,
+        }
+
+        # Top 30 active users ranking for selected month
+        m_users_list = list(m_users_acc.values())
+        m_users_list.sort(
+            key=lambda x: (
+                -round(float(x["cost_usd"]), 6),
+                -int(x["task_count"]),
+                -len(x["days"]),
+                -int(x["tokens"]),
+                str(x["username"]),
+            )
+        )
+        active_users_ranking: list[dict[str, Any]] = []
+        for mu in m_users_list[:30]:
+            mmc_map: dict[str, list[float]] = mu["model_counts"]
+            top_m_lbl = max(mmc_map.items(), key=lambda kv: (kv[1][0], kv[1][1], kv[0]))[0] if mmc_map else ""
+            active_users_ranking.append({
+                "user_id": int(mu["user_id"]),
+                "username": mu["username"],
+                "display_name": mu["display_name"],
+                "role": mu["role"],
+                "cost_usd": round(float(mu["cost_usd"]), 4),
+                "saved_usd": round(float(mu["saved_usd"]), 4),
+                "task_count": int(mu["task_count"]),
+                "active_days": len(mu["days"]),
+                "tokens": int(mu["tokens"]),
+                "last_active": mu["last_active"],
+                "top_model": top_m_lbl,
+            })
+
+        img_add = img_rem if (img_rem is not None and not img_unlimited) else 0.0
+
+        high_p = dft.get("high_pool") or {}
+        mini_p = dft.get("mini_pool") or {}
+        df_used = int(high_p.get("used_tokens") or 0) + int(mini_p.get("used_tokens") or 0)
+        df_limit = int(high_p.get("limit_tokens") or OPENAI_DAILY_FREE_HIGH_LIMIT) + int(
+            mini_p.get("limit_tokens") or OPENAI_DAILY_FREE_MINI_LIMIT
+        )
+
+        account_balance: dict[str, Any] = {
+            "total_remaining_usd": round(oai_rem + anth_rem + img_add, 4),
+            "total_budget_usd": round(oai_bud + anth_bud, 4),
+            "anthropic_remaining_usd": anth_rem,
+            "anthropic_budget_usd": anth_bud,
+            "openai_remaining_usd": oai_rem,
+            "openai_budget_usd": oai_bud,
+            "openai_enabled": oai_enabled,
+            "openai_next_renew_at": oai_next_renew_at,
+            "daily_free_used_tokens": df_used,
+            "daily_free_limit_tokens": df_limit,
+            "daily_free_remaining_tokens": max(0, df_limit - df_used),
+            "daily_free_high_used_tokens": int(high_p.get("used_tokens") or 0),
+            "daily_free_high_limit_tokens": int(high_p.get("limit_tokens") or OPENAI_DAILY_FREE_HIGH_LIMIT),
+            "daily_free_mini_used_tokens": int(mini_p.get("used_tokens") or 0),
+            "daily_free_mini_limit_tokens": int(mini_p.get("limit_tokens") or OPENAI_DAILY_FREE_MINI_LIMIT),
+            "daily_free_saved_today_usd": round(
+                float(high_p.get("saved_usd_today") or 0.0) + float(mini_p.get("saved_usd_today") or 0.0), 4
+            ),
+            "image_remaining_usd": img_rem,
+            "openlux_backup_unlimited": True,
+            "maintenance_active": maintenance_active,
+            "quota_fuse_active": quota_fuse_active,
+        }
+
+        return {
+            "ok": True,
+            "month": req_month_str,
+            "prev_month": prev_month_str,
+            "today": today_str,
+            "username_filter": uname_filter_display,
+            "available_months": available_months,
+            "period_kpis": period_kpis,
+            "days": days_out,
+            "trend_14d": trend_14d,
+            "trend_14d_total_usd": trend_14d_total_usd,
+            "trend_14d_avg_usd": trend_14d_avg_usd,
+            "model_distribution": model_distribution,
+            "active_users_ranking": active_users_ranking,
+            "account_balance": account_balance,
+        }

@@ -4580,16 +4580,17 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 14px 28px 14px;
   }
   .center-stage:not(.has-messages) .chat-inner {
     width: 100%;
-    max-width: 780px;
+    max-width: 820px;
     margin: auto;
   }
   .agent-welcome {
     margin: 0 auto;
     width: 100%;
-    padding: 12px 0 8px;
+    padding: 4px 0 4px;
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -4601,58 +4602,56 @@
     font-weight: 600;
     letter-spacing: 0.11em;
     color: #2563EB;
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(12px);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FE 100%);
     border: 1px solid rgba(37, 99, 235, 0.14);
-    padding: 4px 13px;
+    padding: 3.5px 12px;
     border-radius: 999px;
-    margin-bottom: 16px;
-    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.06);
+    margin-bottom: 8px;
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.06), inset 0 1px 0 #FFFFFF;
   }
   .aw-title {
     font-family: var(--font-sans);
-    font-size: clamp(28px, 3.2vw, 38px);
+    font-size: clamp(24px, 2.65vw, 31px);
     font-weight: 600;
     letter-spacing: -0.03em;
-    line-height: 1.24;
-    margin-bottom: 12px;
+    line-height: 1.22;
+    margin-bottom: 6px;
     background: linear-gradient(125deg, #0F172A 0%, #2563EB 54%, #6366F1 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   .aw-desc {
-    font-size: 14px;
+    font-size: 13.2px;
     color: var(--ink-secondary);
-    margin: 0 auto 28px;
-    max-width: 560px;
-    line-height: 1.65;
+    margin: 0 auto 10px;
+    max-width: 580px;
+    line-height: 1.55;
   }
   .starter-grid {
     width: 100%;
-    max-width: 780px;
+    max-width: 820px;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
-    margin-bottom: 16px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
   }
   .starter-card {
     position: relative;
-    background: rgba(255, 255, 255, 0.80);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(15, 23, 42, 0.075);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FE 100%);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 0;
     border-radius: 18px;
-    padding: 15px 17px;
-    box-shadow: 0 4px 20px rgba(30, 58, 138, 0.045), 0 1px 2px rgba(15, 23, 42, 0.02);
-    transition: transform 0.22s var(--ease-spring), border-color 0.2s ease, box-shadow 0.22s ease, background 0.2s ease;
+    padding: 14px 16px;
+    box-shadow: 0 20px 44px -24px rgba(15, 23, 42, 0.16), 0 6px 16px -10px rgba(15, 23, 42, 0.07);
+    transition: box-shadow 0.22s ease, background 0.2s ease;
     gap: 8px;
   }
   .starter-card:hover {
-    background: rgba(255, 255, 255, 0.96);
-    border-color: rgba(59, 130, 246, 0.36);
-    box-shadow: 0 12px 32px rgba(37, 99, 235, 0.11), 0 0 0 1px rgba(99, 102, 241, 0.12);
-    transform: translateY(-3px);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F9FBFF 100%);
+    box-shadow: 0 22px 48px -22px rgba(30, 58, 138, 0.18), 0 8px 20px -10px rgba(37, 99, 235, 0.09);
+    transform: none;
   }
   .starter-card .sc-tag {
     font-family: var(--font-sans);
@@ -4676,24 +4675,25 @@
     font-family: var(--font-sans);
     font-size: 14.5px;
     font-weight: 650;
-    color: #0F172A;
-    letter-spacing: -0.01em;
+    color: #141821;
+    letter-spacing: -0.012em;
   }
   .starter-card .sc-sub {
     font-size: 12.2px;
-    color: var(--ink-secondary);
-    line-height: 1.52;
+    color: #475569;
+    line-height: 1.5;
   }
   .perm-onboard-bar {
     width: 100%;
-    max-width: 780px;
-    margin: 4px auto 0;
-    padding: 10px 16px;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(15, 23, 42, 0.07);
-    box-shadow: var(--shadow-soft);
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 8px 14px;
+    border-radius: 15px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FE 100%);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 0;
+    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.076), inset 0 1px 0 #FFFFFF, 0 8px 20px -14px rgba(15, 23, 42, 0.10);
   }
 
   /* 6. Floating 28px Capsule Composer + Left '+' Menu */
@@ -5141,35 +5141,35 @@
     content: "";
     position: absolute;
     border-radius: 50%;
-    filter: blur(74px);
+    filter: none !important;
     will-change: transform, opacity;
     pointer-events: none;
   }
   .stage-ambient-aura::before {
-    width: min(820px, 78vw);
-    height: min(600px, 68vh);
+    width: min(940px, 86vw);
+    height: min(680px, 74vh);
     left: 46%;
     top: 42%;
     transform: translate(-52%, -48%);
-    background: radial-gradient(ellipse at 48% 48%, rgba(116, 186, 255, 0.62) 0%, rgba(164, 212, 255, 0.34) 46%, transparent 74%);
+    background: radial-gradient(ellipse at 48% 48%, rgba(116, 186, 255, 0.28) 0%, rgba(164, 212, 255, 0.14) 36%, rgba(191, 219, 254, 0.05) 62%, transparent 82%);
     animation: zfAuraOrbSky 7.5s ease-in-out infinite alternate;
   }
   .stage-ambient-aura::after {
-    width: min(700px, 68vw);
-    height: min(520px, 60vh);
+    width: min(820px, 76vw);
+    height: min(600px, 66vh);
     left: 56%;
     top: 56%;
     transform: translate(-44%, -46%);
-    background: radial-gradient(ellipse at 52% 50%, rgba(142, 132, 255, 0.52) 0%, rgba(188, 184, 255, 0.28) 48%, transparent 74%);
+    background: radial-gradient(ellipse at 52% 50%, rgba(142, 132, 255, 0.22) 0%, rgba(188, 184, 255, 0.11) 38%, rgba(199, 210, 254, 0.04) 64%, transparent 84%);
     animation: zfAuraOrbIris 9.5s ease-in-out infinite alternate;
   }
   .stage-ambient-aura .aura-orb-core {
-    width: min(620px, 60vw);
-    height: min(460px, 52vh);
+    width: min(740px, 70vw);
+    height: min(540px, 60vh);
     left: 48%;
     top: 64%;
     transform: translate(-50%, -50%);
-    background: radial-gradient(ellipse at 50% 50%, rgba(214, 168, 255, 0.42) 0%, rgba(226, 206, 255, 0.22) 50%, transparent 74%);
+    background: radial-gradient(ellipse at 50% 50%, rgba(191, 219, 254, 0.20) 0%, rgba(219, 234, 254, 0.10) 40%, rgba(224, 231, 255, 0.03) 66%, transparent 84%);
     animation: zfAuraOrbMist 11.5s ease-in-out infinite alternate;
   }
   .center-stage.is-streaming-live .stage-ambient-aura::before { animation-duration: 4.8s; }
@@ -6646,26 +6646,26 @@
     max-width: 100%;
   }
 
-  /* BlurText + GradientText */
+  /* BlurText + GradientText (Fast clean settle -> filter: none at rest) */
   .rb-blur-seg {
     display: inline-block;
     max-width: 100%;
     overflow-wrap: anywhere;
-    animation: rbBlurFloatIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--rb-i, 0) * 52ms) both;
+    animation: rbBlurFloatIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--rb-i, 0) * 34ms) both;
     will-change: transform, opacity, filter;
   }
   .rb-blur-seg.is-settled {
-    animation: none;
-    filter: none;
-    transform: none;
-    opacity: 1;
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+    opacity: 1 !important;
     will-change: auto;
   }
   @keyframes rbBlurFloatIn {
     0% {
       opacity: 0;
-      filter: blur(6px);
-      transform: translate3d(0, 10px, 0);
+      filter: blur(5px);
+      transform: translate3d(0, 8px, 0);
     }
     100% {
       opacity: 1;
@@ -6675,10 +6675,10 @@
   }
   @media (min-width: 960px) {
     #agentWelcome .aw-desc {
-      margin-bottom: 20px;
+      margin-bottom: 10px;
     }
     #agentWelcome .starter-grid {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
   }
   .aw-title.rb-blur-host {
@@ -6688,26 +6688,20 @@
     color: var(--ink);
   }
   .aw-title.rb-blur-host .rb-blur-seg {
-    background-image: linear-gradient(120deg, #0F172A 0%, #1D4ED8 28%, #2563EB 48%, #6366F1 70%, #7C3AED 88%, #1D4ED8 100%);
-    background-size: 240% 240%;
+    background-image: linear-gradient(120deg, #141821 0%, #1E3A8A 32%, #2563EB 58%, #1D4ED8 100%);
+    background-size: 200% 200%;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
-    animation:
-      rbBlurFloatIn 0.68s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--rb-i, 0) * 82ms) both,
-      rbGradientTextBreath 7.2s ease-in-out calc(0.68s + var(--rb-i, 0) * 82ms) infinite;
+    animation: rbBlurFloatIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--rb-i, 0) * 40ms) both;
   }
   .aw-title.rb-blur-host .rb-blur-seg.is-settled {
-    filter: none;
-    transform: none;
-    opacity: 1;
-    animation: none;
-    background-position: 32% 50%;
-  }
-  @keyframes rbGradientTextBreath {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+    filter: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+    background-position: 28% 50%;
   }
 
   /* ShinyText + Breathing Halo Primary Auth Buttons */
@@ -6771,15 +6765,17 @@
     100% { background-position: -100% 0; }
   }
 
-  /* 2. Welcome Stage (#agentWelcome): Editorial Pill, Quiet Hover SpotlightCard, Porcelain Relief Icons & AnimatedContent */
+  /* 2. Welcome Stage (#agentWelcome): v13.0 ReactBits RubberSegment + Asymmetric MagicBento Director Launchpad */
   .aw-eyebrow.rb-tech-pill {
     cursor: default;
     gap: 8px;
     max-width: calc(100vw - 28px);
     overflow: hidden;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 247, 252, 0.88) 100%);
-    border: 1px solid rgba(30, 58, 138, 0.14);
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04), inset 0 1px 0 #FFFFFF;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FE 100%);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 0;
+    box-shadow: inset 0 0 0 1px rgba(30, 58, 138, 0.14), inset 0 1px 0 #FFFFFF, 0 2px 10px rgba(15, 23, 42, 0.04);
   }
   .aw-eyebrow.rb-tech-pill span:last-child {
     white-space: nowrap;
@@ -6787,109 +6783,428 @@
     text-overflow: ellipsis;
   }
 
-  .starter-card.rb-spotlight-card {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    --rb-spot-alpha: 0;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(249, 251, 255, 0.88) 100%);
-    border: 1px solid rgba(15, 23, 42, 0.075);
-    box-shadow:
-      0 6px 20px rgba(15, 23, 42, 0.038),
-      0 1px 2px rgba(15, 23, 42, 0.02),
-      inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  /* ReactBits RubberSegment Collaboration Mode Pill Dock (Daylight Porcelain) */
+  .zf-welcome-collab-dock {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    box-sizing: border-box;
   }
-  .starter-card.rb-spotlight-card > * {
+  .rubber-segment.zf-collab-rubber-segment {
+    --rs-track: rgba(15, 23, 42, 0.038);
+    --rs-thumb: #FFFFFF;
+    --rs-ink: #475569;
+    --rs-ink-active: #141821;
+    --rs-radius: 13px;
+    --rs-inset: 3.5px;
+    --rs-thumb-radius: 9.5px;
+    --rs-h: 38px;
+    --rs-font: 12.4px;
+    --rs-pad: 12px;
+    --rs-min: 0px;
+    --rs-idle: 0.88;
+    --rs-hover: 1;
+    --rs-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+    position: relative;
+    box-sizing: border-box;
+    display: grid;
+    width: 100%;
+    max-width: 100%;
+    grid-template-columns: 1.18fr 0.94fr 0.94fr 0.96fr;
+    padding: var(--rs-inset);
+    border-radius: var(--rs-radius);
+    background: var(--rs-track);
+    box-shadow:
+      inset 0 1px 2px rgba(15, 23, 42, 0.055),
+      inset 0 0 0 1px rgba(15, 23, 42, 0.072),
+      0 1px 0 rgba(255, 255, 255, 0.92);
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .rubber-segment.zf-collab-rubber-segment .rubber-segment__item {
     position: relative;
     z-index: 2;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: calc(var(--rs-h) - var(--rs-inset) * 2);
+    min-width: 0;
+    margin: 0;
+    padding: 0 6px;
+    letter-spacing: -0.015em;
+    border: 0;
+    border-radius: var(--rs-thumb-radius);
+    background: none;
+    color: var(--rs-ink);
+    opacity: var(--rs-idle);
+    font-family: var(--font-sans);
+    font-size: var(--rs-font);
+    font-weight: 550;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+    transition: opacity 160ms ease, transform 160ms var(--rs-ease-out);
   }
-  /* SpotlightCard Ultra-Soft Hover Hairline Border (Quiet at Rest, Zero Idle Marquee) */
-  .starter-card.rb-spotlight-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1.15px;
-    background: radial-gradient(
-      240px circle at var(--rb-mx, 50%) var(--rb-my, 50%),
-      rgba(30, 58, 138, 0.44) 0%,
-      rgba(37, 99, 235, 0.22) 42%,
-      transparent 76%
-    );
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: var(--rb-spot-alpha, 0);
-    transition: opacity 0.26s ease;
-    pointer-events: none;
-    z-index: 3;
+  .rubber-segment.zf-collab-rubber-segment .rubber-segment__item[aria-checked="true"] {
+    cursor: grab;
   }
-  /* SpotlightCard Subtle Surface Micro-Glow */
-  .starter-card.rb-spotlight-card::after {
-    content: "";
+  .rubber-segment.zf-collab-rubber-segment[data-held],
+  .rubber-segment.zf-collab-rubber-segment[data-held] .rubber-segment__item {
+    cursor: grabbing;
+  }
+  .rubber-segment.zf-collab-rubber-segment .rubber-segment__item[data-pressed] {
+    transform: scale(0.96);
+  }
+  .rubber-segment.zf-collab-rubber-segment .rubber-segment__item:focus-visible {
+    outline: 1.5px solid rgba(37, 99, 235, 0.52);
+    outline-offset: 2px;
+  }
+  .rubber-segment__pill-bg {
     position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(
-      210px circle at var(--rb-mx, 50%) var(--rb-my, 50%),
-      rgba(37, 99, 235, 0.042) 0%,
-      rgba(30, 58, 138, 0.016) 46%,
-      transparent 74%
-    );
-    opacity: var(--rb-spot-alpha, 0);
-    transition: opacity 0.26s ease;
-    pointer-events: none;
+    top: var(--rs-inset);
+    bottom: var(--rs-inset);
+    left: var(--rs-inset);
+    width: 0;
     z-index: 1;
+    border-radius: var(--rs-thumb-radius);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FE 100%);
+    box-shadow:
+      0 4px 12px -3px rgba(15, 23, 42, 0.13),
+      0 1px 3px rgba(37, 99, 235, 0.08),
+      inset 0 0 0 1px rgba(37, 99, 235, 0.18),
+      inset 0 1px 0 #FFFFFF;
+    pointer-events: none;
+    will-change: transform, width;
   }
+  .rubber-segment.zf-collab-rubber-segment .rubber-segment__thumb {
+    position: absolute;
+    inset: var(--rs-inset);
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 1.18fr 0.94fr 0.94fr 0.96fr;
+    background: transparent;
+    color: var(--rs-ink-active);
+    pointer-events: none;
+    will-change: clip-path;
+  }
+  .rubber-segment.zf-collab-rubber-segment .rubber-segment__copy {
+    color: #141821;
+    font-weight: 650;
+    opacity: 1;
+    cursor: default;
+  }
+  .rubber-segment__copy .zf-rs-ico {
+    color: #2563EB;
+  }
+  .zf-rs-ico {
+    width: 12.5px;
+    height: 12.5px;
+    flex-shrink: 0;
+    color: #64748B;
+  }
+  .zf-collab-relay-caption {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    max-width: 100%;
+    font-size: 11.4px;
+    color: #717A8C;
+    line-height: 1.35;
+    padding: 0 6px;
+  }
+  .zf-collab-relay-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2563EB;
+    box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.14);
+    flex-shrink: 0;
+  }
+  .zf-collab-relay-caption[data-mode="roundtable"] .zf-collab-relay-dot,
+  .zf-collab-relay-caption[data-mode="opus_lead"] .zf-collab-relay-dot {
+    background: #1E3A8A;
+  }
+  .zf-collab-relay-caption[data-mode="multi_agent"] .zf-collab-relay-dot {
+    background: #10B981;
+    box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.16);
+  }
+  .zf-collab-relay-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  /* ReactBits Asymmetric MagicBento Director Launchpad (#welcomeStarterGrid) */
+  .starter-grid.magic-bento {
+    --mb-surface: linear-gradient(180deg, #FFFFFF 0%, #F7F9FE 100%);
+    --mb-edge: rgba(15, 23, 42, 0.076);
+    --mb-highlight: #FFFFFF;
+    --mb-shadow: 0 20px 44px -24px rgba(15, 23, 42, 0.16), 0 6px 16px -10px rgba(15, 23, 42, 0.07);
+    --mb-well: rgba(15, 23, 42, 0.032);
+    --mb-well-edge: rgba(15, 23, 42, 0.06);
+    --mb-ink: #141821;
+    --mb-muted: #475569;
+    --mb-glow-rgb: 37, 99, 235;
+    --mb-accent-rgb: 37, 99, 235;
+    --mb-glow-alpha: 0.54;
+    --mb-spot-alpha: 0.045;
+    --mb-spot-size: 280px;
+    --mb-border-size: 220px;
+    --mb-radius: 18px;
+    --mb-inner-radius: 11px;
+
+    width: 100%;
+    max-width: 820px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    gap: 10px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+  }
+  .starter-grid.magic-bento > .starter-card[data-bento-span="wide"] {
+    grid-column: span 7;
+  }
+  .starter-grid.magic-bento > .starter-card[data-bento-span="precision"] {
+    grid-column: span 5;
+  }
+
+  .starter-card.magic-bento__card.rb-spotlight-card {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 0;
+    border: 0;
+    border-radius: var(--mb-radius);
+    background: var(--mb-surface);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: var(--mb-shadow);
+    color: var(--mb-ink);
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+    --rb-spot-alpha: 0;
+    --mb-x: -999px;
+    --mb-y: -999px;
+    --mb-near: 0;
+    --mb-hot: 0;
+    --mb-press: 1;
+    transform: scale(var(--mb-press, 1));
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .starter-card.magic-bento__card.rb-spotlight-card::before,
+  .starter-card.magic-bento__card.rb-spotlight-card::after,
   .starter-card .rb-card-glare {
     display: none !important;
   }
+  .starter-card.magic-bento__card:focus-visible {
+    box-shadow: var(--mb-shadow), 0 0 0 2px rgba(37, 99, 235, 0.46);
+  }
+  .magic-bento__light {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background: radial-gradient(
+      var(--mb-spot-size) circle at var(--mb-x, -999px) var(--mb-y, -999px),
+      rgba(var(--mb-glow-rgb), calc(var(--mb-spot-alpha) * var(--mb-hot, 0) * 1)) 0%,
+      rgba(var(--mb-glow-rgb), calc(var(--mb-spot-alpha) * var(--mb-hot, 0) * 0.82)) 32%,
+      rgba(var(--mb-glow-rgb), calc(var(--mb-spot-alpha) * var(--mb-hot, 0) * 0.32)) 62%,
+      rgba(var(--mb-glow-rgb), 0) 100%
+    );
+    pointer-events: none;
+  }
+  .magic-bento__rim {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    box-shadow:
+      inset 0 0 0 1px var(--mb-edge),
+      inset 0 1px 0 var(--mb-highlight);
+    pointer-events: none;
+  }
+  .magic-bento__border {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    box-sizing: border-box;
+    padding: 1.2px;
+    border-radius: inherit;
+    background: radial-gradient(
+      var(--mb-border-size) circle at var(--mb-x, -999px) var(--mb-y, -999px),
+      rgba(var(--mb-glow-rgb), calc(var(--mb-glow-alpha) * var(--mb-near, 0) * 1)) 0%,
+      rgba(var(--mb-glow-rgb), calc(var(--mb-glow-alpha) * var(--mb-near, 0) * 0.84)) 30%,
+      rgba(var(--mb-glow-rgb), calc(var(--mb-glow-alpha) * var(--mb-near, 0) * 0.35)) 60%,
+      rgba(var(--mb-glow-rgb), 0) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+  .magic-bento__content {
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 7px;
+    padding: 11px 14px 12px;
+  }
+  .magic-bento__visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    pointer-events: none;
+  }
+  .magic-bento__well.zf-mb-well {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 7px 9px 6px;
+    border-radius: var(--mb-inner-radius);
+    background: var(--mb-well);
+    box-shadow: inset 0 0 0 1px var(--mb-well-edge), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    overflow: hidden;
+  }
+  .zf-mb-well-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 4px;
+    min-width: 0;
+  }
+  .zf-mb-well-tag {
+    font-family: var(--font-mono);
+    font-size: 9.8px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: #475569;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .zf-mb-diff-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6.5px;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.10);
+    box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.24);
+    font-family: var(--font-mono);
+    font-size: 9.4px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #1D4ED8;
+    white-space: nowrap;
+  }
+  .zf-mb-well-metric {
+    font-family: var(--font-mono);
+    font-size: 9.6px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #1E3A8A;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .zf-mb-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 49px;
+    overflow: hidden;
+  }
+  .magic-bento__text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: auto;
+    min-width: 0;
+  }
 
-  /* AnimatedContent Staggered Blur Entrance (70ms interval, settles to filter: none) */
+  /* Crisp Zero-Blur Spring Entrance for MagicBento Cards (settles < 450ms to filter: none) */
   .starter-card.rb-anim-card {
-    animation: rbStarterStaggerIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--rb-stagger, 0) * 70ms) both;
+    animation: rbBentoCardIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--rb-stagger, 0) * 38ms) both;
   }
   .starter-card.rb-anim-card.rb-anim-settled {
     animation: none;
     filter: none;
     opacity: 1;
   }
-  @keyframes rbStarterStaggerIn {
+  @keyframes rbBentoCardIn {
     0% {
       opacity: 0;
-      filter: blur(6px);
-      transform: translate3d(0, 14px, 0);
+      transform: translate3d(0, 11px, 0) scale(0.982);
     }
     100% {
       opacity: 1;
-      filter: blur(0px);
-      transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0) scale(1);
     }
   }
 
-  /* Desktop-Only Restrained 2px Lift (Zero 3D Tilt Wobble); Disabled < 960px for Touch Scroll */
-  @media (min-width: 960px) and (hover: hover) and (pointer: fine) {
-    .starter-card.rb-spotlight-card.rb-anim-settled {
-      transition:
-        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.22s ease,
-        box-shadow 0.24s ease,
-        background 0.22s ease;
+  @media (max-width: 640px) {
+    .zf-welcome-collab-dock {
+      margin-bottom: 12px;
+      max-width: 100%;
     }
-    .starter-card.rb-spotlight-card.rb-anim-settled:hover {
-      background: #FFFFFF;
-      border-color: rgba(30, 58, 138, 0.20);
-      box-shadow:
-        0 10px 26px rgba(30, 58, 138, 0.075),
-        0 2px 6px rgba(15, 23, 42, 0.03),
-        inset 0 1px 0 #FFFFFF;
-      transform: translateY(-2px);
+    .rubber-segment.zf-collab-rubber-segment {
+      --rs-h: 36px;
+      --rs-font: 11.4px;
+      --rs-inset: 3px;
+      --rs-radius: 12px;
+      --rs-thumb-radius: 9px;
+      grid-template-columns: 1.24fr 0.91fr 0.91fr 0.98fr;
     }
-  }
-  @media (max-width: 959px) {
-    .starter-card.rb-spotlight-card.rb-anim-settled,
-    .starter-card.rb-spotlight-card.rb-anim-settled:hover {
-      transform: none !important;
+    .rubber-segment.zf-collab-rubber-segment .rubber-segment__thumb {
+      grid-template-columns: 1.24fr 0.91fr 0.91fr 0.98fr;
+    }
+    .rubber-segment.zf-collab-rubber-segment .rubber-segment__item {
+      padding: 0 3px;
+      gap: 0;
+    }
+    .rubber-segment.zf-collab-rubber-segment .zf-rs-ico {
+      display: none;
+    }
+    .starter-grid.magic-bento {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .starter-grid.magic-bento > .starter-card[data-bento-span="wide"],
+    .starter-grid.magic-bento > .starter-card[data-bento-span="precision"] {
+      grid-column: 1 / -1 !important;
+    }
+    .magic-bento__content {
+      padding: 12px 13px 13px;
+      gap: 8px;
     }
   }
 
@@ -7095,6 +7410,11 @@
     .rb-blur-seg,
     .starter-card.rb-anim-card {
       opacity: 1 !important;
+      filter: none !important;
+      transform: none !important;
+    }
+    .rubber-segment.zf-collab-rubber-segment .rubber-segment__item {
+      transition: opacity 140ms ease !important;
       transform: none !important;
     }
     .auth-gate-card.rb-glare-card::after,
@@ -15894,9 +16214,46 @@
     const rawGreetingText = userGreetName
       ? `你好，${userGreetName}，今天想拍什么故事？`
       : "你好，今天想拍什么故事？";
+    const activeCollab = (typeof currentCollabMode === "string" && COLLAB_MODE_META && COLLAB_MODE_META[currentCollabMode])
+      ? currentCollabMode
+      : "auto";
+    const collabRelaySummary = (COLLAB_MODE_META && COLLAB_MODE_META[activeCollab] && COLLAB_MODE_META[activeCollab].relayText)
+      ? COLLAB_MODE_META[activeCollab].relayText
+      : "Astra 6.3 智能主创 · 按需自动调派子专席加速";
+    const segItems = [
+      {
+        val: "auto",
+        label: "Auto 智能路由",
+        svg: '<svg class="zf-rs-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 1.8 3.6 9h4.1l-.9 5.2L12.4 7H8.3l.9-5.2Z"/></svg>'
+      },
+      {
+        val: "roundtable",
+        label: "双模圆桌",
+        svg: '<svg class="zf-rs-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.6" cy="8" r="3.4"/><circle cx="10.4" cy="8" r="3.4"/></svg>'
+      },
+      {
+        val: "multi_agent",
+        label: "多模蜂群",
+        svg: '<svg class="zf-rs-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="3.3" r="1.8"/><circle cx="3.5" cy="11.5" r="1.8"/><circle cx="12.5" cy="11.5" r="1.8"/><path d="M6.8 4.8 4.6 9.9M9.2 4.8l2.2 5.1M5.4 11.5h5.2"/></svg>'
+      },
+      {
+        val: "opus_lead",
+        label: "Opus 专席",
+        svg: '<svg class="zf-rs-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2 9.7 6l3.9.5-2.9 2.7.7 3.9L8 11.2l-3.4 1.9.7-3.9L2.4 6.5 6.3 6 8 2.2Z"/></svg>'
+      }
+    ];
+    const segBtnsHtml = segItems.map((it) => {
+      const checked = it.val === activeCollab;
+      return `<button type="button" role="radio" class="rubber-segment__item" data-collab-seg="${it.val}" aria-checked="${checked ? "true" : "false"}" tabindex="${checked ? "0" : "-1"}">${it.svg}<span>${it.label}</span></button>`;
+    }).join("");
+    const segCopiesHtml = segItems.map((it) => (
+      `<span class="rubber-segment__item rubber-segment__copy" data-collab-copy="${it.val}">${it.svg}<span>${it.label}</span></span>`
+    )).join("");
+
     const wrap = document.createElement("div");
     wrap.id = "agentWelcome";
     wrap.className = "agent-welcome";
+    wrap.dataset.welcomeView = "1";
     wrap.innerHTML = `
       <div class="aw-eyebrow rb-tech-pill" id="welcomeTechEyebrow">
         <span class="rb-tc-dot" aria-hidden="true"></span>
@@ -15904,52 +16261,244 @@
       </div>
       <h1 class="aw-title rb-blur-host" id="welcomeGreetingTitle" data-rb-blur="1" data-rb-gradient="1">${esc(rawGreetingText)}</h1>
       <p class="aw-desc">五步影视共创工作台 · 从创意选向、立项大纲、完整剧本到角色板定妆与 Seedance 2.5 五栏分镜，每一步自动沉淀归档。</p>
-      <div class="starter-grid" id="welcomeStarterGrid" data-rb-spotlight-grid="1">
-        <div class="starter-card rb-spotlight-card rb-anim-card" style="--rb-stagger:0;" data-rb-spotlight="1" data-quick-lens="auto" data-starter-prompt="我想做一个《梁祝》的故事改编，请先给我几个有反差感的改编方向选择">
-          <div class="sc-tag">
-            <span class="rb-sc-left">
-              <span class="rb-glass-icon tone-1" aria-hidden="true"><span class="rb-gi-front"><svg class="ico-sm"><use href="#ico-sparkle"/></svg></span></span>
-              <span class="sc-step-pill rb-glass-pill">① 创意选向</span>
-            </span>
-            <span class="rb-sc-arrow" aria-hidden="true">→</span>
+
+      <div class="zf-welcome-collab-dock" id="welcomeCollabDock">
+        <div id="welcomeCollabSegment" class="rubber-segment zf-collab-rubber-segment" role="radiogroup" aria-label="多模型协同路由模式" data-draggable="">
+          ${segBtnsHtml}
+          <span class="rubber-segment__pill-bg" aria-hidden="true"></span>
+          <div class="rubber-segment__thumb" aria-hidden="true">
+            ${segCopiesHtml}
           </div>
-          <div class="sc-title">题材孵化与高反差改编</div>
-          <div class="sc-sub">从一句话点子或经典 IP 出发，快速碰撞 3 种高钩子类型化走法</div>
         </div>
-        <div class="starter-card rb-spotlight-card rb-anim-card" style="--rb-stagger:1;" data-rb-spotlight="1" data-quick-lens="auto" data-starter-prompt="我已有初步故事想法，请帮我规划片名、核心人物小传与完整分场大纲">
-          <div class="sc-tag">
-            <span class="rb-sc-left">
-              <span class="rb-glass-icon tone-2" aria-hidden="true"><span class="rb-gi-front"><svg class="ico-sm"><use href="#ico-book"/></svg></span></span>
-              <span class="sc-step-pill rb-glass-pill">② 立项大纲</span>
-            </span>
-            <span class="rb-sc-arrow" aria-hidden="true">→</span>
-          </div>
-          <div class="sc-title">人物小传与分场大纲立项</div>
-          <div class="sc-sub">明确人物处境、因果反转与全片分集结构，自动归档至立项文档</div>
-        </div>
-        <div class="starter-card rb-spotlight-card rb-anim-card" style="--rb-stagger:2;" data-rb-spotlight="1" data-quick-lens="writer_free" data-open-upload="1">
-          <div class="sc-tag">
-            <span class="rb-sc-left">
-              <span class="rb-glass-icon tone-3" aria-hidden="true"><span class="rb-gi-front"><svg class="ico-sm"><use href="#ico-edit"/></svg></span></span>
-              <span class="sc-step-pill rb-glass-pill">③ 剧本诊断窄修</span>
-            </span>
-            <span class="rb-sc-arrow" aria-hidden="true">→</span>
-          </div>
-          <div class="sc-title">上传自有剧本 · 先体检后改稿</div>
-          <div class="sc-sub">导入 .docx / .pdf / .txt 永久记住；先出结构化病灶清单，确认后精修</div>
-        </div>
-        <div class="starter-card rb-spotlight-card rb-anim-card" style="--rb-stagger:3;" data-rb-spotlight="1" data-quick-lens="dir_assets">
-          <div class="sc-tag">
-            <span class="rb-sc-left">
-              <span class="rb-glass-icon tone-4" aria-hidden="true"><span class="rb-gi-front"><svg class="ico-sm"><use href="#ico-layers"/></svg></span></span>
-              <span class="sc-step-pill rb-glass-pill">④ 角色定妆与五栏分镜</span>
-            </span>
-            <span class="rb-sc-arrow" aria-hidden="true">→</span>
-          </div>
-          <div class="sc-title">角色板三视图定妆与导演分镜</div>
-          <div class="sc-sub">一键提取角色板与场景参考图锁定 @图片N，直出 ≤30 秒五栏视频分镜</div>
+        <div class="zf-collab-relay-caption" id="welcomeCollabCaption" data-mode="${esc(activeCollab)}">
+          <span class="zf-collab-relay-dot" aria-hidden="true"></span>
+          <span class="zf-collab-relay-text" id="welcomeCollabCaptionText">${esc(collabRelaySummary)}</span>
         </div>
       </div>
+
+      <div class="starter-grid magic-bento" id="welcomeStarterGrid" data-rb-spotlight-grid="1">
+        <div class="starter-card magic-bento__card rb-spotlight-card rb-anim-card" data-bento-span="wide" role="button" tabindex="0" style="--rb-stagger:0;" data-rb-spotlight="1" data-quick-lens="auto" data-starter-prompt="我想做一个《梁祝》的故事改编，请先给我几个有反差感的改编方向选择">
+          <span class="magic-bento__light" aria-hidden="true"></span>
+          <div class="magic-bento__content">
+            <div class="sc-tag">
+              <span class="rb-sc-left">
+                <span class="rb-glass-icon tone-1" aria-hidden="true"><span class="rb-gi-front"><svg class="ico-sm"><use href="#ico-sparkle"/></svg></span></span>
+                <span class="sc-step-pill rb-glass-pill">① 创意选向</span>
+              </span>
+              <span class="rb-sc-arrow" aria-hidden="true">→</span>
+            </div>
+            <div class="magic-bento__visual" aria-hidden="true">
+              <div class="magic-bento__well zf-mb-well">
+                <div class="zf-mb-well-head">
+                  <span class="zf-mb-well-tag">FTR · ΔΨ 势场节拍曲线</span>
+                  <span class="zf-mb-well-metric">3 HOOKS · LEAP</span>
+                </div>
+                <svg class="zf-mb-svg" viewBox="0 0 340 54" fill="none">
+                  <defs>
+                    <linearGradient id="zfMbFtrArea" x1="0" y1="5" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.16"/>
+                      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <line x1="56" y1="6" x2="56" y2="47" stroke="#CBD5E1" stroke-width="0.8" stroke-dasharray="2 2"/>
+                  <line x1="158" y1="6" x2="158" y2="47" stroke="#CBD5E1" stroke-width="0.8" stroke-dasharray="2 2"/>
+                  <line x1="256" y1="6" x2="256" y2="47" stroke="#93C5FD" stroke-width="0.9" stroke-dasharray="2 2"/>
+                  <line x1="10" y1="42" x2="330" y2="42" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 3"/>
+                  <path d="M56 40 C98 39, 128 24, 158 27 C194 30, 224 19, 326 21" stroke="#64748B" stroke-opacity="0.38" stroke-width="1.15" stroke-dasharray="3 2.5" stroke-linecap="round"/>
+                  <path d="M56 40 C104 42, 134 45, 158 35 C192 22, 228 30, 326 16" stroke="#1E3A8A" stroke-opacity="0.32" stroke-width="1.15" stroke-linecap="round"/>
+                  <path d="M10 42 C32 42, 44 41, 56 40 C96 37, 126 36, 158 30 C194 23, 222 9, 256 10 C284 11, 304 12, 328 8 L328 47 L10 47 Z" fill="url(#zfMbFtrArea)"/>
+                  <path d="M10 42 C32 42, 44 41, 56 40 C96 37, 126 36, 158 30 C194 23, 222 9, 256 10 C284 11, 304 12, 328 8" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="56" cy="40" r="2.6" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+                  <circle cx="158" cy="30" r="2.8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+                  <circle cx="256" cy="10" r="3.5" fill="#2563EB"/>
+                  <circle cx="256" cy="10" r="1.4" fill="#FFFFFF"/>
+                  <text x="12" y="37" fill="#64748B" font-size="7.4" font-family="JetBrains Mono, monospace">STASIS</text>
+                  <text x="163" y="27" fill="#1E3A8A" font-size="7.4" font-weight="600" font-family="JetBrains Mono, monospace">HOOK</text>
+                  <rect x="263" y="4" width="38" height="12" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.8"/>
+                  <text x="282" y="12.3" text-anchor="middle" fill="#1D4ED8" font-size="7.3" font-weight="700" font-family="JetBrains Mono, monospace">ΔΨ 跃迁</text>
+                </svg>
+              </div>
+            </div>
+            <div class="magic-bento__text">
+              <div class="sc-title">题材孵化与高反差改编</div>
+              <div class="sc-sub">从一句话点子或经典 IP 出发，快速碰撞 3 种高钩子类型化走法</div>
+            </div>
+          </div>
+          <span class="magic-bento__rim" aria-hidden="true"></span>
+          <span class="magic-bento__border" aria-hidden="true"></span>
+        </div>
+
+        <div class="starter-card magic-bento__card rb-spotlight-card rb-anim-card" data-bento-span="precision" role="button" tabindex="0" style="--rb-stagger:1;" data-rb-spotlight="1" data-quick-lens="auto" data-starter-prompt="我已有初步故事想法，请帮我规划片名、核心人物小传与完整分场大纲">
+          <span class="magic-bento__light" aria-hidden="true"></span>
+          <div class="magic-bento__content">
+            <div class="sc-tag">
+              <span class="rb-sc-left">
+                <span class="rb-glass-icon tone-2" aria-hidden="true"><span class="rb-gi-front"><svg class="ico-sm"><use href="#ico-book"/></svg></span></span>
+                <span class="sc-step-pill rb-glass-pill">② 立项大纲</span>
+              </span>
+              <span class="rb-sc-arrow" aria-hidden="true">→</span>
+            </div>
+            <div class="magic-bento__visual" aria-hidden="true">
+              <div class="magic-bento__well zf-mb-well">
+                <div class="zf-mb-well-head">
+                  <span class="zf-mb-well-tag">人物弧光 × 分场锁链</span>
+                  <span class="zf-mb-well-metric">01_立项大纲.md</span>
+                </div>
+                <svg class="zf-mb-svg" viewBox="0 0 240 54" fill="none">
+                  <line x1="22" y1="15" x2="52" y2="27" stroke="#2563EB" stroke-width="1.25"/>
+                  <line x1="22" y1="39" x2="52" y2="27" stroke="#64748B" stroke-width="1.1" stroke-dasharray="2 2"/>
+                  <line x1="22" y1="15" x2="22" y2="39" stroke="#94A3B8" stroke-width="1"/>
+                  <circle cx="22" cy="15" r="5.2" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.4"/>
+                  <circle cx="22" cy="39" r="5.2" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3"/>
+                  <circle cx="52" cy="27" r="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+                  <circle cx="52" cy="27" r="2.1" fill="#2563EB"/>
+                  <line x1="61" y1="27" x2="80" y2="27" stroke="#94A3B8" stroke-width="1.1"/>
+                  <path d="M77 24.3 L80.5 27 L77 29.7" stroke="#94A3B8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="85" y="9" width="46" height="36" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+                  <text x="92" y="20" fill="#64748B" font-size="7.2" font-weight="600" font-family="JetBrains Mono, monospace">EP.01</text>
+                  <rect x="92" y="25" width="29" height="3.2" rx="1.6" fill="#CBD5E1"/>
+                  <rect x="92" y="32" width="20" height="3.2" rx="1.6" fill="#E2E8F0"/>
+                  <rect x="136" y="9" width="46" height="36" rx="5" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+                  <text x="143" y="20" fill="#1E3A8A" font-size="7.2" font-weight="600" font-family="JetBrains Mono, monospace">EP.02</text>
+                  <rect x="143" y="25" width="31" height="3.2" rx="1.6" fill="#93C5FD"/>
+                  <rect x="143" y="32" width="22" height="3.2" rx="1.6" fill="#DBEAFE"/>
+                  <rect x="187" y="9" width="46" height="36" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+                  <text x="194" y="20" fill="#2563EB" font-size="7.2" font-weight="700" font-family="JetBrains Mono, monospace">EP.03</text>
+                  <rect x="194" y="25" width="31" height="3.2" rx="1.6" fill="#2563EB"/>
+                  <rect x="194" y="32" width="24" height="3.2" rx="1.6" fill="#60A5FA"/>
+                </svg>
+              </div>
+            </div>
+            <div class="magic-bento__text">
+              <div class="sc-title">人物小传与分场大纲立项</div>
+              <div class="sc-sub">明确人物处境、因果反转与全片分集结构，自动归档至立项文档</div>
+            </div>
+          </div>
+          <span class="magic-bento__rim" aria-hidden="true"></span>
+          <span class="magic-bento__border" aria-hidden="true"></span>
+        </div>
+
+        <div class="starter-card magic-bento__card rb-spotlight-card rb-anim-card" data-bento-span="precision" role="button" tabindex="0" style="--rb-stagger:2;" data-rb-spotlight="1" data-quick-lens="writer_free" data-open-upload="1">
+          <span class="magic-bento__light" aria-hidden="true"></span>
+          <div class="magic-bento__content">
+            <div class="sc-tag">
+              <span class="rb-sc-left">
+                <span class="rb-glass-icon tone-3" aria-hidden="true"><span class="rb-gi-front"><svg class="ico-sm"><use href="#ico-edit"/></svg></span></span>
+                <span class="sc-step-pill rb-glass-pill">③ 剧本诊断窄修</span>
+              </span>
+              <span class="rb-sc-arrow" aria-hidden="true">→</span>
+            </div>
+            <div class="magic-bento__visual" aria-hidden="true">
+              <div class="magic-bento__well zf-mb-well">
+                <div class="zf-mb-well-head">
+                  <span class="zf-mb-diff-pill">v1 → v2 NARROW DIFF</span>
+                  <span class="zf-mb-well-metric">0 DRIFT</span>
+                </div>
+                <svg class="zf-mb-svg" viewBox="0 0 240 54" fill="none">
+                  <rect x="8" y="5" width="160" height="3.6" rx="1.8" fill="#CBD5E1" fill-opacity="0.68"/>
+                  <text x="232" y="9" text-anchor="end" fill="#94A3B8" font-size="6.9" font-family="JetBrains Mono, monospace">LOCK</text>
+                  <rect x="6" y="14" width="228" height="15.5" rx="4.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/>
+                  <text x="13" y="24.3" fill="#64748B" font-size="8.2" font-weight="700" font-family="JetBrains Mono, monospace">− v1</text>
+                  <rect x="41" y="20.3" width="126" height="3.2" rx="1.6" fill="#94A3B8"/>
+                  <line x1="39" y1="21.9" x2="170" y2="21.9" stroke="#475569" stroke-width="1.1"/>
+                  <text x="226" y="24.3" text-anchor="end" fill="#64748B" font-size="7.1" font-family="JetBrains Mono, monospace">病灶定位</text>
+                  <rect x="6" y="33" width="228" height="16.5" rx="4.5" fill="#EFF6FF" stroke="#2563EB" stroke-opacity="0.58" stroke-width="1.05"/>
+                  <text x="13" y="43.8" fill="#2563EB" font-size="8.2" font-weight="700" font-family="JetBrains Mono, monospace">+ v2</text>
+                  <rect x="41" y="39.5" width="136" height="3.6" rx="1.8" fill="#2563EB"/>
+                  <circle cx="185" cy="41.3" r="2.1" fill="#2563EB"/>
+                  <text x="226" y="43.8" text-anchor="end" fill="#1D4ED8" font-size="7.1" font-weight="600" font-family="JetBrains Mono, monospace">定点窄修</text>
+                </svg>
+              </div>
+            </div>
+            <div class="magic-bento__text">
+              <div class="sc-title">上传自有剧本 · 先体检后改稿</div>
+              <div class="sc-sub">导入 .docx / .pdf / .txt 永久记住；先出结构化病灶清单，确认后精修</div>
+            </div>
+          </div>
+          <span class="magic-bento__rim" aria-hidden="true"></span>
+          <span class="magic-bento__border" aria-hidden="true"></span>
+        </div>
+
+        <div class="starter-card magic-bento__card rb-spotlight-card rb-anim-card" data-bento-span="wide" role="button" tabindex="0" style="--rb-stagger:3;" data-rb-spotlight="1" data-quick-lens="dir_assets">
+          <span class="magic-bento__light" aria-hidden="true"></span>
+          <div class="magic-bento__content">
+            <div class="sc-tag">
+              <span class="rb-sc-left">
+                <span class="rb-glass-icon tone-4" aria-hidden="true"><span class="rb-gi-front"><svg class="ico-sm"><use href="#ico-layers"/></svg></span></span>
+                <span class="sc-step-pill rb-glass-pill">④ 角色定妆与五栏分镜</span>
+              </span>
+              <span class="rb-sc-arrow" aria-hidden="true">→</span>
+            </div>
+            <div class="magic-bento__visual" aria-hidden="true">
+              <div class="magic-bento__well zf-mb-well">
+                <div class="zf-mb-well-head">
+                  <span class="zf-mb-well-tag">3-VIEW 6-LAYER CV · SEEDANCE 5-COL</span>
+                  <span class="zf-mb-well-metric">@图片N · ≤30.0s</span>
+                </div>
+                <svg class="zf-mb-svg" viewBox="0 0 340 54" fill="none">
+                  <rect x="6" y="5" width="38" height="44" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
+                  <circle cx="25" cy="18.5" r="6" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.25"/>
+                  <path d="M14.5 42 C15.5 33.8, 34.5 33.8, 35.5 42" fill="#E2E8F0" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+                  <rect x="16.2" y="10.4" width="17.6" height="16.8" rx="2.4" stroke="#2563EB" stroke-width="1" stroke-dasharray="2.2 1.6"/>
+                  <text x="25" y="47.2" text-anchor="middle" fill="#1D4ED8" font-size="6.2" font-weight="700" font-family="JetBrains Mono, monospace">MASK_CV</text>
+
+                  <rect x="48" y="5" width="36" height="44" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+                  <circle cx="65" cy="18.5" r="5.6" fill="#F1F5F9" stroke="#475569" stroke-width="1.2"/>
+                  <path d="M70.5 17.5 L73 19.5 L70.5 21" stroke="#475569" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M58 42 C59 34.2, 72 34.2, 73 42" fill="#F1F5F9" stroke="#475569" stroke-width="1.15" stroke-linecap="round"/>
+                  <text x="66" y="47.2" text-anchor="middle" fill="#64748B" font-size="6.2" font-family="JetBrains Mono, monospace">SIDE</text>
+
+                  <rect x="88" y="5" width="36" height="44" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+                  <circle cx="106" cy="18.5" r="5.6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.15"/>
+                  <path d="M97 42 C98 34.2, 114 34.2, 115 42" fill="#E2E8F0" stroke="#64748B" stroke-width="1.15" stroke-linecap="round"/>
+                  <text x="106" y="47.2" text-anchor="middle" fill="#64748B" font-size="6.2" font-family="JetBrains Mono, monospace">6-LYR</text>
+
+                  <line x1="132" y1="6" x2="132" y2="48" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="2 2"/>
+
+                  <rect x="140" y="5" width="194" height="44" rx="5.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+                  <line x1="140" y1="16" x2="334" y2="16" stroke="#E2E8F0" stroke-width="0.9"/>
+                  <line x1="176" y1="5" x2="176" y2="49" stroke="#F1F5F9" stroke-width="0.9"/>
+                  <line x1="215" y1="5" x2="215" y2="49" stroke="#F1F5F9" stroke-width="0.9"/>
+                  <line x1="255" y1="5" x2="255" y2="49" stroke="#F1F5F9" stroke-width="0.9"/>
+                  <line x1="295" y1="5" x2="295" y2="49" stroke="#F1F5F9" stroke-width="0.9"/>
+                  <text x="158" y="13" text-anchor="middle" fill="#1E3A8A" font-size="6.5" font-weight="700" font-family="JetBrains Mono, monospace">CUT</text>
+                  <text x="195.5" y="13" text-anchor="middle" fill="#475569" font-size="6.5" font-weight="600" font-family="JetBrains Mono, monospace">景别</text>
+                  <text x="235" y="13" text-anchor="middle" fill="#475569" font-size="6.5" font-weight="600" font-family="JetBrains Mono, monospace">调度</text>
+                  <text x="275" y="13" text-anchor="middle" fill="#475569" font-size="6.5" font-weight="600" font-family="JetBrains Mono, monospace">光影</text>
+                  <text x="314.5" y="13" text-anchor="middle" fill="#475569" font-size="6.5" font-weight="600" font-family="JetBrains Mono, monospace">声音</text>
+
+                  <text x="158" y="24.6" text-anchor="middle" fill="#2563EB" font-size="6.5" font-weight="700" font-family="JetBrains Mono, monospace">C01</text>
+                  <rect x="180" y="20.4" width="30" height="4.8" rx="2.4" fill="#2563EB"/>
+                  <rect x="219" y="20.4" width="32" height="4.8" rx="2.4" fill="#60A5FA"/>
+                  <rect x="259" y="20.4" width="30" height="4.8" rx="2.4" fill="#93C5FD"/>
+                  <rect x="299" y="20.4" width="28" height="4.8" rx="2.4" fill="#DBEAFE"/>
+
+                  <text x="158" y="34.4" text-anchor="middle" fill="#1E3A8A" font-size="6.5" font-weight="600" font-family="JetBrains Mono, monospace">C02</text>
+                  <rect x="180" y="30.2" width="26" height="4.8" rx="2.4" fill="#1E3A8A" fill-opacity="0.78"/>
+                  <rect x="219" y="30.2" width="31" height="4.8" rx="2.4" fill="#2563EB"/>
+                  <rect x="259" y="30.2" width="27" height="4.8" rx="2.4" fill="#60A5FA"/>
+                  <rect x="299" y="30.2" width="30" height="4.8" rx="2.4" fill="#93C5FD"/>
+
+                  <text x="158" y="44" text-anchor="middle" fill="#64748B" font-size="6.5" font-weight="600" font-family="JetBrains Mono, monospace">C03</text>
+                  <rect x="180" y="39.8" width="29" height="4.6" rx="2.3" fill="#94A3B8" fill-opacity="0.55"/>
+                  <rect x="219" y="39.8" width="28" height="4.6" rx="2.3" fill="#2563EB" fill-opacity="0.72"/>
+                  <rect x="259" y="39.8" width="32" height="4.6" rx="2.3" fill="#2563EB"/>
+                  <rect x="299" y="39.8" width="25" height="4.6" rx="2.3" fill="#60A5FA"/>
+                  <line x1="276" y1="16" x2="276" y2="48" stroke="#2563EB" stroke-width="1.1"/>
+                  <circle cx="276" cy="16" r="1.9" fill="#2563EB"/>
+                </svg>
+              </div>
+            </div>
+            <div class="magic-bento__text">
+              <div class="sc-title">角色板三视图定妆与导演分镜</div>
+              <div class="sc-sub">一键提取角色板与场景参考图锁定 @图片N，直出 ≤30 秒五栏视频分镜</div>
+            </div>
+          </div>
+          <span class="magic-bento__rim" aria-hidden="true"></span>
+          <span class="magic-bento__border" aria-hidden="true"></span>
+        </div>
+      </div>
+
       <div class="perm-onboard-bar">
         <div style="flex:1;min-width:220px;">
           <div style="font-size:12.6px;font-weight:600;color:var(--ink);">${needsResume ? `待恢复电脑文件夹同步：${esc(dh.name)}` : (dh ? `✓ 已绑定电脑项目文件夹：${esc(dh.name)}` : "可选：绑定一个电脑本地文件夹，成果实时自动落盘")}</div>
@@ -15961,7 +16510,7 @@
     const bindBtn = wrap.querySelector(".js-welcome-bind-dir");
     if (bindBtn) bindBtn.onclick = () => (needsResume && $("topBindFolderBtn") ? $("topBindFolderBtn").click() : $("wsOpenDirBtn").click());
     wrap.querySelectorAll(".starter-card").forEach((card) => {
-      card.onclick = () => {
+      const activateCard = () => {
         applyLensUI(card.dataset.quickLens || "auto");
         if (card.dataset.openUpload) {
           $("docFileInput").click();
@@ -15970,6 +16519,13 @@
           $("composerInput").focus();
         } else {
           $("composerInput").focus();
+        }
+      };
+      card.onclick = activateCard;
+      card.onkeydown = (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          activateCard();
         }
       };
     });
@@ -19411,13 +19967,29 @@
     }
   });
 
-  // Multi-Model Collab Mode Selector (v10: Astra 6.3 / Roundtable / Multi-Agent / Opus Lead)
+  // Multi-Model Collab Mode Selector (v10/v13: Astra 6.3 / Roundtable / Multi-Agent / Opus Lead)
   const COLLAB_MODE_STORAGE_KEY = "zfilm_collab_mode_v10";
   const COLLAB_MODE_META = {
-    auto: { label: "⚡ Astra 6.3 智能主创", btnCls: "" },
-    roundtable: { label: "🏛️ 双模圆桌开会", btnCls: "is-roundtable" },
-    multi_agent: { label: "🐝 多模多Agent蜂群", btnCls: "is-multi-agent" },
-    opus_lead: { label: "🎭 Opus 5.5 专席", btnCls: "is-opus-lead" }
+    auto: {
+      label: "⚡ Astra 6.3 智能主创",
+      btnCls: "",
+      relayText: "Astra 6.3 智能主创 · 外围免额加速，按需自动调派子专席"
+    },
+    roundtable: {
+      label: "🏛️ 双模圆桌开会",
+      btnCls: "is-roundtable",
+      relayText: "Astra 6.3 × Opus 5.5 并行提案挑刺 · 交叉辩论合议定稿"
+    },
+    multi_agent: {
+      label: "🐝 多模多Agent蜂群",
+      btnCls: "is-multi-agent",
+      relayText: "Astra 6.3 总控并行派发 · Opus 5.5 / Sol 6.2 多专席协同"
+    },
+    opus_lead: {
+      label: "🎭 Opus 5.5 专席",
+      btnCls: "is-opus-lead",
+      relayText: "Claude Opus 5.5 独立专席 · 主操刀核心剧情与深推演创作"
+    }
   };
   let currentCollabMode = (() => {
     try {
@@ -19450,7 +20022,19 @@
         if (chk) chk.textContent = isAct ? "✓" : "";
       });
     }
+    const capWrap = $("welcomeCollabCaption");
+    const capTxt = $("welcomeCollabCaptionText");
+    if (capWrap) capWrap.dataset.mode = next;
+    if (capTxt && meta.relayText) capTxt.textContent = meta.relayText;
+    try {
+      window.dispatchEvent(new CustomEvent("zfilm:collab-mode-change", { detail: { mode: next, meta } }));
+    } catch {}
   }
+  window.zfGetCollabMode = () => currentCollabMode;
+  window.zfSetCollabMode = (mode) => {
+    applyCollabModeUI(mode);
+    return currentCollabMode;
+  };
 
   if ($("composerCollabBtn") && $("composerCollabMenu")) {
     applyCollabModeUI(currentCollabMode);
@@ -21148,8 +21732,8 @@
     const isHiddenInDom = Boolean(el.isConnected && el.getClientRects().length === 0);
     const skipAnim = reduced || isHiddenInDom;
     const isWelcomeTitle = el.id === "welcomeGreetingTitle";
-    const baseMs = isWelcomeTitle ? 730 : 540;
-    const stepMs = isWelcomeTitle ? 85 : 60;
+    const baseMs = isWelcomeTitle ? 340 : 290;
+    const stepMs = isWelcomeTitle ? 42 : 34;
     segments.forEach((seg, idx) => {
       if (!seg) return;
       const span = document.createElement("span");
@@ -21190,9 +21774,9 @@
       }
       const markSettled = () => card.classList.add("rb-anim-settled");
       card.addEventListener("animationend", (ev) => {
-        if (ev.animationName === "rbStarterStaggerIn") markSettled();
+        if (ev.animationName === "rbBentoCardIn" || ev.animationName === "rbStarterStaggerIn") markSettled();
       }, { once: true });
-      setTimeout(markSettled, 720 + idx * 80);
+      setTimeout(markSettled, 360 + idx * 42);
     });
   }
 
@@ -21204,57 +21788,20 @@
     }
     settleStarterCardsAfterEntrance(wrapEl);
 
-    const gridEl = wrapEl.querySelector("#welcomeStarterGrid");
-    if (gridEl && gridEl.dataset.rbGridBound !== "1") {
-      gridEl.dataset.rbGridBound = "1";
-      const cards = Array.from(gridEl.querySelectorAll(".starter-card.rb-spotlight-card"));
-      let ptrRaf = 0;
-      let lastPtrX = 0;
-      let lastPtrY = 0;
-
-      const hasFineHoverMQ = (typeof window !== "undefined" && window.matchMedia)
-        ? window.matchMedia("(hover: hover) and (pointer: fine)")
-        : { matches: true };
-
-      gridEl.addEventListener("pointermove", (ev) => {
-        if (ev.pointerType === "touch" || !hasFineHoverMQ.matches || window.innerWidth < 960 || isRbReducedMotion()) return;
-        rbGridPointerInside = true;
-        lastPtrX = ev.clientX;
-        lastPtrY = ev.clientY;
-        if (ptrRaf) return;
-        ptrRaf = requestAnimationFrame(() => {
-          ptrRaf = 0;
-          if (!rbGridPointerInside) return;
-          const cx = lastPtrX;
-          const cy = lastPtrY;
-          const PROX = 120;
-          // Pass 1: Read all bounding boxes without writing styles (zero layout thrashing)
-          const rects = cards.map((card) => card.getBoundingClientRect());
-          // Pass 2: Write CSS custom properties only for hovered/nearby cards; quiet elsewhere
-          for (let i = 0; i < cards.length; i++) {
-            const card = cards[i];
-            const r = rects[i];
-            const dx = cx < r.left ? (r.left - cx) : (cx > r.right ? (cx - r.right) : 0);
-            const dy = cy < r.top ? (r.top - cy) : (cy > r.bottom ? (cy - r.bottom) : 0);
-            const dist = Math.hypot(dx, dy);
-            if (dist <= PROX) {
-              const alpha = dist === 0 ? 0.85 : Math.max(0, (1 - dist / PROX) * 0.55);
-              card.style.setProperty("--rb-mx", `${(cx - r.left).toFixed(1)}px`);
-              card.style.setProperty("--rb-my", `${(cy - r.top).toFixed(1)}px`);
-              card.style.setProperty("--rb-spot-alpha", alpha.toFixed(3));
-            } else {
-              card.style.setProperty("--rb-spot-alpha", "0");
-            }
-          }
+    if (window.ZFilmStudioMicro && typeof window.ZFilmStudioMicro.hydrateWelcome === "function") {
+      window.ZFilmStudioMicro.hydrateWelcome(wrapEl);
+    } else {
+      // Fallback click delegation for RubberSegment before defer micro-suite finishes booting
+      const segEl = wrapEl.querySelector("#welcomeCollabSegment");
+      if (segEl && segEl.dataset.zfFallbackBound !== "1") {
+        segEl.dataset.zfFallbackBound = "1";
+        segEl.querySelectorAll("[data-collab-seg]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (segEl.dataset.zfRsMounted === "1") return;
+            applyCollabModeUI(btn.dataset.collabSeg || "auto");
+          });
         });
-      });
-
-      gridEl.addEventListener("pointerleave", () => {
-        rbGridPointerInside = false;
-        cards.forEach((card) => {
-          card.style.setProperty("--rb-spot-alpha", "0");
-        });
-      });
+      }
     }
   }
 
@@ -21338,6 +21885,6 @@
   })();
 })();
 </script>
-<script defer src="/assets/zfilm_rb_studio_micro.js?v=12.0"></script>
+<script defer src="/assets/zfilm_rb_studio_micro.js?v=13.0"></script>
 </body>
 </html>
