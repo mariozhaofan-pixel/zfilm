@@ -4849,19 +4849,50 @@ class ZFilmAdminStore:
         users_raw.sort(key=lambda x: (-round(float(x["cost_usd"]), 6), -int(x["task_count"]), -int(x["tokens"]), str(x["username"])))
         users_out: list[dict[str, Any]] = []
         for u in users_raw:
-            mc_map: dict[str, list[float]] = u["model_counts"]
-            top_m = max(mc_map.items(), key=lambda kv: (kv[1][0], kv[1][1], kv[0]))[0] if mc_map else ""
+            mc_map: dict[str, list[Any]] = u["model_counts"]
+            top_m = ""
+            u_models_list: list[dict[str, Any]] = []
+            u_cost_tot = float(u["cost_usd"])
+            u_cnt_tot = int(u["task_count"])
+            if mc_map:
+                top_m = max(mc_map.items(), key=lambda kv: (kv[1][1], kv[1][0], kv[0]))[0]
+                sorted_um = sorted(mc_map.items(), key=lambda kv: (-round(float(kv[1][1]), 6), -int(kv[1][0]), kv[0]))
+                for mlbl, mvals in sorted_um:
+                    m_c = int(mvals[0])
+                    m_usd = float(mvals[1])
+                    m_sav = float(mvals[2]) if len(mvals) > 2 else 0.0
+                    m_tok = int(mvals[3]) if len(mvals) > 3 else 0
+                    m_tg = str(mvals[4]) if len(mvals) > 4 else ""
+                    m_key_s = str(mvals[5]) if len(mvals) > 5 else mlbl
+                    u_sh = round((m_usd * 100.0 / u_cost_tot), 1) if u_cost_tot > 0 else (round((m_c * 100.0 / u_cnt_tot), 1) if u_cnt_tot > 0 else 0.0)
+                    u_models_list.append({
+                        "model": m_key_s,
+                        "label": mlbl,
+                        "tag": m_tg,
+                        "count": m_c,
+                        "cost_usd": round(m_usd, 4),
+                        "saved_usd": round(m_sav, 4),
+                        "tokens": m_tok,
+                        "share_pct": u_sh,
+                    })
             users_out.append({
                 "user_id": int(u["user_id"]),
                 "username": u["username"],
                 "display_name": u["display_name"],
                 "role": u["role"],
-                "cost_usd": round(float(u["cost_usd"]), 4),
+                "cost_usd": round(u_cost_tot, 4),
                 "saved_usd": round(float(u["saved_usd"]), 4),
-                "task_count": int(u["task_count"]),
+                "task_count": u_cnt_tot,
+                "text_count": int(u.get("text_count", 0)),
+                "image_count": int(u.get("image_count", 0)),
+                "ok_count": int(u.get("ok_count", u_cnt_tot)),
+                "err_count": int(u.get("err_count", 0)),
+                "text_cost_usd": round(float(u.get("text_cost_usd", 0.0)), 4),
+                "image_cost_usd": round(float(u.get("image_cost_usd", 0.0)), 4),
                 "tokens": int(u["tokens"]),
                 "last_active": u["last_active"],
                 "top_model": top_m,
+                "models": u_models_list,
             })
 
         d_str = str(b["date"])
@@ -5284,6 +5315,12 @@ class ZFilmAdminStore:
                         "cost_usd": 0.0,
                         "saved_usd": 0.0,
                         "task_count": 0,
+                        "text_count": 0,
+                        "image_count": 0,
+                        "ok_count": 0,
+                        "err_count": 0,
+                        "text_cost_usd": 0.0,
+                        "image_cost_usd": 0.0,
                         "tokens": 0,
                         "last_active": ts_u8,
                         "model_counts": {},
@@ -5292,15 +5329,27 @@ class ZFilmAdminStore:
                 du["cost_usd"] += cost_v
                 du["saved_usd"] += saved_v
                 du["task_count"] += cnt
+                if is_ok:
+                    du["ok_count"] += cnt
+                else:
+                    du["err_count"] += cnt
+                if is_img:
+                    du["image_count"] += cnt
+                    du["image_cost_usd"] += cost_v
+                else:
+                    du["text_count"] += cnt
+                    du["text_cost_usd"] += cost_v
                 du["tokens"] += toks
                 if ts_u8 > du["last_active"]:
                     du["last_active"] = ts_u8
                 mc_entry = du["model_counts"].get(m_lbl)
                 if mc_entry is None:
-                    du["model_counts"][m_lbl] = [float(cnt), cost_v]
+                    du["model_counts"][m_lbl] = [float(cnt), cost_v, saved_v, int(toks), m_tag, m_key]
                 else:
                     mc_entry[0] += float(cnt)
                     mc_entry[1] += cost_v
+                    mc_entry[2] += saved_v
+                    mc_entry[3] += int(toks)
 
             if ym_str == req_month_str:
                 m_cost += cost_v
@@ -5358,6 +5407,12 @@ class ZFilmAdminStore:
                             "cost_usd": 0.0,
                             "saved_usd": 0.0,
                             "task_count": 0,
+                            "text_count": 0,
+                            "image_count": 0,
+                            "ok_count": 0,
+                            "err_count": 0,
+                            "text_cost_usd": 0.0,
+                            "image_cost_usd": 0.0,
                             "days": set(),
                             "tokens": 0,
                             "last_active": ts_u8,
@@ -5367,16 +5422,28 @@ class ZFilmAdminStore:
                     mu["cost_usd"] += cost_v
                     mu["saved_usd"] += saved_v
                     mu["task_count"] += cnt
+                    if is_ok:
+                        mu["ok_count"] += cnt
+                    else:
+                        mu["err_count"] += cnt
+                    if is_img:
+                        mu["image_count"] += cnt
+                        mu["image_cost_usd"] += cost_v
+                    else:
+                        mu["text_count"] += cnt
+                        mu["text_cost_usd"] += cost_v
                     mu["days"].add(d_str)
                     mu["tokens"] += toks
                     if ts_u8 > mu["last_active"]:
                         mu["last_active"] = ts_u8
                     mmc = mu["model_counts"].get(m_lbl)
                     if mmc is None:
-                        mu["model_counts"][m_lbl] = [float(cnt), cost_v]
+                        mu["model_counts"][m_lbl] = [float(cnt), cost_v, saved_v, int(toks), m_tag, m_key]
                     else:
                         mmc[0] += float(cnt)
                         mmc[1] += cost_v
+                        mmc[2] += saved_v
+                        mmc[3] += int(toks)
 
         if not today_in_main_window:
             for r in today_extra_rows:
@@ -5544,20 +5611,52 @@ class ZFilmAdminStore:
         )
         active_users_ranking: list[dict[str, Any]] = []
         for mu in m_users_list[:30]:
-            mmc_map: dict[str, list[float]] = mu["model_counts"]
-            top_m_lbl = max(mmc_map.items(), key=lambda kv: (kv[1][0], kv[1][1], kv[0]))[0] if mmc_map else ""
+            mmc_map: dict[str, list[Any]] = mu["model_counts"]
+            top_m_lbl = ""
+            mu_models_list: list[dict[str, Any]] = []
+            mu_cost_tot = float(mu["cost_usd"])
+            mu_cnt_tot = int(mu["task_count"])
+            if mmc_map:
+                top_m_lbl = max(mmc_map.items(), key=lambda kv: (kv[1][1], kv[1][0], kv[0]))[0]
+                sorted_mum = sorted(mmc_map.items(), key=lambda kv: (-round(float(kv[1][1]), 6), -int(kv[1][0]), kv[0]))
+                for mlbl, mvals in sorted_mum:
+                    m_c = int(mvals[0])
+                    m_usd = float(mvals[1])
+                    m_sav = float(mvals[2]) if len(mvals) > 2 else 0.0
+                    m_tok = int(mvals[3]) if len(mvals) > 3 else 0
+                    m_tg = str(mvals[4]) if len(mvals) > 4 else ""
+                    m_key_s = str(mvals[5]) if len(mvals) > 5 else mlbl
+                    mu_sh = round((m_usd * 100.0 / mu_cost_tot), 1) if mu_cost_tot > 0 else (round((m_c * 100.0 / mu_cnt_tot), 1) if mu_cnt_tot > 0 else 0.0)
+                    mu_models_list.append({
+                        "model": m_key_s,
+                        "label": mlbl,
+                        "tag": m_tg,
+                        "count": m_c,
+                        "cost_usd": round(m_usd, 4),
+                        "saved_usd": round(m_sav, 4),
+                        "tokens": m_tok,
+                        "share_pct": mu_sh,
+                    })
             active_users_ranking.append({
                 "user_id": int(mu["user_id"]),
                 "username": mu["username"],
                 "display_name": mu["display_name"],
                 "role": mu["role"],
-                "cost_usd": round(float(mu["cost_usd"]), 4),
+                "cost_usd": round(mu_cost_tot, 4),
                 "saved_usd": round(float(mu["saved_usd"]), 4),
-                "task_count": int(mu["task_count"]),
+                "task_count": mu_cnt_tot,
+                "text_count": int(mu.get("text_count", 0)),
+                "image_count": int(mu.get("image_count", 0)),
+                "ok_count": int(mu.get("ok_count", mu_cnt_tot)),
+                "err_count": int(mu.get("err_count", 0)),
+                "text_cost_usd": round(float(mu.get("text_cost_usd", 0.0)), 4),
+                "image_cost_usd": round(float(mu.get("image_cost_usd", 0.0)), 4),
                 "active_days": len(mu["days"]),
+                "active_dates": sorted(mu["days"]),
                 "tokens": int(mu["tokens"]),
                 "last_active": mu["last_active"],
                 "top_model": top_m_lbl,
+                "models": mu_models_list,
             })
 
         img_add = img_rem if (img_rem is not None and not img_unlimited) else 0.0
@@ -5610,3 +5709,109 @@ class ZFilmAdminStore:
             "active_users_ranking": active_users_ranking,
             "account_balance": account_balance,
         }
+
+    def get_calendar_day_calls(
+        self,
+        *,
+        date_str: str,
+        end_date_str: str = "",
+        username: str = "",
+        limit: int = 50,
+    ) -> list[dict[str, Any]]:
+        """Indexed (<3ms) per-day / date-range / per-user request log items for Calendar right-pane drilldown."""
+        d_start = (date_str or "").strip()
+        if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])", d_start):
+            raise ValueError("date 参数格式须为 YYYY-MM-DD")
+        d_end = (end_date_str or "").strip() or d_start
+        if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])", d_end):
+            raise ValueError("end_date 参数格式须为 YYYY-MM-DD")
+        if d_start > d_end:
+            d_start, d_end = d_end, d_start
+
+        raw_u = (username or "").strip().lstrip("@").strip()
+        src_low = ""
+        if raw_u:
+            src_low = raw_u.lower() if raw_u.lower().startswith(("user:", "key:", "invite:")) else f"user:{raw_u.lower()}"
+
+        lim = max(1, min(int(limit or 50), 150))
+        clauses = [
+            "SUBSTR(datetime(SUBSTR(ts_utc, 1, 19), '+8 hours'), 1, 10) >= ?",
+            "SUBSTR(datetime(SUBSTR(ts_utc, 1, 19), '+8 hours'), 1, 10) <= ?",
+        ]
+        params: list[Any] = [d_start, d_end]
+        if src_low:
+            clauses.append("LOWER(source) = ?")
+            params.append(src_low)
+        params.append(lim)
+
+        where_sql = " AND ".join(clauses)
+        with self._lock, self._connect() as conn:
+            rows = conn.execute(
+                f"""
+                SELECT
+                    id,
+                    datetime(SUBSTR(ts_utc, 1, 19), '+8 hours') AS ts_u8,
+                    source,
+                    endpoint,
+                    route,
+                    mode,
+                    prompt_tokens,
+                    completion_tokens,
+                    cached_tokens,
+                    elapsed_sec,
+                    ttft_ms,
+                    status,
+                    http_status,
+                    ROUND(cost_usd, 6) AS cost_usd,
+                    ROUND(saved_usd, 6) AS saved_usd,
+                    COALESCE(model_tier, 'flagship') AS model_tier,
+                    COALESCE(model_name, '') AS model_name,
+                    SUBSTR(COALESCE(preview, ''), 1, 140) AS preview
+                FROM request_logs
+                WHERE {where_sql}
+                ORDER BY id DESC
+                LIMIT ?
+                """,
+                tuple(params),
+            ).fetchall()
+
+        out: list[dict[str, Any]] = []
+        for r in rows:
+            ep_s = str(r["endpoint"] or "")
+            rt_s = str(r["route"] or "")
+            tier_s = str(r["model_tier"] or "flagship")
+            mname_s = str(r["model_name"] or "")
+            is_img, m_key, m_lbl, m_tag = self._classify_calendar_task_model(ep_s, rt_s, tier_s, mname_s)
+            is_ok = (str(r["status"] or "") == "ok" and int(r["http_status"] or 200) < 400)
+            raw_cost = max(0.0, float(r["cost_usd"] or 0.0))
+            eff_cost = (0.04 if (is_img and is_ok and raw_cost <= 0) else raw_cost)
+            src_s = str(r["source"] or "")
+            uname_s = src_s[5:].strip() if src_s.lower().startswith("user:") else src_s
+            p_tok = int(r["prompt_tokens"] or 0)
+            c_tok = int(r["completion_tokens"] or 0)
+            out.append({
+                "id": int(r["id"]),
+                "ts_u8": str(r["ts_u8"] or ""),
+                "time_hms": str(r["ts_u8"] or "")[11:19],
+                "date": str(r["ts_u8"] or "")[:10],
+                "username": uname_s,
+                "source": scrub_audit_leaks(src_s),
+                "model": m_key,
+                "model_label": m_lbl,
+                "model_tag": m_tag,
+                "is_image": is_img,
+                "route": scrub_audit_leaks(rt_s),
+                "mode": scrub_audit_leaks(str(r["mode"] or "")),
+                "ok": is_ok,
+                "http_status": int(r["http_status"] or 200),
+                "tokens": p_tok + c_tok,
+                "prompt_tokens": p_tok,
+                "completion_tokens": c_tok,
+                "cached_tokens": int(r["cached_tokens"] or 0),
+                "elapsed_sec": round(max(0.0, float(r["elapsed_sec"] or 0.0)), 2),
+                "ttft_ms": int(r["ttft_ms"] or 0),
+                "cost_usd": round(eff_cost, 4),
+                "saved_usd": round(max(0.0, float(r["saved_usd"] or 0.0)), 4),
+                "preview": scrub_audit_leaks(str(r["preview"] or "")).strip(),
+            })
+        return out

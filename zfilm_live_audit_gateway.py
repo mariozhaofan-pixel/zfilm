@@ -4010,6 +4010,24 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
+    @app.get("/admin-api/calendar-day-calls", dependencies=[Depends(verify_admin)])
+    async def admin_get_calendar_day_calls(
+        date: str,
+        end_date: str = "",
+        username: str = "",
+        limit: int = 50,
+    ) -> JSONResponse:
+        try:
+            calls = store.get_calendar_day_calls(
+                date_str=date,
+                end_date_str=end_date,
+                username=username,
+                limit=limit,
+            )
+            return JSONResponse({"ok": True, "calls": calls}, headers={"Cache-Control": "no-store"})
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
     @app.get("/admin-api/billing", dependencies=[Depends(verify_admin)])
     async def admin_get_billing() -> JSONResponse:
         up_img_bal = _last_img_probe.get("val")

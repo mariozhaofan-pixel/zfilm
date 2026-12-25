@@ -1004,7 +1004,95 @@
         color: var(--zfc-ink-3);
       }
 
-      /* Card B — 14-Day Cobalt Vertical Bar Chart (1924102c.png bottom-left) */
+      /* Card B (Right 7-Col) — 当日信息与用户明细交互台 (Day Info & User Detail Workbench) */
+      .zfc-wb-nav {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .zfc-wb-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #EFF6FF;
+        border: 1px solid rgba(37, 99, 235, 0.2);
+        color: #1D4ED8;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .zfc-wb-badge--peak {
+        background: #FEF3C7;
+        border-color: rgba(217, 119, 6, 0.26);
+        color: #B45309;
+      }
+
+      .zfc-day-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .zfc-day-metric {
+        background: #F8FAFD;
+        border: 1px solid rgba(15, 23, 42, 0.055);
+        border-radius: 12px;
+        padding: 10px 11px;
+        min-width: 0;
+      }
+
+      .zfc-day-metric-lbl {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--zfc-ink-3);
+        margin-bottom: 3px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .zfc-day-metric-val {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--zfc-ink);
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .zfc-day-metric-sub {
+        margin-top: 3px;
+        font-size: 11px;
+        color: var(--zfc-ink-3);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .zfc-wb-subbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .zfc-wb-subbar-right {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
       .zfc-pill-toggle {
         display: inline-flex;
         align-items: center;
@@ -1019,11 +1107,12 @@
         background: transparent;
         color: var(--zfc-ink-3);
         font-family: inherit;
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 600;
-        padding: 4px 11px;
+        padding: 4px 10px;
         border-radius: 999px;
         cursor: pointer;
+        white-space: nowrap;
         transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
       }
 
@@ -1033,119 +1122,345 @@
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
       }
 
-      .zfc-bars-stage {
-        display: grid;
-        grid-template-columns: repeat(14, minmax(0, 1fr));
-        align-items: end;
-        gap: 6px;
-        height: 214px;
-        min-height: 214px;
-        padding: 18px 2px 4px;
-        flex: 1 0 auto;
-        min-width: 0;
-      }
-
-      .zfc-bar-col {
+      .zfc-wb-users-scroll {
         display: flex;
         flex-direction: column;
-        align-items: center;
-        justify-content: flex-end;
-        height: 100%;
-        border: 0;
-        background: transparent;
-        padding: 0;
-        cursor: pointer;
-        min-width: 0;
-        outline: none;
-      }
-
-      .zfc-bar-track {
-        width: 100%;
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-end;
-        padding-bottom: 8px;
-      }
-
-      .zfc-bar-fill {
-        display: block;
-        width: clamp(10px, 56%, 22px);
-        min-height: 5px;
-        border-radius: 6px 6px 3px 3px;
-        background: linear-gradient(180deg, #6698FA 0%, #5386F7 100%);
-        transition: height 240ms cubic-bezier(0.23, 1, 0.32, 1), background 160ms ease, transform 140ms ease;
-      }
-
-      .zfc-bar-col[data-zero="1"] .zfc-bar-fill {
-        background: #E2E8F0;
-      }
-
-      .zfc-bar-col[data-lens="saved"]:not([data-zero="1"]) .zfc-bar-fill {
-        background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
-      }
-
-      .zfc-bar-col:hover .zfc-bar-fill {
-        transform: scaleX(1.08);
-        background: #2563EB;
-      }
-
-      .zfc-bar-col[data-selected="1"] .zfc-bar-fill {
-        background: #165DFF;
-        box-shadow: 0 6px 14px -4px rgba(22, 93, 255, 0.42);
-      }
-
-      .zfc-bar-date {
-        font-size: 11px;
-        font-weight: 500;
-        color: var(--zfc-ink-3);
-        line-height: 1.2;
-        white-space: nowrap;
-      }
-
-      .zfc-bar-col[data-selected="1"] .zfc-bar-date {
-        color: #165DFF;
-        font-weight: 700;
-      }
-
-      /* Compact Visual Detail List (when toggled from 图表 -> 明细, zero forms!) */
-      .zfc-compact-days {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        max-height: 214px;
+        gap: 8px;
+        max-height: 288px;
         overflow-y: auto;
         padding-right: 2px;
         flex: 1;
       }
 
-      .zfc-compact-row {
-        display: grid;
-        grid-template-columns: 52px minmax(0, 1fr) auto;
+      .zfc-ucard {
+        border-radius: 13px;
+        border: 1px solid rgba(15, 23, 42, 0.065);
+        background: #FAFBFD;
+        padding: 10px 12px;
+        transition: background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+      }
+
+      .zfc-ucard:hover {
+        background: #F5F9FF;
+        border-color: rgba(37, 99, 235, 0.22);
+      }
+
+      .zfc-ucard[data-expanded="1"],
+      .zfc-ucard[data-filtered="1"] {
+        background: #FFFFFF;
+        border-color: #93C5FD;
+        box-shadow: 0 4px 14px -8px rgba(37, 99, 235, 0.18);
+      }
+
+      .zfc-ucard-head-btn {
+        display: flex;
         align-items: center;
         gap: 10px;
-        padding: 6px 10px;
-        border-radius: 10px;
-        border: 1px solid transparent;
-        background: #F8FAFC;
+        width: 100%;
+        border: 0;
+        background: none;
+        padding: 0;
         font-family: inherit;
-        font-size: 12px;
+        text-align: left;
+        cursor: pointer;
+        min-width: 0;
+      }
+
+      .zfc-ucard-main {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .zfc-ucard-row1 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 5px;
+      }
+
+      .zfc-ucard-id {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        flex-wrap: wrap;
+      }
+
+      .zfc-ucard-time {
+        font-size: 11px;
+        color: var(--zfc-ink-muted);
+        white-space: nowrap;
+      }
+
+      .zfc-ucard-stats {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 7px;
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      .zfc-ucard-usd {
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--zfc-ink);
+      }
+
+      .zfc-ucard-share {
+        font-size: 11px;
+        font-weight: 600;
+        color: #2563EB;
+        background: #EFF6FF;
+        padding: 1px 6px;
+        border-radius: 999px;
+      }
+
+      .zfc-ucard-substats {
+        font-size: 11.5px;
+        color: var(--zfc-ink-2);
+      }
+
+      .zfc-ucard-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 7px;
+      }
+
+      .zfc-ucard-models {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .zfc-umodel-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: #FFFFFF;
+        border: 1px solid rgba(15, 23, 42, 0.065);
+        font-size: 11px;
+        color: #334155;
+        white-space: nowrap;
+      }
+
+      .zfc-umodel-chip strong {
+        color: #0F172A;
+        font-weight: 600;
+      }
+
+      .zfc-ucard-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        flex-shrink: 0;
+      }
+
+      .zfc-mini-act-btn {
+        border: 1px solid rgba(15, 23, 42, 0.085);
+        background: #FFFFFF;
+        color: var(--zfc-ink-2);
+        border-radius: 7px;
+        padding: 3px 8px;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: color 140ms ease, border-color 140ms ease, background 140ms ease;
+      }
+
+      .zfc-mini-act-btn:hover,
+      .zfc-mini-act-btn[data-active="1"] {
+        color: var(--zfc-cobalt);
+        border-color: rgba(37, 99, 235, 0.34);
+        background: #EFF6FF;
+      }
+
+      /* Inline Expanded Per-User Model & Call Stream Drawer */
+      .zfc-udrawer {
+        margin-top: 9px;
+        padding-top: 9px;
+        border-top: 1px dashed rgba(15, 23, 42, 0.1);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .zfc-udrawer-sec-title {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--zfc-ink-3);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .zfc-umodel-table {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .zfc-umodel-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) auto auto auto;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 8px;
+        border-radius: 8px;
+        background: #F8FAFC;
+        font-size: 11.5px;
+      }
+
+      .zfc-calls-list {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        max-height: 220px;
+        overflow-y: auto;
+      }
+
+      .zfc-wb-calls-scroll {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        max-height: 288px;
+        overflow-y: auto;
+        padding-right: 2px;
+        flex: 1;
+      }
+
+      .zfc-call-row {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 9px;
+        width: 100%;
+        padding: 7px 10px;
+        border-radius: 9px;
+        border: 1px solid rgba(15, 23, 42, 0.06);
+        background: #FFFFFF;
+        font-family: inherit;
+        font-size: 11.5px;
         text-align: left;
         cursor: pointer;
         transition: background 140ms ease, border-color 140ms ease;
       }
 
-      .zfc-compact-row:hover {
+      .zfc-call-row:hover {
         background: #EFF6FF;
+        border-color: rgba(37, 99, 235, 0.28);
       }
 
-      .zfc-compact-row[data-selected="1"] {
-        background: #EFF6FF;
-        border-color: #93C5FD;
+      .zfc-call-time {
+        font-family: var(--zfc-font-mono);
+        font-size: 11px;
+        color: var(--zfc-ink-3);
+        white-space: nowrap;
       }
 
-      .zfc-compact-bar-wrap {
+      .zfc-call-mid {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .zfc-call-preview {
+        color: var(--zfc-ink-2);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+      }
+
+      .zfc-call-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        white-space: nowrap;
+        color: var(--zfc-ink-2);
+      }
+
+      .zfc-call-right strong {
+        color: var(--zfc-ink);
+        font-weight: 700;
+      }
+
+      .zfc-bars-foot {
+        margin-top: 10px;
+        padding-top: 9px;
+        border-top: 1px solid var(--zfc-divider);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 11.5px;
+        color: var(--zfc-ink-3);
+      }
+
+      .zfc-bars-foot strong {
+        color: var(--zfc-ink);
+        font-weight: 700;
+      }
+
+      /* Dedicated Clean Pool Progress Bars inside Account Balance Card */
+      .zfc-pool-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin: 14px 0 16px;
+        flex: 1;
+        justify-content: center;
+      }
+
+      .zfc-pool-item {
+        background: #FAFBFD;
+        border: 1px solid rgba(15, 23, 42, 0.055);
+        border-radius: 11px;
+        padding: 10px 12px;
+      }
+
+      .zfc-pool-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+
+      .zfc-pool-name {
+        font-weight: 600;
+        color: #1E293B;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .zfc-pool-val {
+        font-weight: 700;
+        color: #0F172A;
+        white-space: nowrap;
+      }
+
+      .zfc-pool-val span {
+        font-weight: 500;
+        color: var(--zfc-ink-3);
+        font-size: 11px;
+      }
+
+      .zfc-pool-track {
         display: block;
         width: 100%;
         height: 6px;
@@ -1154,29 +1469,15 @@
         overflow: hidden;
       }
 
-      .zfc-compact-bar-fill {
+      .zfc-pool-fill {
         display: block;
         height: 100%;
         border-radius: 999px;
-        background: #3B82F6;
+        background: linear-gradient(90deg, #3B82F6 0%, #1D4ED8 100%);
       }
 
-      .zfc-bars-foot {
-        margin-top: 12px;
-        padding-top: 10px;
-        border-top: 1px solid var(--zfc-divider);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 8px;
-        font-size: 12.5px;
-        color: var(--zfc-ink-3);
-      }
-
-      .zfc-bars-foot strong {
-        color: var(--zfc-ink);
-        font-weight: 700;
+      .zfc-pool-fill--emerald {
+        background: linear-gradient(90deg, #34D399 0%, #059669 100%);
       }
 
       /* Card C — SVG Donut Ring Chart & Legend (1924102c.png bottom-center) */
@@ -1727,17 +2028,12 @@
         .zfc-day-sub {
           font-size: 8.8px;
         }
-        .zfc-bars-stage {
-          gap: 4px;
-          height: 186px;
-          min-height: 186px;
+        .zfc-day-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 7px;
         }
-        .zfc-bar-date {
-          font-size: 9.5px;
-        }
-        /* Show clean even slots (2,4,6,8,10,12,14) on narrow mobile so all 7 labels end cleanly on col 14 without overlap */
-        .zfc-bar-col:nth-child(odd):not([data-selected="1"]) .zfc-bar-date {
-          visibility: hidden;
+        .zfc-umodel-row {
+          grid-template-columns: minmax(0, 1fr) auto auto;
         }
       }
 
@@ -2412,13 +2708,33 @@
             .filter((m) => toNum(m.avg_elapsed_sec, 0) > 0)
             .slice(0, 2);
 
+      const monthTokens = Object.keys(daysMap)
+        .filter((ds) => ds.startsWith(data.month))
+        .reduce((acc, ds) => acc + toNum(daysMap[ds]?.total_tokens, 0), 0);
+
+      const monthTextCost = Object.keys(daysMap)
+        .filter((ds) => ds.startsWith(data.month))
+        .reduce((acc, ds) => acc + toNum(daysMap[ds]?.text_cost_usd, 0), 0);
+
+      const monthImageCost = Object.keys(daysMap)
+        .filter((ds) => ds.startsWith(data.month))
+        .reduce((acc, ds) => acc + toNum(daysMap[ds]?.image_cost_usd, 0), 0);
+
       return {
         mode: 'month',
+        startDate: `${data.month}-01`,
+        endDate: `${data.month}-${String(new Date(Date.UTC(parseMonthParts(data.month).year, parseMonthParts(data.month).month, 0)).getUTCDate()).padStart(2, '0')}`,
         heading: `核心指标 · ${formatMonthZh(data.month)}`,
+        workbenchTitle: `${formatMonthZh(data.month)} · 全月创作者消耗与活跃明细`,
+        workbenchBadge: `活跃 ${fmtInt(toNum(pk.mau_month ?? (data.active_users_ranking || []).length, 0))} 人`,
         costTitle: '本期耗资',
         creatorsTitle: '本月活跃创作者',
-        donutTitle: '模型消耗分布',
+        donutTitle: `${formatMonthZh(data.month)} 模型消耗分布`,
         costUsd: toNum(pk.cost_usd, 0),
+        monthTotalCostUsd: toNum(pk.cost_usd, 0),
+        textCostUsd: monthTextCost > 0 ? monthTextCost : Math.max(0, toNum(pk.cost_usd, 0) - monthImageCost),
+        imageCostUsd: monthImageCost,
+        totalTokens: monthTokens,
         savedUsd: toNum(pk.saved_usd, 0),
         deltaLine: buildDeltaLine(toNum(pk.cost_usd, 0), toNum(pk.prev_cost_usd, 0), pk.delta_pct, '较上月'),
         subStatLine: `已统计 ${fmtInt(taskCount)} 次 · 日均 ${fmtUsdExact(toNum(pk.daily_avg_usd, 0), 2)}`,
@@ -2461,6 +2777,9 @@
     let errTasks = 0;
     let textTasks = 0;
     let imageTasks = 0;
+    let textCostUsd = 0;
+    let imageCostUsd = 0;
+    let totalTokens = 0;
     let weightedElapsed = 0;
     let weightedTtft = 0;
     let ttftWeight = 0;
@@ -2484,6 +2803,9 @@
       errTasks += derr;
       textTasks += toNum(d.text_count, 0);
       imageTasks += toNum(d.image_count, 0);
+      textCostUsd += toNum(d.text_cost_usd, 0);
+      imageCostUsd += toNum(d.image_cost_usd, 0);
+      totalTokens += toNum(d.total_tokens, 0);
       weightedElapsed += toNum(d.avg_elapsed_sec, 0) * dtc;
       if (toNum(d.avg_ttft_ms, 0) > 0 && dtc > 0) {
         weightedTtft += toNum(d.avg_ttft_ms, 0) * dtc;
@@ -2517,23 +2839,55 @@
         const uname = String(u.username || '').trim();
         if (!uname) return;
         const cur = userAgg.get(uname) || {
+          user_id: toNum(u.user_id, 0),
           username: uname,
           display_name: String(u.display_name || uname),
           role: String(u.role || 'free'),
           cost_usd: 0,
           saved_usd: 0,
           task_count: 0,
+          text_count: 0,
+          image_count: 0,
+          ok_count: 0,
+          err_count: 0,
+          text_cost_usd: 0,
+          image_cost_usd: 0,
           tokens: 0,
           active_days: 0,
           last_active: String(u.last_active || ''),
-          top_model: String(u.top_model || '')
+          top_model: String(u.top_model || ''),
+          modelMap: new Map()
         };
         cur.cost_usd += toNum(u.cost_usd, 0);
         cur.saved_usd += toNum(u.saved_usd, 0);
         cur.task_count += toNum(u.task_count, 0);
+        cur.text_count += toNum(u.text_count, 0);
+        cur.image_count += toNum(u.image_count, 0);
+        cur.ok_count += toNum(u.ok_count, toNum(u.task_count, 0));
+        cur.err_count += toNum(u.err_count, 0);
+        cur.text_cost_usd += toNum(u.text_cost_usd, 0);
+        cur.image_cost_usd += toNum(u.image_cost_usd, 0);
         cur.tokens += toNum(u.tokens, 0);
         cur.active_days += 1;
         if (String(u.last_active || '') > cur.last_active) cur.last_active = String(u.last_active || '');
+        (Array.isArray(u.models) ? u.models : []).forEach((um) => {
+          const mlbl = String(um.label || um.model || '');
+          if (!mlbl) return;
+          const prevM = cur.modelMap.get(mlbl) || {
+            model: String(um.model || mlbl),
+            label: mlbl,
+            tag: String(um.tag || ''),
+            count: 0,
+            cost_usd: 0,
+            saved_usd: 0,
+            tokens: 0
+          };
+          prevM.count += toNum(um.count, 0);
+          prevM.cost_usd += toNum(um.cost_usd, 0);
+          prevM.saved_usd += toNum(um.saved_usd, 0);
+          prevM.tokens += toNum(um.tokens, 0);
+          cur.modelMap.set(mlbl, prevM);
+        });
         userAgg.set(uname, cur);
       });
     });
@@ -2554,6 +2908,21 @@
       .sort((a, b) => (b.cost_usd - a.cost_usd) || (b.task_count - a.task_count));
 
     const users = Array.from(userAgg.values())
+      .map((u) => {
+        const uModels = Array.from(u.modelMap.values())
+          .map((um) => ({
+            ...um,
+            share_pct: u.cost_usd > 0
+              ? (um.cost_usd / u.cost_usd) * 100
+              : (u.task_count > 0 ? (um.count / u.task_count) * 100 : 0)
+          }))
+          .sort((a, b) => (b.cost_usd - a.cost_usd) || (b.count - a.count));
+        return {
+          ...u,
+          top_model: uModels[0]?.label || u.top_model || '',
+          models: uModels
+        };
+      })
       .sort((a, b) => (b.cost_usd - a.cost_usd) || (b.task_count - a.task_count));
 
     const singleRec = isSingle ? (daysMap[dateList[0]] || {}) : null;
@@ -2567,14 +2936,16 @@
     const monthTotalCost = toNum(pk.cost_usd, 0);
     const monthTotalTasks = toNum(pk.task_count, 0);
 
-    // Estimate text vs image average cost in drilldown
-    let imgCostSum = 0;
-    models.forEach((m) => {
-      if (m.tag === '生图' || /image|visual|生图/i.test(m.model + ' ' + m.label)) {
-        imgCostSum += m.cost_usd;
-      }
-    });
-    const txtCostSum = Math.max(0, costUsd - imgCostSum);
+    // Estimate text vs image cost in drilldown
+    let imgCostSum = imageCostUsd;
+    if (imgCostSum <= 0 && imageTasks > 0) {
+      models.forEach((m) => {
+        if (m.tag === '生图' || /image|visual|生图/i.test(m.model + ' ' + m.label)) {
+          imgCostSum += m.cost_usd;
+        }
+      });
+    }
+    const txtCostSum = textCostUsd > 0 ? textCostUsd : Math.max(0, costUsd - imgCostSum);
 
     const topLat = models
       .filter((m) => m.avg_elapsed_sec > 0)
@@ -2583,25 +2954,38 @@
 
     if (isSingle) {
       const ds = dateList[0];
+      const isPeak = Boolean(pk.peak_full_date && pk.peak_full_date === ds && costUsd > 0);
+      const isToday = ds === data.today;
       return {
         mode: 'day',
+        startDate: ds,
+        endDate: ds,
         heading: `单日明细 · ${formatDateZhShort(ds)}`,
+        workbenchTitle: `${formatDateZhShort(ds)} · 当日概览与用户明细`,
+        workbenchBadge: isPeak ? '★ 本月峰值日' : (isToday ? '今日实时' : (monthTotalCost > 0 ? `占全月 ${((costUsd / monthTotalCost) * 100).toFixed(1)}%` : '单日切片')),
+        isPeakBadge: isPeak,
         costTitle: `${formatMmDd(ds)} 当日耗资`,
         creatorsTitle: `${formatMmDd(ds)} 活跃创作者`,
         donutTitle: `${formatMmDd(ds)} 模型消耗分布`,
         costUsd,
+        monthTotalCostUsd: monthTotalCost,
+        textCostUsd: txtCostSum,
+        imageCostUsd: imgCostSum,
+        totalTokens,
         savedUsd,
-        deltaLine: buildDeltaLine(costUsd, monthDailyAvg, null, '较本月日均'),
+        deltaLine: monthTotalCost > 0
+          ? `本月累计 ${fmtUsdHero(monthTotalCost)} · ${buildDeltaLine(costUsd, monthDailyAvg, null, '较日均')}`
+          : buildDeltaLine(costUsd, monthDailyAvg, null, '较本月日均'),
         subStatLine: monthTotalCost > 0
           ? `当日 ${fmtInt(taskCount)} 次 · 占本月 ${((costUsd / monthTotalCost) * 100).toFixed(1)}%`
           : `当日已统计 ${fmtInt(taskCount)} 次调用`,
         peakDateMmDd: pk.peak_date || '',
         peakFullDate: pk.peak_full_date || '',
         peakCostUsd: toNum(pk.peak_cost_usd, 0),
-        isAlreadyPeak: Boolean(pk.peak_full_date && pk.peak_full_date === ds && costUsd > 0),
+        isAlreadyPeak: isPeak,
         taskCount,
         taskCompareLine: monthTotalTasks > 0
-          ? `占全月调用量 ${((taskCount / monthTotalTasks) * 100).toFixed(1)}%`
+          ? `占全月调用量 ${((taskCount / monthTotalTasks) * 100).toFixed(1)}%（全月 ${fmtInt(monthTotalTasks)} 次）`
           : '单日实时请求切片',
         textTasks,
         imageTasks,
@@ -2610,7 +2994,7 @@
         okTasks,
         errTasks,
         successRatePct: taskCount > 0 ? clamp((okTasks / taskCount) * 100, 0, 100) : 100,
-        slaCompareLine: taskCount > 0 ? `当日成功 ${fmtInt(okTasks)} 单` : '当日无异常请求',
+        slaCompareLine: taskCount > 0 ? `当日成功 ${fmtInt(okTasks)} 单` : '当日暂无请求',
         avgCostPerTask: taskCount > 0 ? costUsd / taskCount : 0,
         textAvgCost: textTasks > 0 ? txtCostSum / textTasks : 0,
         imageAvgCost: imageTasks > 0 ? imgCostSum / imageTasks : 0,
@@ -2628,13 +3012,21 @@
     const d1 = dateList[dateList.length - 1];
     return {
       mode: 'range',
+      startDate: d0,
+      endDate: d1,
       heading: `区间明细 · ${formatMmDd(d0)} 至 ${formatMmDd(d1)}（共 ${dateList.length} 天）`,
+      workbenchTitle: `${formatMmDd(d0)} 至 ${formatMmDd(d1)}（${dateList.length}天）· 区间信息与用户明细`,
+      workbenchBadge: monthTotalCost > 0 ? `占全月 ${((costUsd / monthTotalCost) * 100).toFixed(1)}%` : `${dateList.length} 天聚合`,
       costTitle: `区间耗资（${dateList.length}天）`,
       creatorsTitle: `区间活跃创作者`,
-      donutTitle: `区间模型消耗分布`,
+      donutTitle: `${formatMmDd(d0)}~${formatMmDd(d1)} 模型消耗分布`,
       costUsd,
+      monthTotalCostUsd: monthTotalCost,
+      textCostUsd: txtCostSum,
+      imageCostUsd: imgCostSum,
+      totalTokens,
       savedUsd,
-      deltaLine: `区间日均 ${fmtUsdExact(costUsd / dateList.length, 2)}`,
+      deltaLine: `区间日均 ${fmtUsdExact(costUsd / dateList.length, 2)} · 本月累计 ${fmtUsdHero(monthTotalCost)}`,
       subStatLine: monthTotalCost > 0
         ? `共 ${fmtInt(taskCount)} 次 · 占整月 ${((costUsd / monthTotalCost) * 100).toFixed(1)}%`
         : `区间累计 ${fmtInt(taskCount)} 次调用`,
@@ -2777,8 +3169,15 @@
       rangeEnd: '',
       rangeSelectArmed: false,
       rangePendingStart: '',
-      trendView: 'bars', // 'bars' | 'list'
+      hasUserPickedScope: false,
+      wbTab: 'users', // 'users' | 'calls'
+      userSort: 'cost', // 'cost' | 'tasks' | 'tokens'
+      expandedUsername: '',
+      selectedModelLabel: '',
+      hoveredDatePreview: '',
       hoveredModelIdx: -1,
+      callsCache: new Map(),
+      callsLoadingKey: '',
       syncTime: fmtLocalSyncClock(),
       loading: false,
       data: synthesizeFallbackTelemetry(nowParts.month, '')
@@ -2803,24 +3202,18 @@
           </div>
         </div>
 
-        <!-- Row 1: 5 Ultra-Clean Interactive KPI Cards (1:1 1924102c.png) -->
+        <!-- Row 1: 5 Ultra-Clean Interactive KPI Cards -->
         <div class="zfc-kpi-grid" data-ref="kpiGrid"></div>
 
-        <!-- Row 2: 12-Col Analytics Grid (Calendar + 14d Bars + SVG Donut + Balance & Creators) -->
+        <!-- Row 2 & 3: Calendar (5) + Day Info & User Detail Workbench (7) | Model Donut (6) + Clean Account Balance (6) -->
         <div class="zfc-analytics-grid">
           <section class="zfc-card zfc-panel zfc-col-cal" data-ref="calCard" aria-label="月度可视化耗资与活跃日历"></section>
-          <section class="zfc-card zfc-panel zfc-col-bar" data-ref="barCard" aria-label="近 14 日每日消耗趋势"></section>
+          <section class="zfc-card zfc-panel zfc-col-bar" data-ref="barCard" aria-label="当日概览与创作者消耗明细"></section>
           <section class="zfc-card zfc-panel zfc-col-donut" data-ref="donutCard" aria-label="模型消耗分布"></section>
-          <section class="zfc-card zfc-panel zfc-col-acct" data-ref="acctCard" aria-label="全平台账户余额与活跃创作者"></section>
+          <section class="zfc-card zfc-panel zfc-col-acct" data-ref="acctCard" aria-label="全平台账户余额与算力池状态"></section>
         </div>
       </div>
     `;
-
-    // Shared viewport-clamped porcelain popover
-    const popover = document.createElement('div');
-    popover.className = 'zfc-popover';
-    popover.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(popover);
 
     const refs = {
       toolbarLeft: root.querySelector('[data-ref="toolbarLeft"]'),
@@ -2844,42 +3237,31 @@
       }
     });
 
-    function hidePopover() {
-      popover.style.display = 'none';
+    function shiftDateIso(dateStr, deltaDays) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ''));
+      if (!m) return dateStr;
+      const dt = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + deltaDays));
+      return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
     }
 
-    function showDayPopover(anchorEl, dateStr) {
-      if (!anchorEl || !dateStr) return;
-      const d = (state.data.days && state.data.days[dateStr]) || findTrendDayFallback(dateStr);
-      const cost = toNum(d?.cost_usd, 0);
-      const saved = toNum(d?.saved_usd, 0);
-      const users = toNum(d?.active_user_count, 0);
-      const tasks = toNum(d?.task_count, 0);
-
-      popover.innerHTML = `
-        <div class="zfc-popover-date">
-          <span>${esc(dateStr)}</span>
-          <span style="color:#2563EB;font-weight:600;">${esc(dateStr === state.data.today ? '今日' : '点击下钻')}</span>
-        </div>
-        <div class="zfc-popover-grid">
-          <span>耗资 <strong>${esc(fmtUsdExact(cost, 4))}</strong></span>
-          <span>已省 <strong style="color:#059669;">${esc(fmtUsdExact(saved, 2))}</strong></span>
-          <span>活跃 <strong>${esc(fmtInt(users))} 人</strong></span>
-          <span>任务 <strong>${esc(fmtInt(tasks))} 次</strong></span>
-        </div>
-      `;
-      popover.style.display = 'block';
-
-      const ar = anchorEl.getBoundingClientRect();
-      const pr = popover.getBoundingClientRect();
-      const vw = window.innerWidth;
-      const left = clamp(ar.left + ar.width / 2 - pr.width / 2, 8, Math.max(8, vw - pr.width - 8));
-      let top = ar.top - pr.height - 8;
-      if (top < 8) {
-        top = Math.min(window.innerHeight - pr.height - 8, ar.bottom + 8);
+    function pickBestDefaultDay(data) {
+      if (!data || !data.days) return '';
+      const monthPrefix = `${data.month}-`;
+      const td = String(data.today || '');
+      if (td.startsWith(monthPrefix)) {
+        const tdRec = data.days[td];
+        if (tdRec && (toNum(tdRec.task_count, 0) > 0 || toNum(tdRec.cost_usd, 0) > 0)) {
+          return td;
+        }
       }
-      popover.style.left = `${Math.round(left)}px`;
-      popover.style.top = `${Math.round(top)}px`;
+      const activeDates = Object.keys(data.days)
+        .filter((ds) => ds.startsWith(monthPrefix))
+        .filter((ds) => {
+          const r = data.days[ds];
+          return r && (toNum(r.task_count, 0) > 0 || toNum(r.cost_usd, 0) > 0);
+        })
+        .sort();
+      return activeDates.length > 0 ? activeDates[activeDates.length - 1] : '';
     }
 
     function findTrendDayFallback(dateStr) {
@@ -2905,21 +3287,20 @@
     }
 
     function resetToFullMonth() {
+      state.hasUserPickedScope = true;
       state.scopeMode = 'month';
       state.selectedDate = '';
       state.rangeStart = '';
       state.rangeEnd = '';
       state.rangeSelectArmed = false;
       state.rangePendingStart = '';
-      hidePopover();
+      state.expandedUsername = '';
       renderAll();
     }
 
     function handleDateSelection(dateStr, shiftKey = false) {
       if (!dateStr) return;
-      hidePopover();
-
-      // If user clicked an out-of-month date while not doing a range select, switch to that month & drill in
+      state.hasUserPickedScope = true;
       const clickedMonth = dateStr.slice(0, 7);
 
       // 1. Shift+Click range selection (desktop quick range)
@@ -2932,6 +3313,7 @@
           state.selectedDate = dateStr;
           state.rangeSelectArmed = false;
           state.rangePendingStart = '';
+          if (state.wbTab === 'calls') ensureCallsLoaded(computeActiveScopeView(state.data, state), '');
           renderAll();
           return;
         }
@@ -2959,6 +3341,7 @@
           state.rangeEnd = b;
           state.selectedDate = b;
         }
+        if (state.wbTab === 'calls') ensureCallsLoaded(computeActiveScopeView(state.data, state), '');
         renderAll();
         return;
       }
@@ -2969,7 +3352,7 @@
         return;
       }
 
-      // 4. Drill into Single Day (switching month if clicked an adjacent-month cell/bar)
+      // 4. Drill into Single Day (switching month if clicked an adjacent-month cell)
       state.scopeMode = 'day';
       state.selectedDate = dateStr;
       state.rangeStart = '';
@@ -2979,7 +3362,52 @@
         fetchTelemetry();
         return;
       }
+      if (state.expandedUsername) {
+        ensureCallsLoaded(computeActiveScopeView(state.data, state), state.expandedUsername);
+      } else if (state.wbTab === 'calls') {
+        ensureCallsLoaded(computeActiveScopeView(state.data, state), '');
+      }
       renderAll();
+    }
+
+    async function ensureCallsLoaded(scope, targetUsername = '') {
+      if (isAdminGateLocked() || !scope || !scope.startDate) return;
+      const effUser = targetUsername || state.usernameFilter || '';
+      const cacheKey = `${scope.startDate}..${scope.endDate}::${effUser.toLowerCase()}`;
+      if (state.callsCache.has(cacheKey) || state.callsLoadingKey === cacheKey) return;
+
+      state.callsLoadingKey = cacheKey;
+      renderDayWorkbenchCard(scope);
+
+      const qs = new URLSearchParams({
+        date: scope.startDate,
+        end_date: scope.endDate,
+        limit: targetUsername ? '30' : '60'
+      });
+      if (effUser) qs.set('username', effUser);
+
+      const token = readSavedAdminToken();
+      const headers = { Accept: 'application/json' };
+      if (token) headers['X-ZFilm-Admin'] = token;
+
+      try {
+        const resp = await fetch(`/admin-api/calendar-day-calls?${qs.toString()}`, {
+          method: 'GET',
+          credentials: 'same-origin',
+          headers
+        });
+        if (resp.ok) {
+          const json = await resp.json();
+          state.callsCache.set(cacheKey, Array.isArray(json.calls) ? json.calls : []);
+        } else {
+          state.callsCache.set(cacheKey, []);
+        }
+      } catch (_) {
+        state.callsCache.set(cacheKey, []);
+      } finally {
+        if (state.callsLoadingKey === cacheKey) state.callsLoadingKey = '';
+        renderDayWorkbenchCard(computeActiveScopeView(state.data, state));
+      }
     }
 
     /* ------------------------------------------------------------------------
@@ -2989,9 +3417,17 @@
       const chips = [];
       if (state.usernameFilter) {
         chips.push(`
-          <button type="button" class="zfc-chip-btn zfc-chip-btn--user" data-act="clear-user" title="清除创作者筛选，恢复全站视角">
-            <span>@${esc(state.usernameFilter)}</span>
-            <span aria-hidden="true">✕ 查看全站</span>
+          <button type="button" class="zfc-chip-btn zfc-chip-btn--user" data-act="clear-user" title="清除创作者轨迹筛选，恢复全站视角">
+            <span>📅 @${esc(state.usernameFilter)} 个人月历</span>
+            <span aria-hidden="true">✕ 全站</span>
+          </button>
+        `);
+      }
+      if (state.selectedModelLabel) {
+        chips.push(`
+          <button type="button" class="zfc-chip-btn" data-act="clear-model" title="清除模型过滤">
+            <span>模型: ${esc(state.selectedModelLabel)}</span>
+            <span aria-hidden="true">✕</span>
           </button>
         `);
       }
@@ -2999,7 +3435,7 @@
         chips.push(`
           <button type="button" class="zfc-chip-btn" data-act="back-month">
             <span aria-hidden="true">↺</span>
-            <span>返回整月总览</span>
+            <span>切换整月汇总</span>
           </button>
         `);
       }
@@ -3026,10 +3462,9 @@
         : `<span style="font-size:12px;color:#94A3B8;">峰值待产生调用后记录</span>`;
 
       const card1Foot = scope.mode === 'month'
-        ? `<button type="button" class="zfc-kpi-foot-btn" data-act="toggle-detail-list"><span>分日账单明细</span><span aria-hidden="true">›</span></button>`
-        : `<button type="button" class="zfc-kpi-foot-btn" data-act="back-month" style="color:#165DFF;"><span>↺ 返回整月总览</span></button>`;
+        ? `<button type="button" class="zfc-kpi-foot-btn" data-act="jump-latest-day"><span>查看最近活跃日明细</span><span aria-hidden="true">›</span></button>`
+        : `<button type="button" class="zfc-kpi-foot-btn" data-act="back-month" style="color:#165DFF;"><span>↺ 切换整月汇总 (${esc(fmtUsdHero(scope.monthTotalCostUsd))})</span></button>`;
 
-      // Top 2 latency models mini bars for Card 5 (1:1 1924102c.png)
       const latModels = scope.topLatencyModels && scope.topLatencyModels.length
         ? scope.topLatencyModels
         : [
@@ -3176,6 +3611,28 @@
       `;
     }
 
+    function buildCalendarFootPreviewHtml(activeDaysCount) {
+      if (state.hoveredDatePreview) {
+        const ds = state.hoveredDatePreview;
+        const d = (state.data.days && state.data.days[ds]) || findTrendDayFallback(ds);
+        if (d) {
+          return `
+            <span style="color:#1E293B;">
+              <strong>${esc(formatMmDd(ds))}</strong> 耗资 <strong>${esc(fmtUsdHero(toNum(d.cost_usd, 0)))}</strong>
+              · 活跃 <strong>${esc(fmtInt(toNum(d.active_user_count, 0)))}</strong> 人
+              · <strong>${esc(fmtInt(toNum(d.task_count, 0)))}</strong> 次
+              ${toNum(d.saved_usd, 0) > 0 ? ` · <span style="color:#059669;">省 ${esc(fmtUsdHero(toNum(d.saved_usd, 0)))}</span>` : ''}
+            </span>
+            <span style="color:#2563EB;font-weight:600;">点击联动右侧明细 ›</span>
+          `;
+        }
+      }
+      return `
+        <span>点击日期联动右侧当日信息与用户明细 · Shift/区间框选多日</span>
+        <span>本月活跃 <strong>${esc(String(activeDaysCount))}</strong> 天</span>
+      `;
+    }
+
     function renderCalendarCard() {
       const cells = buildCalendarCells42(state.month);
       const daysMap = state.data.days || {};
@@ -3250,106 +3707,319 @@
             >${esc(rangeBtnLabel)}</button>
           </div>
           <div class="zfc-cal-nav">
-            ${state.scopeMode !== 'month' ? `<button type="button" class="zfc-step-btn" data-act="back-month" data-active="1" title="返回整月总览">整月</button>` : ''}
+            <button
+              type="button"
+              class="zfc-step-btn"
+              data-act="back-month"
+              data-active="${state.scopeMode === 'month' ? '1' : '0'}"
+              title="查看整月汇总"
+            >整月</button>
             <button type="button" class="zfc-step-btn" data-act="prev-month" aria-label="上个月" title="上个月">◀</button>
-            <button type="button" class="zfc-step-btn" data-act="jump-today" title="回到本月与今日">今</button>
+            <button type="button" class="zfc-step-btn" data-act="jump-today" title="定位到今日">今</button>
             <button type="button" class="zfc-step-btn" data-act="next-month" aria-label="下个月" title="下个月">▶</button>
           </div>
         </div>
         <div class="zfc-cal-weekdays" aria-hidden="true">${wdHtml}</div>
         <div class="zfc-cal-grid" role="grid">${cellsHtml}</div>
-        <div class="zfc-cal-foot">
-          <span>点击日期下钻单日 · Shift/区间框选多日</span>
-          <span>本月活跃 <strong>${esc(String(activeDaysCount))}</strong> 天</span>
+        <div class="zfc-cal-foot" data-ref="calFoot" data-active-days="${activeDaysCount}">
+          ${buildCalendarFootPreviewHtml(activeDaysCount)}
         </div>
       `;
     }
 
-    function renderBarChartCard() {
-      const list = Array.isArray(state.data.trend_14d) ? state.data.trend_14d : [];
-      const lens = state.lens;
-      const vals = list.map((it) => extractDayMetric(it, lens));
-      const maxVal = Math.max(0, ...vals);
-      const sumVal = vals.reduce((a, b) => a + b, 0);
-      const avgVal = list.length > 0 ? sumVal / list.length : 0;
+    function renderCallRowHtml(c, showUserBadge = true) {
+      const timeTxt = c.date && state.scopeMode !== 'day'
+        ? `${formatMmDd(c.date)} ${c.time_hms || ''}`.trim()
+        : (c.time_hms || c.ts_u8 || '--');
+      const uname = String(c.username || '').trim();
+      const previewTxt = c.preview || c.route || c.mode || '在线创作请求';
+      const isFree = /日免|\$0|free/i.test(String(c.model_tag || '') + ' ' + String(c.model_label || ''));
+      const statusDot = c.ok === false
+        ? `<span style="color:#DC2626;font-weight:700;">异常 ${esc(String(c.http_status || ''))}</span>`
+        : '';
+      return `
+        <button
+          type="button"
+          class="zfc-call-row"
+          data-open-log-id="${esc(String(c.id))}"
+          title="点击打开请求 #${esc(String(c.id))} 完整输入/推演/输出审计抽屉"
+        >
+          <span class="zfc-call-time">${esc(timeTxt)}</span>
+          <span class="zfc-call-mid">
+            ${showUserBadge && uname ? `<strong style="color:#1E40AF;white-space:nowrap;">@${esc(uname)}</strong>` : ''}
+            <span class="zfc-legend-tag ${isFree ? 'zfc-legend-tag--free' : ''}">${esc(c.model_label || c.model || '模型')}</span>
+            ${statusDot}
+            <span class="zfc-call-preview">${esc(previewTxt)}</span>
+          </span>
+          <span class="zfc-call-right">
+            ${toNum(c.tokens, 0) > 0 ? `<span>${esc(fmtTokensShort(c.tokens))}</span>` : ''}
+            ${toNum(c.elapsed_sec, 0) > 0 ? `<span>${esc(fmtElapsed(c.elapsed_sec))}</span>` : ''}
+            <strong>${esc(toNum(c.cost_usd, 0) > 0 ? fmtUsdExact(c.cost_usd, 4) : '$0.00')}</strong>
+            <span style="color:#2563EB;">›</span>
+          </span>
+        </button>
+      `;
+    }
 
-      let footSummaryHtml = '';
-      if (lens === 'users') {
-        footSummaryHtml = `<span>近 14 日累计活跃 <strong>${esc(fmtInt(sumVal))} 人次</strong> · 日均 <strong>${esc(avgVal.toFixed(1))} 人</strong></span>`;
-      } else if (lens === 'tasks') {
-        footSummaryHtml = `<span>近 14 日累计调用 <strong>${esc(fmtInt(sumVal))} 次</strong> · 日均 <strong>${esc(avgVal.toFixed(1))} 次</strong></span>`;
-      } else if (lens === 'saved') {
-        footSummaryHtml = `<span>近 14 日累计省流 <strong>${esc(fmtUsdHero(sumVal))}</strong> · 日均 <strong>${esc(fmtUsdExact(avgVal, 3))}</strong></span>`;
+    function renderDayWorkbenchCard(scope) {
+      const pk = state.data.period_kpis || {};
+      const rawUsers = Array.isArray(scope.users) ? scope.users : [];
+
+      // Filter users by selected Donut model if active
+      const filteredUsers = state.selectedModelLabel
+        ? rawUsers.filter((u) => {
+            if (String(u.top_model || '') === state.selectedModelLabel) return true;
+            return Array.isArray(u.models) && u.models.some((m) => String(m.label || '') === state.selectedModelLabel);
+          })
+        : rawUsers.slice();
+
+      // Sort users according to userSort ('cost' | 'tasks' | 'tokens')
+      filteredUsers.sort((a, b) => {
+        if (state.userSort === 'tasks') return (toNum(b.task_count, 0) - toNum(a.task_count, 0)) || (toNum(b.cost_usd, 0) - toNum(a.cost_usd, 0));
+        if (state.userSort === 'tokens') return (toNum(b.tokens, 0) - toNum(a.tokens, 0)) || (toNum(b.cost_usd, 0) - toNum(a.cost_usd, 0));
+        return (toNum(b.cost_usd, 0) - toNum(a.cost_usd, 0)) || (toNum(b.task_count, 0) - toNum(a.task_count, 0));
+      });
+
+      // Header quick navigation buttons
+      const navBtns = [];
+      if (scope.mode === 'day' && state.selectedDate) {
+        navBtns.push(`<button type="button" class="zfc-step-btn" data-act="step-day" data-delta="-1" title="前一天">◀ 前一日</button>`);
+        if (state.selectedDate !== state.data.today) {
+          navBtns.push(`<button type="button" class="zfc-step-btn" data-act="step-day" data-delta="1" title="后一天">后一日 ▶</button>`);
+        }
+        if (pk.peak_full_date && pk.peak_full_date !== state.selectedDate && toNum(pk.peak_cost_usd, 0) > 0) {
+          navBtns.push(`<button type="button" class="zfc-step-btn" data-act="jump-peak" data-date="${esc(pk.peak_full_date)}" title="跳转到本月峰值日">★ 峰值 ${esc(pk.peak_date || formatMmDd(pk.peak_full_date))}</button>`);
+        }
+        navBtns.push(`<button type="button" class="zfc-step-btn" data-act="back-month" title="切换到整月全员汇总">整月汇总</button>`);
       } else {
-        footSummaryHtml = `<span>近 14 日累计 <strong>${esc(fmtUsdHero(sumVal))}</strong> · 日均 <strong>${esc(fmtUsdExact(avgVal, 2))}</strong></span>`;
+        const latestDay = pickBestDefaultDay(state.data);
+        if (latestDay) {
+          navBtns.push(`<button type="button" class="zfc-step-btn" data-act="jump-peak" data-date="${esc(latestDay)}">最近活跃 ${esc(formatMmDd(latestDay))}</button>`);
+        }
+        if (pk.peak_full_date && pk.peak_full_date !== latestDay && toNum(pk.peak_cost_usd, 0) > 0) {
+          navBtns.push(`<button type="button" class="zfc-step-btn" data-act="jump-peak" data-date="${esc(pk.peak_full_date)}">★ 峰值 ${esc(pk.peak_date || formatMmDd(pk.peak_full_date))}</button>`);
+        }
       }
 
-      let bodyHtml = '';
-      if (state.trendView === 'bars') {
-        const colsHtml = list.map((it, idx) => {
-          const v = vals[idx];
-          const pct = maxVal > 0 && v > 0 ? clamp((v / maxVal) * 94, 8, 96) : 3;
-          const isSelected = isDateSelectedEndpoint(it.date) || isDateInActiveRange(it.date);
-          const mmdd = it.mmdd || formatMmDd(it.date);
-          return `
-            <button
-              type="button"
-              class="zfc-bar-col"
-              data-bar-date="${esc(it.date)}"
-              data-selected="${isSelected ? '1' : '0'}"
-              data-zero="${v <= 0 ? '1' : '0'}"
-              data-lens="${esc(lens)}"
-              aria-label="${esc(it.date)}"
-            >
-              <span class="zfc-bar-track">
-                <span class="zfc-bar-fill" style="height:${pct.toFixed(1)}%;"></span>
-              </span>
-              <span class="zfc-bar-date">${esc(mmdd)}</span>
-            </button>
-          `;
-        }).join('');
-        bodyHtml = `<div class="zfc-bars-stage">${colsHtml}</div>`;
+      // 4-Metric Day/Scope Snapshot Strip
+      const stripHtml = `
+        <div class="zfc-day-strip">
+          <div class="zfc-day-metric">
+            <div class="zfc-day-metric-lbl">${esc(scope.mode === 'day' ? '当日耗资构成' : (scope.mode === 'range' ? '区间耗资构成' : '全月耗资构成'))}</div>
+            <div class="zfc-day-metric-val" style="color:#165DFF;">${esc(fmtUsdHero(scope.costUsd))}</div>
+            <div class="zfc-day-metric-sub">对话 ${esc(fmtUsdHero(scope.textCostUsd))} · 生图 ${esc(fmtUsdHero(scope.imageCostUsd))}</div>
+          </div>
+          <div class="zfc-day-metric">
+            <div class="zfc-day-metric-lbl">任务与成功率</div>
+            <div class="zfc-day-metric-val">${esc(fmtInt(scope.taskCount))} <span style="font-size:12px;font-weight:600;color:#475569;">次</span></div>
+            <div class="zfc-day-metric-sub">成功 ${esc(fmtInt(scope.okTasks))} · 异常 ${esc(fmtInt(scope.errTasks))} (${esc(scope.successRatePct.toFixed(1))}%)</div>
+          </div>
+          <div class="zfc-day-metric">
+            <div class="zfc-day-metric-lbl">Token 与免费省流</div>
+            <div class="zfc-day-metric-val">${esc(fmtTokensShort(scope.totalTokens))}</div>
+            <div class="zfc-day-metric-sub" style="color:#059669;font-weight:600;">日免+缓存省 ${esc(fmtUsdHero(scope.savedUsd))}</div>
+          </div>
+          <div class="zfc-day-metric">
+            <div class="zfc-day-metric-lbl">活跃创作者与耗时</div>
+            <div class="zfc-day-metric-val">${esc(fmtInt(scope.activeUsersCount))} <span style="font-size:12px;font-weight:600;color:#475569;">人</span></div>
+            <div class="zfc-day-metric-sub">均耗 ${esc(fmtElapsed(scope.avgElapsedSec))}${scope.avgTtftMs > 0 ? ` · TTFT ${Math.round(scope.avgTtftMs)}ms` : ''}</div>
+          </div>
+        </div>
+      `;
+
+      // Main Body: either Interactive Expandable User Detail Cards OR Chronological Day Call Stream
+      let mainBodyHtml = '';
+      if (state.wbTab === 'calls') {
+        const effUser = state.usernameFilter || '';
+        const cacheKey = `${scope.startDate}..${scope.endDate}::${effUser.toLowerCase()}`;
+        const cachedCalls = state.callsCache.get(cacheKey);
+        if (!cachedCalls && state.callsLoadingKey === cacheKey) {
+          mainBodyHtml = `<div class="zfc-empty-note">正在载入该日期范围的逐笔调用明细…</div>`;
+        } else {
+          let calls = Array.isArray(cachedCalls) ? cachedCalls : [];
+          if (state.selectedModelLabel) {
+            calls = calls.filter((c) => String(c.model_label || '') === state.selectedModelLabel);
+          }
+          mainBodyHtml = calls.length > 0
+            ? `<div class="zfc-wb-calls-scroll">${calls.map((c) => renderCallRowHtml(c, true)).join('')}</div>`
+            : `<div class="zfc-empty-note">当前选定范围暂无调用流水记录，可在左侧日历点选有金额标注的日期</div>`;
+        }
       } else {
-        const rowsHtml = list.slice().reverse().map((it) => {
-          const v = extractDayMetric(it, lens);
-          const pct = maxVal > 0 && v > 0 ? clamp((v / maxVal) * 100, 4, 100) : 0;
-          const isSelected = isDateSelectedEndpoint(it.date) || isDateInActiveRange(it.date);
-          return `
-            <button
-              type="button"
-              class="zfc-compact-row"
-              data-bar-date="${esc(it.date)}"
-              data-selected="${isSelected ? '1' : '0'}"
-            >
-              <strong style="color:${isSelected ? '#165DFF' : '#0F172A'};">${esc(it.mmdd || formatMmDd(it.date))}</strong>
-              <span class="zfc-compact-bar-wrap"><span class="zfc-compact-bar-fill" style="width:${pct.toFixed(1)}%;"></span></span>
-              <span style="color:#334155;white-space:nowrap;">
-                <strong>${esc(fmtUsdExact(toNum(it.cost_usd, 0), 4))}</strong>
-                <span style="color:#64748B;"> · ${esc(fmtInt(toNum(it.task_count, 0)))}次 · ${esc(fmtInt(toNum(it.active_user_count, 0)))}人</span>
-              </span>
-            </button>
-          `;
-        }).join('');
-        bodyHtml = `<div class="zfc-compact-days">${rowsHtml}</div>`;
+        const userMetricVal = (u) => {
+          if (state.userSort === 'tasks') return toNum(u.task_count, 0);
+          if (state.userSort === 'tokens') return toNum(u.tokens, 0);
+          return toNum(u.cost_usd, 0) > 0 ? toNum(u.cost_usd, 0) : toNum(u.task_count, 0) * 0.001;
+        };
+        const maxUVal = Math.max(1e-6, ...filteredUsers.map(userMetricVal));
+
+        mainBodyHtml = filteredUsers.length > 0
+          ? `<div class="zfc-wb-users-scroll" data-ref="creatorsZone">${filteredUsers.map((u) => {
+              const uname = String(u.username || '').trim();
+              const dname = String(u.display_name || '').trim();
+              const role = String(u.role || 'free').toLowerCase();
+              const uCost = toNum(u.cost_usd, 0);
+              const uSaved = toNum(u.saved_usd, 0);
+              const uTasks = toNum(u.task_count, 0);
+              const uToks = toNum(u.tokens, 0);
+              const sharePct = scope.costUsd > 0
+                ? (uCost / scope.costUsd) * 100
+                : (scope.taskCount > 0 ? (uTasks / scope.taskCount) * 100 : 0);
+              const barPct = clamp((userMetricVal(u) / maxUVal) * 100, 6, 100);
+              const monogram = (dname || uname || 'U').slice(0, 1).toUpperCase();
+              const isExpanded = state.expandedUsername.toLowerCase() === uname.toLowerCase();
+              const isTrajectoryFiltered = state.usernameFilter && state.usernameFilter.toLowerCase() === uname.toLowerCase();
+              const lastAct = String(u.last_active || '');
+              const timeBadge = scope.mode === 'day'
+                ? (lastAct.length >= 16 ? `最后活跃 ${lastAct.slice(11, 19)}` : '')
+                : (toNum(u.active_days, 0) > 0 ? `活跃 ${u.active_days} 天 · 最近 ${lastAct.slice(5, 16)}` : lastAct.slice(5, 16));
+
+              const uModels = Array.isArray(u.models) && u.models.length > 0
+                ? u.models
+                : (u.top_model ? [{ label: u.top_model, count: uTasks, cost_usd: uCost, share_pct: 100 }] : []);
+
+              const modelChipsHtml = uModels.slice(0, 3).map((m) => `
+                <span class="zfc-umodel-chip">
+                  <span>${esc(m.label)}</span>
+                  <strong>${esc(fmtInt(toNum(m.count, 0)))}次 · ${esc(toNum(m.cost_usd, 0) > 0 ? fmtUsdHero(m.cost_usd) : '$0')}</strong>
+                </span>
+              `).join('') + (uModels.length > 3 ? `<span class="zfc-umodel-chip">+${uModels.length - 3} 模型</span>` : '');
+
+              let drawerHtml = '';
+              if (isExpanded) {
+                const uCacheKey = `${scope.startDate}..${scope.endDate}::${uname.toLowerCase()}`;
+                const uCalls = state.callsCache.get(uCacheKey);
+                const isLoadingCalls = state.callsLoadingKey === uCacheKey;
+                const modelsTableHtml = uModels.map((m) => `
+                  <div class="zfc-umodel-row">
+                    <span style="font-weight:600;color:#0F172A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                      ${esc(m.label)}
+                      ${m.tag ? `<span class="zfc-legend-tag ${/日免|\$0/i.test(m.tag) ? 'zfc-legend-tag--free' : ''}" style="margin-left:4px;">${esc(m.tag)}</span>` : ''}
+                    </span>
+                    <span style="color:#475569;white-space:nowrap;">${esc(fmtInt(toNum(m.count, 0)))} 次${toNum(m.tokens, 0) > 0 ? ` · ${esc(fmtTokensShort(m.tokens))}` : ''}</span>
+                    <span style="color:#059669;white-space:nowrap;">${toNum(m.saved_usd, 0) > 0 ? `省 ${esc(fmtUsdExact(m.saved_usd, 3))}` : ''}</span>
+                    <strong style="color:#0F172A;text-align:right;white-space:nowrap;">${esc(fmtUsdExact(toNum(m.cost_usd, 0), 4))} (${Math.round(toNum(m.share_pct, 0))}%)</strong>
+                  </div>
+                `).join('');
+
+                const callsSectionHtml = isLoadingCalls
+                  ? `<div class="zfc-empty-note" style="padding:10px;">正在加载 @${esc(uname)} 的逐笔调用记录…</div>`
+                  : (Array.isArray(uCalls) && uCalls.length > 0
+                      ? `<div class="zfc-calls-list">${uCalls.map((c) => renderCallRowHtml(c, false)).join('')}</div>`
+                      : `<div class="zfc-empty-note" style="padding:8px;">暂无逐笔调用日志明细</div>`);
+
+                drawerHtml = `
+                  <div class="zfc-udrawer">
+                    <div class="zfc-udrawer-sec-title">
+                      <span>模型消耗拆解（对话 ${esc(fmtInt(toNum(u.text_count, 0)))} 次 · 生图 ${esc(fmtInt(toNum(u.image_count, 0)))} 次）</span>
+                      <span>Token 总计 ${esc(fmtTokensShort(uToks))}</span>
+                    </div>
+                    <div class="zfc-umodel-table">${modelsTableHtml}</div>
+                    <div class="zfc-udrawer-sec-title" style="margin-top:2px;">
+                      <span>最近逐笔调用流水（点击任意记录打开完整输入/输出审计抽屉）</span>
+                      <span>${Array.isArray(uCalls) ? `显示最新 ${uCalls.length} 笔` : ''}</span>
+                    </div>
+                    ${callsSectionHtml}
+                  </div>
+                `;
+              }
+
+              return `
+                <div class="zfc-ucard" data-expanded="${isExpanded ? '1' : '0'}" data-filtered="${isTrajectoryFiltered ? '1' : '0'}">
+                  <button type="button" class="zfc-ucard-head-btn" data-toggle-user="${esc(uname)}">
+                    <span class="zfc-avatar">${esc(monogram)}</span>
+                    <span class="zfc-ucard-main">
+                      <span class="zfc-ucard-row1">
+                        <span class="zfc-ucard-id">
+                          <span class="zfc-creator-handle">@${esc(uname)}${dname && dname !== uname ? ` · ${esc(dname)}` : ''}</span>
+                          <span class="zfc-creator-role">${esc(role)}</span>
+                          ${timeBadge ? `<span class="zfc-ucard-time">${esc(timeBadge)}</span>` : ''}
+                        </span>
+                        <span class="zfc-ucard-stats">
+                          <span class="zfc-ucard-substats">
+                            ${esc(fmtInt(uTasks))} 次${uToks > 0 ? ` · ${esc(fmtTokensShort(uToks))}` : ''}${uSaved > 0 ? ` · <span style="color:#059669;">省 ${esc(fmtUsdHero(uSaved))}</span>` : ''}
+                          </span>
+                          <span class="zfc-ucard-usd">${esc(fmtUsdExact(uCost, 3))}</span>
+                          <span class="zfc-ucard-share">${sharePct.toFixed(0)}%</span>
+                        </span>
+                      </span>
+                      <span class="zfc-creator-bar">
+                        <span class="zfc-creator-bar-fill" style="width:${barPct.toFixed(1)}%;"></span>
+                      </span>
+                    </span>
+                  </button>
+                  <div class="zfc-ucard-foot">
+                    <div class="zfc-ucard-models">${modelChipsHtml}</div>
+                    <div class="zfc-ucard-actions">
+                      <button type="button" class="zfc-mini-act-btn" data-toggle-user="${esc(uname)}" data-active="${isExpanded ? '1' : '0'}">
+                        ${isExpanded ? '收起明细 ▴' : '调用明细 ▾'}
+                      </button>
+                      <button
+                        type="button"
+                        class="zfc-mini-act-btn"
+                        data-creator-filter="${esc(uname)}"
+                        data-active="${isTrajectoryFiltered ? '1' : '0'}"
+                        title="在左侧月历单独高亮 @${esc(uname)} 的每日消耗轨迹"
+                      >${isTrajectoryFiltered ? '✓ 个人月历中' : '📅 TA的月历'}</button>
+                      <button
+                        type="button"
+                        class="zfc-mini-act-btn"
+                        data-creator-inspect="${esc(uname)}"
+                        title="打开 @${esc(uname)} 的权限、配额与密码抽屉"
+                      >权限 ›</button>
+                    </div>
+                  </div>
+                  ${drawerHtml}
+                </div>
+              `;
+            }).join('')}</div>`
+          : `<div class="zfc-empty-note" data-ref="creatorsZone">${
+              state.selectedModelLabel
+                ? `当前日期下没有使用「${esc(state.selectedModelLabel)}」的创作者`
+                : '该日暂无用户调用记录，请在左侧日历点击标有金额的活跃日期'
+            }</div>`;
       }
 
       refs.barCard.innerHTML = `
-        <div class="zfc-panel-head">
-          <div class="zfc-panel-title-wrap">
-            <h3 class="zfc-panel-title">${esc(getTrendTitle(lens))}</h3>
+        <div class="zfc-panel-head" style="margin-bottom:11px;">
+          <div class="zfc-panel-title-wrap" style="flex-wrap:wrap;">
+            <h3 class="zfc-panel-title">${esc(scope.workbenchTitle)}</h3>
+            <span class="zfc-wb-badge ${scope.isPeakBadge ? 'zfc-wb-badge--peak' : ''}">${esc(scope.workbenchBadge)}</span>
           </div>
-          <div style="display:flex;align-items:center;gap:10px;">
-            <div class="zfc-pill-toggle" role="group" aria-label="近 14 日视图模式">
-              <button type="button" class="zfc-pill-toggle-btn" data-trend-view="bars" aria-pressed="${state.trendView === 'bars' ? 'true' : 'false'}">图表</button>
-              <button type="button" class="zfc-pill-toggle-btn" data-trend-view="list" aria-pressed="${state.trendView === 'list' ? 'true' : 'false'}">紧凑明细</button>
-            </div>
-            ${state.scopeMode !== 'month' ? `<button type="button" class="zfc-kpi-head-link" data-act="back-month">整月总览 ↺</button>` : ''}
+          <div class="zfc-wb-nav">${navBtns.join('')}</div>
+        </div>
+
+        ${stripHtml}
+
+        <div class="zfc-wb-subbar">
+          <div class="zfc-pill-toggle" role="group" aria-label="用户明细与调用流水切换">
+            <button type="button" class="zfc-pill-toggle-btn" data-wb-tab="users" aria-pressed="${state.wbTab === 'users' ? 'true' : 'false'}">
+              👥 用户消耗明细 (${esc(String(filteredUsers.length))})
+            </button>
+            <button type="button" class="zfc-pill-toggle-btn" data-wb-tab="calls" aria-pressed="${state.wbTab === 'calls' ? 'true' : 'false'}">
+              🕒 逐笔调用流水 (${esc(fmtInt(scope.taskCount))})
+            </button>
+          </div>
+          <div class="zfc-wb-subbar-right">
+            ${state.selectedModelLabel
+              ? `<button type="button" class="zfc-chip-btn" data-act="clear-model" style="height:25px;font-size:11px;">模型: ${esc(state.selectedModelLabel)} ✕</button>`
+              : ''}
+            ${state.wbTab === 'users' ? `
+              <div class="zfc-pill-toggle" role="group" aria-label="用户明细排序">
+                <button type="button" class="zfc-pill-toggle-btn" data-user-sort="cost" aria-pressed="${state.userSort === 'cost' ? 'true' : 'false'}">按耗资</button>
+                <button type="button" class="zfc-pill-toggle-btn" data-user-sort="tasks" aria-pressed="${state.userSort === 'tasks' ? 'true' : 'false'}">按次数</button>
+                <button type="button" class="zfc-pill-toggle-btn" data-user-sort="tokens" aria-pressed="${state.userSort === 'tokens' ? 'true' : 'false'}">按Token</button>
+              </div>
+            ` : ''}
           </div>
         </div>
-        ${bodyHtml}
+
+        ${mainBodyHtml}
+
         <div class="zfc-bars-foot">
-          ${footSummaryHtml}
-          <span style="font-size:11.5px;">点击柱体联动日历单日明细</span>
+          <span>轻点任意创作者展开分模型账单与逐笔调用 · 点「📅 TA的月历」联动左表个人轨迹</span>
+          ${state.usernameFilter
+            ? `<button type="button" class="zfc-kpi-head-link" data-act="clear-user">✕ 退出 @${esc(state.usernameFilter)} 个人筛选</button>`
+            : `<span>共 <strong>${esc(String(filteredUsers.length))}</strong> 位活跃创作者</span>`}
         </div>
       `;
     }
@@ -3358,7 +4028,6 @@
       const rawModels = Array.isArray(scope.models) ? scope.models : [];
       const totalModelCount = rawModels.length;
 
-      // Group into top 4 + aggregated "其他 K 个模型" just like 1924102c.png
       let displayModels = [];
       if (rawModels.length <= 5) {
         displayModels = rawModels.map((m, idx) => ({ ...m, color: DONUT_PALETTE[idx % DONUT_PALETTE.length] }));
@@ -3394,7 +4063,6 @@
       });
       const totalSliceVal = sliceValues.reduce((a, b) => a + b, 0);
 
-      // SVG Donut geometry
       const R = 66;
       const CIRC = 2 * Math.PI * R;
       const nonZeroCount = sliceValues.filter((v) => v > 0).length;
@@ -3413,7 +4081,8 @@
           const dashArray = `${segLen.toFixed(2)} ${(CIRC - segLen).toFixed(2)}`;
           const dashOffset = (-offsetAcc).toFixed(2);
           offsetAcc += frac * CIRC;
-          const isHovered = state.hoveredModelIdx === idx;
+          const isSelectedModel = state.selectedModelLabel && state.selectedModelLabel === m.label;
+          const isHovered = state.hoveredModelIdx === idx || isSelectedModel;
           circlesSvg.push(`
             <circle
               class="zfc-donut-seg"
@@ -3421,19 +4090,22 @@
               cy="90"
               r="${R}"
               stroke="${m.color}"
-              stroke-width="${isHovered ? '23.5' : '20'}"
+              stroke-width="${isHovered ? '24' : '20'}"
               stroke-dasharray="${dashArray}"
               stroke-dashoffset="${dashOffset}"
               data-donut-idx="${idx}"
+              data-donut-label="${esc(m.model === '__others__' ? '' : m.label)}"
               data-active="${isHovered ? '1' : '0'}"
             />
           `);
         });
       }
 
-      const activeSlice = state.hoveredModelIdx >= 0 && displayModels[state.hoveredModelIdx]
-        ? displayModels[state.hoveredModelIdx]
-        : null;
+      const selectedIdx = state.selectedModelLabel
+        ? displayModels.findIndex((m) => m.label === state.selectedModelLabel)
+        : -1;
+      const focusIdx = state.hoveredModelIdx >= 0 ? state.hoveredModelIdx : selectedIdx;
+      const activeSlice = focusIdx >= 0 && displayModels[focusIdx] ? displayModels[focusIdx] : null;
 
       const centerKicker = activeSlice
         ? activeSlice.label
@@ -3453,6 +4125,7 @@
               : Math.round(toNum(m.share_pct, 0));
             const tag = String(m.tag || '');
             const isFree = /日免|\$0|free/i.test(tag + ' ' + m.label);
+            const isActiveRow = state.hoveredModelIdx === idx || (state.selectedModelLabel && state.selectedModelLabel === m.label);
             const rightUsd = useSavedMetric
               ? `省 ${fmtUsdExact(toNum(m.saved_usd, 0), 3)}`
               : (toNum(m.cost_usd, 0) > 0
@@ -3463,7 +4136,9 @@
                 type="button"
                 class="zfc-legend-row"
                 data-donut-idx="${idx}"
-                data-active="${state.hoveredModelIdx === idx ? '1' : '0'}"
+                data-donut-label="${esc(m.model === '__others__' ? '' : m.label)}"
+                data-active="${isActiveRow ? '1' : '0'}"
+                title="点击在右上用户明细中筛选使用该模型的创作者"
               >
                 <span class="zfc-legend-left">
                   <span class="zfc-legend-dot" style="background:${m.color};"></span>
@@ -3482,7 +4157,9 @@
       refs.donutCard.innerHTML = `
         <div class="zfc-panel-head">
           <h3 class="zfc-panel-title">${esc(scope.donutTitle)}</h3>
-          <span style="font-size:12px;color:#64748B;">多通道智能路由 · USD</span>
+          ${state.selectedModelLabel
+            ? `<button type="button" class="zfc-kpi-head-link" data-act="clear-model">✕ 取消模型过滤</button>`
+            : `<span style="font-size:12px;color:#64748B;">点击模型联动筛选创作者</span>`}
         </div>
         <div class="zfc-donut-body">
           <div class="zfc-donut-stage">
@@ -3500,76 +4177,32 @@
       `;
     }
 
-    function renderAccountAndCreatorsCard(scope) {
+    function renderAccountBalanceCard() {
       const ab = state.data.account_balance || {};
       const totalRem = Math.max(0, toNum(ab.total_remaining_usd, 0));
       const oaiRem = Math.max(0, toNum(ab.openai_remaining_usd, 0));
+      const oaiBud = Math.max(oaiRem, toNum(ab.openai_budget_usd, 100));
+      const oaiPct = oaiBud > 0 ? clamp((oaiRem / oaiBud) * 100, 0, 100) : 0;
+
       const anthRem = Math.max(0, toNum(ab.anthropic_remaining_usd, 0));
+      const anthBud = Math.max(anthRem, toNum(ab.anthropic_budget_usd, 100));
+      const anthPct = anthBud > 0 ? clamp((anthRem / anthBud) * 100, 0, 100) : 0;
+
       const freeUsed = Math.max(0, toNum(ab.daily_free_used_tokens, 0));
       const freeLimit = Math.max(1, toNum(ab.daily_free_limit_tokens, 11_000_000));
-      const freeRemPct = clamp(100 - (freeUsed / freeLimit) * 100, 0, 100);
+      const freeRemTokens = Math.max(0, freeLimit - freeUsed);
+      const freeRemPct = clamp((freeRemTokens / freeLimit) * 100, 0, 100);
+      const freeSavedToday = Math.max(0, toNum(ab.daily_free_saved_today_usd, 0));
       const maintOn = Boolean(ab.maintenance_active);
 
-      const users = Array.isArray(scope.users) ? scope.users : [];
-      const creatorMetric = (u) => {
-        if (state.lens === 'tasks' || state.lens === 'users') return toNum(u.task_count, 0);
-        if (state.lens === 'saved') return toNum(u.saved_usd, 0);
-        return toNum(u.cost_usd, 0) > 0 ? toNum(u.cost_usd, 0) : toNum(u.task_count, 0) * 0.001;
-      };
-      const maxCreatorVal = Math.max(1e-6, ...users.map(creatorMetric));
-
-      const creatorsHtml = users.length > 0
-        ? users.slice(0, 12).map((u) => {
-            const uname = String(u.username || '').trim();
-            const dname = String(u.display_name || '').trim();
-            const role = String(u.role || 'free').toLowerCase();
-            const isActiveFilter = state.usernameFilter && state.usernameFilter.toLowerCase() === uname.toLowerCase();
-            const barPct = clamp((creatorMetric(u) / maxCreatorVal) * 100, 8, 100);
-            const monogram = (dname || uname || 'U').slice(0, 1).toUpperCase();
-            return `
-              <div class="zfc-creator-item" data-active="${isActiveFilter ? '1' : '0'}">
-                <button
-                  type="button"
-                  class="zfc-creator-main-btn"
-                  data-creator-filter="${esc(uname)}"
-                  title="点击查看 @${esc(uname)} 的个人日历轨迹（再次点击恢复全站）"
-                >
-                  <span class="zfc-avatar">${esc(monogram)}</span>
-                  <span class="zfc-creator-info">
-                    <span class="zfc-creator-top">
-                      <span class="zfc-creator-handle">
-                        @${esc(uname)}${dname && dname !== uname ? ` · ${esc(dname)}` : ''}
-                        <span class="zfc-creator-role">${esc(role)}</span>
-                      </span>
-                      <span class="zfc-creator-metrics">
-                        ${esc(fmtInt(toNum(u.task_count, 0)))} 次 · <strong>${esc(fmtUsdExact(toNum(u.cost_usd, 0), 3))}</strong>
-                      </span>
-                    </span>
-                    <span class="zfc-creator-bar">
-                      <span class="zfc-creator-bar-fill" style="width:${barPct.toFixed(1)}%;"></span>
-                    </span>
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  class="zfc-creator-space-btn"
-                  data-creator-inspect="${esc(uname)}"
-                  title="打开 @${esc(uname)} 的权限与配额空间"
-                >用户空间 ›</button>
-              </div>
-            `;
-          }).join('')
-        : `<div class="zfc-empty-note">当前范围暂无活跃创作者记录</div>`;
-
       refs.acctCard.innerHTML = `
-        <!-- Top: 全平台账户余额 (1:1 1924102c.png bottom-right) -->
         <div class="zfc-panel-head" style="margin-bottom:10px;">
-          <h3 class="zfc-panel-title">全平台账户余额</h3>
+          <h3 class="zfc-panel-title">全平台账户余额与算力池</h3>
           <span class="zfc-acct-status-pill ${maintOn ? 'zfc-acct-status-pill--maint' : ''}">
             ${maintOn ? '● 维护熔断保护中' : '● 算力池健康在线'}
           </span>
         </div>
-        <div class="zfc-acct-well">
+        <div class="zfc-acct-well" style="margin-bottom:4px;">
           <div class="zfc-acct-hero-row">
             <span class="zfc-acct-balance">${esc(fmtUsdExact(totalRem, 2))}</span>
             <span style="font-size:11.5px;color:#64748B;">可用总额度 · USD</span>
@@ -3581,21 +4214,37 @@
             ${ab.openlux_backup_unlimited !== false ? `<span class="zfc-micro-pill">OpenLux <strong>备用无限额</strong></span>` : ''}
           </div>
         </div>
+
+        <div class="zfc-pool-stack">
+          <div class="zfc-pool-item">
+            <div class="zfc-pool-top">
+              <span class="zfc-pool-name">OpenAI 旗舰池 <span class="zfc-legend-tag">Astra 6.3 / Sol 6.2</span></span>
+              <span class="zfc-pool-val">${esc(fmtUsdExact(oaiRem, 2))} <span>/ ${esc(fmtUsdExact(oaiBud, 2))}</span></span>
+            </div>
+            <span class="zfc-pool-track"><span class="zfc-pool-fill" style="width:${oaiPct.toFixed(1)}%;"></span></span>
+          </div>
+
+          <div class="zfc-pool-item">
+            <div class="zfc-pool-top">
+              <span class="zfc-pool-name">Anthropic 联席池 <span class="zfc-legend-tag">Opus 5.5 / Sonnet 5.5</span></span>
+              <span class="zfc-pool-val">${esc(fmtUsdExact(anthRem, 2))} <span>/ ${esc(fmtUsdExact(anthBud, 2))}</span></span>
+            </div>
+            <span class="zfc-pool-track"><span class="zfc-pool-fill" style="width:${anthPct.toFixed(1)}%;"></span></span>
+          </div>
+
+          <div class="zfc-pool-item">
+            <div class="zfc-pool-top">
+              <span class="zfc-pool-name">OpenAI 每日免费池 <span class="zfc-legend-tag zfc-legend-tag--free">L1 10M + L2 1M · $0</span></span>
+              <span class="zfc-pool-val" style="color:#059669;">余 ${esc(fmtTokensShort(freeRemTokens))} <span>(${freeRemPct.toFixed(0)}%${freeSavedToday > 0 ? ` · 今日已省 ${fmtUsdHero(freeSavedToday)}` : ''})</span></span>
+            </div>
+            <span class="zfc-pool-track"><span class="zfc-pool-fill zfc-pool-fill--emerald" style="width:${freeRemPct.toFixed(1)}%;"></span></span>
+          </div>
+        </div>
+
         <button type="button" class="zfc-dark-cta" id="zfCalOpenQuotaModalBtn" data-act="open-quota-modal">
           <span>查看与校准账户额度</span>
           <span aria-hidden="true">↗</span>
         </button>
-
-        <!-- Bottom: 当日 / 本月活跃创作者热度榜 (Zero Forms!) -->
-        <div class="zfc-creators-zone" data-ref="creatorsZone">
-          <div class="zfc-creators-head">
-            <span class="zfc-creators-title">${esc(scope.creatorsTitle)}</span>
-            ${state.usernameFilter
-              ? `<button type="button" class="zfc-kpi-head-link" data-act="clear-user">✕ 清除 @${esc(state.usernameFilter)}</button>`
-              : `<span class="zfc-creators-hint">点击创作者筛选个人轨迹</span>`}
-          </div>
-          <div class="zfc-creators-list">${creatorsHtml}</div>
-        </div>
       `;
     }
 
@@ -3605,9 +4254,9 @@
       renderToolbarLeft(scope);
       renderKpiRow(scope);
       renderCalendarCard();
-      renderBarChartCard();
+      renderDayWorkbenchCard(scope);
       renderDonutCard(scope);
-      renderAccountAndCreatorsCard(scope);
+      renderAccountBalanceCard();
     }
 
     /* ------------------------------------------------------------------------
@@ -3623,25 +4272,57 @@
         return;
       }
 
-      // 14-Day Bar or Compact Row
-      if (target.dataset.barDate) {
-        handleDateSelection(target.dataset.barDate, e.shiftKey);
+      // Expand / Collapse Per-User Inline Model & Call Breakdown
+      if (target.dataset.toggleUser) {
+        const uname = target.dataset.toggleUser;
+        const willOpen = state.expandedUsername.toLowerCase() !== uname.toLowerCase();
+        state.expandedUsername = willOpen ? uname : '';
+        const scope = computeActiveScopeView(state.data, state);
+        if (willOpen) {
+          ensureCallsLoaded(scope, uname);
+        }
+        renderDayWorkbenchCard(scope);
         return;
       }
 
-      // Trend Chart | Compact Detail toggle
-      if (target.dataset.trendView) {
-        state.trendView = target.dataset.trendView;
-        hidePopover();
-        renderBarChartCard();
+      // Open Individual Request Audit Drawer (#logDrawer)
+      if (target.dataset.openLogId) {
+        const logId = Number(target.dataset.openLogId);
+        if (Number.isFinite(logId) && logId > 0 && typeof window.zfOpenAuditLogDetail === 'function') {
+          window.zfOpenAuditLogDetail(logId);
+        }
         return;
       }
 
-      // Donut Slice / Legend Row click
+      // Workbench View Toggle (👥 用户消耗明细 | 🕒 逐笔调用流水)
+      if (target.dataset.wbTab) {
+        state.wbTab = target.dataset.wbTab;
+        const scope = computeActiveScopeView(state.data, state);
+        if (state.wbTab === 'calls') {
+          ensureCallsLoaded(scope, '');
+        }
+        renderDayWorkbenchCard(scope);
+        return;
+      }
+
+      // User Sort Toggle (按耗资 | 按次数 | 按Token)
+      if (target.dataset.userSort) {
+        state.userSort = target.dataset.userSort;
+        renderDayWorkbenchCard(computeActiveScopeView(state.data, state));
+        return;
+      }
+
+      // Donut Slice / Legend Row click -> filter users & calls by model
       if (target.dataset.donutIdx !== undefined) {
-        const idx = Number(target.dataset.donutIdx);
-        state.hoveredModelIdx = state.hoveredModelIdx === idx ? -1 : idx;
-        renderDonutCard(computeActiveScopeView(state.data, state));
+        const lbl = String(target.dataset.donutLabel || '').trim();
+        if (lbl) {
+          state.selectedModelLabel = state.selectedModelLabel === lbl ? '' : lbl;
+          renderAll();
+        } else {
+          const idx = Number(target.dataset.donutIdx);
+          state.hoveredModelIdx = state.hoveredModelIdx === idx ? -1 : idx;
+          renderDonutCard(computeActiveScopeView(state.data, state));
+        }
         return;
       }
 
@@ -3671,23 +4352,39 @@
         resetToFullMonth();
       } else if (act === 'clear-user') {
         setUserFilter('');
+      } else if (act === 'clear-model') {
+        state.selectedModelLabel = '';
+        renderAll();
+      } else if (act === 'step-day') {
+        const delta = Number(target.dataset.delta || 0);
+        if (state.selectedDate && delta) {
+          handleDateSelection(shiftDateIso(state.selectedDate, delta), false);
+        }
+      } else if (act === 'jump-latest-day') {
+        const bestDay = pickBestDefaultDay(state.data) || state.data.today;
+        if (bestDay) handleDateSelection(bestDay, false);
       } else if (act === 'prev-month') {
         state.month = shiftMonth(state.month, -1);
+        state.hasUserPickedScope = false;
         state.scopeMode = 'month';
         state.selectedDate = '';
         state.rangeStart = '';
         state.rangeEnd = '';
+        state.callsCache.clear();
         fetchTelemetry();
       } else if (act === 'next-month') {
         state.month = shiftMonth(state.month, 1);
+        state.hasUserPickedScope = false;
         state.scopeMode = 'month';
         state.selectedDate = '';
         state.rangeStart = '';
         state.rangeEnd = '';
+        state.callsCache.clear();
         fetchTelemetry();
       } else if (act === 'jump-today') {
         const cur = getUtc8NowParts();
         const monthChanged = state.month !== cur.month;
+        state.hasUserPickedScope = true;
         state.month = cur.month;
         state.scopeMode = 'day';
         state.selectedDate = cur.today;
@@ -3708,12 +4405,8 @@
         renderCalendarCard();
       } else if (act === 'jump-peak' && target.dataset.date) {
         handleDateSelection(target.dataset.date, false);
-      } else if (act === 'toggle-detail-list') {
-        state.trendView = state.trendView === 'list' ? 'bars' : 'list';
-        renderBarChartCard();
-        refs.barCard.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
       } else if (act === 'focus-creators') {
-        const cz = refs.acctCard.querySelector('[data-ref="creatorsZone"]') || refs.acctCard;
+        const cz = refs.barCard.querySelector('[data-ref="creatorsZone"]') || refs.barCard;
         cz.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
       } else if (act === 'focus-donut') {
         refs.donutCard.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
@@ -3726,11 +4419,20 @@
       }
     }
 
+    function updateCalFootHover(dateStr) {
+      if (state.hoveredDatePreview === dateStr) return;
+      state.hoveredDatePreview = dateStr;
+      const foot = refs.calCard.querySelector('[data-ref="calFoot"]');
+      if (foot) {
+        const activeDays = Number(foot.dataset.activeDays || 0);
+        foot.innerHTML = buildCalendarFootPreviewHtml(activeDays);
+      }
+    }
+
     function onRootPointerOver(e) {
-      const dayEl = e.target.closest('[data-cal-date], [data-bar-date]');
+      const dayEl = e.target.closest('[data-cal-date]');
       if (dayEl && root.contains(dayEl)) {
-        const ds = dayEl.dataset.calDate || dayEl.dataset.barDate;
-        showDayPopover(dayEl, ds);
+        updateCalFootHover(dayEl.dataset.calDate || '');
         return;
       }
       const donutEl = e.target.closest('[data-donut-idx]');
@@ -3744,10 +4446,10 @@
     }
 
     function onRootPointerOut(e) {
-      const dayEl = e.target.closest('[data-cal-date], [data-bar-date]');
+      const dayEl = e.target.closest('[data-cal-date]');
       if (dayEl) {
         const rel = e.relatedTarget;
-        if (!rel || !dayEl.contains(rel)) hidePopover();
+        if (!rel || !dayEl.contains(rel)) updateCalFootHover('');
       }
     }
 
@@ -3758,12 +4460,14 @@
       }
     }
 
-    refs.refreshBtn.addEventListener('click', () => fetchTelemetry());
+    refs.refreshBtn.addEventListener('click', () => {
+      state.callsCache.clear();
+      fetchTelemetry();
+    });
     root.addEventListener('click', onRootClick);
     root.addEventListener('pointerover', onRootPointerOver);
     root.addEventListener('pointerout', onRootPointerOut);
     refs.donutCard.addEventListener('pointerleave', onDonutLeave);
-    window.addEventListener('scroll', hidePopover, { passive: true });
 
     /* ------------------------------------------------------------------------
        Network Fetch + Auth-Gate Coordination (Zero Unauthenticated 401 Noise!)
@@ -3801,6 +4505,13 @@
           const json = await resp.json();
           state.data = normalizeTelemetryPayload(json, state.month, state.usernameFilter);
           state.syncTime = fmtLocalSyncClock();
+          if (!state.hasUserPickedScope && !state.usernameFilter) {
+            const autoDay = pickBestDefaultDay(state.data);
+            if (autoDay) {
+              state.scopeMode = 'day';
+              state.selectedDate = autoDay;
+            }
+          }
         } else {
           state.data = synthesizeFallbackTelemetry(state.month, state.usernameFilter);
           state.syncTime = fmtLocalSyncClock();
@@ -3813,6 +4524,9 @@
         if (myGen === fetchGen) {
           state.loading = false;
           delete refs.refreshBtn.dataset.loading;
+          const curScope = computeActiveScopeView(state.data, state);
+          if (state.wbTab === 'calls') ensureCallsLoaded(curScope, '');
+          else if (state.expandedUsername) ensureCallsLoaded(curScope, state.expandedUsername);
           renderAll();
           requestAnimationFrame(() => rubberSeg.measure());
         }
@@ -3823,14 +4537,15 @@
     function setUserFilter(username) {
       const clean = String(username || '').replace(/^@/, '').trim();
       state.usernameFilter = clean;
+      state.hasUserPickedScope = true;
       state.scopeMode = 'month';
       state.selectedDate = '';
       state.rangeStart = '';
       state.rangeEnd = '';
       state.rangeSelectArmed = false;
       state.rangePendingStart = '';
+      state.callsCache.clear();
 
-      // Ensure the Calendar section tab is visible if triggered from User Space
       const hostSec = root.closest('.sec-block');
       if (hostSec && hostSec.classList.contains('hidden-sec')) {
         const calTab =
@@ -3843,7 +4558,6 @@
       fetchTelemetry();
     }
 
-    // Watch Admin Login Gate unlock & global sync label updates so data populates immediately after login
     let wasLocked = isAdminGateLocked();
     const authObserver = typeof MutationObserver !== 'undefined'
       ? new MutationObserver(() => {
@@ -3870,6 +4584,7 @@
           const txt = syncEl.textContent || '';
           if (txt && txt !== lastObservedSyncText && !isAdminGateLocked() && !state.loading) {
             lastObservedSyncText = txt;
+            state.callsCache.clear();
             fetchTelemetry();
           }
         })
@@ -3885,15 +4600,16 @@
 
     const controller = {
       root,
-      refresh: () => fetchTelemetry(),
+      refresh: () => {
+        state.callsCache.clear();
+        return fetchTelemetry();
+      },
       filterUser: (uname) => {
         setUserFilter(uname);
         root.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
       },
       getState: () => ({ ...state }),
       destroy() {
-        hidePopover();
-        if (popover.parentNode) popover.parentNode.removeChild(popover);
         rubberSeg.destroy();
         if (authObserver) authObserver.disconnect();
         if (syncObserver) syncObserver.disconnect();
@@ -3901,7 +4617,6 @@
         root.removeEventListener('pointerover', onRootPointerOver);
         root.removeEventListener('pointerout', onRootPointerOut);
         refs.donutCard.removeEventListener('pointerleave', onDonutLeave);
-        window.removeEventListener('scroll', hidePopover);
         mountedBoards.delete(root);
         if (primaryBoardController === controller) {
           primaryBoardController = null;
