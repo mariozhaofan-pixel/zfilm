@@ -716,7 +716,7 @@ function createHeroSculptureStage(canvas, sharedState) {
   // daylight porcelain instead of black over transparent canvas regions.
   renderer.setClearColor(PALETTE.porcelainHex, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.14;
+  renderer.toneMappingExposure = 1.02;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO));
 
@@ -754,66 +754,66 @@ function createHeroSculptureStage(canvas, sharedState) {
 
   // --- Shared Physical Materials ---
   const anamorphicGlassMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#ffffff'),
-    transmission: 0.96,
-    ior: 1.52,
-    thickness: 1.8,
-    roughness: 0.04,
+    color: new THREE.Color('#f4f8ff'),
+    transmission: 0.95,
+    ior: 1.54,
+    thickness: 2.1,
+    roughness: 0.035,
     metalness: 0.0,
-    iridescence: 0.85,
-    iridescenceIOR: 1.35,
-    iridescenceThicknessRange: [180, 520],
+    iridescence: 0.92,
+    iridescenceIOR: 1.38,
+    iridescenceThicknessRange: [180, 540],
     clearcoat: 1.0,
-    clearcoatRoughness: 0.03,
-    dispersion: 0.38,
-    attenuationColor: new THREE.Color('#dbeafe'),
-    attenuationDistance: 2.6,
-    envMapIntensity: 1.55,
+    clearcoatRoughness: 0.025,
+    dispersion: 0.62,
+    attenuationColor: new THREE.Color('#93c5fd'),
+    attenuationDistance: 1.35,
+    envMapIntensity: 1.5,
   });
 
   const rearDoubletGlassMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#f8faff'),
-    transmission: 0.94,
-    ior: 1.56,
-    thickness: 1.45,
-    roughness: 0.045,
+    color: new THREE.Color('#eef4ff'),
+    transmission: 0.93,
+    ior: 1.58,
+    thickness: 1.7,
+    roughness: 0.04,
     metalness: 0.0,
-    iridescence: 0.72,
-    iridescenceIOR: 1.32,
+    iridescence: 0.78,
+    iridescenceIOR: 1.34,
     iridescenceThicknessRange: [220, 480],
     clearcoat: 1.0,
-    clearcoatRoughness: 0.04,
-    dispersion: 0.3,
-    attenuationColor: new THREE.Color('#c7d2fe'),
-    attenuationDistance: 2.2,
+    clearcoatRoughness: 0.035,
+    dispersion: 0.45,
+    attenuationColor: new THREE.Color('#818cf8'),
+    attenuationDistance: 1.3,
     envMapIntensity: 1.4,
   });
 
   const prismCrystalMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#ffffff'),
-    transmission: 0.97,
-    ior: 1.62,
-    thickness: 2.0,
-    roughness: 0.025,
+    color: new THREE.Color('#eef2ff'),
+    transmission: 0.92,
+    ior: 1.66,
+    thickness: 2.2,
+    roughness: 0.02,
     metalness: 0.0,
     iridescence: 1.0,
-    iridescenceIOR: 1.42,
+    iridescenceIOR: 1.44,
     iridescenceThicknessRange: [140, 620],
     clearcoat: 1.0,
     clearcoatRoughness: 0.02,
-    dispersion: 0.65,
-    attenuationColor: new THREE.Color('#93c5fd'),
-    attenuationDistance: 1.9,
+    dispersion: 0.85,
+    attenuationColor: new THREE.Color('#6366f1'),
+    attenuationDistance: 0.92,
     envMapIntensity: 1.75,
   });
 
   const titaniumSatinMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(PALETTE.titaniumLight),
-    metalness: 0.86,
-    roughness: 0.22,
-    clearcoat: 0.42,
-    clearcoatRoughness: 0.18,
-    envMapIntensity: 1.3,
+    color: new THREE.Color('#cad6ea'),
+    metalness: 0.88,
+    roughness: 0.23,
+    clearcoat: 0.48,
+    clearcoatRoughness: 0.16,
+    envMapIntensity: 1.25,
   });
 
   const titaniumSilverMat = new THREE.MeshPhysicalMaterial({
@@ -845,14 +845,14 @@ function createHeroSculptureStage(canvas, sharedState) {
   });
 
   const irisBladeMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(PALETTE.slateCobalt),
-    metalness: 0.82,
-    roughness: 0.27,
-    clearcoat: 0.48,
-    clearcoatRoughness: 0.2,
-    iridescence: 0.22,
-    iridescenceIOR: 1.35,
-    envMapIntensity: 1.25,
+    color: new THREE.Color('#1d2e54'),
+    metalness: 0.84,
+    roughness: 0.26,
+    clearcoat: 0.52,
+    clearcoatRoughness: 0.18,
+    iridescence: 0.26,
+    iridescenceIOR: 1.36,
+    envMapIntensity: 1.2,
   });
 
   const accentCyanMat = new THREE.MeshStandardMaterial({
@@ -1230,8 +1230,8 @@ function createHeroSculptureStage(canvas, sharedState) {
   let hoverBlend = 0;
   let apertureCurrent = 0.24;
 
-  // Base resting heroic pose angled gently toward the left hero editorial block
-  const basePose = { x: 0.14, y: -0.34, z: -0.05 };
+  // Base resting 3/4 isometric cinema pose revealing full stepped barrel, cobalt focus gear & internal prism
+  const basePose = { x: 0.27, y: -0.64, z: -0.13 };
 
   canvas.style.touchAction = 'pan-y';
   canvas.style.cursor = 'grab';
@@ -1408,9 +1408,9 @@ function createHeroSculptureStage(canvas, sharedState) {
     const breathWave = 0.5 + 0.5 * Math.sin(t * 0.72);
     const scrollStop = Math.sin(scroll * Math.PI * 1.35) * 0.26;
     const targetAperture = clamp(
-      0.34 + breathWave * 0.14 + scrollStop - hoverBlend * 0.24,
-      0.06,
-      0.64
+      0.42 + breathWave * 0.13 + scrollStop - hoverBlend * 0.26,
+      0.08,
+      0.66
     );
     apertureCurrent += (targetAperture - apertureCurrent) * (1 - Math.exp(-dt * 6.0));
     for (let i = 0; i < irisBlades.length; i++) {

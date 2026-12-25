@@ -66,6 +66,14 @@
   ::-webkit-scrollbar-thumb:hover { background: rgba(37, 99, 235, 0.34); }
 
   a { color: inherit; text-decoration: none; }
+  .inline-code {
+    font-family: var(--font-mono);
+    font-size: 0.89em;
+    padding: 1.5px 6px;
+    border-radius: 6px;
+    background: rgba(37, 99, 235, 0.07);
+    color: var(--accent-deep);
+  }
   .ico {
     width: 15px;
     height: 15px;
@@ -444,8 +452,8 @@
   }
   .hero-spatial-grid {
     display: grid;
-    grid-template-columns: 1.24fr 0.96fr;
-    gap: clamp(24px, 4vw, 52px);
+    grid-template-columns: 1.28fr 0.92fr;
+    gap: clamp(20px, 3.5vw, 44px);
     align-items: center;
   }
   .hero-copy {
@@ -512,12 +520,12 @@
   .hero-actions {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 10px;
     flex-wrap: wrap;
   }
   .hero-actions .pill-btn {
-    padding: 11px 21px;
-    font-size: 13.8px;
+    padding: 10px 18px;
+    font-size: 13.4px;
   }
 
   /* Layer 2: Interactive 3D Anamorphic Cinema Optical Sculpture Atrium */
@@ -1659,7 +1667,7 @@
               <span class="cap-tag">WebGL2 / GLSL · Python DSP · 3D</span>
             </div>
             <p class="cap-desc">
-              研发以帧索引驱动（Frame-Deterministic）的全代码宣传片渲染管线：融合 Three.js 双通道裸眼 3D 破框视差、自定义 GLSL 着色器与 Python DSP 锁帧原声合成；持续探索 `.cube` 3D LUT 逆向解算、Blender 可编辑场景与 WebGPU 视频深度估计。
+              研发以帧索引驱动（Frame-Deterministic）的全代码宣传片渲染管线：融合 Three.js 双通道裸眼 3D 破框视差、自定义 GLSL 着色器与 Python DSP 锁帧原声合成；持续探索 <code class="inline-code">.cube</code> 3D LUT 逆向解算、Blender 可编辑场景与 WebGPU 视频深度估计。
             </p>
           </div>
         </article>
@@ -1689,7 +1697,7 @@
             <span class="sec-index">02 / Flagship Open-Source System</span>
             <h2 class="sec-heading">晚上睡不赵 · ZFilm 影视创作台</h2>
             <p class="studio-desc">
-              围绕真实 AI 剧集生产痛点持续迭代并完整开源的一体化创作系统。打通从故事立项到五栏视频分镜的资产沉淀链，支持本地工作区目录双向读写与 `.zip` 工程包无损流转，确保局部修改单一镜头时不破坏已定稿资产。
+              围绕真实 AI 剧集生产痛点持续迭代并完整开源的一体化创作系统。打通从故事立项到五栏视频分镜的资产沉淀链，支持本地工作区目录双向读写与 <code class="inline-code">.zip</code> 工程包无损流转，确保局部修改单一镜头时不破坏已定稿资产。
             </p>
             <div class="studio-cta-group">
               <a id="cardStudioBtn" class="pill-btn primary" data-magnetic href="/studio">
@@ -1881,7 +1889,7 @@
                 <span class="skill-name-zh">参考色彩 LUT 生成器</span>
                 <span class="skill-slug">reference-lut-generator</span>
               </div>
-              <p class="skill-summary">从参考影片或剧照提取色彩风格，针对待调色实片自动解算可复用 `.cube` 3D LUT，并输出参考/原片/效果三栏实片验证包。</p>
+              <p class="skill-summary">从参考影片或剧照提取色彩风格，针对待调色实片自动解算可复用 <code class="inline-code">.cube</code> 3D LUT，并输出参考/原片/效果三栏实片验证包。</p>
             </div>
             <svg class="ico skill-go"><use href="#ico-arrow-up-right"/></svg>
           </a>
