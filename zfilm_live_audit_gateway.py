@@ -1873,13 +1873,14 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
             note=note,
         )
 
-    def _render_web_ui_with_maintenance_boot(raw_html: str) -> str:
+    def _render_web_ui_with_maintenance_boot(raw_html: str, *, studio_redirected: bool = False) -> str:
         snap = store.evaluate_site_maintenance(upstream_image_probe=_last_img_probe.get("val"))
         if snap["admin"].get("quota_fuse_active"):
             with contextlib.suppress(Exception):
                 asyncio.get_running_loop().create_task(_maybe_dispatch_quota_fuse_alert())
         pub_json = json.dumps(snap["public"], ensure_ascii=False).replace("</", "<\\/")
-        boot_tag = f"<script>window.__ZFILM_MAINTENANCE__ = {pub_json};</script>\n</head>"
+        redir_js = "window.__ZFILM_STUDIO_REDIRECTED__ = true;" if studio_redirected else ""
+        boot_tag = f"<script>window.__ZFILM_MAINTENANCE__ = {pub_json};{redir_js}</script>\n</head>"
         if "</head>" in raw_html:
             return raw_html.replace("</head>", boot_tag, 1)
         return raw_html
@@ -1892,6 +1893,7 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
             method_u == "OPTIONS"
             or path in (
                 "/",
+                "/studio",
                 "/admin",
                 "/health",
                 "/favicon.ico",
@@ -1899,6 +1901,7 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
                 "/web-api/auth/me",
                 "/web-api/auth/logout",
             )
+            or path.startswith("/assets/")
             or path.startswith("/admin-api/")
             or path.startswith("/web-api/download-skill/")
         )
@@ -2903,8 +2906,69 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
         )
         return JSONResponse(rj, status_code=200)
 
+    @app.get("/assets/{asset_name:path}")
+    async def serve_public_showcase_asset(asset_name: str) -> Response:
+        clean_name = Path(asset_name).name
+        if (
+            not clean_name
+            or clean_name != asset_name
+            or ".." in asset_name
+            or "/" in asset_name
+            or "\\" in asset_name
+        ):
+            raise HTTPException(status_code=404, detail="Asset not found")
+        asset_fp = HERE / "assets" / clean_name
+        if not asset_fp.is_file():
+            raise HTTPException(status_code=404, detail="Asset not found")
+        ext = asset_fp.suffix.lower()
+        mime_map = {
+            ".jpg": "image/jpeg",
+            ".jpeg": "image/jpeg",
+            ".png": "image/png",
+            ".webp": "image/webp",
+            ".svg": "image/svg+xml",
+        }
+        return Response(
+            content=asset_fp.read_bytes(),
+            media_type=mime_map.get(ext, "application/octet-stream"),
+            headers={"Cache-Control": "public, max-age=86400"},
+        )
+
     @app.get("/", response_class=HTMLResponse)
+    async def serve_personal_showcase_home() -> HTMLResponse:
+        showcase_file = HERE / "zfilm_showcase_ui.html"
+        if showcase_file.is_file():
+            rendered = _render_web_ui_with_maintenance_boot(showcase_file.read_text(encoding="utf-8"))
+            return HTMLResponse(
+                content=rendered,
+                status_code=200,
+                headers={"Cache-Control": "no-store"},
+            )
+        web_ui_file = HERE / "zfilm_web_ui.html"
+        if web_ui_file.is_file():
+            rendered = _render_web_ui_with_maintenance_boot(web_ui_file.read_text(encoding="utf-8"))
+            return HTMLResponse(
+                content=rendered,
+                status_code=200,
+                headers={"Cache-Control": "no-store"},
+            )
+        return HTMLResponse(content="<h1>Mario Zhao Fan · ZFilm Studio</h1>", status_code=200)
+
+    @app.get("/studio", response_class=HTMLResponse)
     async def serve_web_studio_ui() -> HTMLResponse:
+        snap = store.evaluate_site_maintenance(upstream_image_probe=_last_img_probe.get("val"))
+        showcase_file = HERE / "zfilm_showcase_ui.html"
+        # During quota-fuse / manual maintenance, directly serve the Personal Showcase & Portfolio page!
+        if snap["public"].get("active") and showcase_file.is_file():
+            rendered = _render_web_ui_with_maintenance_boot(
+                showcase_file.read_text(encoding="utf-8"),
+                studio_redirected=True,
+            )
+            return HTMLResponse(
+                content=rendered,
+                status_code=200,
+                headers={"Cache-Control": "no-store", "X-ZFilm-Maintenance": "1"},
+            )
         web_ui_file = HERE / "zfilm_web_ui.html"
         if web_ui_file.is_file():
             rendered = _render_web_ui_with_maintenance_boot(web_ui_file.read_text(encoding="utf-8"))
@@ -3707,13 +3771,16 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
                 resp_hdrs = {k: v for k, v in up_resp.headers.items() if k.lower() not in ("content-encoding", "transfer-encoding", "content-length")}
                 return Response(content=up_resp.content, status_code=up_resp.status_code, headers=resp_hdrs)
             except Exception:
+                showcase_file = HERE / "zfilm_showcase_ui.html"
                 web_ui_file = HERE / "zfilm_web_ui.html"
-                if path == "/" and web_ui_file.is_file():
-                    return HTMLResponse(
-                        content=_render_web_ui_with_maintenance_boot(web_ui_file.read_text(encoding="utf-8")),
-                        status_code=200,
-                        headers={"Cache-Control": "no-store"},
-                    )
+                if path in ("/", "/studio"):
+                    target_f = showcase_file if (path == "/" and showcase_file.is_file()) else web_ui_file
+                    if target_f.is_file():
+                        return HTMLResponse(
+                            content=_render_web_ui_with_maintenance_boot(target_f.read_text(encoding="utf-8")),
+                            status_code=200,
+                            headers={"Cache-Control": "no-store"},
+                        )
                 if path == "/web-api/verify":
                     return JSONResponse(
                         {"ok": False, "message": "访客免登已关闭，请凭邀请码注册账号后登录"},

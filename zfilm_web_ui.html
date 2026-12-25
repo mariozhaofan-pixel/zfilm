@@ -6032,8 +6032,9 @@
   <div class="auth-gate-grid">
     <!-- Left Column: Cinema Production Studio Brand Showcase -->
     <section class="auth-gate-brand">
-      <div class="auth-brand-top">
+      <div class="auth-brand-top" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
         <span class="auth-eyebrow">ZFILM STUDIO · CINEMA PRODUCTION WORKBENCH</span>
+        <a href="/" style="font-size:12.2px;font-weight:600;color:#93C5FD;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid rgba(147,197,253,0.28);background:rgba(59,130,246,0.12);">← 返回个人实力主页</a>
       </div>
       <div class="auth-brand-body">
         <div class="auth-brand-logo-row">
@@ -7330,6 +7331,10 @@
   function enterMaintenanceGate(maint = {}) {
     siteMaintenanceActive = true;
     authUser = null;
+    if (window.location.pathname === "/studio") {
+      window.location.replace("/?maintenance=1");
+      return;
+    }
     if ($("accountModal")) $("accountModal").classList.add("hidden");
     document.body.classList.add("auth-locked", "maintenance-locked");
     if ($("authGateScreen")) $("authGateScreen").classList.add("auth-gate-hidden");

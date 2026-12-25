@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mario Zhao Fan (晚上睡不赵) · AIGC 导演 / Skill 工程师 / AI 影视工作流研发</title>
+<meta name="description" content="Mario Zhao Fan（晚上睡不赵）个人实力档案与开源作品集：AIGC 导演、Skill 工程师、ZFilm AI 影视制作工作台研发者，公开 12+ 核心创作与工程 Skill 仓库。" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B101D'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%232563EB' stroke-opacity='.55' stroke-width='2'/%3E%3Cpath d='M18 19h28v6L26 40h20v6H17v-6l20-15H18z' fill='%23F8FAFC'/%3E%3Ccircle cx='49' cy='17' r='4' fill='%23F59E0B'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg-deep: #07090E;
+    --bg-slate: #0D121D;
+    --bg-card: rgba(16, 23, 38, 0.78);
+    --bg-card-hover: rgba(22, 32, 52, 0.92);
+    --border-subtle: rgba(148, 163, 184, 0.15);
+    --border-highlight: rgba(96, 165, 250, 0.42);
+    --ink-primary: #F8FAFC;
+    --ink-secondary: #CBD5E1;
+    --ink-muted: #94A3B8;
+    --cobalt: #2563EB;
+    --cobalt-bright: #60A5FA;
+    --amber: #F59E0B;
+    --amber-soft: #FDE68A;
+    --emerald: #10B981;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --max-w: 1200px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--bg-deep); color: var(--ink-primary); }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background:
+      radial-gradient(circle at 14% 8%, rgba(37, 99, 235, 0.20) 0%, rgba(37, 99, 235, 0.04) 34%, transparent 62%),
+      radial-gradient(circle at 86% 18%, rgba(245, 158, 11, 0.13) 0%, transparent 52%),
+      radial-gradient(circle at 50% 78%, rgba(59, 130, 246, 0.11) 0%, transparent 60%),
+      var(--bg-deep);
+    color: var(--ink-primary);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Subtle Cinema Film Grain & Frame Grid */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at 50% 30%, #000 35%, transparent 88%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 35%, transparent 88%);
+  }
+
+  a { color: inherit; text-decoration: none; }
+  .container {
+    position: relative;
+    z-index: 1;
+    width: min(var(--max-w), calc(100% - 36px));
+    margin: 0 auto;
+  }
+
+  /* ==================== Sticky Top Glass Nav ==================== */
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(7, 9, 14, 0.80);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.13);
+  }
+  .nav-inner {
+    width: min(var(--max-w), calc(100% - 36px));
+    margin: 0 auto;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+  }
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1D4ED8 0%, #0F172A 100%);
+    border: 1px solid rgba(96, 165, 250, 0.48);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 16px;
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+    position: relative;
+  }
+  .brand-mark::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--amber);
+  }
+  .brand-name {
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    color: #FFFFFF;
+  }
+  .brand-sub {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13.2px;
+    color: var(--ink-secondary);
+  }
+  .nav-links a {
+    transition: color 0.16s ease;
+  }
+  .nav-links a:hover { color: #FFFFFF; }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    background: rgba(255, 255, 255, 0.055);
+    color: var(--ink-primary);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.18s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .btn:hover {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(147, 197, 253, 0.55);
+    transform: translateY(-1px);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+    border-color: rgba(147, 197, 253, 0.45);
+    color: #FFFFFF;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.30);
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+    border-color: rgba(191, 219, 254, 0.72);
+  }
+  .btn-maint {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(251, 191, 36, 0.44);
+    color: var(--amber-soft);
+  }
+  .btn-maint:hover {
+    background: rgba(245, 158, 11, 0.22);
+    border-color: rgba(251, 191, 36, 0.68);
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    display: inline-block;
+  }
+  .status-dot.maint {
+    background: var(--amber);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.24);
+    animation: pulseAmber 2s ease-in-out infinite;
+  }
+  @keyframes pulseAmber {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.48; }
+  }
+
+  /* ==================== Maintenance Top Notice Bar (Shown When Workbench Fused) ==================== */
+  .maint-banner-wrap {
+    display: none;
+    margin-top: 18px;
+  }
+  .maint-banner-wrap.active {
+    display: block;
+    animation: fadeSlideDown 0.26s ease;
+  }
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .maint-banner {
+    background: linear-gradient(135deg, rgba(120, 53, 15, 0.34) 0%, rgba(15, 23, 42, 0.88) 100%);
+    border: 1px solid rgba(251, 191, 36, 0.38);
+    border-radius: 16px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: 0 14px 36px rgba(2, 6, 23, 0.42);
+  }
+  .maint-banner-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #FEF3C7;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 3px;
+  }
+  .maint-banner-desc {
+    font-size: 12.8px;
+    color: #E2E8F0;
+    line-height: 1.58;
+  }
+  .maint-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* ==================== Hero Dossier Section ==================== */
+  .hero-sec {
+    padding: clamp(38px, 6vw, 72px) 0 36px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.38fr 0.92fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+  .eyebrow-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.14);
+    border: 1px solid rgba(96, 165, 250, 0.32);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #93C5FD;
+    letter-spacing: 0.04em;
+    margin-bottom: 18px;
+  }
+  .hero-title {
+    margin: 0 0 10px;
+    font-size: clamp(32px, 4.6vw, 52px);
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+  .hero-alias {
+    display: inline-block;
+    font-size: clamp(18px, 2.2vw, 24px);
+    font-weight: 700;
+    color: var(--amber);
+    margin-left: 10px;
+    vertical-align: baseline;
+  }
+  .hero-role-line {
+    font-size: clamp(15.5px, 1.8vw, 18.5px);
+    font-weight: 700;
+    color: #BFDBFE;
+    margin: 0 0 16px;
+  }
+  .hero-lead {
+    font-size: 15px;
+    color: var(--ink-secondary);
+    line-height: 1.78;
+    margin: 0 0 24px;
+    max-width: 680px;
+  }
+  .hero-lead strong {
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+  .hero-cta-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  /* Resume-like Profile Spec Card (Right Side of Hero) */
+  .dossier-card {
+    background: linear-gradient(160deg, rgba(17, 25, 42, 0.90) 0%, rgba(11, 16, 28, 0.94) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.20);
+    border-radius: 22px;
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 24px 60px rgba(2, 6, 23, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .dossier-card::before {
+    content: "TC 01:00:00:24 · DOSSIER";
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: rgba(148, 163, 184, 0.55);
+    letter-spacing: 0.06em;
+  }
+  .dossier-head {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--amber);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .dossier-list {
+    display: grid;
+    gap: 11px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dossier-item {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 10px;
+    font-size: 13.2px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.14);
+  }
+  .dossier-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .dossier-k {
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  .dossier-v {
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+  .dossier-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+  }
+  .metric-chip {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(148, 163, 184, 0.13);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .metric-num {
+    font-family: var(--font-mono);
+    font-size: 19px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.2;
+  }
+  .metric-lbl {
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  /* ==================== Section Headers ==================== */
+  .sec {
+    padding: 44px 0;
+  }
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .sec-kicker {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--cobalt-bright);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .sec-title {
+    margin: 0;
+    font-size: clamp(22px, 2.8vw, 30px);
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+  }
+  .sec-sub {
+    margin: 6px 0 0;
+    font-size: 13.8px;
+    color: var(--ink-muted);
+    max-width: 680px;
+  }
+
+  /* ==================== 02. Dual-Helix Capability Matrix (4 Pillars) ==================== */
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .cap-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 24px 26px;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  }
+  .cap-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-highlight);
+    transform: translateY(-2px);
+  }
+  .cap-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .cap-idx {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(37, 99, 235, 0.18);
+    color: #93C5FD;
+    border: 1px solid rgba(96, 165, 250, 0.30);
+  }
+  .cap-idx.amber {
+    background: rgba(245, 158, 11, 0.16);
+    color: var(--amber-soft);
+    border-color: rgba(251, 191, 36, 0.32);
+  }
+  .cap-domain {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+  .cap-card h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  .cap-bullets {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--ink-secondary);
+    font-size: 13.5px;
+    display: grid;
+    gap: 8px;
+  }
+  .cap-bullets strong { color: #F1F5F9; }
+
+  /* ==================== 03. Flagship Engineering Project: ZFilm ==================== */
+  .flagship-box {
+    background:
+      radial-gradient(circle at 88% 20%, rgba(37, 99, 235, 0.24) 0%, transparent 52%),
+      linear-gradient(145deg, rgba(16, 24, 43, 0.94) 0%, rgba(10, 15, 26, 0.96) 100%);
+    border: 1px solid rgba(96, 165, 250, 0.32);
+    border-radius: 24px;
+    padding: clamp(24px, 3.6vw, 36px);
+    box-shadow: 0 24px 64px rgba(2, 6, 23, 0.55);
+  }
+  .flagship-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .flagship-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--amber-soft);
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(251, 191, 36, 0.34);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .flagship-title {
+    margin: 0 0 10px;
+    font-size: clamp(22px, 2.8vw, 30px);
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  .flagship-desc {
+    margin: 0 0 18px;
+    font-size: 14.2px;
+    color: var(--ink-secondary);
+    line-height: 1.75;
+  }
+  .arch-modules {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+  }
+  .arch-mod {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 14px;
+    padding: 13px 15px;
+  }
+  .arch-mod-k {
+    font-size: 13px;
+    font-weight: 700;
+    color: #BFDBFE;
+    margin-bottom: 4px;
+  }
+  .arch-mod-v {
+    font-size: 12.2px;
+    color: var(--ink-muted);
+    line-height: 1.52;
+  }
+
+  /* ==================== 04. 12 Open-Source Skills + Poster Showcase ==================== */
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .poster-panel {
+    position: sticky;
+    top: 84px;
+    background: var(--bg-card);
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    border-radius: 20px;
+    padding: 14px;
+    box-shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
+  }
+  .poster-img-wrap {
+    position: relative;
+    border-radius: 13px;
+    overflow: hidden;
+    cursor: zoom-in;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+  }
+  .poster-img-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.28s ease;
+  }
+  .poster-img-wrap:hover img {
+    transform: scale(1.02);
+  }
+  .poster-caption {
+    margin-top: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    padding: 0 4px;
+  }
+
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .filter-pill {
+    appearance: none;
+    border: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink-secondary);
+    font-size: 12.4px;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .filter-pill:hover {
+    border-color: rgba(147, 197, 253, 0.45);
+    color: #FFFFFF;
+  }
+  .filter-pill.active {
+    background: var(--cobalt);
+    border-color: var(--cobalt-bright);
+    color: #FFFFFF;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+  }
+  .skill-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: all 0.18s ease;
+  }
+  .skill-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-highlight);
+    transform: translateY(-2px);
+  }
+  .skill-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .skill-num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 900;
+    color: #090D16;
+    background: var(--amber);
+    padding: 2px 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .skill-num.blue {
+    background: var(--cobalt-bright);
+  }
+  .skill-slug {
+    font-family: var(--font-mono);
+    font-size: 12.2px;
+    color: #93C5FD;
+    word-break: break-all;
+  }
+  .skill-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin: 4px 0 5px;
+  }
+  .skill-desc {
+    font-size: 12.8px;
+    color: var(--ink-secondary);
+    line-height: 1.58;
+    margin: 0;
+  }
+  .skill-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.11);
+  }
+  .skill-tags {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .tag-mini {
+    font-size: 11px;
+    color: var(--ink-muted);
+    background: rgba(255, 255, 255, 0.045);
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+  .repo-go {
+    font-family: var(--font-mono);
+    font-size: 11.8px;
+    font-weight: 700;
+    color: var(--cobalt-bright);
+    flex-shrink: 0;
+  }
+
+  .extra-repos-strip {
+    margin-top: 16px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px dashed rgba(148, 163, 184, 0.22);
+    border-radius: 15px;
+    padding: 14px 18px;
+  }
+  .extra-repos-title {
+    font-size: 12.4px;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    margin-bottom: 9px;
+  }
+  .extra-repos-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .extra-repo-pill {
+    font-family: var(--font-mono);
+    font-size: 11.8px;
+    color: #CBD5E1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    padding: 5px 11px;
+    border-radius: 8px;
+    transition: all 0.16s ease;
+  }
+  .extra-repo-pill:hover {
+    border-color: var(--cobalt-bright);
+    color: #FFFFFF;
+    background: rgba(37, 99, 235, 0.16);
+  }
+
+  /* ==================== 05. Original Works & Production Standards ==================== */
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .work-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .work-kind {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--amber);
+    letter-spacing: 0.04em;
+  }
+  .work-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  .work-desc {
+    margin: 0;
+    font-size: 12.8px;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+  }
+
+  .principles-box {
+    background: rgba(15, 23, 42, 0.68);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 22px 24px;
+  }
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .prin-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 13px;
+    padding: 13px 15px;
+  }
+  .prin-k {
+    font-size: 13.4px;
+    font-weight: 700;
+    color: #F8FAFC;
+    margin-bottom: 4px;
+  }
+  .prin-v {
+    font-size: 12.3px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  /* ==================== 06. Tech Stack & Contact Footer ==================== */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .stack-col {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 16px 18px;
+  }
+  .stack-col-k {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #93C5FD;
+    margin-bottom: 10px;
+  }
+  .stack-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .stack-tag {
+    font-size: 12px;
+    color: #E2E8F0;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    padding: 3px 9px;
+    border-radius: 7px;
+  }
+
+  .contact-card {
+    background: linear-gradient(135deg, rgba(29, 78, 216, 0.22) 0%, rgba(15, 23, 42, 0.94) 65%);
+    border: 1px solid rgba(96, 165, 250, 0.34);
+    border-radius: 24px;
+    padding: clamp(24px, 3.6vw, 36px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .contact-channels {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .contact-pill {
+    background: rgba(9, 13, 22, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .contact-pill-lbl {
+    font-size: 11.2px;
+    color: var(--ink-muted);
+  }
+  .contact-pill-val {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+
+  .site-foot {
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    padding: 22px 0 36px;
+    font-size: 12.2px;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* Lightbox Modal for Poster */
+  .lightbox-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(3, 6, 12, 0.88);
+    backdrop-filter: blur(12px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  .lightbox-mask.open { display: flex; }
+  .lightbox-mask img {
+    max-width: min(92vw, 760px);
+    max-height: 90dvh;
+    border-radius: 14px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  /* Toast */
+  .zf-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.96);
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    color: #FFFFFF;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+  }
+  .zf-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 980px) {
+    .nav-links { display: none; }
+    .hero-grid, .flagship-grid, .skills-layout { grid-template-columns: 1fr; }
+    .poster-panel { position: static; max-width: 460px; margin: 0 auto; }
+    .works-grid, .stack-grid { grid-template-columns: repeat(2, 1fr); }
+    .principles-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .cap-grid, .skills-grid, .works-grid, .stack-grid, .principles-grid, .arch-modules {
+      grid-template-columns: 1fr;
+    }
+    .dossier-item { grid-template-columns: 82px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== Top Sticky Navigation ==================== -->
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand-lockup">
+      <span class="brand-mark">Z</span>
+      <div>
+        <div class="brand-name">MARIO ZHAO FAN · 晚上睡不赵</div>
+        <div class="brand-sub">AIGC DIRECTOR &amp; SKILL ARCHITECT</div>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#capabilities">能力结构</a>
+      <a href="#deep-rnd">深度工程积淀</a>
+      <a href="#zfilm-workbench">ZFilm 工作台</a>
+      <a href="#open-skills">12 大公开 Skill</a>
+      <a href="#works">原创作品与准则</a>
+      <a href="#contact">联系与交流</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn" href="https://github.com/mariozhaofan-pixel" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a id="navStudioBtn" class="btn btn-primary" href="/studio">
+        <span id="navStudioDot" class="status-dot"></span>
+        <span id="navStudioLabel">进入 ZFilm 工作台</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="container">
+
+  <!-- ==================== Live Workbench Maintenance Strip (Auto-Activated When Quota Fused) ==================== -->
+  <div id="maintNoticeWrap" class="maint-banner-wrap" role="status">
+    <div class="maint-banner">
+      <div style="flex:1;min-width:260px;">
+        <div class="maint-banner-title">
+          <span class="status-dot maint"></span>
+          <span id="maintBannerHeading">ZFilm 在线制片工作台 · 当前处于算力补给维护期（暂停在线登录）</span>
+        </div>
+        <div class="maint-banner-desc" id="maintBannerText">
+          在线工作台核心推理额度池正在补给维护中，已临时关闭登录与在线生成入口（避免您反复尝试报错；本地浏览器已保存的项目资产完好无损）。维护期间欢迎浏览下方完整能力档案、12 大开源 Skill 仓库，或拉取 ZFilm 开源代码在本地部署运行。
+        </div>
+      </div>
+      <div class="maint-banner-actions">
+        <button type="button" class="btn" data-copy="MARIOZHAOFAN">📋 复制微信：MARIOZHAOFAN</button>
+        <a class="btn" href="https://github.com/mariozhaofan-pixel/zfilm" target="_blank" rel="noopener noreferrer">🐙 ZFilm 开源仓库 ↗</a>
+        <button type="button" id="recheckStudioBtn" class="btn btn-maint">🔄 检测工作台恢复</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 01. Hero Dossier ==================== -->
+  <section class="hero-sec">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow-row">
+          <span>DIRECTOR × SKILL ENGINEER × WORKFLOW R&amp;D</span>
+        </div>
+        <h1 class="hero-title">
+          Mario Zhao Fan
+          <span class="hero-alias">/ 晚上睡不赵</span>
+        </h1>
+        <p class="hero-role-line">独立 AIGC 影视创作者 · Skill 架构师 · AI 影视创作工作流研发者</p>
+        <p class="hero-lead">
+          不止于用几个生成工具拼凑单张画面，而是以<strong>导演视听判断 + 全栈与模型工程化</strong>双重视角打通闭环：从故事剧作、角色/场景一致性、电影级五栏分镜与声画后期，延伸至<strong>垂类多模态微调数据飞轮、WebGL2/GLSL 确定性程序化音画渲染、原生桌面自动化生产力客户端与高可用云边算力架构</strong>——把前沿 AI 能力转化为<strong>可控、可局部返修、可复现交付的生产系统</strong>。
+        </p>
+
+        <div class="hero-cta-row">
+          <a id="heroStudioBtn" class="btn btn-primary" href="/studio">
+            <span id="heroStudioDot" class="status-dot"></span>
+            <span id="heroStudioLabel">🎬 打开 ZFilm AI 制片工作台 →</span>
+          </a>
+          <a class="btn" href="https://github.com/mariozhaofan-pixel" target="_blank" rel="noopener noreferrer">🐙 GitHub 主页 (@mariozhaofan-pixel) ↗</a>
+          <button type="button" class="btn" data-copy="MARIOZHAOFAN">💬 微信：MARIOZHAOFAN</button>
+          <button type="button" class="btn" data-copy="mariozhaofan@zfilm.cc">✉️ mariozhaofan@zfilm.cc</button>
+        </div>
+      </div>
+
+      <!-- Structured Profile Dossier Card -->
+      <aside class="dossier-card" aria-label="个人能力档案摘要">
+        <div>
+          <div class="dossier-head">CAPABILITY DOSSIER · 个人档案摘要</div>
+          <ul class="dossier-list" style="margin-top:14px;">
+            <li class="dossier-item">
+              <span class="dossier-k">姓名 / 创作者</span>
+              <span class="dossier-v">Mario Zhao Fan（抖音：晚上睡不赵）</span>
+            </li>
+            <li class="dossier-item">
+              <span class="dossier-k">核心定位</span>
+              <span class="dossier-v">AIGC 导演 · Skill 工程师 · AI 制片管线研发</span>
+            </li>
+            <li class="dossier-item">
+              <span class="dossier-k">研发厂牌</span>
+              <span class="dossier-v">ZFilm（独立 AIGC 创作与工具链研发团队）</span>
+            </li>
+            <li class="dossier-item">
+              <span class="dossier-k">教育背景</span>
+              <span class="dossier-v">福建师范大学 · 本科</span>
+            </li>
+            <li class="dossier-item">
+              <span class="dossier-k">代表剧集/短片</span>
+              <span class="dossier-v">《阿辉·哑月》《猫猫拯救灵魂》等原创剧目</span>
+            </li>
+            <li class="dossier-item">
+              <span class="dossier-k">协作与常驻</span>
+              <span class="dossier-v">中国大陆（关注南京及重点城市 AI 影视研发合作）</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="dossier-metrics">
+          <div class="metric-chip">
+            <div class="metric-num">12+</div>
+            <div class="metric-lbl">公开核心主 Skill</div>
+          </div>
+          <div class="metric-chip">
+            <div class="metric-num">19</div>
+            <div class="metric-lbl">GitHub 开源仓库</div>
+          </div>
+          <div class="metric-chip">
+            <div class="metric-num">全链路</div>
+            <div class="metric-lbl">剧本→资产→分镜→声画</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== 02. Dual-Helix Capability Structure ==================== -->
+  <section id="capabilities" class="sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">01 · CORE COMPETENCIES</div>
+        <h2 class="sec-title">导演视听 × 系统工程 · 四维能力结构</h2>
+        <p class="sec-sub">既懂镜头为什么成立、戏为什么能演出来，也懂如何用规则编译、Agent 工具链与代码把可控性锁死。</p>
+      </div>
+    </div>
+
+    <div class="cap-grid">
+      <article class="cap-card">
+        <div class="cap-top">
+          <span class="cap-idx amber">PILLAR 01</span>
+          <span class="cap-domain">DIRECTING &amp; CINEMATOGRAPHY</span>
+        </div>
+        <h3>电影化视听导演与剧本叙事开发</h3>
+        <ul class="cap-bullets">
+          <li><strong>全案故事与剧作开发：</strong>从概念钩子、人物动机、潜台词、因果反转到可执行分场剧本，独立主创《阿辉·哑月》《猫猫拯救灵魂》等原创 AI 叙事作品。</li>
+          <li><strong>严苛的摄影与物理空间感：</strong>坚持真实肤质纹理、可信焦距透视、180° 轴线与视线衔接、低饱和暗调电影光比，拒绝廉价塑料磨皮与假透视。</li>
+          <li><strong>微表演与声音叙事分层：</strong>精细控制停顿、重音、眼神起落与环境声/动作拟音/对白/留白比例，让 AI 角色真正“演得出来”。</li>
+        </ul>
+      </article>
+
+      <article class="cap-card">
+        <div class="cap-top">
+          <span class="cap-idx">PILLAR 02</span>
+          <span class="cap-domain">SKILL ARCHITECTURE &amp; COMPILER</span>
+        </div>
+        <h3>Skill 工程化沉淀与多模态提示词编译</h3>
+        <ul class="cap-bullets">
+          <li><strong>经验代码化与版本治理：</strong>独立编写、迭代并开源 12 个专项主 Skill，把导演试戏、编剧方法、翻唱拆段、变身机制、LUT 逆向与声音设计转化为带自动校验器（Validator）的可复用体系。</li>
+          <li><strong>参考图职责隔离与单变量窄修：</strong>严格解耦面部、服装姿态与空间光影参考；改台词保动作、换机位保轴线，降低商业与剧集返修成本。</li>
+          <li><strong>跨模型同素材实测选型：</strong>深度追踪并横向实测 Seedance、Kling、MiniMax、即梦、GPT-Image 等模型在真实剧集素材上的成片率与可控边界。</li>
+        </ul>
+      </article>
+
+      <article class="cap-card">
+        <div class="cap-top">
+          <span class="cap-idx">PILLAR 03</span>
+          <span class="cap-domain">AGENTIC SYSTEM &amp; FULL-STACK R&amp;D</span>
+        </div>
+        <h3>Agent 协同架构与 AI 制片工具链研发</h3>
+        <ul class="cap-bullets">
+          <li><strong>ZFilm 一体化制片工作台：</strong>研发支持多模型联席圆桌（Astra × Opus）、三级任务分流、项目级设定维基、五栏分镜版本回退（v1→v2）与本地目录双向同步的 Web 工作台。</li>
+          <li><strong>CV 视觉预处理与防漂移算法：</strong>针对标准三格角色板研发六层计算机视觉头部精准识别与遮挡算法，根治多图参考时正面大头抢戏与特写串染。</li>
+          <li><strong>MCP / CLI 自动化集成：</strong>熟练构建 MCP Server、飞书云文档/多维表协同工作流、即梦/生图 CLI 批处理与端到端回归测试。</li>
+        </ul>
+      </article>
+
+      <article class="cap-card">
+        <div class="cap-top">
+          <span class="cap-idx amber">PILLAR 04</span>
+          <span class="cap-domain">3D, GRAPHICS &amp; POST-PRODUCTION</span>
+        </div>
+        <h3>后期调色混音管线与可编辑 3D / 图形探索</h3>
+        <ul class="cap-bullets">
+          <li><strong>工业级后期与色彩/音频工具化：</strong>结合 DaVinci Resolve Studio、剪映专业版与 FFmpeg，自研参考视频/图像一键反推 `.cube` 3D LUT 及三栏实片比对管线。</li>
+          <li><strong>可编辑三维与空间深度工作流：</strong>探索 Blender 可编辑 3D 场景资产、浏览器 WebGPU 视频深度估计（Depth Anything 路线）与镜头空间预演。</li>
+          <li><strong>原生图形渲染前瞻研究：</strong>持续探索 Windows DirectX 12、macOS Metal 与 GPU 加速渲染同 AI 视觉生成结合的高自由度可控管线。</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 02B. Deep Engineering & Internal R&D Capabilities ==================== -->
+  <section id="deep-rnd" class="sec" style="padding-top:12px;">
+    <div class="principles-box" style="background:linear-gradient(150deg, rgba(16, 24, 42, 0.88) 0%, rgba(9, 13, 23, 0.94) 100%);border-color:rgba(96, 165, 250, 0.24);">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
+        <div>
+          <div class="sec-kicker" style="color:var(--amber);">01B · BEYOND PUBLIC REPOS · INTERNAL R&amp;D DEPTH</div>
+          <h3 style="margin:0;font-size:20px;font-weight:800;color:#FFFFFF;">深度工程与内研技术栈（非公开工程能力提炼）</h3>
+        </div>
+        <span style="font-size:12px;color:var(--ink-muted);font-family:var(--font-mono);">MODEL TUNING · PROCEDURAL SHADERS · NATIVE DESKTOP · CLOUD INFRA</span>
+      </div>
+      <p style="margin:4px 0 16px;font-size:13.3px;color:var(--ink-secondary);">
+        除 GitHub 公开的 19 个开源仓库外，在长期闭源内研与实际内容生产管线中独立落地过以下底层工程方向：
+      </p>
+
+      <div class="cap-grid">
+        <div class="prin-item" style="padding:16px 18px;">
+          <div class="prin-k" style="color:#BFDBFE;">🧬 垂类大模型 / 多模态微调与评估飞轮</div>
+          <div class="prin-v" style="font-size:12.8px;color:var(--ink-secondary);line-height:1.65;">
+            构建影视编导领域专属的数据清洗与蒸馏飞轮（自动沉淀 SFT 训练语料、DPO 偏好纠偏对与 Badcase 诊断库），结合多模态视觉局部裁切审片（VL Crop/Zoom）与身份一致性对齐，在云端 GPU（H100 80GB）执行原生 16-bit BF16 LoRA 微调、多专家适配器并发挂载与防数据污染盲测评估。
+          </div>
+        </div>
+
+        <div class="prin-item" style="padding:16px 18px;">
+          <div class="prin-k" style="color:var(--amber-soft);">🎛️ 全代码确定性音画渲染（WebGL2 / GLSL + Python DSP）</div>
+          <div class="prin-v" style="font-size:12.8px;color:var(--ink-secondary);line-height:1.65;">
+            突破纯手工剪辑时间线局限，研发以帧索引驱动（Frame-Deterministic）的程序化宣传片渲染引擎：融合 Three.js 双通道 Z-Layering 裸眼 3D 破框视差、自定义 GLSL 实时着色器、程序化动态字标雕刻与 Python DSP 从零合成锁帧原声配乐，支持多进程无头浏览器比特级一致并发成片。
+          </div>
+        </div>
+
+        <div class="prin-item" style="padding:16px 18px;">
+          <div class="prin-k" style="color:#BFDBFE;">🖥️ 本地优先原生桌面客户端与跨平台自动化</div>
+          <div class="prin-v" style="font-size:12.8px;color:var(--ink-secondary);line-height:1.65;">
+            研发 C# / WebView2 原生系统托盘桌面宿主 + 内嵌本地服务生产力工具：打通持久化浏览器自动化（Playwright）与官方分片断点续传 API 双通道，实现多画幅自由构图精裁、海内外智能网络分流、AIGC 原生合规声明装载、分级人机协同风控及多平台播放数据回流校准闭环。
+          </div>
+        </div>
+
+        <div class="prin-item" style="padding:16px 18px;">
+          <div class="prin-k" style="color:var(--amber-soft);">☁️ 云边弹性算力调度与高可用生产网关</div>
+          <div class="prin-v" style="font-size:12.8px;color:var(--ink-secondary);line-height:1.65;">
+            设计并运维 7×24h Linux 云端双守护流式推理与审计网关（长连接防断流 SSE、SQLite WAL 高并发持久化、跨用户前缀缓存降本、上游实时探针与故障无感切换）、云端大体积视频超分（如 SeedVR2 冷存按需弹性唤醒）及高强度创作黑客松现场团队协同系统。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 03. Flagship Engineering Showcase: ZFilm ==================== -->
+  <section id="zfilm-workbench" class="sec">
+    <div class="flagship-box">
+      <div class="flagship-grid">
+        <div>
+          <span class="flagship-badge">★ FLAGSHIP OPEN-SOURCE SYSTEM · ZFILM STUDIO</span>
+          <h2 class="flagship-title">ZFilm · 一体化 AI 影视制片与多模协同工作台</h2>
+          <p class="flagship-desc">
+            ZFilm 是我围绕真实 AI 剧集生产痛点持续迭代并开源的制片工作流系统。核心目标不是做花哨的单次 Demo，而是把<strong>故事立项 → 剧本精修 → 实名角色/场景台账 → 标准三格角色板定妆 → 五栏导演视频分镜 → 指定段落局部窄修</strong>锁定在同一套可追溯、可导入导出（支持本地文件夹直连与 <code>.zip</code> 工程包往返）的交付链中，确保修改单一机位或表演时不破坏已通过验收的镜头。
+          </p>
+          <div style="display:flex;align-items:center;gap:11px;flex-wrap:wrap;">
+            <a id="cardStudioBtn" class="btn btn-primary" href="/studio">
+              <span id="cardStudioDot" class="status-dot"></span>
+              <span id="cardStudioLabel">🎬 进入在线工作台 (/studio)</span>
+            </a>
+            <a class="btn" href="https://github.com/mariozhaofan-pixel/zfilm" target="_blank" rel="noopener noreferrer">🐙 查看 ZFilm 完整开源仓库 ↗</a>
+          </div>
+        </div>
+
+        <div class="arch-modules">
+          <div class="arch-mod">
+            <div class="arch-mod-k">🏛️ 双模圆桌 &amp; 专席子 Agent</div>
+            <div class="arch-mod-v">主创编导席与联席监制席独立提案、挑刺轴线与动机漏洞后再合议定稿，支持多段并行冷启动编译。</div>
+          </div>
+          <div class="arch-mod">
+            <div class="arch-mod-k">🎯 段落级版本锁定 (v1→v2)</div>
+            <div class="arch-mod-v">指哪打哪局部窄修指定段落，自动维护历史版本快照与总合稿无损重算，保护已过审镜头。</div>
+          </div>
+          <div class="arch-mod">
+            <div class="arch-mod-k">🎨 六层 CV 角色板防漂移</div>
+            <div class="arch-mod-v">纯零文字三视图硬约束 + 自动识别中间全身像正面小头精准遮挡，消除多角度参考面部冲突。</div>
+          </div>
+          <div class="arch-mod">
+            <div class="arch-mod-k">🧠 1300+ 影视知识库 &amp; MCP</div>
+            <div class="arch-mod-v">内置最新版导演分镜与爆款编剧双 Skill 规则校验器，提供标准 JSON-RPC 远程专家 MCP 接口。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 04. 12 Open-Source Main Skills + Poster ==================== -->
+  <section id="open-skills" class="sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">02 · OPEN-SOURCE SKILL ECOSYSTEM</div>
+        <h2 class="sec-title">12 个公开主 Skill 仓库 · 全流程能力切片</h2>
+        <p class="sec-sub">覆盖导演提示词编译、中文剧本开发、翻唱与变身调度、短片声音导演、参考调色 LUT、视频全帧反推及创作者维权发布闭环。</p>
+      </div>
+      <a class="btn" href="https://github.com/mariozhaofan-pixel?tab=repositories" target="_blank" rel="noopener noreferrer">查看全部 19 个公开仓库 ↗</a>
+    </div>
+
+    <div class="skills-layout">
+      <!-- Left: Uploaded Poster Visual with Lightbox Zoom -->
+      <aside class="poster-panel">
+        <div class="poster-img-wrap" id="posterZoomTrigger" title="点击放大查看高清海报">
+          <img src="/assets/skills_poster.jpg" alt="MARIOZHAOFAN-PIXEL 12 个公开 Skill 仓库海报" loading="lazy" />
+        </div>
+        <div class="poster-caption">
+          <span>🎞️ 公开 Skill 仓库总览海报</span>
+          <span style="color:var(--cobalt-bright);cursor:pointer;" id="posterZoomTextBtn">点击放大 ⤢</span>
+        </div>
+      </aside>
+
+      <!-- Right: Interactive Filterable 12-Skill Matrix + Utility Strip -->
+      <div>
+        <div class="filter-bar" id="skillFilterBar">
+          <button type="button" class="filter-pill active" data-cat="all">全部主 Skill (12)</button>
+          <button type="button" class="filter-pill" data-cat="directing">导演与镜头调度 (4)</button>
+          <button type="button" class="filter-pill" data-cat="story">编剧与叙事反推 (3)</button>
+          <button type="button" class="filter-pill" data-cat="post">声音与色彩后期 (2)</button>
+          <button type="button" class="filter-pill" data-cat="ops">版权运营与网络基建 (3)</button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <!-- 01 -->
+          <a class="skill-card" data-cat="directing" href="https://github.com/mariozhaofan-pixel/cover-performance-director" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="skill-head">
+                <span class="skill-num blue">01</span>
+                <span class="skill-slug">cover-performance-director</span>
+              </div>
+              <div class="skill-zh">翻唱表演导演</div>
+              <p class="skill-desc">从完整歌曲自动分离人声与伴奏、识别歌词并按乐句节奏拆成 ≤30 秒段落，结合角色场景资产编译清唱/弹唱/翻唱视频提示词。</p>
+            </div>
+            <div class="skill-foot">
+              <div class="skill-tags"><span class="tag-mini">歌曲分轨</span><span class="tag-mini">乐句拆段</span><span class="tag-mini">演唱调度</span></div>
+              <span class="repo-go">GitHub ↗</span>
+            </div>
+          </a>
+
+          <!-- 02 -->
+          <a class="skill-card" data-cat="directing" href="https://github.com/mariozhaofan-pixel/director-seedance-prompt" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="skill-head">
+                <span class="skill-num">02</span>
+                <span class="skill-slug">director-seedance-prompt</span>
+              </div>
+              <div class="skill-zh">导演 Seedance Prompt</div>
+              <p class="skill-desc">核心导演编译引擎：覆盖导演提案、分镜试戏、成片诊断、角色板与静态资产预制、微表演与对白动作调度、续写修尾及规则校验。</p>
+            </div>
+            <div class="skill-foot">
+              <div class="skill-tags"><span class="tag-mini">五栏分镜</span><span class="tag-mini">成片诊断</span><span class="tag-mini">角色板锁定</span></div>
+              <span class="repo-go">GitHub ↗</span>
+            </div>
+          </a>
+
+          <!-- 03 -->
+          <a class="skill-card" data-cat="ops" href="https://github.com/mariozhaofan-pixel/dns-proxy-guard" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="skill-head">
+                <span class="skill-num">03</span>
+                <span class="skill-slug">dns-proxy-guard</span>
+              </div>
+              <div class="skill-zh">DNS 与 WebRTC 双项验收</div>
+              <p class="skill-desc">检测与修复 Clash Verge / Mihomo 环境下的 DNS、WebRTC 与 UDP 泄漏，适配多业务分流、节点切换及跨区创作网络环境真机核验。</p>
+            </div>
+            <div class="skill-foot">
+              <div class="skill-tags"><span class="tag-mini">DNS防漏</span><span class="tag-mini">WebRTC</span><span class="tag-mini">连接链验收</span></div>
+              <span class="repo-go">GitHub ↗</span>
+            </div>
+          </a>
+
+          <!-- 04 -->
+          <a class="skill-card" data-cat="ops" href="https://github.com/mariozhaofan-pixel/douyin-rights-guard" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="skill-head">
+                <span class="skill-num blue">04</span>
+                <span class="skill-slug">douyin-rights-guard</span>
+              </div>
+              <div class="skill-zh">抖音维权守护</div>
+              <p class="skill-desc">以脚本优先流程为原创视频作者整理权属截图，跨抖音、快手、B 站检索搬运侵权，批量生成画面对照证据与标准化维权材料。</p>
+            </div>
+            <div class="skill-foot">
+              <div class="skill-tags"><span class="tag-mini">权属证据</span><span class="tag-mini">跨平台检索</span><span class="tag-mini">原创保护</span></div>
+              <span class="repo-go">GitHub ↗</span>
+            </div>
+          </a>
+
+          <!-- 05 -->
+          <a class="skill-card" data-cat="ops" href="https://github.com/mariozhaofan-pixel/douyin-publishing-cover" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="skill-head">
+                <span class="skill-num">05</span>
+                <span class="skill-slug">douyin-publishing-cover</span>
+              </div>
+              <div class="skill-zh">抖音发布包与封面设计</div>
+              <p class="skill-desc">从剧本、角色资产或成片推导系列化视觉体系：经四轮共创产出标题简介、Tag 以及独立构图的 3:4 与 4:3 双画幅高识别度封面。</p>
+            </div>
+            <div class="skill-foot">
+              <div class="skill-tags"><span class="tag-mini">双画幅封面</span><span class="tag-mini">系列视觉</span><span class="tag-mini">发布包装</span></div>
+              <span class="repo-go">GitHub ↗</span>
+            </div>
+          </a>
+
+          <!-- 06 -->
+          <a class="skill-card" data-cat="story" href="https://github.com/mariozhaofan-pixel/horror-dialogue" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="skill-head">
+                <span class="skill-num">06</span>
+                <span class="skill-slug">horror-dialogue</span>
+              </div>
+              <div class="skill-zh">恐怖对话短片引擎</div>
+              <p class="skill-desc">将点子或对白编译为聊天界面、朋友圈、群聊与手机录屏叙事悬疑恐怖短片，自带深色交互界面、打字输入节奏、拟音与本地渲染器。</p>
+            </div>
+            <div class="skill-foot">
+              <div class="skill-tags"><span class="tag-mini">桌面电影</span><span class="tag-mini">手机录屏叙事</span><span class="tag-mini">本地渲染</span></div>
+              <span class="repo-go">GitHub ↗</span>
+            </div>
+          </a>
+
+          <!-- 07 -->
+          <a class="skill-card" data-cat="directing" href="https://github.com/mariozhaofan-pixel/product-showcase-tvc-seedance-prompt" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="skill-head">
+                <span class="skill-num blue">07</span>
+                <span class="skill-slug">product-showcase-tvc-seedance-prompt</span>
+              </div>
+              <div class="skill-zh">单品展示 TVC 导演</div>
+              <p class="skill-desc">将单张或多角度产品图编译为产品绝对主导的 30 秒展示型商业 TVC 提示词，覆盖 Packshot、微距材质、结构拆解与 Hero Shot。</p>
+            </div>
+            <div class="skill-foot">
+              <div class="skill-tags"><span class="tag-mini">商业TVC</span><span class="tag-mini">材质微距</span><span class="tag-mini">Hero Shot</span></div>
+              <span class="repo-go">GitHub ↗</span>
+            </div>
+          </a>
+
+          <!-- 08 -->
+          <a class="skill-card" data-cat="post" href="https://github.com/mariozhaofan-pixel/reference-lut-generator" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="skill-head">
+                <span class="skill-num">08</span>
+                <span class="skill-slug">reference-lut-generator</span>
+              </div>
+              <div class="skill-zh">参考色彩 LUT 生成器</div>
+              <p class="skill-desc">从参考影片或剧照提取关键帧色彩风格，针对待调色实片自动解算可复用的标准 <code>.cube</code> 3D LUT，并输出参考/原片/效果三栏对比包。</p>
+            </div>
+            <div class="skill-foot">
+              <div class="skill-tags"><span class="tag-mini">.cube LUT</span><span class="tag-mini">色彩匹配</span><span class="tag-mini">实片验证</span></div>
+              <span class="repo-go">GitHub ↗</span>
+            </div>
+          </a>
+
+          <!-- 09 -->
+          <a class="skill-card" data-cat="story" href="https://github.com/mariozhaofan-pixel/screenplay-generator-skill" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="skill-head">
+                <span class="skill-num">09</span>
+                <span class="skill-slug">viral-screenwriter · screenplay-generator-skill</span>
+              </div>
+              <div class="skill-zh">爆款编剧 Skill</div>
+              <p class="skill-desc">将一句口述、大纲或对标参考发展为可演的中文 Markdown 剧本：聚焦人物弧光、潜台词、场景质感与反转结构，支持诊断窄修与飞书协同。</p>
+            </div>
+            <div class="skill-foot">
+              <div class="skill-tags"><span class="tag-mini">中文剧作</span><span class="tag-mini">诊断窄修</span><span class="tag-mini">飞书协同</span></div>
+              <span class="repo-go">GitHub ↗</span>
+            </div>
+          </a>
+
+          <!-- 10 -->
+          <a class="skill-card" data-cat="post" href="https://github.com/mariozhaofan-pixel/slate-maple" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="skill-head">
+                <span class="skill-num blue">10</span>
+                <span class="skill-slug">short-film-sound-director · slate-maple</span>
+              </div>
+              <div class="skill-zh">短片声音导演 (Slate · MAPLE)</div>
+              <p class="skill-desc">面向短片与剧集的声音导演体系：涵盖留白设计、角色配音/ADR、环境与动作拟音、MAPLE 声音总索引、多轨混音及实听校时无标点 SRT。</p>
+            </div>
+            <div class="skill-foot">
+              <div class="skill-tags"><span class="tag-mini">配音ADR</span><span class="tag-mini">分轨混音</span><span class="tag-mini">无标点SRT</span></div>
+              <span class="repo-go">GitHub ↗</span>
+            </div>
+          </a>
+
+          <!-- 11 -->
+          <a class="skill-card" data-cat="directing" href="https://github.com/mariozhaofan-pixel/universal-transformation-director" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="skill-head">
+                <span class="skill-num">11</span>
+                <span class="skill-slug">transformation-vfx-chant-direction</span>
+              </div>
+              <div class="skill-zh">通用变身与变形特效导演</div>
+              <p class="skill-desc">锁定变身前后目标形态参考图，自动匹配机械重组、纳米附着、液态塑形、编织或魔法等物理变化机制，拆解连续帧级变形分镜提示词。</p>
+            </div>
+            <div class="skill-foot">
+              <div class="skill-tags"><span class="tag-mini">变形机制</span><span class="tag-mini">形态锁定</span><span class="tag-mini">连续VFX</span></div>
+              <span class="repo-go">GitHub ↗</span>
+            </div>
+          </a>
+
+          <!-- 12 -->
+          <a class="skill-card" data-cat="story" href="https://github.com/mariozhaofan-pixel/video-reverse-storyboard" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="skill-head">
+                <span class="skill-num">12</span>
+                <span class="skill-slug">video-reverse-storyboard</span>
+              </div>
+              <div class="skill-zh">视频全帧反推与剧本交付</div>
+              <p class="skill-desc">拒绝偷懒抽帧：以持久进度账本全帧审阅画面并完整听析全音轨，严格按摄影机视锥内可见构图还原导演拉片级分镜与标准编剧格式剧本。</p>
+            </div>
+            <div class="skill-foot">
+              <div class="skill-tags"><span class="tag-mini">全帧审阅</span><span class="tag-mini">完整听音</span><span class="tag-mini">拉片还原</span></div>
+              <span class="repo-go">GitHub ↗</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Extra Public Utility Repos -->
+        <div class="extra-repos-strip">
+          <div class="extra-repos-title">🧰 更多公开视觉一致性与资产工程仓库（GitHub @mariozhaofan-pixel）：</div>
+          <div class="extra-repos-list">
+            <a class="extra-repo-pill" href="https://github.com/mariozhaofan-pixel/scene-image-consistency-skill" target="_blank" rel="noopener noreferrer">scene-image-consistency-skill ↗</a>
+            <a class="extra-repo-pill" href="https://github.com/mariozhaofan-pixel/four-grid-character-board" target="_blank" rel="noopener noreferrer">four-grid-character-board ↗</a>
+            <a class="extra-repo-pill" href="https://github.com/mariozhaofan-pixel/script-visual-asset-compiler" target="_blank" rel="noopener noreferrer">script-visual-asset-compiler ↗</a>
+            <a class="extra-repo-pill" href="https://github.com/mariozhaofan-pixel/anime-to-real" target="_blank" rel="noopener noreferrer">anime-to-real ↗</a>
+            <a class="extra-repo-pill" href="https://github.com/mariozhaofan-pixel/grid-collage-tool" target="_blank" rel="noopener noreferrer">grid-collage-tool ↗</a>
+            <a class="extra-repo-pill" href="https://github.com/mariozhaofan-pixel/mgg-to-mp3" target="_blank" rel="noopener noreferrer">mgg-to-mp3 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 05. Original Filmography & Production Rigor ==================== -->
+  <section id="works" class="sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">03 · SELECTED WORKS &amp; PRODUCTION STANDARDS</div>
+        <h2 class="sec-title">原创 AI 影视实践与六条交付准则</h2>
+        <p class="sec-sub">所有工具链与 Skill 均诞生于真实剧集和短片制作现场，以成片可看性、镜头连续性与可复现交付为唯一验收标准。</p>
+      </div>
+    </div>
+
+    <div class="works-grid">
+      <article class="work-card">
+        <span class="work-kind">ORIGINAL AI SERIES</span>
+        <h3 class="work-title">《阿辉·哑月》</h3>
+        <p class="work-desc">代表性原创 AI 叙事剧集。独立贯通故事世界观、人物弧光、角色资产锁定、电影化暗调光比分镜调度与后期声画成片全流程。</p>
+      </article>
+      <article class="work-card">
+        <span class="work-kind">ORIGINAL SHORT FILM</span>
+        <h3 class="work-title">《猫猫拯救灵魂》</h3>
+        <p class="work-desc">宠物情感题材原创 AI 短片（已完成作品发表与版权登记），建立从原始设定资产、生成工程记录到成片剪辑的完整创作证据链。</p>
+      </article>
+      <article class="work-card">
+        <span class="work-kind">CHARACTER BENCHMARK</span>
+        <h3 class="work-title">《哥哥带我吃鸡》</h3>
+        <p class="work-desc">围绕固定原创角色（阿志、Jasmine 等）构建标准身份板、画布资产与跨场景连续动作基准，用于新一代视频模型一致性实测。</p>
+      </article>
+      <article class="work-card">
+        <span class="work-kind">VISUAL &amp; DEPTH R&amp;D</span>
+        <h3 class="work-title">《无糖与擦肩》/ 深度实验</h3>
+        <p class="work-desc">探索校园叙事中的道具动作连续性与前情视觉传达，并结合《女团特工》等素材验证浏览器 WebGPU 视频深度估计与空间重排路线。</p>
+      </article>
+    </div>
+
+    <div class="principles-box">
+      <div style="font-size:15px;font-weight:800;color:#FFFFFF;">⚙️ 创作与工程协作的六条硬标准（How I Build &amp; Direct）</div>
+      <div class="principles-grid">
+        <div class="prin-item">
+          <div class="prin-k">1. 单变量精确修改</div>
+          <div class="prin-v">只要求换服装就严守面部、构图、姿态与光线；只改台词就保留动作节奏与事件因果，绝不无故推翻已过审镜头。</div>
+        </div>
+        <div class="prin-item">
+          <div class="prin-k">2. 参考图职责严格解耦</div>
+          <div class="prin-v">明确哪张参考图负责面部骨相、哪张负责服装姿态、哪张负责空间环境，杜绝多参考混取导致的角色漂移。</div>
+        </div>
+        <div class="prin-item">
+          <div class="prin-k">3. 物理透视高于表面精修</div>
+          <div class="prin-v">严格区分画面裁切与重新架设机位，盯紧遮挡关系、视线轴线与真实光源，不用高反光磨皮掩盖空间结构错误。</div>
+        </div>
+        <div class="prin-item">
+          <div class="prin-k">4. 同素材可用成片率选型</div>
+          <div class="prin-v">评估模型看同一套剧集素材下的动作自洽度、可编辑性、错误恢复能力与返修总工时，不盲从脱离场景的跑分。</div>
+        </div>
+        <div class="prin-item">
+          <div class="prin-k">5. 隔离复现与实证验收</div>
+          <div class="prin-v">计划不等于交付，生成不等于验证。工程迭代坚持隔离环境复现、日志与成片双重核验，保护生产环境与真实资产。</div>
+        </div>
+        <div class="prin-item">
+          <div class="prin-k">6. 尊重原创归属与授权边界</div>
+          <div class="prin-v">重视原创表达证据链与开源 Skill 长期维护价值；公开代码支持学习与个人研究，商业集成与企业部署遵循清晰书面授权。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 06. Tech Stack & Contact ==================== -->
+  <section id="contact" class="sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">04 · TECH STACK &amp; CONNECT</div>
+        <h2 class="sec-title">常用技术栈与合作联系</h2>
+      </div>
+    </div>
+
+    <div class="stack-grid">
+      <div class="stack-col">
+        <div class="stack-col-k">🎬 AI 视频与视觉生成</div>
+        <div class="stack-tags">
+          <span class="stack-tag">Seedance</span>
+          <span class="stack-tag">Kling (可灵)</span>
+          <span class="stack-tag">MiniMax</span>
+          <span class="stack-tag">即梦 / Dreamina CLI</span>
+          <span class="stack-tag">GPT-Image 2.6</span>
+          <span class="stack-tag">Midjourney</span>
+        </div>
+      </div>
+      <div class="stack-col">
+        <div class="stack-col-k">🧠 模型微调、Agent 与全栈</div>
+        <div class="stack-tags">
+          <span class="stack-tag">BF16 LoRA / SFT &amp; DPO</span>
+          <span class="stack-tag">Skill 架构编译</span>
+          <span class="stack-tag">MCP Server</span>
+          <span class="stack-tag">Multi-Agent 协同</span>
+          <span class="stack-tag">Python / FastAPI</span>
+          <span class="stack-tag">WebView2 / Playwright</span>
+          <span class="stack-tag">Linux / Caddy / SQLite WAL</span>
+        </div>
+      </div>
+      <div class="stack-col">
+        <div class="stack-col-k">🎞️ 后期剪辑、调色与程序化音频</div>
+        <div class="stack-tags">
+          <span class="stack-tag">DaVinci Resolve Studio</span>
+          <span class="stack-tag">.cube 3D LUT 解算</span>
+          <span class="stack-tag">Python DSP 锁帧配乐</span>
+          <span class="stack-tag">SeedVR2 视频超分</span>
+          <span class="stack-tag">剪映专业版 / FFmpeg</span>
+          <span class="stack-tag">ADR / 分轨声音导演</span>
+        </div>
+      </div>
+      <div class="stack-col">
+        <div class="stack-col-k">🧊 实时着色器、三维与图形渲染</div>
+        <div class="stack-tags">
+          <span class="stack-tag">Three.js / WebGL2 / GLSL</span>
+          <span class="stack-tag">双通道裸眼 3D 渲染</span>
+          <span class="stack-tag">Blender 可编辑场景</span>
+          <span class="stack-tag">Depth Anything / WebGPU</span>
+          <span class="stack-tag">DirectX 12 / Metal 探索</span>
+          <span class="stack-tag">OpenCV 视觉算法</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <div style="max-width:540px;">
+        <div class="sec-kicker" style="color:var(--amber);">OPEN FOR COLLABORATION &amp; ROLES</div>
+        <h3 style="margin:4px 0 8px;font-size:22px;font-weight:800;color:#FFFFFF;">欢迎技术交流、团队岗位沟通与项目合作</h3>
+        <p style="margin:0;font-size:13.8px;color:var(--ink-secondary);line-height:1.7;">
+          开放交流 AIGC 导演、AI 影视创作工作流研发、Skill / Agent 工程师相关岗位机会，以及原创短片联合制作、企业 AI 制片管线定制与开源 Skill 商业授权。
+        </p>
+      </div>
+
+      <div class="contact-channels">
+        <div class="contact-pill">
+          <div>
+            <div class="contact-pill-lbl">微信（点击一键复制）</div>
+            <div class="contact-pill-val">MARIOZHAOFAN</div>
+          </div>
+          <button type="button" class="btn" style="padding:6px 11px;font-size:12px;" data-copy="MARIOZHAOFAN">复制</button>
+        </div>
+
+        <div class="contact-pill">
+          <div>
+            <div class="contact-pill-lbl">专业联系邮箱</div>
+            <div class="contact-pill-val">mariozhaofan@zfilm.cc</div>
+          </div>
+          <button type="button" class="btn" style="padding:6px 11px;font-size:12px;" data-copy="mariozhaofan@zfilm.cc">复制</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="container site-foot">
+  <div>© 2026 Mario Zhao Fan（晚上睡不赵）· ZFilm Independent AIGC Studio</div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;">
+    <a href="https://github.com/mariozhaofan-pixel" target="_blank" rel="noopener noreferrer">GitHub: @mariozhaofan-pixel</a>
+    <span>·</span>
+    <a href="https://github.com/mariozhaofan-pixel/zfilm" target="_blank" rel="noopener noreferrer">ZFilm Open-Source Repo</a>
+    <span>·</span>
+    <a href="/studio">ZFilm Workbench (/studio)</a>
+  </div>
+</footer>
+
+<!-- Poster Zoom Lightbox -->
+<div id="posterLightbox" class="lightbox-mask" role="dialog" aria-modal="true" aria-label="12 个公开 Skill 海报大图">
+  <img src="/assets/skills_poster.jpg" alt="MARIOZHAOFAN-PIXEL 公开 Skill 仓库高清海报" />
+</div>
+
+<!-- Copy / Status Toast -->
+<div id="zfToast" class="zf-toast" role="status"></div>
+
+<script>
+(function() {
+  const $ = (id) => document.getElementById(id);
+  let toastTimer = null;
+
+  function showToast(msg) {
+    const el = $("zfToast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function copyText(val) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(val).then(() => true).catch(() => fallbackCopy(val));
+    }
+    return Promise.resolve(fallbackCopy(val));
+  }
+
+  function fallbackCopy(val) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = val;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return Boolean(ok);
+    } catch {
+      return false;
+    }
+  }
+
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const v = btn.getAttribute("data-copy") || "";
+      const ok = await copyText(v);
+      showToast(ok ? `✓ 已复制：${v}` : `请手动复制：${v}`);
+    });
+  });
+
+  // 12-Skill Category Filter
+  const filterBar = $("skillFilterBar");
+  if (filterBar) {
+    filterBar.querySelectorAll(".filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cat = btn.getAttribute("data-cat") || "all";
+        filterBar.querySelectorAll(".filter-pill").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll("#skillsGrid .skill-card").forEach((card) => {
+          const match = cat === "all" || card.getAttribute("data-cat") === cat;
+          card.style.display = match ? "flex" : "none";
+        });
+      });
+    });
+  }
+
+  // Poster Lightbox
+  const lb = $("posterLightbox");
+  const openLb = () => { if (lb) lb.classList.add("open"); };
+  const closeLb = () => { if (lb) lb.classList.remove("open"); };
+  if ($("posterZoomTrigger")) $("posterZoomTrigger").addEventListener("click", openLb);
+  if ($("posterZoomTextBtn")) $("posterZoomTextBtn").addEventListener("click", openLb);
+  if (lb) lb.addEventListener("click", closeLb);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
+
+  // Live Workbench Maintenance Status Sync (Shared Page for Normal Portfolio + Maintenance Mode!)
+  let isMaint = Boolean(window.__ZFILM_MAINTENANCE__ && window.__ZFILM_MAINTENANCE__.active);
+
+  function applyMaintenanceUI(maintObj) {
+    isMaint = Boolean(maintObj && maintObj.active);
+    const wrap = $("maintNoticeWrap");
+    if (wrap) wrap.classList.toggle("active", isMaint);
+
+    if (isMaint && maintObj) {
+      if (maintObj.public_title && $("maintBannerHeading")) {
+        $("maintBannerHeading").textContent = `ZFilm 在线制片工作台 · ${maintObj.public_title}（暂停在线登录）`;
+      }
+      if (maintObj.public_message && $("maintBannerText")) {
+        $("maintBannerText").textContent = `${maintObj.public_message} 维护期间欢迎直接浏览下方个人能力档案、12 大公开 Skill 仓库与 ZFilm 开源架构。`;
+      }
+    }
+
+    const studioBtns = [
+      { btn: $("navStudioBtn"), dot: $("navStudioDot"), lbl: $("navStudioLabel"), openTxt: "进入 ZFilm 工作台", maintTxt: "工作台维护中" },
+      { btn: $("heroStudioBtn"), dot: $("heroStudioDot"), lbl: $("heroStudioLabel"), openTxt: "🎬 打开 ZFilm AI 制片工作台 →", maintTxt: "🛠️ 在线工作台维护中（查看说明）" },
+      { btn: $("cardStudioBtn"), dot: $("cardStudioDot"), lbl: $("cardStudioLabel"), openTxt: "🎬 进入在线工作台 (/studio)", maintTxt: "🛠️ 在线工作台算力补给维护中" }
+    ];
+
+    studioBtns.forEach(({ btn, dot, lbl, openTxt, maintTxt }) => {
+      if (!btn) return;
+      if (isMaint) {
+        btn.classList.remove("btn-primary");
+        btn.classList.add("btn-maint");
+        if (dot) dot.classList.add("maint");
+        if (lbl) lbl.textContent = maintTxt;
+      } else {
+        btn.classList.remove("btn-maint");
+        btn.classList.add("btn-primary");
+        if (dot) dot.classList.remove("maint");
+        if (lbl) lbl.textContent = openTxt;
+      }
+    });
+  }
+
+  // Prevent futile login attempts when maintenance is active: scroll smoothly to maintenance notice instead!
+  ["navStudioBtn", "heroStudioBtn", "cardStudioBtn"].forEach((id) => {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener("click", (e) => {
+      if (!isMaint) return;
+      e.preventDefault();
+      const wrap = $("maintNoticeWrap");
+      if (wrap) {
+        wrap.classList.add("active");
+        wrap.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      showToast("🛠️ 在线工作台正在补给额度维护中，暂停登录；可先浏览开源项目或联系微信 MARIOZHAOFAN");
+    });
+  });
+
+  if ($("recheckStudioBtn")) {
+    $("recheckStudioBtn").addEventListener("click", async () => {
+      const btn = $("recheckStudioBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ 检测中...";
+      try {
+        const r = await fetch("/web-api/maintenance", { cache: "no-store" });
+        const d = await r.json();
+        const m = (d && d.maintenance) || {};
+        applyMaintenanceUI(m);
+        if (!m.active) {
+          showToast("✓ ZFilm 在线工作台已恢复开放！正在为您跳转...");
+          setTimeout(() => { window.location.href = "/studio"; }, 600);
+        } else {
+          showToast("仍在算力补给维护期，请稍后再试或直接访问 GitHub 开源仓");
+        }
+      } catch {
+        showToast("网络暂时波动，请稍后重试");
+      } finally {
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = "🔄 检测工作台恢复";
+        }, 3000);
+      }
+    });
+  }
+
+  applyMaintenanceUI(window.__ZFILM_MAINTENANCE__ || { active: false });
+
+  // Sync live status from gateway if static-loaded or query param has maintenance=1
+  fetch("/web-api/maintenance", { cache: "no-store" })
+    .then((r) => r.ok ? r.json() : null)
+    .then((d) => {
+      if (d && d.maintenance) applyMaintenanceUI(d.maintenance);
+    })
+    .catch(() => {});
+
+  if (window.__ZFILM_STUDIO_REDIRECTED__ || /[?&]maintenance=1\b/.test(window.location.search)) {
+    setTimeout(() => {
+      showToast("🛠️ 在线工作台当前处于维护补给期，已为您切换至个人主页与开源作品集");
+    }, 250);
+  }
+})();
+</script>
+</body>
+</html>
