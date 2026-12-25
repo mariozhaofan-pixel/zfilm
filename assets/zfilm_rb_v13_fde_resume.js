@@ -34,9 +34,9 @@
     {
       key: 'se',
       label: '软件工程与多模系统架构',
-      tag: 'Claude Certified · SE',
-      pct: 97,
-      detail: 'Anthropic Claude 官方认证工程师（Claude Code in Action & AI Fluency for Builders）；独立架构 ZFilm 全栈制片系统与 18 套开源 Skill 编译器，贯通多模状态机、FastAPI 网关、六层 CV 防串染与 WebGL2 渲染。'
+      tag: 'Codex & Claude Certified',
+      pct: 98,
+      detail: '获 OpenAI「Build with AI - Codex」与 Anthropic「Claude Code in Action / Builders」双厂官方工程师认证；独立架构 ZFilm 全栈多模制片系统与 18 套开源 Skill 编译器。'
     },
     {
       key: 'ne',
@@ -54,36 +54,62 @@
     }
   ];
 
-  const CLAUDE_CERTS = [
+  const OFFICIAL_CERTS = [
     {
-      id: 'code',
-      title: 'Claude Code in Action',
+      id: 'openai-codex',
+      vendor: 'OPENAI ACADEMY',
+      vendorColor: '#059669',
+      shortTitle: 'Build with AI - Codex',
+      fullTitle: 'OpenAI Academy · Pathway Completion Certificate: Build with AI - Codex',
+      zhRole: 'Codex 全三阶课程高分认证 (≥80%)',
+      img: '/assets/openai_cert_codex_pathway.webp?v=13.6',
+      verifyUrl: 'https://academy.openai.com',
+      verifyLabel: '编号 205319876',
+      copyId: '205319876',
+      modalCta: '前往 OpenAI Academy 官网 ↗',
+      metaLine: 'Awarded to MARIO ZHAO FAN · Credential ID 205319876 · Issued Dec 25, 2026 (Valid thru Jun 25, 2027)'
+    },
+    {
+      id: 'claude-code',
+      vendor: 'CLAUDE ACADEMY',
+      vendorColor: '#4E8271',
+      shortTitle: 'Claude Code in Action',
+      fullTitle: 'Anthropic Claude Academy · Claude Code in Action',
       zhRole: 'Agentic 终端工程与自动化编码认证',
-      accent: '#4E8271',
       img: '/assets/claude_cert_code_in_action.webp?v=13.5',
       verifyUrl: 'https://academy.claude.com/verify/f759894081001a31f1ee4216099b2050',
-      verifyId: 'f7598940...b2050',
-      issued: 'Issued Dec 26, 2026'
+      verifyLabel: '官网验真 ↗',
+      copyId: '',
+      modalCta: '前往 Claude Academy 官网验真 ↗',
+      metaLine: 'Presented to MARIO ZHAO FAN · Issued Dec 26, 2026 · Verify ID f7598940...b2050'
     },
     {
-      id: 'builders',
-      title: 'AI Fluency for Builders',
+      id: 'claude-builders',
+      vendor: 'CLAUDE ACADEMY',
+      vendorColor: '#C46647',
+      shortTitle: 'AI Fluency for Builders',
+      fullTitle: 'Anthropic Claude Academy · AI Fluency for Builders',
       zhRole: '多模 AI 系统构建与工程架构认证',
-      accent: '#C46647',
       img: '/assets/claude_cert_builders.webp?v=13.5',
       verifyUrl: 'https://academy.claude.com/verify/717fc9cb6a0b1489d878f99c3c3abe79',
-      verifyId: '717fc9cb...abe79',
-      issued: 'Issued Dec 26, 2026'
+      verifyLabel: '官网验真 ↗',
+      copyId: '',
+      modalCta: '前往 Claude Academy 官网验真 ↗',
+      metaLine: 'Presented to MARIO ZHAO FAN · Issued Dec 26, 2026 · Verify ID 717fc9cb...abe79'
     },
     {
-      id: 'creative',
-      title: 'AI Fluency for Creative Work',
+      id: 'claude-creative',
+      vendor: 'CLAUDE ACADEMY',
+      vendorColor: '#6C69A8',
+      shortTitle: 'AI Fluency · Creative',
+      fullTitle: 'Anthropic Claude Academy · AI Fluency for Creative Work',
       zhRole: 'AI 影视创意工作流与多模态协作认证',
-      accent: '#6C69A8',
       img: '/assets/claude_cert_creative.webp?v=13.5',
       verifyUrl: 'https://academy.claude.com/verify/3968cd86c8a12ec877380b5e2b9d56b8',
-      verifyId: '3968cd86...d56b8',
-      issued: 'Issued Dec 26, 2026'
+      verifyLabel: '官网验真 ↗',
+      copyId: '',
+      modalCta: '前往 Claude Academy 官网验真 ↗',
+      metaLine: 'Presented to MARIO ZHAO FAN · Issued Dec 26, 2026 · Verify ID 3968cd86...d56b8'
     }
   ];
 
@@ -449,14 +475,14 @@
       }
       .zff-certs-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 11px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
       }
       .zff-cert-card {
         display: flex;
         align-items: center;
-        gap: 12px;
-        padding: 9px 11px;
+        gap: 10px;
+        padding: 9px 10px;
         border-radius: 14px;
         background: #F8FAFD;
         border: 1px solid rgba(15, 23, 42, 0.068);
@@ -474,11 +500,11 @@
       .zff-cert-thumb-btn {
         appearance: none;
         position: relative;
-        width: 98px;
-        height: 72px;
+        width: 84px;
+        height: 63px;
         padding: 0;
         border: 0;
-        border-radius: 9px;
+        border-radius: 8.5px;
         overflow: hidden;
         background: #E2E8F0;
         flex-shrink: 0;
@@ -498,22 +524,29 @@
       .zff-cert-info {
         display: flex;
         flex-direction: column;
-        gap: 2.5px;
+        gap: 2px;
         min-width: 0;
         flex: 1;
       }
+      .zff-cert-vendor {
+        font-family: var(--font-mono, monospace);
+        font-size: 9.2px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        line-height: 1.15;
+      }
       .zff-cert-name {
         font-family: var(--font-serif, 'Newsreader', Georgia, serif);
-        font-size: 14.2px;
+        font-size: 13.4px;
         font-weight: 600;
         color: #0F172A;
-        line-height: 1.24;
+        line-height: 1.22;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
       .zff-cert-role {
-        font-size: 11.4px;
+        font-size: 11px;
         color: #475569;
         white-space: nowrap;
         overflow: hidden;
@@ -522,9 +555,9 @@
       .zff-cert-actions {
         display: flex;
         align-items: center;
-        gap: 8px;
-        margin-top: 4px;
-        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 3px;
+        flex-wrap: nowrap;
       }
       .zff-cert-preview-btn {
         appearance: none;
@@ -895,9 +928,13 @@
         overflow: hidden;
       }
 
-      @media (max-width: 1060px) {
-        .zff-dossier-grid,
+      @media (max-width: 1180px) {
         .zff-certs-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 1060px) {
+        .zff-dossier-grid {
           grid-template-columns: minmax(0, 1fr);
         }
         .zff-sb-body {
@@ -905,6 +942,9 @@
         }
       }
       @media (max-width: 640px) {
+        .zff-certs-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
         .zff-card,
         .zff-certs {
           padding: 14px 14px;
@@ -1162,15 +1202,15 @@
             </div>
           </article>
 
-          <!-- Card 3: FDE (Forward Deployed Engineer), Claude Certified Engineer & Project Systems Architect -->
+          <!-- Card 3: Dual-Certified Engineer (OpenAI Codex & Anthropic Claude), FDE & Project Architect -->
           <article class="zff-card">
             <div class="zff-card-top">
-              <span class="zff-kicker">03 · FDE &amp; Claude Certified</span>
-              <span class="zff-badge">Claude 认证 · 驻场赋能</span>
+              <span class="zff-kicker">03 · Dual-Certified FDE</span>
+              <span class="zff-badge">双厂认证 · 驻场赋能</span>
             </div>
-            <h3 class="zff-card-title">Claude 认证工程师 × FDE 项目架构师</h3>
+            <h3 class="zff-card-title">Codex &amp; Claude 双认证 × FDE 架构师</h3>
             <p class="zff-fde-prose">
-              持 Anthropic 官方三项认证，拒绝空谈概念的 PPT 培训——以 <strong>Claude 认证工程师 + FDE（前沿部署工程师）+ 项目架构师</strong> 身份直接驻场企业一线：从底层网络工程（TUN 分流与防漏网关）、跨客户端权限部署（Claude Code / Codex / WorkBuddy / 豆包 / ZFilm），到双 Skill 装载与飞书 1-Base 四表协同，帮团队落地<strong>可局部返修、可并行量产</strong>的 AI 视频工业管线。
+              同时持有 <strong>OpenAI Codex 与 Anthropic Claude 四项官方认证</strong>，拒绝空谈概念的 PPT 培训——以 <strong>FDE（前沿部署工程师）+ 项目架构师</strong> 身份直接驻场企业一线：从底层网络工程（TUN 分流与防漏网关）、跨客户端权限部署（Codex / Claude Code / WorkBuddy / 豆包 / ZFilm），到双 Skill 装载与飞书 1-Base 四表协同，帮团队落地<strong>可局部返修、可并行量产</strong>的 AI 视频工业管线。
             </p>
             <div class="zff-fde-matrix">
               <div class="zff-fde-stat">
@@ -1186,38 +1226,43 @@
                 <div class="zff-fde-stat-k">制片与剪辑并行交接</div>
               </div>
               <div class="zff-fde-stat">
-                <div class="zff-fde-stat-v">3 项官方认证</div>
-                <div class="zff-fde-stat-k">Claude Academy 权威核验</div>
+                <div class="zff-fde-stat-v">4 项官方认证</div>
+                <div class="zff-fde-stat-k">OpenAI &amp; Claude 双厂权威</div>
               </div>
             </div>
           </article>
         </div>
 
-        <!-- Compact Sleek Strip: Anthropic Claude Academy 3 Official Verified Certificates -->
+        <!-- Compact Sleek Strip: OpenAI Academy (Codex) + Anthropic Claude Academy 4 Official Verified Certificates -->
         <div class="zff-certs">
           <div class="zff-certs-head">
             <div class="zff-certs-title-row">
-              <svg class="zff-claude-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
-                <path d="M12 2.5v19M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M7.5 3.7l9 16.6M16.5 3.7l-9 16.6"/>
+              <svg class="zff-claude-ico" style="color:#059669;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="m8.6 12.3 2.3 2.3 4.6-4.8"/>
               </svg>
-              <h3 class="zff-certs-title">Anthropic Claude 认证工程师 · 官方可核验资质</h3>
-              <span class="zff-badge zff-badge--emerald">Claude Academy · 3 Badges Verified</span>
+              <h3 class="zff-certs-title">OpenAI Codex × Anthropic Claude 双官方认证工程师</h3>
+              <span class="zff-badge zff-badge--emerald">4 Official Credentials · Verified</span>
             </div>
-            <span class="zff-certs-meta">PRESENTED TO MARIO ZHAO FAN · ISSUED DEC 26, 2026</span>
+            <span class="zff-certs-meta">AWARDED TO MARIO ZHAO FAN · OPENAI ACADEMY &amp; CLAUDE ACADEMY (DEC 2026)</span>
           </div>
 
           <div class="zff-certs-grid">
-            ${CLAUDE_CERTS.map((c, idx) => `
+            ${OFFICIAL_CERTS.map((c, idx) => `
               <div class="zff-cert-card">
-                <button type="button" class="zff-cert-thumb-btn" data-cert-idx="${idx}" aria-label="放大预览 ${esc(c.title)} 官方证书">
-                  <img src="${esc(c.img)}" width="320" height="234" loading="eager" decoding="async" alt="Claude Academy ${esc(c.title)} Certificate - Mario Zhao Fan" />
+                <button type="button" class="zff-cert-thumb-btn" data-cert-idx="${idx}" aria-label="放大预览 ${esc(c.fullTitle)} 官方证书">
+                  <img src="${esc(c.img)}" width="320" height="240" loading="eager" decoding="async" alt="${esc(c.fullTitle)} - Mario Zhao Fan" />
                 </button>
                 <div class="zff-cert-info">
-                  <div class="zff-cert-name" title="${esc(c.title)}">${esc(c.title)}</div>
-                  <div class="zff-cert-role">${esc(c.zhRole)}</div>
+                  <div class="zff-cert-vendor" style="color:${esc(c.vendorColor)};">${esc(c.vendor)}</div>
+                  <div class="zff-cert-name" title="${esc(c.fullTitle)}">${esc(c.shortTitle)}</div>
+                  <div class="zff-cert-role" title="${esc(c.zhRole)}">${esc(c.zhRole)}</div>
                   <div class="zff-cert-actions">
                     <button type="button" class="zff-cert-preview-btn" data-cert-idx="${idx}">查看原件</button>
-                    <a class="zff-cert-verify-link" href="${esc(c.verifyUrl)}" target="_blank" rel="noopener noreferrer" title="前往 academy.claude.com 官方验真 (${esc(c.verifyId)})">官网验真 ↗</a>
+                    ${c.copyId
+                      ? `<button type="button" class="zff-cert-preview-btn" data-copy-cred="${esc(c.copyId)}" style="color:#047857;border-color:rgba(5,150,105,0.24);background:#ECFDF5;" title="点击复制 OpenAI Credential ID: ${esc(c.copyId)}">${esc(c.verifyLabel)}</button>`
+                      : `<a class="zff-cert-verify-link" href="${esc(c.verifyUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.verifyLabel)}</a>`
+                    }
                   </div>
                 </div>
               </div>
@@ -1298,15 +1343,18 @@
     };
 
     function openCertModal(idx) {
-      const c = CLAUDE_CERTS[clamp(idx, 0, CLAUDE_CERTS.length - 1)];
+      const c = OFFICIAL_CERTS[clamp(idx, 0, OFFICIAL_CERTS.length - 1)];
       if (!c || !refs.certModal) return;
-      refs.certModalTitle.textContent = `${c.title} — ${c.zhRole}`;
+      refs.certModalTitle.textContent = `${c.fullTitle}`;
       refs.certModalImg.src = c.img;
-      refs.certModalImg.alt = `${c.title} — Presented to MARIO ZHAO FAN`;
-      refs.certModalMeta.textContent = `Presented to MARIO ZHAO FAN · ${c.issued} · Verify ID ${c.verifyId}`;
+      refs.certModalImg.alt = `${c.fullTitle} — MARIO ZHAO FAN`;
+      refs.certModalMeta.textContent = c.metaLine;
       refs.certModalVerify.href = c.verifyUrl;
+      const span = refs.certModalVerify.querySelector('span');
+      if (span) span.textContent = c.modalCta;
       refs.certModal.classList.add('is-open');
     }
+    window.zfOpenCertModal = openCertModal;
 
     function closeCertModal() {
       if (refs.certModal) refs.certModal.classList.remove('is-open');
@@ -1383,6 +1431,19 @@
 
       if (btn.dataset.certIdx !== undefined) {
         openCertModal(Number(btn.dataset.certIdx));
+        return;
+      }
+
+      if (btn.dataset.copyCred) {
+        const cid = btn.dataset.copyCred;
+        if (typeof window.zfCopyText === 'function') {
+          window.zfCopyText(cid, btn);
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cid).catch(() => {});
+        }
+        const orig = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1400);
         return;
       }
 
