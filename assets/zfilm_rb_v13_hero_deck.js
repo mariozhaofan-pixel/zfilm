@@ -31,13 +31,13 @@
       value: 'director',
       label: 'AIGC 导演与创业',
       cardIndex: 0,
-      note: '抖音原创 AI 剧集《阿辉·哑月》单集破 1,026 万播放（138.9 万获赞）；福建师范大学数字媒体技术本科（精通软件工程与网络工程），获福州市首张外籍青年创业居留许可，联合创立福州蚍蜉片场（具腾讯、莉莉丝海外等早期实拍履历证明）。'
+      note: '抖音原创 AI 剧集《阿辉·哑月》单集破 1,026 万播放（138.9 万获赞）；Anthropic Claude 认证工程师（三项官方认证），福建师范大学数字媒体技术本科（精通软件工程与网络工程），获福州市首张外籍青年创业居留许可，联合创立福州蚍蜉片场。'
     },
     {
       value: 'fde',
       label: 'FDE 企业 AI 赋能',
       cardIndex: 3,
-      note: '前沿部署工程师（FDE）& 项目架构师：深入企业一线完成 TUN 网络基建、跨客户端（Codex/WorkBuddy/豆包/ZFilm）双 Skill 部署、飞书 1-Base 四表协同与 120 分钟两段式实训量产。'
+      note: 'Claude 认证工程师 & 前沿部署工程师（FDE）/ 项目架构师：深入企业一线完成 TUN 网络基建、跨客户端（Claude Code / Codex / WorkBuddy / 豆包 / ZFilm）双 Skill 部署、飞书 1-Base 四表协同与 120 分钟两段式实训量产。'
     },
     {
       value: 'systems',
@@ -57,18 +57,18 @@
     {
       index: 0,
       kind: 'pass',
-      shortLabel: '制片通行证',
+      shortLabel: '认证通行证',
       code: '01 / 04',
-      topBadge: 'ZFILM STUDIO PASS · DIRECTOR & FDE ARCHITECT',
+      topBadge: 'ZFILM STUDIO PASS · FDE & CLAUDE CERTIFIED',
       statusPill: '2018 – 2026',
       cnName: '赵立豪',
       enName: 'Mario Zhao Fan',
       handle: '@晚上睡不赵',
-      specTag: 'FDE · SOFTWARE & NETWORK ENG · FILM',
+      specTag: 'CLAUDE CERTIFIED · FDE · SOFTWARE & NET ENG',
       credentials: [
         { key: 'ROLE & ARCHITECT', val: 'AIGC 导演 · FDE · 项目架构师' },
-        { key: 'ENGINEERING', val: '软件工程 · 网络工程 · 多模 Agent' },
-        { key: 'EDUCATION', val: '福建师范大学 · 数字媒体技术本科' },
+        { key: 'CERTIFICATION', val: 'Claude 认证工程师 · 官方三项认证' },
+        { key: 'EDUCATION & ENG', val: '福师大数媒 · 软件与网络工程' },
         { key: 'VENTURE & BASE', val: '<span style="white-space:nowrap">首张外籍创业签</span> · <span style="white-space:nowrap">蚍蜉联合创始人</span> · <span style="white-space:nowrap">闽/杭/泰/日</span>' }
       ],
       microHint: 'DRAG OR FLING CARD TO CYCLE DECK'

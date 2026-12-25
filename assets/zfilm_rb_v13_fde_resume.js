@@ -34,9 +34,9 @@
     {
       key: 'se',
       label: '软件工程与多模系统架构',
-      tag: 'Software & Multi-Agent',
-      pct: 96,
-      detail: '独立架构 ZFilm 全栈制片系统与 18 套开源 Skill 编译器：贯通多模状态机、FastAPI 高并发网关、SQLite WAL+FTS5 毫秒检索、六层 CV 防串染、WebGL2 帧锁渲染与 C# WebView2 桌面端直连。'
+      tag: 'Claude Certified · SE',
+      pct: 97,
+      detail: 'Anthropic Claude 官方认证工程师（Claude Code in Action & AI Fluency for Builders）；独立架构 ZFilm 全栈制片系统与 18 套开源 Skill 编译器，贯通多模状态机、FastAPI 网关、六层 CV 防串染与 WebGL2 渲染。'
     },
     {
       key: 'ne',
@@ -47,10 +47,43 @@
     },
     {
       key: 'cinema',
-      label: '数字媒体科班与影视视听底座',
-      tag: 'Digital Media & Cinema',
+      label: '数字媒体科班与 AI 创意导演',
+      tag: 'Creative AI · Cinema',
       pct: 97,
-      detail: '福建师范大学数字媒体技术科班出身，兼具实景片场创业与剧组制片沉淀：把焦段空间透视、180° 轴线、暗调光比、潜台词反转与后期声画纪律转化为可自动校验的 AI 工程约束。'
+      detail: '获 Claude Academy「AI Fluency for Creative Work」官方认证；福建师范大学数字媒体技术科班出身，把焦段透视、180° 轴线、暗调光比与后期声画纪律转化为可自动校验的 AI 影视工程约束。'
+    }
+  ];
+
+  const CLAUDE_CERTS = [
+    {
+      id: 'code',
+      title: 'Claude Code in Action',
+      zhRole: 'Agentic 终端工程与自动化编码认证',
+      accent: '#4E8271',
+      img: '/assets/claude_cert_code_in_action.webp?v=13.5',
+      verifyUrl: 'https://academy.claude.com/verify/f759894081001a31f1ee4216099b2050',
+      verifyId: 'f7598940...b2050',
+      issued: 'Issued Dec 26, 2026'
+    },
+    {
+      id: 'builders',
+      title: 'AI Fluency for Builders',
+      zhRole: '多模 AI 系统构建与工程架构认证',
+      accent: '#C46647',
+      img: '/assets/claude_cert_builders.webp?v=13.5',
+      verifyUrl: 'https://academy.claude.com/verify/717fc9cb6a0b1489d878f99c3c3abe79',
+      verifyId: '717fc9cb...abe79',
+      issued: 'Issued Dec 26, 2026'
+    },
+    {
+      id: 'creative',
+      title: 'AI Fluency for Creative Work',
+      zhRole: 'AI 影视创意工作流与多模态协作认证',
+      accent: '#6C69A8',
+      img: '/assets/claude_cert_creative.webp?v=13.5',
+      verifyUrl: 'https://academy.claude.com/verify/3968cd86c8a12ec877380b5e2b9d56b8',
+      verifyId: '3968cd86...d56b8',
+      issued: 'Issued Dec 26, 2026'
     }
   ];
 
@@ -370,6 +403,239 @@
         text-decoration: underline;
       }
 
+      /* Compact Sleek Anthropic Claude Certified Engineer 3-Badge Ribbon */
+      .zff-certs {
+        background: #FFFFFF;
+        border: 1px solid rgba(15, 23, 42, 0.072);
+        border-radius: 20px;
+        padding: 14px 18px 15px;
+        margin-bottom: 14px;
+        box-shadow:
+          0 12px 32px -18px rgba(15, 23, 42, 0.068),
+          0 1px 3px rgba(15, 23, 42, 0.03),
+          inset 0 1px 0 #FFFFFF;
+      }
+      .zff-certs-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        margin-bottom: 11px;
+      }
+      .zff-certs-title-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .zff-claude-ico {
+        width: 17px;
+        height: 17px;
+        color: #C46647;
+        flex-shrink: 0;
+      }
+      .zff-certs-title {
+        font-family: var(--font-serif, 'Newsreader', Georgia, serif);
+        font-size: 16.5px;
+        font-weight: 600;
+        color: #0F172A;
+        margin: 0;
+      }
+      .zff-certs-meta {
+        font-family: var(--font-mono, monospace);
+        font-size: 10.6px;
+        color: #64748B;
+      }
+      .zff-certs-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 11px;
+      }
+      .zff-cert-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 9px 11px;
+        border-radius: 14px;
+        background: #F8FAFD;
+        border: 1px solid rgba(15, 23, 42, 0.068);
+        min-width: 0;
+        transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .zff-cert-card:hover {
+          background: #FFFFFF;
+          border-color: rgba(37, 99, 235, 0.24);
+          box-shadow: 0 10px 24px -14px rgba(30, 58, 138, 0.14);
+          transform: translateY(-1px);
+        }
+      }
+      .zff-cert-thumb-btn {
+        appearance: none;
+        position: relative;
+        width: 98px;
+        height: 72px;
+        padding: 0;
+        border: 0;
+        border-radius: 9px;
+        overflow: hidden;
+        background: #E2E8F0;
+        flex-shrink: 0;
+        cursor: zoom-in;
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.10), inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+      }
+      .zff-cert-thumb-btn img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 220ms ease;
+      }
+      .zff-cert-thumb-btn:hover img {
+        transform: scale(1.045);
+      }
+      .zff-cert-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2.5px;
+        min-width: 0;
+        flex: 1;
+      }
+      .zff-cert-name {
+        font-family: var(--font-serif, 'Newsreader', Georgia, serif);
+        font-size: 14.2px;
+        font-weight: 600;
+        color: #0F172A;
+        line-height: 1.24;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .zff-cert-role {
+        font-size: 11.4px;
+        color: #475569;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .zff-cert-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 4px;
+        flex-wrap: wrap;
+      }
+      .zff-cert-preview-btn {
+        appearance: none;
+        border: 1px solid rgba(15, 23, 42, 0.10);
+        background: #FFFFFF;
+        color: #334155;
+        border-radius: 999px;
+        padding: 2px 8.5px;
+        font-family: inherit;
+        font-size: 10.8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+      }
+      .zff-cert-preview-btn:hover {
+        border-color: #2563EB;
+        color: #1D4ED8;
+        background: #EFF6FF;
+      }
+      .zff-cert-verify-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        font-size: 11px;
+        font-weight: 650;
+        color: #2563EB;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .zff-cert-verify-link:hover {
+        text-decoration: underline;
+      }
+
+      /* Certificate Full-Resolution Lightbox Modal */
+      .zff-cert-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 1200;
+        background: rgba(15, 23, 42, 0.56);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .zff-cert-modal.is-open {
+        display: flex;
+      }
+      .zff-cert-dialog {
+        width: min(760px, 100%);
+        background: #FFFFFF;
+        border-radius: 22px;
+        padding: 16px 18px 15px;
+        box-shadow: 0 28px 70px rgba(15, 23, 42, 0.30), 0 0 0 1px rgba(255, 255, 255, 0.9);
+      }
+      .zff-cert-dialog-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 11px;
+      }
+      .zff-cert-dialog-title {
+        font-family: var(--font-serif, 'Newsreader', Georgia, serif);
+        font-size: 17px;
+        font-weight: 600;
+        color: #0F172A;
+        margin: 0;
+      }
+      .zff-cert-close-btn {
+        appearance: none;
+        border: 1px solid rgba(15, 23, 42, 0.10);
+        background: #F8FAFC;
+        color: #334155;
+        border-radius: 999px;
+        padding: 4px 11px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .zff-cert-close-btn:hover {
+        background: #EFF6FF;
+        color: #1D4ED8;
+      }
+      .zff-cert-dialog-frame {
+        width: 100%;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #F1F5F9;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+      }
+      .zff-cert-dialog-frame img {
+        width: 100%;
+        height: auto;
+        max-height: 68vh;
+        object-fit: contain;
+        display: block;
+      }
+      .zff-cert-dialog-foot {
+        margin-top: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 12px;
+        color: #475569;
+      }
+
       /* Bottom Interactive 5-Stage FDE Training & Production Architecture Sandbox */
       .zff-sandbox {
         background: #FFFFFF;
@@ -630,7 +896,8 @@
       }
 
       @media (max-width: 1060px) {
-        .zff-dossier-grid {
+        .zff-dossier-grid,
+        .zff-certs-grid {
           grid-template-columns: minmax(0, 1fr);
         }
         .zff-sb-body {
@@ -638,8 +905,9 @@
         }
       }
       @media (max-width: 640px) {
-        .zff-card {
-          padding: 15px 15px;
+        .zff-card,
+        .zff-certs {
+          padding: 14px 14px;
         }
         .zff-sandbox {
           padding: 15px 14px;
@@ -894,15 +1162,15 @@
             </div>
           </article>
 
-          <!-- Card 3: FDE (Forward Deployed Engineer) & Project Systems Architect -->
+          <!-- Card 3: FDE (Forward Deployed Engineer), Claude Certified Engineer & Project Systems Architect -->
           <article class="zff-card">
             <div class="zff-card-top">
-              <span class="zff-kicker">03 · FDE &amp; Solutions Architect</span>
-              <span class="zff-badge">企业 AI 驻场赋能</span>
+              <span class="zff-kicker">03 · FDE &amp; Claude Certified</span>
+              <span class="zff-badge">Claude 认证 · 驻场赋能</span>
             </div>
-            <h3 class="zff-card-title">FDE 前沿部署 × 项目架构工程师</h3>
+            <h3 class="zff-card-title">Claude 认证工程师 × FDE 项目架构师</h3>
             <p class="zff-fde-prose">
-              拒绝空谈概念的 PPT 培训——以 <strong>FDE（Forward Deployed Engineer）+ 项目架构工程师</strong> 身份直接驻场企业业务一线：从底层网络工程（TUN 规则分流与防漏网关）、跨客户端权限部署（Codex / WorkBuddy / 豆包 / ZFilm），到双 Skill 装载、飞书 1-Base 四表协同与带教实训，帮游戏出海、短剧、影视与品牌团队落地<strong>可局部返修、可并行量产</strong>的 AI 视频工业管线。
+              持 Anthropic 官方三项认证，拒绝空谈概念的 PPT 培训——以 <strong>Claude 认证工程师 + FDE（前沿部署工程师）+ 项目架构师</strong> 身份直接驻场企业一线：从底层网络工程（TUN 分流与防漏网关）、跨客户端权限部署（Claude Code / Codex / WorkBuddy / 豆包 / ZFilm），到双 Skill 装载与飞书 1-Base 四表协同，帮团队落地<strong>可局部返修、可并行量产</strong>的 AI 视频工业管线。
             </p>
             <div class="zff-fde-matrix">
               <div class="zff-fde-stat">
@@ -918,11 +1186,43 @@
                 <div class="zff-fde-stat-k">制片与剪辑并行交接</div>
               </div>
               <div class="zff-fde-stat">
-                <div class="zff-fde-stat-v">跨端零锁定</div>
-                <div class="zff-fde-stat-k">适配主流 Agent 客户端</div>
+                <div class="zff-fde-stat-v">3 项官方认证</div>
+                <div class="zff-fde-stat-k">Claude Academy 权威核验</div>
               </div>
             </div>
           </article>
+        </div>
+
+        <!-- Compact Sleek Strip: Anthropic Claude Academy 3 Official Verified Certificates -->
+        <div class="zff-certs">
+          <div class="zff-certs-head">
+            <div class="zff-certs-title-row">
+              <svg class="zff-claude-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 2.5v19M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M7.5 3.7l9 16.6M16.5 3.7l-9 16.6"/>
+              </svg>
+              <h3 class="zff-certs-title">Anthropic Claude 认证工程师 · 官方可核验资质</h3>
+              <span class="zff-badge zff-badge--emerald">Claude Academy · 3 Badges Verified</span>
+            </div>
+            <span class="zff-certs-meta">PRESENTED TO MARIO ZHAO FAN · ISSUED DEC 26, 2026</span>
+          </div>
+
+          <div class="zff-certs-grid">
+            ${CLAUDE_CERTS.map((c, idx) => `
+              <div class="zff-cert-card">
+                <button type="button" class="zff-cert-thumb-btn" data-cert-idx="${idx}" aria-label="放大预览 ${esc(c.title)} 官方证书">
+                  <img src="${esc(c.img)}" width="320" height="234" loading="lazy" decoding="async" alt="Claude Academy ${esc(c.title)} Certificate - Mario Zhao Fan" />
+                </button>
+                <div class="zff-cert-info">
+                  <div class="zff-cert-name" title="${esc(c.title)}">${esc(c.title)}</div>
+                  <div class="zff-cert-role">${esc(c.zhRole)}</div>
+                  <div class="zff-cert-actions">
+                    <button type="button" class="zff-cert-preview-btn" data-cert-idx="${idx}">查看原件</button>
+                    <a class="zff-cert-verify-link" href="${esc(c.verifyUrl)}" target="_blank" rel="noopener noreferrer" title="前往 academy.claude.com 官方验真 (${esc(c.verifyId)})">官网验真 ↗</a>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
         </div>
 
         <!-- Bottom Row: Interactive 5-Stage Enterprise Skill-Driven AI Video Training & Architecture Blueprint -->
@@ -960,6 +1260,25 @@
             <div class="zff-spec-pane" data-ref="specPane"></div>
           </div>
         </div>
+
+        <!-- Lightbox Modal for Full-Resolution Claude Academy Certificate Inspection -->
+        <div class="zff-cert-modal" data-ref="certModal" role="dialog" aria-modal="true" aria-label="Claude Academy 官方认证证书原件预览">
+          <div class="zff-cert-dialog">
+            <div class="zff-cert-dialog-top">
+              <h4 class="zff-cert-dialog-title" data-ref="certModalTitle">Claude Academy Official Credential</h4>
+              <button type="button" class="zff-cert-close-btn" data-close-cert="1">关闭 ESC</button>
+            </div>
+            <div class="zff-cert-dialog-frame">
+              <img data-ref="certModalImg" src="" alt="Claude Academy Official Certificate" />
+            </div>
+            <div class="zff-cert-dialog-foot">
+              <span data-ref="certModalMeta">Presented to MARIO ZHAO FAN · Issued Dec 26, 2026</span>
+              <a class="pill-btn primary nav-cta" data-ref="certModalVerify" href="https://academy.claude.com" target="_blank" rel="noopener noreferrer">
+                <span>前往 Claude Academy 官网验真 ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     `;
 
@@ -970,8 +1289,28 @@
       svgCaption: root.querySelector('[data-ref="svgCaption"]'),
       svgDuration: root.querySelector('[data-ref="svgDuration"]'),
       svgWrap: root.querySelector('[data-ref="svgWrap"]'),
-      specPane: root.querySelector('[data-ref="specPane"]')
+      specPane: root.querySelector('[data-ref="specPane"]'),
+      certModal: root.querySelector('[data-ref="certModal"]'),
+      certModalTitle: root.querySelector('[data-ref="certModalTitle"]'),
+      certModalImg: root.querySelector('[data-ref="certModalImg"]'),
+      certModalMeta: root.querySelector('[data-ref="certModalMeta"]'),
+      certModalVerify: root.querySelector('[data-ref="certModalVerify"]')
     };
+
+    function openCertModal(idx) {
+      const c = CLAUDE_CERTS[clamp(idx, 0, CLAUDE_CERTS.length - 1)];
+      if (!c || !refs.certModal) return;
+      refs.certModalTitle.textContent = `${c.title} — ${c.zhRole}`;
+      refs.certModalImg.src = c.img;
+      refs.certModalImg.alt = `${c.title} — Presented to MARIO ZHAO FAN`;
+      refs.certModalMeta.textContent = `Presented to MARIO ZHAO FAN · ${c.issued} · Verify ID ${c.verifyId}`;
+      refs.certModalVerify.href = c.verifyUrl;
+      refs.certModal.classList.add('is-open');
+    }
+
+    function closeCertModal() {
+      if (refs.certModal) refs.certModal.classList.remove('is-open');
+    }
 
     function renderDomains() {
       const cur = PEDIGREE_DOMAINS.find((d) => d.key === activeDomainKey) || PEDIGREE_DOMAINS[0];
@@ -1029,8 +1368,23 @@
     }
 
     root.addEventListener('click', (e) => {
+      if (refs.certModal && e.target === refs.certModal) {
+        closeCertModal();
+        return;
+      }
+
       const btn = e.target.closest('button');
       if (!btn || !root.contains(btn)) return;
+
+      if (btn.dataset.closeCert) {
+        closeCertModal();
+        return;
+      }
+
+      if (btn.dataset.certIdx !== undefined) {
+        openCertModal(Number(btn.dataset.certIdx));
+        return;
+      }
 
       if (btn.dataset.domainKey) {
         activeDomainKey = btn.dataset.domainKey;
@@ -1063,6 +1417,12 @@
       if (domBtn && root.contains(domBtn) && domBtn.dataset.domainKey !== activeDomainKey) {
         activeDomainKey = domBtn.dataset.domainKey;
         renderDomains();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && refs.certModal && refs.certModal.classList.contains('is-open')) {
+        closeCertModal();
       }
     });
 

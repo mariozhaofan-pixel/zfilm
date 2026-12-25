@@ -1859,7 +1859,7 @@
             <span>Direct Contact &amp; Studio Colophon</span>
           </span>
           <h3 class="zf-colophon__title">开放 FDE 驻场架构、企业 AI 视频内训、岗位沟通与项目合作</h3>
-          <p class="zf-colophon__sub">AIGC 导演 · FDE 前沿部署工程师 · 项目架构工程师（软件工程 × 网络工程）· 企业 AI 视频管线与 120m 团队实训赋能</p>
+          <p class="zf-colophon__sub">AIGC 导演 · Claude 认证工程师 · FDE 前沿部署与项目架构工程师（软件工程 × 网络工程）· 企业 AI 视频管线与 120m 实训赋能</p>
 
           <div class="zf-colophon__chips">
             <button type="button" class="zf-copy-chip" data-chip-copy="${URLS.email}" aria-label="复制邮箱 ${URLS.email}">
