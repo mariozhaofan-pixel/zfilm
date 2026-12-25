@@ -1318,10 +1318,13 @@
   }
   .work-thumb {
     position: relative;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 3.85;
     border-radius: 12px;
     overflow: hidden;
     background: #E2E8F0;
+  }
+  .work-card[data-wtrack="xpc"] .work-thumb {
+    aspect-ratio: 4 / 3;
   }
   .work-thumb img {
     width: 100%;
@@ -1331,59 +1334,64 @@
     transition: transform 0.6s var(--ease-out-expo);
   }
   .work-card:hover .work-thumb img {
-    transform: scale(1.045);
+    transform: scale(1.042);
   }
   .work-thumb::after {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(220px circle at var(--wx) var(--wy), rgba(255, 255, 255, 0.26), transparent 65%);
+    background: radial-gradient(240px circle at var(--wx) var(--wy), rgba(255, 255, 255, 0.24), transparent 65%);
     opacity: 0;
     transition: opacity 0.24s ease;
   }
   .work-card:hover .work-thumb::after { opacity: 1; }
 
-  .work-pill-top {
+  .work-traffic-pill {
     position: absolute;
-    bottom: 8px;
-    left: 8px;
+    top: 8px;
+    right: 8px;
     z-index: 2;
     font-family: var(--font-mono);
-    font-size: 9.5px;
-    font-weight: 600;
-    letter-spacing: 0.03em;
+    font-size: 10.2px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
     color: #FFFFFF;
-    background: rgba(15, 23, 42, 0.64);
+    background: rgba(15, 23, 42, 0.68);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    padding: 2px 8.5px;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    padding: 2.5px 9px;
     border-radius: 999px;
-  }
-  .work-zoom-btn {
-    position: absolute;
-    right: 8px;
-    bottom: 8px;
-    z-index: 2;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.86);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    color: var(--ink);
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
-    opacity: 0.82;
-    transform: scale(0.94);
-    transition: opacity 0.2s ease, transform 0.22s var(--ease-bounce), background 0.2s ease, color 0.2s ease;
+    gap: 4px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.20);
   }
-  .work-card:hover .work-zoom-btn {
-    opacity: 1;
-    transform: scale(1.05);
+  .work-play-btn {
+    position: absolute;
+    right: 9px;
+    bottom: 9px;
+    z-index: 2;
+    height: 28px;
+    padding: 0 10px 0 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 620;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.20);
+    transform: translateY(1px);
+    transition: transform 0.22s var(--ease-bounce), background 0.2s ease, color 0.2s ease;
+  }
+  .work-card:hover .work-play-btn {
+    transform: translateY(-1px) scale(1.04);
     background: var(--accent);
     color: #FFFFFF;
   }
@@ -1792,6 +1800,9 @@
       <rect x="3" y="4" width="18" height="16" rx="2.2" />
       <path d="M7 4v16M17 4v16M3 8h4M3 12h18M3 16h4M17 8h4M17 16h4" />
     </symbol>
+    <symbol id="ico-play" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M7.5 5.4c0-1.05 1.15-1.7 2.05-1.15l10.2 6.6c.82.53.82 1.77 0 2.3l-10.2 6.6c-.9.55-2.05-.1-2.05-1.15V5.4Z" />
+    </symbol>
     <!-- Domain Icons -->
     <symbol id="ico-aperture" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="9" />
@@ -1931,10 +1942,10 @@
         </p>
 
         <div class="hero-spec-chips">
+          <span class="spec-chip">单条 1026万播放 · 138.9万获赞</span>
           <span class="spec-chip">19 Public GitHub Repos</span>
-          <span class="spec-chip">17 部实拍商业代表作 (新片场)</span>
-          <span class="spec-chip">Astra 6.3 × Opus 5.5 圆桌</span>
-          <span class="spec-chip">BF16 LoRA · WebGL2 / GLSL</span>
+          <span class="spec-chip">17 部实拍商业片 (新片场)</span>
+          <span class="spec-chip">Astra 6.3 × Opus 5.5 · BF16 LoRA</span>
         </div>
 
         <div class="hero-actions">
@@ -2440,22 +2451,22 @@
     </div>
   </section>
 
-  <!-- ==================== 04. Dual-Track Filmography (AIGC Originals + Xinpianchang 17 Live-Action Credits) ==================== -->
+  <!-- ==================== 04. Dual-Track Filmography (Top-Traffic Douyin AI Works + Xinpianchang 17 Live-Action Credits) ==================== -->
   <section id="works" class="section reveal" style="padding-bottom:14px;">
     <div class="sec-bar">
       <div class="sec-bar-left">
         <span class="sec-index">04 / Selected Filmography</span>
-        <h2 class="sec-heading">影视代表作与实拍制片履历</h2>
-        <span class="sec-sub-inline">AIGC 原创剧集资产 × 2018 至今 17 部商业实拍制片现场</span>
+        <h2 class="sec-heading">高流量 AI 代表作与实拍制片履历</h2>
+        <span class="sec-sub-inline">抖音获赞 138.9万（单集最高 1,026万播放）× 新片场 17 部商业实拍 · 点击卡片直接观看原片</span>
       </div>
 
       <div class="works-bar-right">
         <div class="filter-rail" id="workTrackBar">
           <div class="filter-glider" id="workTrackGlider"></div>
-          <button type="button" class="filter-tab active" data-wtrack="aigc"><span>AIGC 原创代表作</span><span class="filter-cnt">4</span></button>
+          <button type="button" class="filter-tab active" data-wtrack="aigc"><span>抖音爆款 AI 代表作</span><span class="filter-cnt">Top</span></button>
           <button type="button" class="filter-tab" data-wtrack="xpc"><span>实拍商业影视 · 新片场</span><span class="filter-cnt">17</span></button>
         </div>
-        <a class="pill-btn nav-cta" data-magnetic href="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" target="_blank" rel="noopener noreferrer" title="访问抖音主页：@晚上睡不赵">
+        <a class="pill-btn nav-cta" data-magnetic href="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" target="_blank" rel="noopener noreferrer" title="访问抖音主页：@晚上睡不赵（3.6万粉丝 · 138.9万获赞）">
           <svg class="ico" style="color:var(--accent);"><use href="#ico-douyin"/></svg>
           <span>抖音 @晚上睡不赵</span>
           <svg class="ico arrow-diag"><use href="#ico-arrow-up-right"/></svg>
@@ -2469,73 +2480,73 @@
     </div>
 
     <div class="works-gallery-grid" id="worksGallery">
-      <!-- Track A: AIGC Original Works (4) -->
-      <article class="work-card" data-wtrack="aigc" data-img="/assets/work_ahui_yayue.webp?v=10.9" data-ext-url="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" data-ext-label="去抖音看成片" data-title="《阿辉·哑月》（原创 AI 连续叙事剧集）" data-desc="独立贯通世界观剧作、角色毛发服饰定妆锁定、暗调大光比动作分镜调度与声画后期成片闭环。">
+      <!-- Track A: Top-Traffic Douyin AI Works (Direct Video Links!) -->
+      <a class="work-card" data-wtrack="aigc" href="https://www.douyin.com/video/7695029896212483368" target="_blank" rel="noopener noreferrer">
         <div class="work-thumb">
-          <span class="work-pill-top">3D CG Series · 完结篇</span>
-          <img src="/assets/work_ahui_yayue.webp?v=10.9" width="800" height="600" decoding="async" loading="lazy" alt="《阿辉·哑月》完结篇官方横版封面" />
-          <span class="work-zoom-btn" aria-hidden="true"><svg class="ico" style="width:12px;height:12px;"><use href="#ico-expand"/></svg></span>
+          <span class="work-traffic-pill"><svg class="ico" style="width:10px;height:10px;"><use href="#ico-play"/></svg>1,026.0万播放</span>
+          <img src="/assets/dy_top1_ahui_ep1.webp?v=11.0" width="600" height="800" decoding="async" loading="lazy" alt="《阿辉·哑月》第1集 1026万播放官方封面" />
+          <span class="work-play-btn"><svg class="ico" style="width:11px;height:11px;"><use href="#ico-play"/></svg><span>看原片</span></span>
         </div>
         <div class="work-body">
           <div class="work-title-row">
-            <h3 class="work-name">《阿辉·哑月》</h3>
-            <span class="work-role-tag">编剧 · 导演 · 全流程</span>
+            <h3 class="work-name">《阿辉·哑月》第1集</h3>
+            <span class="work-role-tag">原创剧集 · 破千万播放</span>
           </div>
-          <p class="work-note">代表性原创 AI 叙事剧集。贯通世界观剧作、角色定妆锁定、高动态光比分镜调度与声画成片闭环。</p>
+          <p class="work-note">“我一定会回来的”开篇单条破 1,026 万播放（全系列累计超 2,800 万），贯通世界观剧作、角色定妆与动作分镜。</p>
         </div>
-      </article>
+      </a>
 
-      <article class="work-card" data-wtrack="aigc" data-img="/assets/work_cat_soul.webp?v=10.9" data-ext-url="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" data-ext-label="去抖音看成片" data-title="《猫猫拯救灵魂》（宠物情感原创 AI 动画系列）" data-desc="已完成公开发表与作品版权登记，建立从双角色融合母图、跨集场景锚点、生成账本到双画幅封面的完整证据链。">
+      <a class="work-card" data-wtrack="aigc" href="https://www.douyin.com/video/7675790774549679375" target="_blank" rel="noopener noreferrer">
         <div class="work-thumb">
-          <span class="work-pill-top">2D Anime · 已版权登记</span>
-          <img src="/assets/work_cat_soul.webp?v=10.9" width="800" height="600" decoding="async" loading="lazy" alt="《猫猫拯救灵魂》官方横版封面" />
-          <span class="work-zoom-btn" aria-hidden="true"><svg class="ico" style="width:12px;height:12px;"><use href="#ico-expand"/></svg></span>
+          <span class="work-traffic-pill"><svg class="ico" style="width:10px;height:10px;"><use href="#ico-play"/></svg>695.3万播放</span>
+          <img src="/assets/dy_top2_mom_instinct.webp?v=11.0" width="600" height="800" decoding="async" loading="lazy" alt="《妈妈，别丢下我》695.3万播放官方封面" />
+          <span class="work-play-btn"><svg class="ico" style="width:11px;height:11px;"><use href="#ico-play"/></svg><span>看原片</span></span>
         </div>
         <div class="work-body">
           <div class="work-title-row">
-            <h3 class="work-name">《猫猫拯救灵魂》</h3>
-            <span class="work-role-tag">原创短片 · 系列视觉</span>
+            <h3 class="work-name">《妈妈，别丢下我》</h3>
+            <span class="work-role-tag">写实催泪 · 695万播放</span>
           </div>
-          <p class="work-note">宠物情感原创 AI 系列短片（已完成版权登记），建立从角色母图、场景锁定到成片剪辑的完整创作证据链。</p>
+          <p class="work-note">“女儿变成僵尸后，妈妈还是回头了”——雨夜古街暗调光影、克制微表情与母女本能反转的高共鸣叙事短片。</p>
         </div>
-      </article>
+      </a>
 
-      <article class="work-card" data-wtrack="aigc" data-img="/assets/work_pubg_jasmine.webp?v=10.9" data-ext-url="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" data-ext-label="去抖音看成片" data-title="《哥哥带我吃鸡》· 贾思敏（Jasmine）高一致性四视图设定板" data-desc="围绕原创角色建立正侧颜骨相 + 正背面战术服饰标准身份板，作为跨场景连续动作与新一代视频模型横向实测基准。">
+      <a class="work-card" data-wtrack="aigc" href="https://www.douyin.com/video/7700248889680465190" target="_blank" rel="noopener noreferrer">
         <div class="work-thumb">
-          <span class="work-pill-top">4-View Identity Lock</span>
-          <img src="/assets/work_pubg_jasmine.webp?v=10.9" width="800" height="600" decoding="async" loading="lazy" alt="《哥哥带我吃鸡》原创角色贾思敏 Jasmine 四视图角色设定板" />
-          <span class="work-zoom-btn" aria-hidden="true"><svg class="ico" style="width:12px;height:12px;"><use href="#ico-expand"/></svg></span>
+          <span class="work-traffic-pill"><svg class="ico" style="width:10px;height:10px;"><use href="#ico-play"/></svg>691.1万播放</span>
+          <img src="/assets/dy_top3_ahui_sing.webp?v=11.0" width="600" height="800" decoding="async" loading="lazy" alt="《阿辉·哑月 在你的身边》691.1万播放官方封面" />
+          <span class="work-play-btn"><svg class="ico" style="width:11px;height:11px;"><use href="#ico-play"/></svg><span>看原片</span></span>
         </div>
         <div class="work-body">
           <div class="work-title-row">
-            <h3 class="work-name">《哥哥带我吃鸡》</h3>
-            <span class="work-role-tag">角色资产 · 模型基准</span>
+            <h3 class="work-name">《阿辉 · 在你的身边》</h3>
+            <span class="work-role-tag">翻唱导演 · 691万播放</span>
           </div>
-          <p class="work-note">围绕原创角色阿志与贾思敏构建标准多视图身份板，用于跨场景动作连续性控制与新视频模型横向实测。</p>
+          <p class="work-note">一家三口夕阳散步翻唱篇，开源 <code class="inline-code">cover-performance-director</code> 乐句拆段与生活化微喜剧调度代表实践。</p>
         </div>
-      </article>
+      </a>
 
-      <article class="work-card" data-wtrack="aigc" data-img="/assets/work_wutang.webp?v=10.9" data-ext-url="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" data-ext-label="去抖音看成片" data-title="《无糖与擦肩》（写实青春叙事与空间深度探索）" data-desc="探索真实皮肤毛发摄影质感、无糖可乐关键道具动作衔接与前情视觉传达，并结合实片推进 WebGPU 深度估计实验。">
+      <a class="work-card" data-wtrack="aigc" href="https://www.douyin.com/video/7677034542594592063" target="_blank" rel="noopener noreferrer">
         <div class="work-thumb">
-          <span class="work-pill-top">Live-Action · 写实光影</span>
-          <img src="/assets/work_wutang.webp?v=10.9" width="800" height="600" decoding="async" loading="lazy" alt="《无糖与擦肩》写实校园横版封面" />
-          <span class="work-zoom-btn" aria-hidden="true"><svg class="ico" style="width:12px;height:12px;"><use href="#ico-expand"/></svg></span>
+          <span class="work-traffic-pill"><svg class="ico" style="width:10px;height:10px;"><use href="#ico-play"/></svg>137.6万播放</span>
+          <img src="/assets/dy_top4_nurse_her.webp?v=11.0" width="600" height="800" decoding="async" loading="lazy" alt="《看见她们》137.6万播放官方封面" />
+          <span class="work-play-btn"><svg class="ico" style="width:11px;height:11px;"><use href="#ico-play"/></svg><span>看原片</span></span>
         </div>
         <div class="work-body">
           <div class="work-title-row">
-            <h3 class="work-name">《无糖与擦肩》</h3>
-            <span class="work-role-tag">镜头叙事 · 空间预演</span>
+            <h3 class="work-name">《看见她们》</h3>
+            <span class="work-role-tag">现实群像 · 137万播放</span>
           </div>
-          <p class="work-note">探索校园写实摄影质感、关键道具动作连续性与前情视觉传达，并结合实片推进浏览器 WebGPU 深度估计。</p>
+          <p class="work-note">“当你不再盯着制服，才真正看见她们”——聚焦自然真实肤质、跨场景光线连续性与职业女性群像叙事控制。</p>
         </div>
-      </article>
+      </a>
 
-      <!-- Track B: Live-Action Commercial & MV Credits on Xinpianchang (赵立豪 · u11257154) -->
-      <article class="work-card" style="display:none;" data-wtrack="xpc" data-img="/assets/xpc_baihequan.webp?v=10.9" data-ext-url="https://www.xinpianchang.com/a12906749" data-ext-label="去新片场看正片" data-title="福建文旅 × 永春白鹤拳《街机大战白鹤拳》" data-desc="担任制片人 / 制片主任。省级文旅非遗创意形象片，统筹古建实景夜戏灯光、武术动作摄影与街机视觉包装。">
+      <!-- Track B: Live-Action Commercial & MV Credits on Xinpianchang (Direct Video Links!) -->
+      <a class="work-card" style="display:none;" data-wtrack="xpc" href="https://www.xinpianchang.com/a12906749" target="_blank" rel="noopener noreferrer">
         <div class="work-thumb">
-          <span class="work-pill-top">文旅形象片 · 永春白鹤拳</span>
-          <img src="/assets/xpc_baihequan.webp?v=10.9" width="800" height="600" decoding="async" loading="lazy" alt="福建文旅 × 永春白鹤拳《街机大战白鹤拳》剧照" />
-          <span class="work-zoom-btn" aria-hidden="true"><svg class="ico" style="width:12px;height:12px;"><use href="#ico-expand"/></svg></span>
+          <span class="work-traffic-pill">文旅形象片</span>
+          <img src="/assets/xpc_baihequan.webp?v=11.0" width="800" height="600" decoding="async" loading="lazy" alt="福建文旅 × 永春白鹤拳《街机大战白鹤拳》剧照" />
+          <span class="work-play-btn"><svg class="ico" style="width:11px;height:11px;"><use href="#ico-play"/></svg><span>看正片</span></span>
         </div>
         <div class="work-body">
           <div class="work-title-row">
@@ -2544,43 +2555,43 @@
           </div>
           <p class="work-note">省级文旅非遗创意宣传片，统筹古建实景夜戏灯光、传统武术动作调度与街机视觉融合制作。</p>
         </div>
-      </article>
+      </a>
 
-      <article class="work-card" style="display:none;" data-wtrack="xpc" data-img="/assets/xpc_heping_mv.webp?v=10.9" data-ext-url="https://www.xinpianchang.com/a12092916" data-ext-label="去新片场看正片" data-title="和平精英 × 张远：上海 NV 战队应援曲 MV《登顶》" data-desc="担任制片主任。统筹艺人棚拍、多屏赛博置景灯光与电竞战队实拍全流程制片执行。">
+      <a class="work-card" style="display:none;" data-wtrack="xpc" href="https://www.xinpianchang.com/a12092916" target="_blank" rel="noopener noreferrer">
         <div class="work-thumb">
-          <span class="work-pill-top">游戏电竞 MV · 和平精英</span>
-          <img src="/assets/xpc_heping_mv.webp?v=10.9" width="800" height="600" decoding="async" loading="lazy" alt="和平精英 × 张远 上海NV战队应援曲 MV《登顶》剧照" />
-          <span class="work-zoom-btn" aria-hidden="true"><svg class="ico" style="width:12px;height:12px;"><use href="#ico-expand"/></svg></span>
+          <span class="work-traffic-pill">电竞官方 MV</span>
+          <img src="/assets/xpc_heping_mv.webp?v=11.0" width="800" height="600" decoding="async" loading="lazy" alt="和平精英 × 张远 上海NV战队应援曲 MV《登顶》剧照" />
+          <span class="work-play-btn"><svg class="ico" style="width:11px;height:11px;"><use href="#ico-play"/></svg><span>看正片</span></span>
         </div>
         <div class="work-body">
           <div class="work-title-row">
-            <h3 class="work-name">和平精英 × 张远 MV《登顶》</h3>
-            <span class="work-role-tag">制片主任</span>
+            <h3 class="work-name">和平精英 × 张远《登顶》</h3>
+            <span class="work-role-tag">MV · 制片主任</span>
           </div>
           <p class="work-note">上海 NV 战队官方应援曲 MV，统筹艺人档期拍摄、多阵列屏幕赛博暗调置景与全剧组现场执行。</p>
         </div>
-      </article>
+      </a>
 
-      <article class="work-card" style="display:none;" data-wtrack="xpc" data-img="/assets/xpc_daminzui.webp?v=10.9" data-ext-url="https://www.xinpianchang.com/a11668935" data-ext-label="去新片场看正片" data-title="刘仪伟｜闽菜文化宣传片《HI! 大闽嘴》正餐篇 / 早餐篇" data-desc="担任制片主任。城市饮食人文系列商业宣传片，完成多地历史街区外景协调、嘉宾拍摄与美食微距摄制管理。">
+      <a class="work-card" style="display:none;" data-wtrack="xpc" href="https://www.xinpianchang.com/a11668935" target="_blank" rel="noopener noreferrer">
         <div class="work-thumb">
-          <span class="work-pill-top">城市人文 TVC · 刘仪伟</span>
-          <img src="/assets/xpc_daminzui.webp?v=10.9" width="800" height="600" decoding="async" loading="lazy" alt="刘仪伟 闽菜宣传片《HI!大闽嘴》剧照" />
-          <span class="work-zoom-btn" aria-hidden="true"><svg class="ico" style="width:12px;height:12px;"><use href="#ico-expand"/></svg></span>
+          <span class="work-traffic-pill">城市人文 TVC</span>
+          <img src="/assets/xpc_daminzui.webp?v=11.0" width="800" height="600" decoding="async" loading="lazy" alt="刘仪伟 闽菜宣传片《HI!大闽嘴》剧照" />
+          <span class="work-play-btn"><svg class="ico" style="width:11px;height:11px;"><use href="#ico-play"/></svg><span>看正片</span></span>
         </div>
         <div class="work-body">
           <div class="work-title-row">
-            <h3 class="work-name">刘仪伟《HI! 大闽嘴》系列</h3>
-            <span class="work-role-tag">制片主任</span>
+            <h3 class="work-name">刘仪伟《HI! 大闽嘴》</h3>
+            <span class="work-role-tag">宣传片 · 制片主任</span>
           </div>
           <p class="work-note">闽菜城市文化系列宣传片（正餐篇/早餐篇），统筹多处历史街区实景、主持人拍摄与餐饮美术摄制。</p>
         </div>
-      </article>
+      </a>
 
-      <article class="work-card" style="display:none;" data-wtrack="xpc" data-img="/assets/xpc_vanke_selected.webp?v=10.9" data-ext-url="https://www.xinpianchang.com/a11167930" data-ext-label="去新片场看正片" data-title="Vanke 万科《让生活更自在》（新片场官方分类精选）" data-desc="担任制片人（获新片场分类精选）。同期亦担任圣戈班汽车玻璃、万科紫台（兼美术指导）、盼盼食品（兼摄影）等商业片制片人。">
+      <a class="work-card" style="display:none;" data-wtrack="xpc" href="https://www.xinpianchang.com/a11167930" target="_blank" rel="noopener noreferrer">
         <div class="work-thumb">
-          <span class="work-pill-top">新片场分类精选 · 商业短片</span>
-          <img src="/assets/xpc_vanke_selected.webp?v=10.9" width="800" height="600" decoding="async" loading="lazy" alt="Vanke 万科《让生活更自在》新片场精选商业短片剧照" />
-          <span class="work-zoom-btn" aria-hidden="true"><svg class="ico" style="width:12px;height:12px;"><use href="#ico-expand"/></svg></span>
+          <span class="work-traffic-pill">新片场分类精选</span>
+          <img src="/assets/xpc_vanke_selected.webp?v=11.0" width="800" height="600" decoding="async" loading="lazy" alt="Vanke 万科《让生活更自在》新片场精选商业短片剧照" />
+          <span class="work-play-btn"><svg class="ico" style="width:11px;height:11px;"><use href="#ico-play"/></svg><span>看正片</span></span>
         </div>
         <div class="work-body">
           <div class="work-title-row">
@@ -2589,7 +2600,21 @@
           </div>
           <p class="work-note">获新片场分类精选；同期亦主导圣戈班汽车玻璃、万科系列、盼盼食品及网龙《英魂之刃》等商业影视制作。</p>
         </div>
-      </article>
+      </a>
+    </div>
+
+    <!-- More High-Traffic Douyin AI Video Direct Links (Shown on AIGC Track) -->
+    <div class="xpc-credits-strip show" id="aigcCreditsStrip">
+      <div class="xpc-credits-tags">
+        <strong style="color:var(--ink);">更多高播原片：</strong>
+        <a class="xpc-credit-link" href="https://www.douyin.com/video/7696193239446998281" target="_blank" rel="noopener noreferrer">《阿辉 1–4集合集》616万 ↗</a>
+        <a class="xpc-credit-link" href="https://www.douyin.com/video/7699124917224164644" target="_blank" rel="noopener noreferrer">《Perfect 翻唱》83.6万 ↗</a>
+        <a class="xpc-credit-link" href="https://www.douyin.com/video/7676870390462958854" target="_blank" rel="noopener noreferrer">《它已不认识我》47.4万 ↗</a>
+        <a class="xpc-credit-link" href="https://www.douyin.com/video/7709189913056382259" target="_blank" rel="noopener noreferrer">《阿辉·完结篇》45.7万 ↗</a>
+        <a class="xpc-credit-link" href="https://www.douyin.com/video/7669737023334370611" target="_blank" rel="noopener noreferrer">废土《永昼》34.2万 ↗</a>
+        <a class="xpc-credit-link" href="https://www.douyin.com/video/7689649125993811226" target="_blank" rel="noopener noreferrer">校园《无糖》26.3万 ↗</a>
+      </div>
+      <a href="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;white-space:nowrap;">全部 35 部 AI 作品 ↗</a>
     </div>
 
     <!-- Additional Xinpianchang Verified Credits Strip (Shown in XPC Track) -->
@@ -2697,28 +2722,6 @@
       <kbd class="cmdk-kbd">ESC</kbd>
     </div>
     <div class="cmdk-list" id="cmdkList"></div>
-  </div>
-</div>
-
-<!-- Frosted Daylight Cinema Work Lightbox -->
-<div id="workLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="原创影视作品高清预览">
-  <div class="lightbox-card" id="workLightboxCard">
-    <img id="workLightboxImg" src="" alt="" />
-    <div class="lightbox-bar">
-      <div>
-        <div class="lightbox-title" id="workLightboxTitle"></div>
-        <div class="lightbox-desc" id="workLightboxDesc"></div>
-      </div>
-      <div class="lightbox-nav">
-        <a class="pill-btn primary nav-cta" id="lbExtBtn" href="https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU" target="_blank" rel="noopener noreferrer">
-          <span id="lbExtLabel">去抖音看成片</span>
-          <svg class="ico arrow-diag"><use href="#ico-arrow-up-right"/></svg>
-        </a>
-        <button type="button" class="pill-btn nav-cta" id="lbPrevBtn">← 上一部</button>
-        <button type="button" class="pill-btn nav-cta" id="lbNextBtn">下一部 →</button>
-        <button type="button" class="pill-btn nav-cta" id="lbCloseBtn">关闭</button>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -2997,12 +3000,12 @@
     inlineSearch.addEventListener("input", () => applySkillFilters(false));
   }
 
-  // 5. Dual-Track Filmography Switcher (AIGC Originals <-> Xinpianchang 17 Commercial Works) + Cinema Lightbox
+  // 5. Dual-Track Filmography Switcher (Top-Traffic Douyin AI Works <-> Xinpianchang 17 Commercial Works)
   const workTrackBar = $("workTrackBar");
   const workTrackGlider = $("workTrackGlider");
+  const aigcStrip = $("aigcCreditsStrip");
   const xpcStrip = $("xpcCreditsStrip");
   const allWorkCards = Array.from(document.querySelectorAll("#worksGallery .work-card"));
-  let currentWorkTrack = "aigc";
 
   function syncWorkGlider() {
     if (!workTrackBar || !workTrackGlider) return;
@@ -3016,7 +3019,6 @@
   }
 
   function applyWorkTrack(track, animate) {
-    currentWorkTrack = track;
     let delay = 0;
     allWorkCards.forEach((c) => {
       const match = c.getAttribute("data-wtrack") === track;
@@ -3031,6 +3033,7 @@
         c.style.animation = "";
       }
     });
+    if (aigcStrip) aigcStrip.classList.toggle("show", track === "aigc");
     if (xpcStrip) xpcStrip.classList.toggle("show", track === "xpc");
     updateScrollProgress();
   }
@@ -3049,48 +3052,14 @@
     setTimeout(syncWorkGlider, 150);
   }
 
-  const wLb = $("workLightbox");
-  const wLbCard = $("workLightboxCard");
-  const wLbImg = $("workLightboxImg");
-  const wLbTitle = $("workLightboxTitle");
-  const wLbDesc = $("workLightboxDesc");
-  const lbExtBtn = $("lbExtBtn");
-  const lbExtLabel = $("lbExtLabel");
-  let activeWorkIdx = 0;
-
-  function openWorkLightbox(idx) {
-    if (!wLb || !allWorkCards.length) return;
-    activeWorkIdx = (idx + allWorkCards.length) % allWorkCards.length;
-    const c = allWorkCards[activeWorkIdx];
-    if (wLbImg) {
-      wLbImg.src = c.getAttribute("data-img") || "";
-      wLbImg.alt = c.getAttribute("data-title") || "";
-    }
-    if (wLbTitle) wLbTitle.textContent = c.getAttribute("data-title") || "";
-    if (wLbDesc) wLbDesc.textContent = c.getAttribute("data-desc") || "";
-    if (lbExtBtn) lbExtBtn.href = c.getAttribute("data-ext-url") || "https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU";
-    if (lbExtLabel) lbExtLabel.textContent = c.getAttribute("data-ext-label") || "观看原片";
-    wLb.classList.add("open");
-  }
-  function closeWorkLightbox() { if (wLb) wLb.classList.remove("open"); }
-
-  allWorkCards.forEach((card, i) => {
-    card.addEventListener("click", () => openWorkLightbox(i));
-  });
-  if (wLb) wLb.addEventListener("click", (e) => { if (e.target === wLb) closeWorkLightbox(); });
-  if (wLbCard) wLbCard.addEventListener("click", (e) => e.stopPropagation());
-  if ($("lbPrevBtn")) $("lbPrevBtn").addEventListener("click", () => openWorkLightbox(activeWorkIdx - 1));
-  if ($("lbNextBtn")) $("lbNextBtn").addEventListener("click", () => openWorkLightbox(activeWorkIdx + 1));
-  if ($("lbCloseBtn")) $("lbCloseBtn").addEventListener("click", closeWorkLightbox);
-
-  // 6. Cmd+K / Ctrl+K Quick Command Palette (All 19 Public Repos + 8 Featured Works + Xinpianchang + Douyin + Contacts)
+  // 6. Cmd+K / Ctrl+K Quick Command Palette (All 19 Public Repos + Direct Video Works + Xinpianchang + Douyin + Contacts)
   const cmdkMask = $("cmdkMask");
   const cmdkInput = $("cmdkInput");
   const cmdkList = $("cmdkList");
   const CMD_ITEMS = [
     { label: "进入 ZFilm 影视创作台", sub: "/studio", run: () => $("navStudioBtn") && $("navStudioBtn").click() },
+    { label: "访问抖音主页 · 138.9万获赞 (@晚上睡不赵)", sub: "douyin.com · MARIOZHAOFAN", run: () => window.open("https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU", "_blank") },
     { label: "访问新片场主页 · 17 部实拍商业代表作 (赵立豪)", sub: "xinpianchang.com/u11257154", run: () => window.open("https://www.xinpianchang.com/u11257154", "_blank") },
-    { label: "访问抖音主页 · 观看 AIGC 原创成片 (@晚上睡不赵)", sub: "douyin.com · MARIOZHAOFAN", run: () => window.open("https://www.douyin.com/user/MS4wLjABAAAA3ypcXvfLajYvQDBq9VBvGt_gKzSLOKRoA4qEsX8veTU", "_blank") },
     { label: "复制邮箱 mariozhaofan@gmail.com", sub: "Copy Email", run: () => copyText("mariozhaofan@gmail.com").then(() => showToast("已复制 mariozhaofan@gmail.com")) },
     { label: "复制微信 MARIOZHAOFAN", sub: "Copy WeChat", run: () => copyText("MARIOZHAOFAN").then(() => showToast("已复制 MARIOZHAOFAN")) },
     { label: "访问 GitHub 主页 (@mariozhaofan-pixel)", sub: "19 Public Repos", run: () => window.open("https://github.com/mariozhaofan-pixel?tab=repositories", "_blank") },
@@ -3100,10 +3069,10 @@
       sub: t.querySelector(".skill-slug")?.textContent || "Skill Repo",
       run: () => window.open(t.href, "_blank")
     })),
-    ...allWorkCards.map((w, idx) => ({
-      label: `代表作 · ${w.querySelector(".work-name")?.textContent || ""}`,
-      sub: w.querySelector(".work-role-tag")?.textContent || "Selected Work",
-      run: () => openWorkLightbox(idx)
+    ...allWorkCards.map((w) => ({
+      label: `播放原片 · ${w.querySelector(".work-name")?.textContent || ""}`,
+      sub: w.querySelector(".work-role-tag")?.textContent || "Direct Video",
+      run: () => window.open(w.href, "_blank")
     }))
   ];
   let cmdFiltered = CMD_ITEMS;
@@ -3160,12 +3129,6 @@
     }
     if (e.key === "Escape") {
       closeCmdk();
-      closeWorkLightbox();
-      return;
-    }
-    if (wLb && wLb.classList.contains("open")) {
-      if (e.key === "ArrowLeft") { e.preventDefault(); openWorkLightbox(activeWorkIdx - 1); }
-      else if (e.key === "ArrowRight") { e.preventDefault(); openWorkLightbox(activeWorkIdx + 1); }
       return;
     }
     if (cmdkMask && cmdkMask.classList.contains("open") && cmdFiltered.length) {
