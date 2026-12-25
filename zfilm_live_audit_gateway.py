@@ -20,6 +20,7 @@ from collections import OrderedDict
 import contextlib
 from email.message import EmailMessage
 from email.utils import formataddr
+import gzip
 import hashlib
 import html
 import io
@@ -1873,17 +1874,82 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
             note=note,
         )
 
-    def _render_web_ui_with_maintenance_boot(raw_html: str, *, studio_redirected: bool = False) -> str:
+    _static_ram_lock = threading.Lock()
+    _static_ram_cache: OrderedDict[str, dict[str, Any]] = OrderedDict()
+    _html_ram_cache: OrderedDict[str, dict[str, Any]] = OrderedDict()
+    _NO_GZIP_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".woff2", ".gif", ".mp4", ".zip"}
+
+    def _read_file_ram_cached(fp: Path, *, allow_gzip: bool = True) -> dict[str, Any]:
+        st = fp.stat()
+        key = str(fp)
+        sig = (st.st_mtime_ns, st.st_size)
+        with _static_ram_lock:
+            hit = _static_ram_cache.get(key)
+            if hit is not None and hit["sig"] == sig:
+                _static_ram_cache.move_to_end(key)
+                return hit
+        raw = fp.read_bytes()
+        etag = f'W/"{hashlib.md5(raw, usedforsecurity=False).hexdigest()[:16]}"'
+        gz = gzip.compress(raw, compresslevel=6) if (allow_gzip and len(raw) >= 480) else None
+        if gz is not None and len(gz) >= len(raw):
+            gz = None
+        entry = {"sig": sig, "raw": raw, "gz": gz, "etag": etag}
+        with _static_ram_lock:
+            _static_ram_cache[key] = entry
+            _static_ram_cache.move_to_end(key)
+            while len(_static_ram_cache) > 36:
+                _static_ram_cache.popitem(last=False)
+        return entry
+
+    def _make_fast_cached_response(
+        request: Request,
+        *,
+        raw: bytes,
+        gz: bytes | None,
+        etag: str,
+        media_type: str,
+        cache_control: str,
+        extra_headers: dict[str, str] | None = None,
+    ) -> Response:
+        inm = (request.headers.get("if-none-match") or "").strip()
+        hdrs: dict[str, str] = {"Cache-Control": cache_control, "ETag": etag, "Vary": "Accept-Encoding"}
+        if extra_headers:
+            hdrs.update(extra_headers)
+        if inm and etag in inm:
+            return Response(status_code=304, headers=hdrs)
+        ae = (request.headers.get("accept-encoding") or "").lower()
+        if gz is not None and "gzip" in ae:
+            hdrs["Content-Encoding"] = "gzip"
+            return Response(content=gz, status_code=200, media_type=media_type, headers=hdrs)
+        return Response(content=raw, status_code=200, media_type=media_type, headers=hdrs)
+
+    def _render_web_ui_cached_entry(html_fp: Path, *, studio_redirected: bool = False) -> dict[str, Any]:
+        base_entry = _read_file_ram_cached(html_fp, allow_gzip=False)
         snap = store.evaluate_site_maintenance(upstream_image_probe=_last_img_probe.get("val"))
         if snap["admin"].get("quota_fuse_active"):
             with contextlib.suppress(Exception):
                 asyncio.get_running_loop().create_task(_maybe_dispatch_quota_fuse_alert())
-        pub_json = json.dumps(snap["public"], ensure_ascii=False).replace("</", "<\\/")
+        pub_json = json.dumps(snap["public"], ensure_ascii=False, sort_keys=True).replace("</", "<\\/")
+        cache_k = f"{html_fp}|{base_entry['sig'][0]}|{int(studio_redirected)}|{pub_json}"
+        with _static_ram_lock:
+            hit = _html_ram_cache.get(cache_k)
+            if hit is not None:
+                _html_ram_cache.move_to_end(cache_k)
+                return hit
+        raw_html = base_entry["raw"].decode("utf-8")
         redir_js = "window.__ZFILM_STUDIO_REDIRECTED__ = true;" if studio_redirected else ""
         boot_tag = f"<script>window.__ZFILM_MAINTENANCE__ = {pub_json};{redir_js}</script>\n</head>"
-        if "</head>" in raw_html:
-            return raw_html.replace("</head>", boot_tag, 1)
-        return raw_html
+        rendered = raw_html.replace("</head>", boot_tag, 1) if "</head>" in raw_html else raw_html
+        raw_b = rendered.encode("utf-8")
+        gz_b = gzip.compress(raw_b, compresslevel=6)
+        etag = f'W/"{hashlib.md5(raw_b, usedforsecurity=False).hexdigest()[:16]}"'
+        out = {"raw": raw_b, "gz": gz_b, "etag": etag}
+        with _static_ram_lock:
+            _html_ram_cache[cache_k] = out
+            _html_ram_cache.move_to_end(cache_k)
+            while len(_html_ram_cache) > 16:
+                _html_ram_cache.popitem(last=False)
+        return out
 
     @app.middleware("http")
     async def _full_site_maintenance_guard(request: Request, call_next: Any) -> Response:
@@ -2907,7 +2973,7 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
         return JSONResponse(rj, status_code=200)
 
     @app.get("/assets/{asset_name:path}")
-    async def serve_public_showcase_asset(asset_name: str) -> Response:
+    async def serve_public_showcase_asset(asset_name: str, request: Request) -> Response:
         clean_name = Path(asset_name).name
         if (
             not clean_name
@@ -2929,55 +2995,71 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
             ".svg": "image/svg+xml",
             ".js": "application/javascript; charset=utf-8",
             ".mjs": "application/javascript; charset=utf-8",
+            ".woff2": "font/woff2",
         }
-        return Response(
-            content=asset_fp.read_bytes(),
+        entry = _read_file_ram_cached(asset_fp, allow_gzip=(ext not in _NO_GZIP_EXTS))
+        cc = "public, max-age=31536000, immutable" if request.query_params.get("v") else "public, max-age=86400"
+        return _make_fast_cached_response(
+            request,
+            raw=entry["raw"],
+            gz=entry["gz"],
+            etag=entry["etag"],
             media_type=mime_map.get(ext, "application/octet-stream"),
-            headers={"Cache-Control": "public, max-age=86400"},
+            cache_control=cc,
         )
 
-    @app.get("/", response_class=HTMLResponse)
-    async def serve_personal_showcase_home() -> HTMLResponse:
+    @app.get("/")
+    async def serve_personal_showcase_home(request: Request) -> Response:
         showcase_file = HERE / "zfilm_showcase_ui.html"
         if showcase_file.is_file():
-            rendered = _render_web_ui_with_maintenance_boot(showcase_file.read_text(encoding="utf-8"))
-            return HTMLResponse(
-                content=rendered,
-                status_code=200,
-                headers={"Cache-Control": "no-store"},
+            ent = _render_web_ui_cached_entry(showcase_file, studio_redirected=False)
+            return _make_fast_cached_response(
+                request,
+                raw=ent["raw"],
+                gz=ent["gz"],
+                etag=ent["etag"],
+                media_type="text/html; charset=utf-8",
+                cache_control="no-cache",
             )
         web_ui_file = HERE / "zfilm_web_ui.html"
         if web_ui_file.is_file():
-            rendered = _render_web_ui_with_maintenance_boot(web_ui_file.read_text(encoding="utf-8"))
-            return HTMLResponse(
-                content=rendered,
-                status_code=200,
-                headers={"Cache-Control": "no-store"},
+            ent = _render_web_ui_cached_entry(web_ui_file, studio_redirected=False)
+            return _make_fast_cached_response(
+                request,
+                raw=ent["raw"],
+                gz=ent["gz"],
+                etag=ent["etag"],
+                media_type="text/html; charset=utf-8",
+                cache_control="no-cache",
             )
         return HTMLResponse(content="<h1>Mario Zhao Fan · ZFilm Studio</h1>", status_code=200)
 
-    @app.get("/studio", response_class=HTMLResponse)
-    async def serve_web_studio_ui() -> HTMLResponse:
+    @app.get("/studio")
+    async def serve_web_studio_ui(request: Request) -> Response:
         snap = store.evaluate_site_maintenance(upstream_image_probe=_last_img_probe.get("val"))
         showcase_file = HERE / "zfilm_showcase_ui.html"
         # During quota-fuse / manual maintenance, directly serve the Personal Showcase & Portfolio page!
         if snap["public"].get("active") and showcase_file.is_file():
-            rendered = _render_web_ui_with_maintenance_boot(
-                showcase_file.read_text(encoding="utf-8"),
-                studio_redirected=True,
-            )
-            return HTMLResponse(
-                content=rendered,
-                status_code=200,
-                headers={"Cache-Control": "no-store", "X-ZFilm-Maintenance": "1"},
+            ent = _render_web_ui_cached_entry(showcase_file, studio_redirected=True)
+            return _make_fast_cached_response(
+                request,
+                raw=ent["raw"],
+                gz=ent["gz"],
+                etag=ent["etag"],
+                media_type="text/html; charset=utf-8",
+                cache_control="no-store",
+                extra_headers={"X-ZFilm-Maintenance": "1"},
             )
         web_ui_file = HERE / "zfilm_web_ui.html"
         if web_ui_file.is_file():
-            rendered = _render_web_ui_with_maintenance_boot(web_ui_file.read_text(encoding="utf-8"))
-            return HTMLResponse(
-                content=rendered,
-                status_code=200,
-                headers={"Cache-Control": "no-store"},
+            ent = _render_web_ui_cached_entry(web_ui_file, studio_redirected=False)
+            return _make_fast_cached_response(
+                request,
+                raw=ent["raw"],
+                gz=ent["gz"],
+                etag=ent["etag"],
+                media_type="text/html; charset=utf-8",
+                cache_control="no-cache",
             )
         return HTMLResponse(
             content="<h1>ZFilm Studio Online</h1>",
@@ -2985,13 +3067,17 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
             headers={"Cache-Control": "no-store"},
         )
 
-    @app.get("/admin", response_class=HTMLResponse)
-    async def serve_admin_ui() -> HTMLResponse:
+    @app.get("/admin")
+    async def serve_admin_ui(request: Request) -> Response:
         if admin_ui_path.is_file():
-            return HTMLResponse(
-                content=admin_ui_path.read_text(encoding="utf-8"),
-                status_code=200,
-                headers={"Cache-Control": "no-cache"},
+            ent = _read_file_ram_cached(admin_ui_path, allow_gzip=True)
+            return _make_fast_cached_response(
+                request,
+                raw=ent["raw"],
+                gz=ent["gz"],
+                etag=ent["etag"],
+                media_type="text/html; charset=utf-8",
+                cache_control="no-cache",
             )
         return HTMLResponse(
             content="<h1>ZFilm Admin Online</h1>",

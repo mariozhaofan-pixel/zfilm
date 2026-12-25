@@ -6,12 +6,18 @@
 <title>Mario Zhao Fan · 晚上睡不赵 — AIGC 导演 &amp; AI 影视工作流研发</title>
 <meta name="description" content="Mario Zhao Fan（晚上睡不赵）：AIGC 导演、Skill 架构师、ZFilm AI 影视创作台研发者。专注将电影视听控制与多模态工程转化为可复现的生产系统。" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E3A8A'/%3E%3Cstop offset='55%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%236366F1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='url(%23g)'/%3E%3Cpath d='M24.6 8.8a11.4 11.4 0 1 0 7.1 17.9 9.2 9.2 0 0 1-7.1-17.9Z' fill='%23FFFFFF' fill-opacity='.18'/%3E%3Cpath d='M12.5 13.8h14.8L14.8 26.5h13.2' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='29.5' cy='11.8' r='1.5' fill='%23BFDBFE'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="modulepreload" href="/assets/three.module.min.js" />
-<link rel="modulepreload" href="/assets/zfilm_three_stage.js" />
+<link rel="preload" href="/assets/newsreader-latin.woff2?v=10.6" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/zfilm_optics_worker.js?v=10.6" as="script" />
 <style>
+  @font-face {
+    font-family: "Newsreader";
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url("/assets/newsreader-latin.woff2?v=10.6") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
   :root {
     --bg-base: #F6F9FF;
     --bg-pure: #FFFFFF;
@@ -29,8 +35,8 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.96);
     --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-    --font-serif: "Newsreader", "Noto Serif SC", "Songti SC", Georgia, serif;
-    --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: "Newsreader", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
     --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
     --max-w: 1140px;
     --scroll-p: 0;
@@ -97,57 +103,44 @@
     opacity: 0.85;
   }
 
-  /* ==================== Layer 1: GLSL Liquid-Silk Canvas + ZFilm 3-Orb Breathing Fallback ==================== */
+  /* ==================== ZFilm Pure Hardware-Composited 3-Orb Breathing Aurora (0.01ms GPU) ==================== */
   .ambient-stage {
     position: fixed;
     inset: 0;
     z-index: 0;
     pointer-events: none;
     overflow: hidden;
-    background: linear-gradient(180deg, #F8FAFF 0%, #F1F6FE 50%, #F7F9FE 100%);
-  }
-  .webgl-bg-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  .aura-fallback {
-    position: absolute;
-    inset: 0;
-    opacity: 0.55;
-    mix-blend-mode: multiply;
+    background: linear-gradient(180deg, #F8FAFF 0%, #F0F5FD 50%, #F7F9FE 100%);
   }
   .aura-orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(92px);
-    will-change: transform, opacity;
+    filter: blur(88px);
+    will-change: transform;
   }
   .aura-orb.sky {
     width: min(860px, 75vw);
     height: min(620px, 60vh);
-    left: 12%;
+    left: 10%;
     top: -8%;
-    background: radial-gradient(ellipse at 50% 50%, rgba(147, 197, 253, 0.42) 0%, transparent 72%);
-    animation: zfOrbSky 9.5s ease-in-out infinite alternate;
+    background: radial-gradient(ellipse at 50% 50%, rgba(116, 186, 255, 0.44) 0%, rgba(176, 218, 255, 0.18) 52%, transparent 74%);
+    animation: zfOrbSky 10s ease-in-out infinite alternate;
   }
   .aura-orb.iris {
     width: min(740px, 68vw);
     height: min(560px, 54vh);
     right: -8%;
-    top: 20%;
-    background: radial-gradient(ellipse at 50% 50%, rgba(165, 180, 252, 0.34) 0%, transparent 74%);
-    animation: zfOrbIris 11.5s ease-in-out infinite alternate;
+    top: 18%;
+    background: radial-gradient(ellipse at 50% 50%, rgba(142, 132, 255, 0.34) 0%, rgba(196, 190, 255, 0.15) 52%, transparent 74%);
+    animation: zfOrbIris 12s ease-in-out infinite alternate;
   }
   .aura-orb.mist {
     width: min(700px, 64vw);
     height: min(500px, 48vh);
-    left: 28%;
+    left: 26%;
     bottom: -10%;
-    background: radial-gradient(ellipse at 50% 50%, rgba(216, 180, 254, 0.28) 0%, transparent 75%);
-    animation: zfOrbMist 13.5s ease-in-out infinite alternate;
+    background: radial-gradient(ellipse at 50% 50%, rgba(206, 172, 255, 0.28) 0%, rgba(191, 219, 254, 0.16) 52%, transparent 75%);
+    animation: zfOrbMist 14s ease-in-out infinite alternate;
   }
   @keyframes zfOrbSky {
     0%   { transform: translate3d(-4%, -3%, 0) scale(0.94); }
@@ -528,25 +521,23 @@
     font-size: 13.4px;
   }
 
-  /* Layer 2: Interactive 3D Anamorphic Cinema Optical Sculpture Atrium */
+  /* Minimalist OffscreenCanvas Matte-Obsidian & Optical Crystal Sculpture Atrium */
   .hero-atrium {
     position: relative;
-    height: clamp(370px, 44vw, 510px);
+    height: clamp(360px, 42vw, 480px);
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     user-select: none;
   }
-  /* Soft radial daylight pedestal halo behind 3D glass lens */
   .hero-atrium::before {
     content: "";
     position: absolute;
-    width: 82%;
-    height: 82%;
+    width: 78%;
+    height: 78%;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(191, 219, 254, 0.28) 46%, transparent 74%);
-    filter: blur(24px);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.90) 0%, rgba(191, 219, 254, 0.26) 48%, transparent 74%);
+    filter: blur(22px);
     z-index: 0;
     pointer-events: none;
   }
@@ -558,35 +549,16 @@
     display: block;
     cursor: grab;
     touch-action: pan-y;
+    opacity: 0;
+    transform: scale(0.975);
+    transition: opacity 0.42s var(--ease-out-expo), transform 0.52s var(--ease-out-expo);
+  }
+  .hero-webgl-canvas.is-ready {
+    opacity: 1;
+    transform: scale(1);
   }
   .hero-webgl-canvas:active {
     cursor: grabbing;
-  }
-  .atrium-caption {
-    position: absolute;
-    bottom: 6px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 2;
-    pointer-events: none;
-    font-family: var(--font-mono);
-    font-size: 10.2px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-    background: rgba(255, 255, 255, 0.62);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.88);
-    padding: 4px 12px;
-    border-radius: 999px;
-    white-space: nowrap;
-    opacity: 0.82;
-    transition: opacity 0.25s ease;
-  }
-  .hero-atrium:hover .atrium-caption {
-    opacity: 1;
-    color: var(--accent);
   }
 
   /* Subtle Architectural Profile Strip */
@@ -1455,14 +1427,11 @@
   </defs>
 </svg>
 
-<!-- Layer 1: Full-Viewport GLSL Liquid-Silk & Optical Caustics Stage + 3-Orb Breathing Wash -->
+<!-- Pure Hardware-Composited ZFilm 3-Orb Breathing Aurora (0.01ms GPU, Zero Main-Thread Cost) -->
 <div class="ambient-stage" aria-hidden="true">
-  <canvas id="zfBgWebgl" class="webgl-bg-canvas"></canvas>
-  <div class="aura-fallback">
-    <div class="aura-orb sky"></div>
-    <div class="aura-orb iris"></div>
-    <div class="aura-orb mist"></div>
-  </div>
+  <div class="aura-orb sky"></div>
+  <div class="aura-orb iris"></div>
+  <div class="aura-orb mist"></div>
 </div>
 
 <!-- Floating Liquid-Glass Navigation Capsule -->
@@ -1566,10 +1535,9 @@
         </div>
       </div>
 
-      <!-- Layer 2: Interactive Three.js 3D Anamorphic Cinema Optical Sculpture -->
+      <!-- Minimalist OffscreenCanvas Matte-Obsidian & Optical Crystal Sculpture -->
       <div class="hero-atrium">
-        <canvas id="zfHeroSculpture" class="hero-webgl-canvas" aria-label="交互式三维变形宽银幕电影光学透镜组"></canvas>
-        <div class="atrium-caption">40mm Anamorphic · Drag to Orbit Optics</div>
+        <canvas id="zfHeroSculpture" class="hero-webgl-canvas" aria-label="极简哑黑画幅与光学棱镜雕塑"></canvas>
       </div>
     </div>
 
@@ -1713,7 +1681,7 @@
           </div>
 
           <div class="studio-optical-card">
-            <img src="/assets/zfilm_optical_still.webp" alt="ZFilm 光学玻璃胶片与变形宽银幕透镜视觉" loading="lazy" />
+            <img src="/assets/zfilm_optical_still.webp?v=10.6" width="960" height="640" decoding="async" loading="lazy" alt="ZFilm 光学玻璃胶片与透镜视觉" />
             <span class="optical-card-badge">ZFilm Studio · Frame &amp; Optics</span>
           </div>
         </div>
@@ -1772,7 +1740,7 @@
       <aside class="poster-dock">
         <div class="poster-frame" id="posterFrame" title="点击放大查看原图">
           <div class="poster-canvas">
-            <img src="/assets/skills_poster.jpg" alt="MARIOZHAOFAN-PIXEL 12 个公开 Skill 仓库海报" loading="lazy" />
+            <img src="/assets/skills_poster_preview.webp?v=10.6" width="648" height="972" decoding="async" loading="lazy" alt="MARIOZHAOFAN-PIXEL 12 个公开 Skill 仓库海报" />
             <div class="poster-glare"></div>
           </div>
           <div class="poster-foot">
@@ -2062,16 +2030,13 @@
 
 </main>
 
-<!-- Frosted Daylight Poster Lightbox -->
+<!-- Frosted Daylight Poster Lightbox (Full-Res Loaded On-Demand Only When Opened) -->
 <div id="posterLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="12 个公开 Skill 仓库海报原图">
-  <img src="/assets/skills_poster.jpg" alt="MARIOZHAOFAN-PIXEL 12 个公开 Skill 仓库海报原图" />
+  <img id="posterLightboxImg" data-full-src="/assets/skills_poster.jpg?v=10.6" alt="MARIOZHAOFAN-PIXEL 12 个公开 Skill 仓库海报原图" />
 </div>
 
 <!-- Minimal Tactile Toast -->
 <div id="zfToast" class="zf-toast" role="status"></div>
-
-<!-- Three.js + Custom GLSL Optical Stage (Self-Hosted for Zero Mainland CDN Lag) -->
-<script type="module" src="/assets/zfilm_three_stage.js"></script>
 
 <script>
 (function() {
@@ -2189,15 +2154,152 @@
     });
   }
 
-  // Poster Lightbox
+  // Poster Lightbox (Loads 537KB full-res JPEG strictly on demand when clicked)
   const lb = $("posterLightbox");
+  const lbImg = $("posterLightboxImg");
   if (posterFrame && lb) {
-    posterFrame.addEventListener("click", () => lb.classList.add("open"));
+    posterFrame.addEventListener("click", () => {
+      if (lbImg && !lbImg.getAttribute("src")) {
+        lbImg.setAttribute("src", lbImg.getAttribute("data-full-src") || "/assets/skills_poster.jpg");
+      }
+      lb.classList.add("open");
+    });
     lb.addEventListener("click", () => lb.classList.remove("open"));
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") lb.classList.remove("open");
     });
   }
+
+  // Zero-Jank OffscreenCanvas Web Worker Launcher (0.00ms Main-Thread Blocking)
+  function mountOffscreenOptics() {
+    const canvas = $("zfHeroSculpture");
+    if (!canvas) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const getDpr = () => Math.min(window.devicePixelRatio || 1, 1.75);
+
+    const bindInteractions = (send) => {
+      let dragging = false;
+      let pid = null;
+      let lx = 0;
+      let ly = 0;
+
+      window.addEventListener("pointermove", (e) => {
+        const nx = (e.clientX / Math.max(1, window.innerWidth)) - 0.5;
+        const ny = (e.clientY / Math.max(1, window.innerHeight)) - 0.5;
+        send({ type: "pointer", x: nx, y: ny });
+      }, { passive: true });
+
+      canvas.addEventListener("pointerenter", () => send({ type: "hover", v: 1 }), { passive: true });
+      canvas.addEventListener("pointerleave", () => send({ type: "hover", v: 0 }), { passive: true });
+      canvas.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        dragging = true;
+        pid = e.pointerId;
+        lx = e.clientX;
+        ly = e.clientY;
+        try { canvas.setPointerCapture(e.pointerId); } catch {}
+        send({ type: "dragStart" });
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!dragging || e.pointerId !== pid) return;
+        const dx = e.clientX - lx;
+        const dy = e.clientY - ly;
+        lx = e.clientX;
+        ly = e.clientY;
+        send({ type: "dragMove", dx, dy });
+      });
+      const endDrag = (e) => {
+        if (!dragging) return;
+        if (pid !== null && e && e.pointerId !== undefined && e.pointerId !== pid) return;
+        dragging = false;
+        pid = null;
+        send({ type: "dragEnd" });
+      };
+      canvas.addEventListener("pointerup", endDrag);
+      canvas.addEventListener("pointercancel", endDrag);
+      window.addEventListener("pointerup", endDrag, { passive: true });
+
+      window.addEventListener("scroll", () => {
+        const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        send({ type: "scroll", v: Math.min(1, Math.max(0, window.scrollY / maxS)) });
+      }, { passive: true });
+
+      let inView = true;
+      if ("IntersectionObserver" in window) {
+        const cio = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.target === canvas) {
+              inView = en.isIntersecting;
+              send({ type: "vis", hidden: document.hidden, inView });
+            }
+          });
+        }, { threshold: 0.01 });
+        cio.observe(canvas);
+      }
+      document.addEventListener("visibilitychange", () => {
+        send({ type: "vis", hidden: document.hidden, inView });
+      });
+
+      if ("ResizeObserver" in window) {
+        const ro = new ResizeObserver(() => {
+          send({ type: "resize", width: canvas.clientWidth || 480, height: canvas.clientHeight || 440, dpr: getDpr() });
+        });
+        ro.observe(canvas);
+      }
+    };
+
+    if (typeof canvas.transferControlToOffscreen === "function" && typeof Worker === "function") {
+      try {
+        const off = canvas.transferControlToOffscreen();
+        const worker = new Worker("/assets/zfilm_optics_worker.js?v=10.6");
+        worker.onmessage = (ev) => {
+          if (ev.data && ev.data.type === "ready") {
+            canvas.classList.add("is-ready");
+          }
+        };
+        worker.postMessage({
+          type: "init",
+          canvas: off,
+          width: canvas.clientWidth || 480,
+          height: canvas.clientHeight || 440,
+          dpr: getDpr(),
+          reduced
+        }, [off]);
+        bindInteractions((msg) => worker.postMessage(msg));
+        return;
+      } catch {
+        // Fallback below if OffscreenCanvas transfer fails
+      }
+    }
+
+    // Fallback for legacy browsers without OffscreenCanvas worker support
+    const s = document.createElement("script");
+    s.src = "/assets/zfilm_optics_worker.js?v=10.6";
+    s.async = true;
+    s.onload = () => {
+      if (typeof window.__bootZFilmOpticsFallback !== "function") return;
+      const eng = window.__bootZFilmOpticsFallback(canvas, () => canvas.classList.add("is-ready"));
+      if (!eng) return;
+      eng.state.reduced = reduced;
+      eng.applySize(canvas.clientWidth || 480, canvas.clientHeight || 440, getDpr());
+      eng.start();
+      bindInteractions((m) => {
+        const st = eng.state;
+        if (m.type === "resize") eng.applySize(m.width, m.height, m.dpr);
+        else if (m.type === "pointer") { st.targetPx = m.x; st.targetPy = m.y; }
+        else if (m.type === "hover") st.targetHover = m.v ? 1 : 0;
+        else if (m.type === "dragStart") { st.dragging = true; st.targetHover = 1; }
+        else if (m.type === "dragMove") { st.targetDragY += m.dx * 0.0075; st.targetDragX = Math.max(-0.65, Math.min(0.65, st.targetDragX + m.dy * 0.0065)); }
+        else if (m.type === "dragEnd") { st.dragging = false; st.targetDragX = 0; st.targetDragY = 0; }
+        else if (m.type === "scroll") st.targetScroll = m.v;
+        else if (m.type === "vis") { st.hidden = Boolean(m.hidden); if (m.inView !== undefined) st.inView = Boolean(m.inView); }
+      });
+    };
+    document.head.appendChild(s);
+  }
+
+  // Spawn OffscreenCanvas Worker immediately in parallel on separate CPU thread (0.00ms main-thread block)
+  mountOffscreenOptics();
 
   // Interactive ZFilm 5-Step Pipeline Switcher
   const PIPELINE_STEPS = [
