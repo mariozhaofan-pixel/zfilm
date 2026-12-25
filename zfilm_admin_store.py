@@ -1280,6 +1280,9 @@ class ZFilmAdminStore:
             st = self._get_image_billing_state_unlocked(conn)
             dirty = False
             if live_used is not None:
+                if st.get("last_known_upstream_used_usd") != live_used:
+                    st["last_known_upstream_used_usd"] = live_used
+                    dirty = True
                 if st.get("cycle_start_upstream_used_usd") is None:
                     st["cycle_start_upstream_used_usd"] = live_used
                     dirty = True
@@ -1287,6 +1290,11 @@ class ZFilmAdminStore:
                     st["today_date"] = today_str
                     st["today_start_upstream_used_usd"] = live_used
                     dirty = True
+            elif st.get("last_known_upstream_used_usd") is not None:
+                try:
+                    live_used = round(max(0.0, float(st["last_known_upstream_used_usd"])), 4)
+                except Exception:
+                    live_used = None
             if dirty:
                 self._save_image_billing_state_unlocked(conn, st)
                 conn.commit()

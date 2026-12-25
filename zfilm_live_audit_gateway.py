@@ -1697,6 +1697,7 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
         async def _maintenance_alert_watchdog() -> None:
             while not stop_evt.is_set():
                 try:
+                    await _fetch_upstream_image_probe(force=False)
                     await _maybe_dispatch_quota_fuse_alert()
                 except Exception:
                     pass
