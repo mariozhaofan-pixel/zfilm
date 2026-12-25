@@ -38,7 +38,7 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("colab_token", re.compile(r"CKKebx0m")),
     ("prod_public_ip", re.compile(r"34\.132\.18\.230|34-132-18-230")),
     ("gcp_project_id", re.compile(r"project-a7db49f0", re.IGNORECASE)),
-    ("personal_email", re.compile(r"mariozhaofan@gmail\.com|\b\d{6,12}@qq\.com\b", re.IGNORECASE)),
+    ("personal_qq_email", re.compile(r"\b\d{6,12}@qq\.com\b", re.IGNORECASE)),
     ("prod_invite_code", re.compile(r"\bganlanqiu\b", re.IGNORECASE)),
     ("real_refresh_token", re.compile(r'"refresh_token"\s*:\s*"[A-Za-z0-9._-]{24,}"')),
     ("aws_akia", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),

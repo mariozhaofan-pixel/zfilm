@@ -2927,6 +2927,8 @@ def create_audit_gateway_app(db_path: str | Path | None = None, upstream: str = 
             ".png": "image/png",
             ".webp": "image/webp",
             ".svg": "image/svg+xml",
+            ".js": "application/javascript; charset=utf-8",
+            ".mjs": "application/javascript; charset=utf-8",
         }
         return Response(
             content=asset_fp.read_bytes(),
