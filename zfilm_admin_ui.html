@@ -5026,10 +5026,21 @@
 
     const anthExpBadge = $("anthropicExpiryBadge");
     if (anthExpBadge) {
+      const anthNeverExp = Boolean(b.key_never_expires);
+      const anthRenewDay = Number(b.auto_renew_day || 0);
+      const anthNextRenew = String(b.next_renew_at || "");
+      const anthRenewDaysLeft = (b.days_to_renew !== undefined && b.days_to_renew !== null) ? Number(b.days_to_renew) : null;
       const anthExp = String(b.expires_at || "").trim();
       const anthDays = (b.days_left !== undefined && b.days_left !== null) ? Number(b.days_left) : null;
-      const anthExpired = Boolean(b.expired || (anthDays !== null && anthDays < 0));
-      if (anthExp) {
+      const anthExpired = Boolean(b.expired || (!anthNeverExp && anthDays !== null && anthDays < 0));
+      if (anthNeverExp && anthRenewDay > 0) {
+        anthExpBadge.style.display = "";
+        anthExpBadge.className = "pill-ok";
+        anthExpBadge.textContent = `♾️ 每月 ${anthRenewDay} 日自动续发 $${budgetUsd.toFixed(0)}${anthNextRenew ? ` · 下期 ${anthNextRenew}` : ""}`;
+        anthExpBadge.title = anthNextRenew
+          ? `每月 ${anthRenewDay} 日自动续发 $${budgetUsd.toFixed(2)} 额度（下期 ${anthNextRenew}，剩余 ${anthRenewDaysLeft ?? "--"} 天）`
+          : `每月 ${anthRenewDay} 日自动续发 $${budgetUsd.toFixed(2)} 额度`;
+      } else if (anthExp && anthExp !== "never") {
         anthExpBadge.style.display = "";
         if (anthExpired) {
           anthExpBadge.className = "pill-off";
@@ -8811,7 +8822,7 @@
   })();
 })();
 </script>
-<script defer src="/assets/zfilm_admin_calendar_board.js?v=13.1"></script>
+<script defer src="/assets/zfilm_admin_calendar_board.js?v=13.9"></script>
 <script defer src="/assets/zfilm_admin_user_space.js?v=13.1"></script>
 </body>
 </html>

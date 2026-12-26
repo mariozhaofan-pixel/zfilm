@@ -2625,8 +2625,10 @@
         total_remaining_usd: anthRem + oaiRem + imgRem,
         anthropic_remaining_usd: anthRem,
         anthropic_budget_usd: anthBudget,
+        anthropic_next_renew_at: String(b.next_renew_at || ''),
         openai_remaining_usd: oaiRem,
         openai_budget_usd: oaiBudget,
+        openai_next_renew_at: String(ab.next_renew_at || ''),
         daily_free_used_tokens: toNum(ab.daily_free_used_tokens ?? ab.used_today_tokens, 0),
         daily_free_limit_tokens: toNum(ab.daily_free_limit_tokens ?? ab.daily_limit_tokens, 11_000_000),
         image_remaining_usd: imgRem,
@@ -4218,7 +4220,7 @@
         <div class="zfc-pool-stack">
           <div class="zfc-pool-item">
             <div class="zfc-pool-top">
-              <span class="zfc-pool-name">OpenAI 旗舰池 <span class="zfc-legend-tag">Astra 6.3 / Sol 6.2</span></span>
+              <span class="zfc-pool-name">OpenAI 旗舰池 <span class="zfc-legend-tag">${ab.openai_next_renew_at ? `${esc(ab.openai_next_renew_at.slice(5))} 续 $100` : 'Astra 6.3 / Sol 6.2'}</span></span>
               <span class="zfc-pool-val">${esc(fmtUsdExact(oaiRem, 2))} <span>/ ${esc(fmtUsdExact(oaiBud, 2))}</span></span>
             </div>
             <span class="zfc-pool-track"><span class="zfc-pool-fill" style="width:${oaiPct.toFixed(1)}%;"></span></span>
@@ -4226,7 +4228,7 @@
 
           <div class="zfc-pool-item">
             <div class="zfc-pool-top">
-              <span class="zfc-pool-name">Anthropic 联席池 <span class="zfc-legend-tag">Opus 5.5 / Sonnet 5.5</span></span>
+              <span class="zfc-pool-name">Anthropic 联席池 <span class="zfc-legend-tag">${ab.anthropic_next_renew_at ? `${esc(ab.anthropic_next_renew_at.slice(5))} 续 $100` : 'Opus 5.5 / Sonnet 5.5'}</span></span>
               <span class="zfc-pool-val">${esc(fmtUsdExact(anthRem, 2))} <span>/ ${esc(fmtUsdExact(anthBud, 2))}</span></span>
             </div>
             <span class="zfc-pool-track"><span class="zfc-pool-fill" style="width:${anthPct.toFixed(1)}%;"></span></span>

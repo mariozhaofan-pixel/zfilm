@@ -917,6 +917,9 @@ class ZFilmAdminStore:
             "budget_usd": 100.0,
             "baseline_log_id": 0,
             "base_spent_offset_usd": INITIAL_PROBE_SEED_USD,
+            "key_never_expires": True,
+            "auto_renew_day": 8,
+            "cycle_tag": "",
             "hard_stop_enabled": True,
             "hard_stop_floor_usd": 0.20,
             "expires_at": "",
@@ -940,9 +943,34 @@ class ZFilmAdminStore:
 
     def get_billing_overview(self, upstream_image_balance: dict[str, Any] | None = None) -> dict[str, Any]:
         today_prefix = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        today_u8_date = (datetime.now(timezone.utc) + timedelta(hours=8)).date()
         with self._lock, self._connect() as conn:
             st = self._get_billing_state_unlocked(conn)
             budget_usd = max(0.01, float(st.get("budget_usd", 100.0)))
+            key_never_expires = bool(st.get("key_never_expires", True))
+            auto_renew_day = int(st.get("auto_renew_day", 8) or 0)
+            next_renew_at = ""
+            days_to_renew: int | None = None
+            if auto_renew_day > 0:
+                cur_cycle_tag, next_renew_at, days_to_renew = self._compute_monthly_cycle_window(
+                    today_u8_date, auto_renew_day
+                )
+                prev_cycle_tag = str(st.get("cycle_tag") or "").strip()
+                if not prev_cycle_tag:
+                    st["cycle_tag"] = cur_cycle_tag
+                    self._save_billing_state_unlocked(conn, st)
+                    conn.commit()
+                elif prev_cycle_tag < cur_cycle_tag:
+                    mx_row = conn.execute("SELECT COALESCE(MAX(id), 0) AS mx FROM request_logs").fetchone()
+                    cur_max_id = int(mx_row["mx"] if mx_row else 0)
+                    st["baseline_log_id"] = cur_max_id
+                    st["base_spent_offset_usd"] = 0.0
+                    st["cycle_tag"] = cur_cycle_tag
+                    st["last_calibrated_at"] = _utc_now()
+                    self._save_billing_state_unlocked(conn, st)
+                    self._clear_upstream_quota_latch_unlocked(conn, "anthropic_llm")
+                    conn.commit()
+
             base_id = int(st.get("baseline_log_id", 0))
             base_offset = max(0.0, float(st.get("base_spent_offset_usd", INITIAL_PROBE_SEED_USD)))
             hard_stop_en = bool(st.get("hard_stop_enabled", True))
@@ -1079,12 +1107,12 @@ class ZFilmAdminStore:
             img_tot = img_ok + img_fail
             img_rate = round((img_ok * 100.0 / img_tot), 1) if img_tot > 0 else 100.0
 
-            expires_at = str(st.get("expires_at") or "").strip()[:10]
-            days_left: int | None = None
+            raw_exp = str(st.get("expires_at") or "").strip()
+            expires_at = "never" if key_never_expires else raw_exp[:10]
+            days_left: int | None = days_to_renew if key_never_expires else None
             expired = False
-            if expires_at:
+            if not key_never_expires and expires_at:
                 try:
-                    today_u8_date = (datetime.now(timezone.utc) + timedelta(hours=8)).date()
                     exp_d = datetime.strptime(expires_at, "%Y-%m-%d").date()
                     days_left = int((exp_d - today_u8_date).days)
                     expired = days_left < 0
@@ -1097,6 +1125,11 @@ class ZFilmAdminStore:
                 "remaining_usd": remaining_usd,
                 "spent_cycle_usd": spent_cycle_usd,
                 "today_spent_usd": today_spent_usd,
+                "key_never_expires": key_never_expires,
+                "auto_renew_day": auto_renew_day,
+                "next_renew_at": next_renew_at,
+                "days_to_renew": days_to_renew,
+                "cycle_tag": str(st.get("cycle_tag") or ""),
                 "expires_at": expires_at,
                 "days_left": days_left,
                 "expired": expired,
@@ -1227,6 +1260,14 @@ class ZFilmAdminStore:
                 st["budget_usd"] = round(bud_f, 4)
                 st["baseline_log_id"] = cur_max_id
                 st["base_spent_offset_usd"] = round(max(0.0, bud_f - rem_f), 6)
+                if "key_never_expires" in body:
+                    st["key_never_expires"] = bool(body.get("key_never_expires"))
+                if body.get("auto_renew_day") is not None:
+                    st["auto_renew_day"] = max(0, min(28, int(body["auto_renew_day"])))
+                ard_now = int(st.get("auto_renew_day", 8) or 0)
+                if ard_now > 0:
+                    today_u8 = (datetime.now(timezone.utc) + timedelta(hours=8)).date()
+                    st["cycle_tag"] = self._compute_monthly_cycle_window(today_u8, ard_now)[0]
                 if "expires_at" in body:
                     st["expires_at"] = str(body.get("expires_at") or "").strip()[:10]
                 st["last_calibrated_at"] = _utc_now()
@@ -5067,6 +5108,14 @@ class ZFilmAdminStore:
                 # 4. Single-pass combined dual-pool balance delta snapshot (<0.3ms via idx_request_logs_id_cost_cov)
                 b_st = self._get_billing_state_unlocked(conn)
                 anth_bud = round(max(0.01, float(b_st.get("budget_usd", 100.0))), 4)
+                anth_auto_renew_day = int(b_st.get("auto_renew_day", 8) or 0)
+                anth_next_renew_at = ""
+                need_anth_rollover = False
+                if anth_auto_renew_day > 0:
+                    anth_cur_tag, anth_next_renew_at, _ = self._compute_monthly_cycle_window(today_u8_date, anth_auto_renew_day)
+                    anth_prev_tag = str(b_st.get("cycle_tag") or "").strip()
+                    if anth_prev_tag and anth_prev_tag < anth_cur_tag:
+                        need_anth_rollover = True
                 anth_base_id = int(b_st.get("baseline_log_id", 0))
                 anth_base_off = max(0.0, float(b_st.get("base_spent_offset_usd", INITIAL_PROBE_SEED_USD)))
 
@@ -5113,6 +5162,12 @@ class ZFilmAdminStore:
             finally:
                 if owns_conn:
                     conn.close()
+
+        if need_anth_rollover:
+            anth_ov_roll = self.get_billing_overview()
+            anth_rem = round(float(anth_ov_roll.get("remaining_usd") or 0.0), 4)
+            anth_bud = round(float(anth_ov_roll.get("budget_usd") or 0.0), 4)
+            anth_next_renew_at = str(anth_ov_roll.get("next_renew_at") or "")
 
         if need_aux_rollover:
             aux_ov_roll = self.get_aux_billing_overview()
@@ -5673,6 +5728,7 @@ class ZFilmAdminStore:
             "total_budget_usd": round(oai_bud + anth_bud, 4),
             "anthropic_remaining_usd": anth_rem,
             "anthropic_budget_usd": anth_bud,
+            "anthropic_next_renew_at": anth_next_renew_at,
             "openai_remaining_usd": oai_rem,
             "openai_budget_usd": oai_bud,
             "openai_enabled": oai_enabled,
