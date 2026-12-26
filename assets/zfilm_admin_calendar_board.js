@@ -3146,7 +3146,30 @@
     window.dispatchEvent(new CustomEvent('zfilm:open-user-inspector', { detail: { username: clean } }));
   }
 
-  function mountZFilmAdminCalendarBoard(rootSelector = DEFAULT_ROOT_SELECTOR) {
+  function patchHtmlIfChanged(el, nextHtml, scrollSelectors = []) {
+    if (!el) return false;
+    if (el._zfcLastHtml === nextHtml) return false;
+    const savedScrolls = [];
+    for (let i = 0; i < scrollSelectors.length; i += 1) {
+      const sub = el.querySelector(scrollSelectors[i]);
+      if (sub) {
+        savedScrolls.push({ sel: scrollSelectors[i], top: sub.scrollTop, left: sub.scrollLeft });
+      }
+    }
+    el._zfcLastHtml = nextHtml;
+    el.innerHTML = nextHtml;
+    for (let i = 0; i < savedScrolls.length; i += 1) {
+      const s = savedScrolls[i];
+      const sub = el.querySelector(s.sel);
+      if (sub) {
+        sub.scrollTop = s.top;
+        sub.scrollLeft = s.left;
+      }
+    }
+    return true;
+  }
+
+  function mountZFilmAdminCalendarBoard(rootSelector = DEFAULT_ROOT_SELECTOR, opts = {}) {
     if (typeof document === 'undefined') return null;
     injectStyles();
 
@@ -3156,8 +3179,13 @@
     if (!root) return null;
 
     const prev = mountedBoards.get(root);
-    if (prev && typeof prev.destroy === 'function') {
-      prev.destroy();
+    if (prev) {
+      if (opts && opts.forceRemount && typeof prev.destroy === 'function') {
+        prev.destroy();
+      } else {
+        primaryBoardController = prev;
+        return prev;
+      }
     }
 
     const nowParts = getUtc8NowParts();
@@ -3372,14 +3400,21 @@
       renderAll();
     }
 
-    async function ensureCallsLoaded(scope, targetUsername = '') {
+    async function ensureCallsLoaded(scope, targetUsername = '', loadOpts = {}) {
       if (isAdminGateLocked() || !scope || !scope.startDate) return;
+      const silent = Boolean(loadOpts && loadOpts.silent);
+      const forceReload = Boolean(loadOpts && loadOpts.forceReload);
       const effUser = targetUsername || state.usernameFilter || '';
       const cacheKey = `${scope.startDate}..${scope.endDate}::${effUser.toLowerCase()}`;
-      if (state.callsCache.has(cacheKey) || state.callsLoadingKey === cacheKey) return;
+      if ((!forceReload && state.callsCache.has(cacheKey)) || state.callsLoadingKey === cacheKey) return;
 
-      state.callsLoadingKey = cacheKey;
-      renderDayWorkbenchCard(scope);
+      const hadCached = state.callsCache.has(cacheKey);
+      if (!silent && !hadCached) {
+        state.callsLoadingKey = cacheKey;
+        renderDayWorkbenchCard(scope);
+      } else {
+        state.callsLoadingKey = silent && hadCached ? '' : cacheKey;
+      }
 
       const qs = new URLSearchParams({
         date: scope.startDate,
@@ -3401,11 +3436,13 @@
         if (resp.ok) {
           const json = await resp.json();
           state.callsCache.set(cacheKey, Array.isArray(json.calls) ? json.calls : []);
-        } else {
+        } else if (!hadCached) {
           state.callsCache.set(cacheKey, []);
         }
       } catch (_) {
-        state.callsCache.set(cacheKey, []);
+        if (!hadCached) {
+          state.callsCache.set(cacheKey, []);
+        }
       } finally {
         if (state.callsLoadingKey === cacheKey) state.callsLoadingKey = '';
         renderDayWorkbenchCard(computeActiveScopeView(state.data, state));
@@ -3441,13 +3478,13 @@
           </button>
         `);
       }
-      refs.toolbarLeft.innerHTML = `
+      patchHtmlIfChanged(refs.toolbarLeft, `
         <h2 class="zfc-scope-heading">
           <span class="zfc-scope-dot" aria-hidden="true"></span>
           <span>${esc(scope.heading)}</span>
         </h2>
         ${chips.join('')}
-      `;
+      `);
     }
 
     function renderKpiRow(scope) {
@@ -3488,7 +3525,7 @@
 
       const modelCount = Math.max(0, (scope.models || []).length);
 
-      refs.kpiGrid.innerHTML = `
+      patchHtmlIfChanged(refs.kpiGrid, `
         <!-- KPI 1: 本期耗资 / 当日耗资 -->
         <article class="zfc-card zfc-kpi-card ${activeCardIdx === 1 ? 'zfc-kpi-card--active' : ''}">
           <div>
@@ -3610,7 +3647,7 @@
             ${latBarsHtml}
           </div>
         </article>
-      `;
+      `);
     }
 
     function buildCalendarFootPreviewHtml(activeDaysCount) {
@@ -3696,7 +3733,7 @@
         ? (state.rangePendingStart ? `选终点 (${formatMmDd(state.rangePendingStart)}→)` : '点选起点…')
         : '区间选日';
 
-      refs.calCard.innerHTML = `
+      patchHtmlIfChanged(refs.calCard, `
         <div class="zfc-panel-head">
           <div class="zfc-panel-title-wrap">
             <h3 class="zfc-panel-title">${esc(formatMonthZh(state.month))}</h3>
@@ -3726,7 +3763,7 @@
         <div class="zfc-cal-foot" data-ref="calFoot" data-active-days="${activeDaysCount}">
           ${buildCalendarFootPreviewHtml(activeDaysCount)}
         </div>
-      `;
+      `);
     }
 
     function renderCallRowHtml(c, showUserBadge = true) {
@@ -3981,7 +4018,7 @@
             }</div>`;
       }
 
-      refs.barCard.innerHTML = `
+      patchHtmlIfChanged(refs.barCard, `
         <div class="zfc-panel-head" style="margin-bottom:11px;">
           <div class="zfc-panel-title-wrap" style="flex-wrap:wrap;">
             <h3 class="zfc-panel-title">${esc(scope.workbenchTitle)}</h3>
@@ -4023,7 +4060,7 @@
             ? `<button type="button" class="zfc-kpi-head-link" data-act="clear-user">✕ 退出 @${esc(state.usernameFilter)} 个人筛选</button>`
             : `<span>共 <strong>${esc(String(filteredUsers.length))}</strong> 位活跃创作者</span>`}
         </div>
-      `;
+      `, ['.zfc-user-list', '.zfc-calls-list', '.zfc-inline-calls']);
     }
 
     function renderDonutCard(scope) {
@@ -4156,7 +4193,7 @@
           }).join('')
         : `<div class="zfc-empty-note">当前周期暂无模型消耗记录，发起创作后实时点亮环形分布</div>`;
 
-      refs.donutCard.innerHTML = `
+      patchHtmlIfChanged(refs.donutCard, `
         <div class="zfc-panel-head">
           <h3 class="zfc-panel-title">${esc(scope.donutTitle)}</h3>
           ${state.selectedModelLabel
@@ -4176,7 +4213,7 @@
           </div>
           <div class="zfc-donut-legend">${legendHtml}</div>
         </div>
-      `;
+      `);
     }
 
     function renderAccountBalanceCard() {
@@ -4197,7 +4234,7 @@
       const freeSavedToday = Math.max(0, toNum(ab.daily_free_saved_today_usd, 0));
       const maintOn = Boolean(ab.maintenance_active);
 
-      refs.acctCard.innerHTML = `
+      patchHtmlIfChanged(refs.acctCard, `
         <div class="zfc-panel-head" style="margin-bottom:10px;">
           <h3 class="zfc-panel-title">全平台账户余额与算力池</h3>
           <span class="zfc-acct-status-pill ${maintOn ? 'zfc-acct-status-pill--maint' : ''}">
@@ -4247,7 +4284,7 @@
           <span>查看与校准账户额度</span>
           <span aria-hidden="true">↗</span>
         </button>
-      `;
+      `);
     }
 
     function renderAll() {
@@ -4427,7 +4464,7 @@
       const foot = refs.calCard.querySelector('[data-ref="calFoot"]');
       if (foot) {
         const activeDays = Number(foot.dataset.activeDays || 0);
-        foot.innerHTML = buildCalendarFootPreviewHtml(activeDays);
+        patchHtmlIfChanged(foot, buildCalendarFootPreviewHtml(activeDays));
       }
     }
 
@@ -4464,7 +4501,7 @@
 
     refs.refreshBtn.addEventListener('click', () => {
       state.callsCache.clear();
-      fetchTelemetry();
+      fetchTelemetry({ silent: false });
     });
     root.addEventListener('click', onRootClick);
     root.addEventListener('pointerover', onRootPointerOver);
@@ -4475,8 +4512,10 @@
        Network Fetch + Auth-Gate Coordination (Zero Unauthenticated 401 Noise!)
        ------------------------------------------------------------------------ */
     let fetchGen = 0;
+    let lastFetchStartedAt = 0;
 
-    async function fetchTelemetry() {
+    async function fetchTelemetry(fetchOpts = {}) {
+      const silent = Boolean(fetchOpts && fetchOpts.silent);
       if (isAdminGateLocked()) {
         state.data = synthesizeFallbackTelemetry(state.month, state.usernameFilter);
         renderAll();
@@ -4484,8 +4523,11 @@
       }
 
       const myGen = ++fetchGen;
+      lastFetchStartedAt = Date.now();
       state.loading = true;
-      refs.refreshBtn.dataset.loading = '1';
+      if (!silent) {
+        refs.refreshBtn.dataset.loading = '1';
+      }
 
       const qs = new URLSearchParams({ month: state.month });
       if (state.usernameFilter) qs.set('username', state.usernameFilter);
@@ -4514,23 +4556,27 @@
               state.selectedDate = autoDay;
             }
           }
-        } else {
+        } else if (!silent) {
           state.data = synthesizeFallbackTelemetry(state.month, state.usernameFilter);
           state.syncTime = fmtLocalSyncClock();
         }
       } catch (_) {
         if (myGen !== fetchGen) return state.data;
-        state.data = synthesizeFallbackTelemetry(state.month, state.usernameFilter);
-        state.syncTime = fmtLocalSyncClock();
+        if (!silent) {
+          state.data = synthesizeFallbackTelemetry(state.month, state.usernameFilter);
+          state.syncTime = fmtLocalSyncClock();
+        }
       } finally {
         if (myGen === fetchGen) {
           state.loading = false;
           delete refs.refreshBtn.dataset.loading;
           const curScope = computeActiveScopeView(state.data, state);
-          if (state.wbTab === 'calls') ensureCallsLoaded(curScope, '');
-          else if (state.expandedUsername) ensureCallsLoaded(curScope, state.expandedUsername);
+          if (state.wbTab === 'calls') ensureCallsLoaded(curScope, '', { silent, forceReload: silent });
+          else if (state.expandedUsername) ensureCallsLoaded(curScope, state.expandedUsername, { silent, forceReload: silent });
           renderAll();
-          requestAnimationFrame(() => rubberSeg.measure());
+          if (!silent) {
+            requestAnimationFrame(() => rubberSeg.measure());
+          }
         }
       }
       return state.data;
@@ -4586,8 +4632,9 @@
           const txt = syncEl.textContent || '';
           if (txt && txt !== lastObservedSyncText && !isAdminGateLocked() && !state.loading) {
             lastObservedSyncText = txt;
-            state.callsCache.clear();
-            fetchTelemetry();
+            if (Date.now() - lastFetchStartedAt >= 2500) {
+              fetchTelemetry({ silent: true });
+            }
           }
         })
       : null;
@@ -4597,14 +4644,17 @@
 
     renderAll();
     if (!wasLocked) {
-      fetchTelemetry();
+      fetchTelemetry({ silent: false });
     }
 
     const controller = {
       root,
-      refresh: () => {
-        state.callsCache.clear();
-        return fetchTelemetry();
+      refresh: (refreshOpts = {}) => {
+        const silent = Boolean(refreshOpts && refreshOpts.silent);
+        if (!silent) {
+          state.callsCache.clear();
+        }
+        return fetchTelemetry({ silent });
       },
       filterUser: (uname) => {
         setUserFilter(uname);
@@ -4648,9 +4698,9 @@
     if (ctrl) ctrl.filterUser(username);
   };
 
-  window.zfAdminCalendarRefresh = function zfAdminCalendarRefresh() {
+  window.zfAdminCalendarRefresh = function zfAdminCalendarRefresh(opts = {}) {
     const ctrl = ensurePrimaryController();
-    if (ctrl) return ctrl.refresh();
+    if (ctrl) return ctrl.refresh(opts);
     return Promise.resolve(null);
   };
 

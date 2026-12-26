@@ -1825,14 +1825,22 @@
     return filtered;
   }
 
+  function patchHtmlIfChanged(el, nextHtml) {
+    if (!el) return false;
+    if (el._zfUsLastHtml === nextHtml) return false;
+    el._zfUsLastHtml = nextHtml;
+    el.innerHTML = nextHtml;
+    return true;
+  }
+
   function syncLegacyUsersTbodyMirror() {
     const tbody = document.getElementById("usersTbody");
     if (!tbody) return;
     if (!state.users.length) {
-      tbody.innerHTML = `<tr><td colspan="3">暂无用户记录</td></tr>`;
+      patchHtmlIfChanged(tbody, `<tr><td colspan="3">暂无用户记录</td></tr>`);
       return;
     }
-    tbody.innerHTML = state.users
+    const nextHtml = state.users
       .map((u) => {
         const uid = Number(u.id);
         return `<tr data-user-id="${uid}" data-username="${esc(u.username || "")}"><td>@${esc(
@@ -1840,6 +1848,7 @@
         )}</td><td>${esc(u.role || "free")}</td><td>${esc(u.status || "active")}</td></tr>`;
       })
       .join("");
+    patchHtmlIfChanged(tbody, nextHtml);
   }
 
   function computeChipCounts() {
@@ -1873,7 +1882,7 @@
       { key: "admin", label: "Admin", cnt: counts.admin },
       { key: "disabled", label: "已停用", cnt: counts.disabled }
     ];
-    rail.innerHTML = defs
+    const nextChipsHtml = defs
       .map(
         (d) => `
         <button type="button" class="zf-us-chip ${state.filter === d.key ? "is-active" : ""}" data-zf-filter="${d.key}">
@@ -1883,16 +1892,18 @@
       `
       )
       .join("");
-    rail.querySelectorAll("[data-zf-filter]").forEach((btn) => {
-      btn.onclick = () => {
-        const next = btn.dataset.zfFilter || "all";
-        if (state.filter === next) return;
-        state.filter = next;
-        state.page = 1;
-        renderFilterChips();
-        renderUserCards();
-      };
-    });
+    if (patchHtmlIfChanged(rail, nextChipsHtml)) {
+      rail.querySelectorAll("[data-zf-filter]").forEach((btn) => {
+        btn.onclick = () => {
+          const next = btn.dataset.zfFilter || "all";
+          if (state.filter === next) return;
+          state.filter = next;
+          state.page = 1;
+          renderFilterChips();
+          renderUserCards();
+        };
+      });
+    }
   }
 
   function renderPermPopover() {
@@ -2102,8 +2113,8 @@
     if (state.page < 1) state.page = 1;
 
     if (!total) {
-      grid.innerHTML = `<div class="zf-us-empty">未找到匹配的创作者账号，请尝试清空搜索词或切换上方筛选标签。</div>`;
-      if (pager) pager.innerHTML = "";
+      patchHtmlIfChanged(grid, `<div class="zf-us-empty">未找到匹配的创作者账号，请尝试清空搜索词或切换上方筛选标签。</div>`);
+      if (pager) patchHtmlIfChanged(pager, "");
       return;
     }
 
@@ -2111,7 +2122,7 @@
     const end = Math.min(total, start + PAGE_SIZE);
     const slice = list.slice(start, end);
 
-    grid.innerHTML = slice
+    const nextGridHtml = slice
       .map((u) => {
         const uid = Number(u.id);
         const uname = scrub(u.username || "");
@@ -2198,32 +2209,34 @@
       })
       .join("");
 
-    grid.querySelectorAll("[data-zf-cal-user]").forEach((btn) => {
-      btn.onclick = (e) => {
-        e.stopPropagation();
-        const uname = btn.dataset.zfCalUser || "";
-        jumpToUserCalendar(uname);
-      };
-    });
+    if (patchHtmlIfChanged(grid, nextGridHtml)) {
+      grid.querySelectorAll("[data-zf-cal-user]").forEach((btn) => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const uname = btn.dataset.zfCalUser || "";
+          jumpToUserCalendar(uname);
+        };
+      });
 
-    grid.querySelectorAll("[data-zf-ucard]").forEach((card) => {
-      card.onclick = () => {
-        const uid = Number(card.dataset.zfUcard);
-        openInspectorById(uid);
-      };
-      card.onkeydown = (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openInspectorById(Number(card.dataset.zfUcard));
-        }
-      };
-    });
+      grid.querySelectorAll("[data-zf-ucard]").forEach((card) => {
+        card.onclick = () => {
+          const uid = Number(card.dataset.zfUcard);
+          openInspectorById(uid);
+        };
+        card.onkeydown = (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openInspectorById(Number(card.dataset.zfUcard));
+          }
+        };
+      });
+    }
 
     if (pager) {
       if (totalPages <= 1) {
-        pager.innerHTML = `<span>显示全部 ${total} 位创作者</span><span></span>`;
+        patchHtmlIfChanged(pager, `<span>显示全部 ${total} 位创作者</span><span></span>`);
       } else {
-        pager.innerHTML = `
+        const nextPagerHtml = `
           <span>显示 ${start + 1}–${end} / 共 ${total} 位创作者</span>
           <div class="zf-us-pager-btns">
             <button type="button" class="zf-us-pill-btn" style="height:29px;padding:0 11px;" id="zfUsPrevPage" ${
@@ -2235,23 +2248,25 @@
             }>下一页 ›</button>
           </div>
         `;
-        const prevB = pager.querySelector("#zfUsPrevPage");
-        const nextB = pager.querySelector("#zfUsNextPage");
-        if (prevB) {
-          prevB.onclick = () => {
-            if (state.page > 1) {
-              state.page -= 1;
-              renderUserCards();
-            }
-          };
-        }
-        if (nextB) {
-          nextB.onclick = () => {
-            if (state.page < totalPages) {
-              state.page += 1;
-              renderUserCards();
-            }
-          };
+        if (patchHtmlIfChanged(pager, nextPagerHtml)) {
+          const prevB = pager.querySelector("#zfUsPrevPage");
+          const nextB = pager.querySelector("#zfUsNextPage");
+          if (prevB) {
+            prevB.onclick = () => {
+              if (state.page > 1) {
+                state.page -= 1;
+                renderUserCards();
+              }
+            };
+          }
+          if (nextB) {
+            nextB.onclick = () => {
+              if (state.page < totalPages) {
+                state.page += 1;
+                renderUserCards();
+              }
+            };
+          }
         }
       }
     }

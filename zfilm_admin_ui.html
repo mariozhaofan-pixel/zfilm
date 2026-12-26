@@ -4952,14 +4952,19 @@
     }
     rbCountUp("tpsValText", tps > 0 ? `${tps.toFixed(1)} tok/s` : "实时就绪");
     const totalDone = pickNum(c, ["completed_requests"], errSum.total_logs || 0);
-    $("reqCounterSubText").innerHTML = `累计审计：${totalDone} 单 · <span style="color:${errSum.error_logs > 0 ? "var(--err-ink)" : "var(--ok-ink)"};cursor:pointer;text-decoration:underline;" id="jumpErrInline">异常 ${errSum.error_logs || 0} 单</span>`;
-    const jumpEl = $("jumpErrInline");
-    if (jumpEl) {
-      jumpEl.onclick = () => {
-        $("logStatusFilter").value = errSum.error_logs > 0 ? "error" : "all";
-        activateSectionFilter("logs");
-        loadLogsOnly();
-      };
+    const nextReqCounterHtml = `累计审计：${totalDone} 单 · <span style="color:${errSum.error_logs > 0 ? "var(--err-ink)" : "var(--ok-ink)"};cursor:pointer;text-decoration:underline;" id="jumpErrInline">异常 ${errSum.error_logs || 0} 单</span>`;
+    const reqCounterEl = $("reqCounterSubText");
+    if (reqCounterEl && reqCounterEl._zfLastHtml !== nextReqCounterHtml) {
+      reqCounterEl._zfLastHtml = nextReqCounterHtml;
+      reqCounterEl.innerHTML = nextReqCounterHtml;
+      const jumpEl = $("jumpErrInline");
+      if (jumpEl) {
+        jumpEl.onclick = () => {
+          $("logStatusFilter").value = errSum.error_logs > 0 ? "error" : "all";
+          activateSectionFilter("logs");
+          loadLogsOnly();
+        };
+      }
     }
 
     // v9.5 Ops Summary (Wiki compile, workspace sync hot cache, today email health)
@@ -5600,10 +5605,14 @@
 
     const tbody = $("logsTbody");
     if (!logs.length) {
-      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--ink-muted);padding:28px;">暂无匹配的请求审计记录</td></tr>`;
+      const emptyLogsHtml = `<tr><td colspan="8" style="text-align:center;color:var(--ink-muted);padding:28px;">暂无匹配的请求审计记录</td></tr>`;
+      if (tbody._zfLastHtml !== emptyLogsHtml) {
+        tbody._zfLastHtml = emptyLogsHtml;
+        tbody.innerHTML = emptyLogsHtml;
+      }
       return;
     }
-    tbody.innerHTML = logs.map((lg) => {
+    const nextLogsHtml = logs.map((lg) => {
       const code = Number(lg.http_status || (lg.status === "ok" ? 200 : 500));
       const isErr = (lg.status !== "ok" && lg.status !== "client_aborted") || code >= 400;
       const reqPrev = scrubDisplay(lg.request_snippet || lg.preview || "(无输入文本)");
@@ -5655,9 +5664,13 @@
       `;
     }).join("");
 
-    tbody.querySelectorAll(".log-row").forEach((tr) => {
-      tr.onclick = () => openLogDetail(Number(tr.dataset.logId));
-    });
+    if (tbody._zfLastHtml !== nextLogsHtml) {
+      tbody._zfLastHtml = nextLogsHtml;
+      tbody.innerHTML = nextLogsHtml;
+      tbody.querySelectorAll(".log-row").forEach((tr) => {
+        tr.onclick = () => openLogDetail(Number(tr.dataset.logId));
+      });
+    }
   }
 
   function renderStructuredRequest(rawReqStr, fallbackPreview) {
@@ -6118,7 +6131,7 @@
     // Invites table
     const invTbody = $("invitesTbody");
     const invList = data.invite_codes || [];
-    invTbody.innerHTML = invList.length ? invList.map((iv) => {
+    const nextInvHtml = invList.length ? invList.map((iv) => {
       const link = `${window.location.origin}/?code=${encodeURIComponent(iv.code)}`;
       return `
         <tr>
@@ -6136,33 +6149,37 @@
       `;
     }).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--ink-muted);padding:16px;">暂无邀请码</td></tr>`;
 
-    invTbody.querySelectorAll("[data-copy-link]").forEach((b) => {
-      b.onclick = () => {
-        navigator.clipboard.writeText(b.dataset.copyLink);
-        showToast("已复制带邀请码的前台分享链接");
-      };
-    });
-    invTbody.querySelectorAll("[data-toggle-inv]").forEach((b) => {
-      b.onclick = async () => {
-        await api("/admin-api/invites/update", { method: "POST", body: JSON.stringify({ code: b.dataset.toggleInv, enabled: Boolean(Number(b.dataset.en)) }) });
-        showToast("邀请码状态已更新");
-        loadAll();
-      };
-    });
-    invTbody.querySelectorAll("[data-del-inv]").forEach((b) => {
-      b.onclick = async () => {
-        if (confirm(`确定删除邀请码 ${b.dataset.delInv} 吗？`)) {
-          await api("/admin-api/invites/delete", { method: "POST", body: JSON.stringify({ code: b.dataset.delInv }) });
-          showToast("已删除邀请码");
+    if (invTbody && invTbody._zfLastHtml !== nextInvHtml) {
+      invTbody._zfLastHtml = nextInvHtml;
+      invTbody.innerHTML = nextInvHtml;
+      invTbody.querySelectorAll("[data-copy-link]").forEach((b) => {
+        b.onclick = () => {
+          navigator.clipboard.writeText(b.dataset.copyLink);
+          showToast("已复制带邀请码的前台分享链接");
+        };
+      });
+      invTbody.querySelectorAll("[data-toggle-inv]").forEach((b) => {
+        b.onclick = async () => {
+          await api("/admin-api/invites/update", { method: "POST", body: JSON.stringify({ code: b.dataset.toggleInv, enabled: Boolean(Number(b.dataset.en)) }) });
+          showToast("邀请码状态已更新");
           loadAll();
-        }
-      };
-    });
+        };
+      });
+      invTbody.querySelectorAll("[data-del-inv]").forEach((b) => {
+        b.onclick = async () => {
+          if (confirm(`确定删除邀请码 ${b.dataset.delInv} 吗？`)) {
+            await api("/admin-api/invites/delete", { method: "POST", body: JSON.stringify({ code: b.dataset.delInv }) });
+            showToast("已删除邀请码");
+            loadAll();
+          }
+        };
+      });
+    }
 
     // API Keys table
     const keysTbody = $("keysTbody");
     const keyList = data.api_keys || [];
-    keysTbody.innerHTML = keyList.length ? keyList.map((k) => {
+    const nextKeysHtml = keyList.length ? keyList.map((k) => {
       const maskedKey = k.api_key && k.api_key.length > 18 ? `${k.api_key.slice(0, 13)}...${k.api_key.slice(-4)}` : k.api_key;
       return `
         <tr>
@@ -6180,34 +6197,39 @@
       `;
     }).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--ink-muted);padding:16px;">暂无开发者 API Key</td></tr>`;
 
-    keysTbody.querySelectorAll("[data-copy-key]").forEach((b) => {
-      b.onclick = () => {
-        navigator.clipboard.writeText(b.dataset.copyKey);
-        showToast("已复制完整 API Key");
-      };
-    });
-    keysTbody.querySelectorAll("[data-toggle-key]").forEach((b) => {
-      b.onclick = async () => {
-        await api("/admin-api/keys/update", { method: "POST", body: JSON.stringify({ api_key: b.dataset.toggleKey, enabled: Boolean(Number(b.dataset.en)) }) });
-        showToast("密钥状态已更新");
-        loadAll();
-      };
-    });
-    keysTbody.querySelectorAll("[data-del-key]").forEach((b) => {
-      b.onclick = async () => {
-        if (confirm("确定删除该 API Key 吗？")) {
-          await api("/admin-api/keys/delete", { method: "POST", body: JSON.stringify({ api_key: b.dataset.delKey }) });
-          showToast("已删除 API Key");
+    if (keysTbody && keysTbody._zfLastHtml !== nextKeysHtml) {
+      keysTbody._zfLastHtml = nextKeysHtml;
+      keysTbody.innerHTML = nextKeysHtml;
+      keysTbody.querySelectorAll("[data-copy-key]").forEach((b) => {
+        b.onclick = () => {
+          navigator.clipboard.writeText(b.dataset.copyKey);
+          showToast("已复制完整 API Key");
+        };
+      });
+      keysTbody.querySelectorAll("[data-toggle-key]").forEach((b) => {
+        b.onclick = async () => {
+          await api("/admin-api/keys/update", { method: "POST", body: JSON.stringify({ api_key: b.dataset.toggleKey, enabled: Boolean(Number(b.dataset.en)) }) });
+          showToast("密钥状态已更新");
           loadAll();
-        }
-      };
-    });
+        };
+      });
+      keysTbody.querySelectorAll("[data-del-key]").forEach((b) => {
+        b.onclick = async () => {
+          if (confirm("确定删除该 API Key 吗？")) {
+            await api("/admin-api/keys/delete", { method: "POST", body: JSON.stringify({ api_key: b.dataset.delKey }) });
+            showToast("已删除 API Key");
+            loadAll();
+          }
+        };
+      });
+    }
   }
 
   let lastLoadAllDoneAt = 0;
   let loadAllInFlight = false;
 
-  async function loadAll(includeFlywheel = true, forceImageProbe = false) {
+  async function loadAll(includeFlywheel = true, forceImageProbe = false, opts = {}) {
+    const isSilentAutoPoll = Boolean(opts && opts.silentAutoPoll);
     loadAllInFlight = true;
     try {
       const ovPath = forceImageProbe ? "/admin-api/overview?force_image_probe=1" : "/admin-api/overview";
@@ -6225,9 +6247,11 @@
             data?.settings?.max_concurrent_queue ||
             64
         };
-        window.zfAdminUserSpaceSync({ settings: mergedSettings, silent: !includeFlywheel });
+        window.zfAdminUserSpaceSync({ settings: mergedSettings, silent: !includeFlywheel || isSilentAutoPoll });
       }
-      if (typeof window.mountZFilmAdminCalendarBoard === "function") {
+      if (typeof window.zfAdminCalendarRefresh === "function") {
+        window.zfAdminCalendarRefresh({ silent: !includeFlywheel || isSilentAutoPoll });
+      } else if (typeof window.mountZFilmAdminCalendarBoard === "function") {
         window.mountZFilmAdminCalendarBoard("#zfAdminCalendarBoardRoot");
       }
 
@@ -6855,14 +6879,16 @@
   function renderUsersTable() {
     const tbody = $("usersTbody");
     if (!tbody) return;
-    if (!cachedUsersList.length) {
-      tbody.innerHTML = `<tr><td colspan="3">暂无用户记录</td></tr>`;
-      return;
+    const nextHtml = !cachedUsersList.length
+      ? `<tr><td colspan="3">暂无用户记录</td></tr>`
+      : cachedUsersList.map((u) => {
+          const uid = Number(u.id);
+          return `<tr data-user-id="${uid}" data-username="${esc(u.username || "")}"><td>@${esc(scrubDisplay(u.username || ""))}</td><td>${esc(u.role || "free")}</td><td>${esc(u.status || "active")}</td></tr>`;
+        }).join("");
+    if (tbody._zfLastHtml !== nextHtml) {
+      tbody._zfLastHtml = nextHtml;
+      tbody.innerHTML = nextHtml;
     }
-    tbody.innerHTML = cachedUsersList.map((u) => {
-      const uid = Number(u.id);
-      return `<tr data-user-id="${uid}" data-username="${esc(u.username || "")}"><td>@${esc(scrubDisplay(u.username || ""))}</td><td>${esc(u.role || "free")}</td><td>${esc(u.status || "active")}</td></tr>`;
-    }).join("");
   }
 
   if ($("cfgAllowOpenReg")) {
@@ -7430,7 +7456,7 @@
 
     const tbody = $("upstreamQuotaTableBody");
     if (tbody && allPools.length > 0) {
-      tbody.innerHTML = allPools.map((p) => {
+      const nextQuotaHtml = allPools.map((p) => {
         const pk = String(p.pool_key || "");
         const titleMain = String(p.pool_label || pk).split("（")[0];
         const roleSub = String(p.role_tag || "");
@@ -7490,39 +7516,44 @@
         </tr>`;
       }).join("");
 
-      tbody.querySelectorAll("[data-rb-pool-stat]").forEach((pillEl) => {
-        const pk = pillEl.getAttribute("data-rb-pool-stat") || "";
-        const rawStat = pillEl.getAttribute("data-rb-raw-stat") || pillEl.textContent || "";
-        if (/\$\s*-?\d/.test(rawStat)) {
-          rbCountUp(pillEl, rawStat, { key: `pool_usd:${pk}`, dollarOnly: true });
-        }
-      });
-      tbody.querySelectorAll("[data-rb-dft-high]").forEach((el) => {
-        const pk = el.getAttribute("data-rb-dft-high") || "";
-        rbCountUp(el, el.textContent || "", { key: `pool_dfth:${pk}` });
-      });
-      tbody.querySelectorAll("[data-rb-dft-mini]").forEach((el) => {
-        const pk = el.getAttribute("data-rb-dft-mini") || "";
-        rbCountUp(el, el.textContent || "", { key: `pool_dftm:${pk}` });
-      });
+      if (tbody._zfLastHtml !== nextQuotaHtml) {
+        tbody._zfLastHtml = nextQuotaHtml;
+        tbody.innerHTML = nextQuotaHtml;
 
-      tbody.querySelectorAll(".pool-guard-chk").forEach((chk) => {
-        chk.onchange = async (e) => {
-          const pk = e.target.dataset.poolKey;
-          const en = Boolean(e.target.checked);
-          try {
-            const res = await api("/admin-api/maintenance", {
-              method: "POST",
-              body: JSON.stringify({ action: "set_pool_guard", pool_key: pk, enabled: en })
-            });
-            renderMaintenanceAdminMonitor(res);
-            showToast(en ? "✓ 已开启该通道额度耗尽自动维护锁站" : "已豁免该通道（耗尽时不锁定全站）");
-          } catch (err) {
-            e.target.checked = !en;
-            showToast(`更新熔断策略失败：${err.message}`, true);
+        tbody.querySelectorAll("[data-rb-pool-stat]").forEach((pillEl) => {
+          const pk = pillEl.getAttribute("data-rb-pool-stat") || "";
+          const rawStat = pillEl.getAttribute("data-rb-raw-stat") || pillEl.textContent || "";
+          if (/\$\s*-?\d/.test(rawStat)) {
+            rbCountUp(pillEl, rawStat, { key: `pool_usd:${pk}`, dollarOnly: true });
           }
-        };
-      });
+        });
+        tbody.querySelectorAll("[data-rb-dft-high]").forEach((el) => {
+          const pk = el.getAttribute("data-rb-dft-high") || "";
+          rbCountUp(el, el.textContent || "", { key: `pool_dfth:${pk}` });
+        });
+        tbody.querySelectorAll("[data-rb-dft-mini]").forEach((el) => {
+          const pk = el.getAttribute("data-rb-dft-mini") || "";
+          rbCountUp(el, el.textContent || "", { key: `pool_dftm:${pk}` });
+        });
+
+        tbody.querySelectorAll(".pool-guard-chk").forEach((chk) => {
+          chk.onchange = async (e) => {
+            const pk = e.target.dataset.poolKey;
+            const en = Boolean(e.target.checked);
+            try {
+              const res = await api("/admin-api/maintenance", {
+                method: "POST",
+                body: JSON.stringify({ action: "set_pool_guard", pool_key: pk, enabled: en })
+              });
+              renderMaintenanceAdminMonitor(res);
+              showToast(en ? "✓ 已开启该通道额度耗尽自动维护锁站" : "已豁免该通道（耗尽时不锁定全站）");
+            } catch (err) {
+              e.target.checked = !en;
+              showToast(`更新熔断策略失败：${err.message}`, true);
+            }
+          };
+        });
+      }
     }
   }
 
@@ -7696,9 +7727,13 @@
         metaEl.textContent = [String(p.role_tag || ""), lat].filter(Boolean).join(" · ");
       }
       if (modelsEl && Array.isArray(p.models) && p.models.length > 0) {
-        modelsEl.innerHTML = p.models.slice(0, 4).map((mStr) => (
+        const nextModelsHtml = p.models.slice(0, 4).map((mStr) => (
           `<span class="zf-mb-mtag" title="${esc(mStr)}">${esc(mStr)}</span>`
         )).join("");
+        if (modelsEl._zfLastHtml !== nextModelsHtml) {
+          modelsEl._zfLastHtml = nextModelsHtml;
+          modelsEl.innerHTML = nextModelsHtml;
+        }
       }
       if (epEl) {
         const apiBase = String(p.api_base || "--");
@@ -8622,6 +8657,7 @@
 
   setInterval(() => {
     if (
+      !document.hidden &&
       $("autoPollOverview")?.checked &&
       currentAdminUser &&
       $("loginMask").classList.contains("hidden") &&
@@ -8629,7 +8665,7 @@
       !loadAllInFlight &&
       Date.now() - lastLoadAllDoneAt >= 11000
     ) {
-      loadAll(false).catch(() => {});
+      loadAll(false, false, { silentAutoPoll: true }).catch(() => {});
     }
   }, 12000);
 
@@ -8822,7 +8858,7 @@
   })();
 })();
 </script>
-<script defer src="/assets/zfilm_admin_calendar_board.js?v=13.9"></script>
-<script defer src="/assets/zfilm_admin_user_space.js?v=13.1"></script>
+<script defer src="/assets/zfilm_admin_calendar_board.js?v=14.0"></script>
+<script defer src="/assets/zfilm_admin_user_space.js?v=14.0"></script>
 </body>
 </html>
