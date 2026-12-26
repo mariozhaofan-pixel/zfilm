@@ -31,7 +31,7 @@
       value: 'director',
       label: 'AIGC 导演与创业',
       cardIndex: 0,
-      note: '抖音原创 AI 剧集《阿辉·哑月》单集破 1,026 万播放（138.9 万获赞）；OpenAI Codex 与 Anthropic Claude 双官方认证工程师（4 项权威认证），福建师范大学数字媒体技术本科（精通软件工程与网络工程），获福州市首张外籍青年创业居留许可，联合创立福州蚍蜉片场。'
+      note: '抖音原创 AI 剧集《阿辉·哑月》单集破 1,026 万播放（138.9 万获赞）；OpenAI Codex 与 Anthropic Claude API 双核心官方认证工程师（5 项权威认证），福建师范大学数字媒体技术本科（精通软件工程与网络工程），获福州市首张外籍青年创业居留许可，联合创立福州蚍蜉片场。'
     },
     {
       value: 'fde',
@@ -67,7 +67,7 @@
       specTag: 'OPENAI CODEX · CLAUDE CERTIFIED · FDE',
       credentials: [
         { key: 'ROLE & ARCHITECT', val: 'AIGC 导演 · FDE · 项目架构师' },
-        { key: 'DUAL CERTIFIED', val: 'OpenAI Codex & Claude 双认证' },
+        { key: 'DUAL CERTIFIED', val: 'OpenAI Codex & Claude API 认证' },
         { key: 'EDUCATION & ENG', val: '福师大数媒 · 软件与网络工程' },
         { key: 'VENTURE & BASE', val: '<span style="white-space:nowrap">首张外籍创业签</span> · <span style="white-space:nowrap">蚍蜉联合创始人</span> · <span style="white-space:nowrap">闽/杭/泰/日</span>' }
       ],

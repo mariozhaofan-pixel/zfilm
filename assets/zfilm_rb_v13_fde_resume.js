@@ -34,9 +34,9 @@
     {
       key: 'se',
       label: '软件工程与多模系统架构',
-      tag: 'Codex & Claude Certified',
+      tag: 'Codex & Claude API Certified',
       pct: 98,
-      detail: '获 OpenAI「Build with AI - Codex」与 Anthropic「Claude Code in Action / Builders」双厂官方工程师认证；独立架构 ZFilm 全栈多模制片系统与 18 套开源 Skill 编译器。'
+      detail: '同时持有 OpenAI「Build with AI - Codex」与 Anthropic「Building with the Claude API」等 5 项官方工程认证；独立架构 ZFilm 全栈多模制片系统与 18 套开源 Skill 编译器。'
     },
     {
       key: 'ne',
@@ -50,64 +50,87 @@
       label: '数字媒体科班与 AI 创意导演',
       tag: 'Creative AI · Cinema',
       pct: 97,
-      detail: '获 Claude Academy「AI Fluency for Creative Work」官方认证；福建师范大学数字媒体技术科班出身，把焦段透视、180° 轴线、暗调光比与后期声画纪律转化为可自动校验的 AI 影视工程约束。'
+      detail: '福建师范大学数字媒体技术科班出身（兼获 Claude Code & Creative Work 官方认证），把焦段透视、180° 轴线、暗调光比与后期声画纪律转化为可自动校验的 AI 影视工程约束。'
     }
   ];
 
   const OFFICIAL_CERTS = [
     {
       id: 'openai-codex',
+      tier: 'flagship',
+      rankTag: '核心工程认证 #01',
       vendor: 'OPENAI ACADEMY',
       vendorColor: '#059669',
+      cardBorder: 'rgba(5, 150, 105, 0.22)',
+      cardBg: 'linear-gradient(180deg, #FFFFFF 0%, #F6FBF9 100%)',
       shortTitle: 'Build with AI - Codex',
       fullTitle: 'OpenAI Academy · Pathway Completion Certificate: Build with AI - Codex',
-      zhRole: 'Codex 全三阶课程高分认证 (≥80%)',
+      zhRole: 'Pathway 全三阶 Codex 研发课程高分通过（≥80%）· Agentic 架构工程认证',
       img: '/assets/openai_cert_codex_pathway.webp?v=13.6',
       verifyUrl: 'https://oaiacademy.credential.net/2bcfa356-b3b2-476a-a63d-eb89cf4a7734#acc.rFEzXN2I',
       verifyLabel: '官网验真 ↗',
-      copyId: '',
       modalCta: '前往 OpenAI Academy 官网验真 ↗',
       metaLine: 'Awarded to MARIO ZHAO FAN · Credential ID 205319876 · Issued Dec 25, 2026 (Valid thru Jun 25, 2027)'
     },
     {
+      id: 'claude-api',
+      tier: 'flagship',
+      rankTag: '核心架构认证 #02',
+      vendor: 'CLAUDE ACADEMY',
+      vendorColor: '#C46647',
+      cardBorder: 'rgba(196, 102, 71, 0.24)',
+      cardBg: 'linear-gradient(180deg, #FFFFFF 0%, #FDF8F6 100%)',
+      shortTitle: 'Building with the Claude API',
+      fullTitle: 'Anthropic Claude Academy · Building with the Claude API',
+      zhRole: 'Claude API 原生多模架构、Tool Use 编排与生产级接口工程官方认证',
+      img: '/assets/claude_cert_claude_api.webp?v=13.8',
+      verifyUrl: 'https://academy.claude.com/verify/791cd3a8c5a68622d07012127c60bb0d',
+      verifyLabel: '官网验真 ↗',
+      modalCta: '前往 Claude Academy 官网验真 ↗',
+      metaLine: 'Presented to MARIO ZHAO FAN · Issued Dec 27, 2026 · Verify ID 791cd3a8...60bb0d'
+    },
+    {
       id: 'claude-code',
+      tier: 'stacked',
+      pillLabel: 'Code',
       vendor: 'CLAUDE ACADEMY',
       vendorColor: '#4E8271',
       shortTitle: 'Claude Code in Action',
       fullTitle: 'Anthropic Claude Academy · Claude Code in Action',
-      zhRole: 'Agentic 终端工程与自动化编码认证',
+      zhRole: 'Agentic 终端自动化编码认证',
       img: '/assets/claude_cert_code_in_action.webp?v=13.5',
       verifyUrl: 'https://academy.claude.com/verify/f759894081001a31f1ee4216099b2050',
       verifyLabel: '官网验真 ↗',
-      copyId: '',
       modalCta: '前往 Claude Academy 官网验真 ↗',
       metaLine: 'Presented to MARIO ZHAO FAN · Issued Dec 26, 2026 · Verify ID f7598940...b2050'
     },
     {
       id: 'claude-builders',
+      tier: 'stacked',
+      pillLabel: 'Builders',
       vendor: 'CLAUDE ACADEMY',
       vendorColor: '#C46647',
       shortTitle: 'AI Fluency for Builders',
       fullTitle: 'Anthropic Claude Academy · AI Fluency for Builders',
-      zhRole: '多模 AI 系统构建与工程架构认证',
+      zhRole: 'AI 系统构建与工程开发认证',
       img: '/assets/claude_cert_builders.webp?v=13.5',
       verifyUrl: 'https://academy.claude.com/verify/717fc9cb6a0b1489d878f99c3c3abe79',
       verifyLabel: '官网验真 ↗',
-      copyId: '',
       modalCta: '前往 Claude Academy 官网验真 ↗',
       metaLine: 'Presented to MARIO ZHAO FAN · Issued Dec 26, 2026 · Verify ID 717fc9cb...abe79'
     },
     {
       id: 'claude-creative',
+      tier: 'stacked',
+      pillLabel: 'Creative',
       vendor: 'CLAUDE ACADEMY',
       vendorColor: '#6C69A8',
       shortTitle: 'AI Fluency · Creative',
       fullTitle: 'Anthropic Claude Academy · AI Fluency for Creative Work',
-      zhRole: 'AI 影视创意工作流与多模态协作认证',
+      zhRole: 'AI 影视创意与多模态协作认证',
       img: '/assets/claude_cert_creative.webp?v=13.5',
       verifyUrl: 'https://academy.claude.com/verify/3968cd86c8a12ec877380b5e2b9d56b8',
       verifyLabel: '官网验真 ↗',
-      copyId: '',
       modalCta: '前往 Claude Academy 官网验真 ↗',
       metaLine: 'Presented to MARIO ZHAO FAN · Issued Dec 26, 2026 · Verify ID 3968cd86...d56b8'
     }
@@ -473,74 +496,242 @@
         font-size: 10.6px;
         color: #64748B;
       }
-      .zff-certs-grid {
+      /* Dual-Flagship (OpenAI Codex + Claude API) + Tactile 3-Card Layered Stack Showcase */
+      .zff-certs-showcase {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 10px;
+        grid-template-columns: minmax(0, 1.18fr) minmax(0, 1.18fr) minmax(0, 0.96fr);
+        gap: 12px;
+        align-items: stretch;
       }
-      .zff-cert-card {
+      .zff-cert-flagship {
         display: flex;
         align-items: center;
-        gap: 10px;
-        padding: 9px 10px;
-        border-radius: 14px;
-        background: #F8FAFD;
-        border: 1px solid rgba(15, 23, 42, 0.068);
+        gap: 14px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: #FFFFFF;
+        border: 1px solid rgba(15, 23, 42, 0.085);
+        box-shadow:
+          0 10px 26px -16px rgba(15, 23, 42, 0.11),
+          0 1px 2px rgba(15, 23, 42, 0.03),
+          inset 0 1px 0 #FFFFFF;
         min-width: 0;
-        transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+        transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
       }
       @media (hover: hover) and (pointer: fine) {
-        .zff-cert-card:hover {
-          background: #FFFFFF;
-          border-color: rgba(37, 99, 235, 0.24);
-          box-shadow: 0 10px 24px -14px rgba(30, 58, 138, 0.14);
-          transform: translateY(-1px);
+        .zff-cert-flagship:hover {
+          transform: translateY(-2px);
+          border-color: rgba(37, 99, 235, 0.30) !important;
+          box-shadow:
+            0 16px 34px -16px rgba(30, 58, 138, 0.16),
+            0 2px 6px rgba(15, 23, 42, 0.04),
+            inset 0 1px 0 #FFFFFF;
         }
       }
-      .zff-cert-thumb-btn {
+      .zff-flagship-thumb {
         appearance: none;
         position: relative;
-        width: 84px;
-        height: 63px;
+        width: 126px;
+        height: 94px;
         padding: 0;
         border: 0;
-        border-radius: 8.5px;
+        border-radius: 10.5px;
         overflow: hidden;
         background: #E2E8F0;
         flex-shrink: 0;
         cursor: zoom-in;
-        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.10), inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+        box-shadow:
+          0 6px 16px -6px rgba(15, 23, 42, 0.18),
+          inset 0 0 0 1px rgba(15, 23, 42, 0.08);
       }
-      .zff-cert-thumb-btn img {
+      .zff-flagship-thumb img {
         width: 100%;
         height: 100%;
         object-fit: cover;
         display: block;
-        transition: transform 220ms ease;
+        transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .zff-cert-thumb-btn:hover img {
+      .zff-flagship-thumb:hover img {
         transform: scale(1.045);
       }
-      .zff-cert-info {
+      .zff-flagship-body {
         display: flex;
         flex-direction: column;
-        gap: 2px;
+        gap: 3.5px;
         min-width: 0;
         flex: 1;
       }
+      .zff-flagship-kicker-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
       .zff-cert-vendor {
+        font-family: var(--font-mono, monospace);
+        font-size: 9.8px;
+        font-weight: 700;
+        letter-spacing: 0.055em;
+        line-height: 1.15;
+      }
+      .zff-rank-pill {
+        font-size: 9.8px;
+        font-weight: 650;
+        padding: 1.5px 7px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.05);
+        color: #334155;
+        white-space: nowrap;
+      }
+      .zff-flagship-title {
+        font-family: var(--font-serif, 'Newsreader', Georgia, serif);
+        font-size: 16px;
+        font-weight: 650;
+        color: #0F172A;
+        line-height: 1.24;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .zff-flagship-desc {
+        font-size: 11.4px;
+        line-height: 1.46;
+        color: #475569;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .zff-cert-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 4px;
+        flex-wrap: nowrap;
+      }
+
+      /* Right Column: Tactile 3-Card Layered Stack (+3 Secondary Official Badges) */
+      .zff-cert-stack-box {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 11px 14px 11px 13px;
+        border-radius: 16px;
+        background: linear-gradient(180deg, #F6F9FE 0%, #EEF3FB 100%);
+        border: 1px solid rgba(15, 23, 42, 0.075);
+        box-shadow: inset 0 1px 0 #FFFFFF;
+        min-width: 0;
+      }
+      .zff-stack-visual {
+        position: relative;
+        width: 112px;
+        height: 86px;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+      .zff-stack-layer {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 92px;
+        height: 68px;
+        border-radius: 9px;
+        overflow: hidden;
+        background: #FFFFFF;
+        box-shadow:
+          0 8px 18px -8px rgba(15, 23, 42, 0.24),
+          0 0 0 1.5px #FFFFFF,
+          0 0 0 2.5px rgba(15, 23, 42, 0.08);
+        transition:
+          transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 260ms ease,
+          box-shadow 260ms ease;
+        transform-origin: 50% 90%;
+      }
+      .zff-stack-layer img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        pointer-events: none;
+      }
+      .zff-stack-layer[data-depth="0"] {
+        z-index: 3;
+        transform: translate3d(0px, 0px, 0) rotate(-1.6deg) scale(1);
+        opacity: 1;
+      }
+      .zff-stack-layer[data-depth="1"] {
+        z-index: 2;
+        transform: translate3d(11px, -7px, 0) rotate(3.6deg) scale(0.95);
+        opacity: 0.94;
+      }
+      .zff-stack-layer[data-depth="2"] {
+        z-index: 1;
+        transform: translate3d(21px, -14px, 0) rotate(8.2deg) scale(0.90);
+        opacity: 0.88;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .zff-cert-stack-box:hover .zff-stack-layer[data-depth="0"] {
+          transform: translate3d(-2px, 1px, 0) rotate(-2.8deg) scale(1.02);
+        }
+        .zff-cert-stack-box:hover .zff-stack-layer[data-depth="1"] {
+          transform: translate3d(13px, -8px, 0) rotate(4.8deg) scale(0.96);
+        }
+        .zff-cert-stack-box:hover .zff-stack-layer[data-depth="2"] {
+          transform: translate3d(25px, -16px, 0) rotate(10.2deg) scale(0.91);
+        }
+      }
+      .zff-stack-info {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+        flex: 1;
+      }
+      .zff-stack-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+      }
+      .zff-stack-tag {
         font-family: var(--font-mono, monospace);
         font-size: 9.2px;
         font-weight: 700;
-        letter-spacing: 0.05em;
-        line-height: 1.15;
+        color: #64748B;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+      .zff-stack-pills {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+      }
+      .zff-stack-pill {
+        appearance: none;
+        border: 1px solid rgba(15, 23, 42, 0.09);
+        background: rgba(255, 255, 255, 0.78);
+        color: #475569;
+        border-radius: 999px;
+        padding: 1px 6.5px;
+        font-family: var(--font-mono, monospace);
+        font-size: 9.4px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 140ms ease;
+      }
+      .zff-stack-pill[aria-selected="true"] {
+        background: #2563EB;
+        border-color: #2563EB;
+        color: #FFFFFF;
       }
       .zff-cert-name {
         font-family: var(--font-serif, 'Newsreader', Georgia, serif);
-        font-size: 13.4px;
-        font-weight: 600;
+        font-size: 13.8px;
+        font-weight: 620;
         color: #0F172A;
-        line-height: 1.22;
+        line-height: 1.24;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -552,12 +743,18 @@
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      .zff-cert-actions {
-        display: flex;
+      .zff-modal-nav {
+        display: inline-flex;
         align-items: center;
         gap: 6px;
-        margin-top: 3px;
-        flex-wrap: nowrap;
+      }
+      .zff-modal-idx {
+        font-family: var(--font-mono, monospace);
+        font-size: 11.2px;
+        font-weight: 650;
+        color: #475569;
+        min-width: 44px;
+        text-align: center;
       }
       .zff-cert-preview-btn {
         appearance: none;
@@ -929,8 +1126,11 @@
       }
 
       @media (max-width: 1180px) {
-        .zff-certs-grid {
+        .zff-certs-showcase {
           grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .zff-cert-stack-box {
+          grid-column: 1 / -1;
         }
       }
       @media (max-width: 1060px) {
@@ -941,10 +1141,16 @@
           grid-template-columns: minmax(0, 1fr);
         }
       }
-      @media (max-width: 640px) {
-        .zff-certs-grid {
+      @media (max-width: 720px) {
+        .zff-certs-showcase {
           grid-template-columns: minmax(0, 1fr);
         }
+        .zff-flagship-thumb {
+          width: 104px;
+          height: 78px;
+        }
+      }
+      @media (max-width: 640px) {
         .zff-card,
         .zff-certs {
           padding: 14px 14px;
@@ -1163,6 +1369,11 @@
 
     let activeDomainKey = 'se';
     let activeStageIdx = 0;
+    let activeStackPos = 0; // 0..2 among stacked badges (OFFICIAL_CERTS indices 2, 3, 4)
+    let activeModalCertIdx = 0;
+
+    const flagshipCerts = OFFICIAL_CERTS.slice(0, 2);
+    const stackedCerts = OFFICIAL_CERTS.slice(2);
 
     root.innerHTML = `
       <div class="zff-shell">
@@ -1226,14 +1437,14 @@
                 <div class="zff-fde-stat-k">制片与剪辑并行交接</div>
               </div>
               <div class="zff-fde-stat">
-                <div class="zff-fde-stat-v">4 项官方认证</div>
-                <div class="zff-fde-stat-k">OpenAI &amp; Claude 双厂权威</div>
+                <div class="zff-fde-stat-v">5 项官方认证</div>
+                <div class="zff-fde-stat-k">Codex &amp; Claude API 双核</div>
               </div>
             </div>
           </article>
         </div>
 
-        <!-- Compact Sleek Strip: OpenAI Academy (Codex) + Anthropic Claude Academy 4 Official Verified Certificates -->
+        <!-- Dual-Flagship (OpenAI Codex + Building with the Claude API) + Tactile 3-Card Layered Stack -->
         <div class="zff-certs">
           <div class="zff-certs-head">
             <div class="zff-certs-title-row">
@@ -1241,32 +1452,59 @@
                 <circle cx="12" cy="12" r="9"/>
                 <path d="m8.6 12.3 2.3 2.3 4.6-4.8"/>
               </svg>
-              <h3 class="zff-certs-title">OpenAI Codex × Anthropic Claude 双官方认证工程师</h3>
-              <span class="zff-badge zff-badge--emerald">4 Official Credentials · Verified</span>
+              <h3 class="zff-certs-title">OpenAI Codex × Anthropic Claude API 双核心官方认证工程师</h3>
+              <span class="zff-badge zff-badge--emerald">2 Flagship + 3 Stacked · 5 Badges Verified</span>
             </div>
             <span class="zff-certs-meta">AWARDED TO MARIO ZHAO FAN · OPENAI ACADEMY &amp; CLAUDE ACADEMY (DEC 2026)</span>
           </div>
 
-          <div class="zff-certs-grid">
-            ${OFFICIAL_CERTS.map((c, idx) => `
-              <div class="zff-cert-card">
-                <button type="button" class="zff-cert-thumb-btn" data-cert-idx="${idx}" aria-label="放大预览 ${esc(c.fullTitle)} 官方证书">
-                  <img src="${esc(c.img)}" width="320" height="240" loading="eager" decoding="async" alt="${esc(c.fullTitle)} - Mario Zhao Fan" />
+          <div class="zff-certs-showcase">
+            ${flagshipCerts.map((c, idx) => `
+              <div class="zff-cert-flagship" style="background:${c.cardBg};border-color:${c.cardBorder};">
+                <button type="button" class="zff-flagship-thumb" data-cert-idx="${idx}" aria-label="放大预览 ${esc(c.fullTitle)} 官方证书">
+                  <img src="${esc(c.img)}" width="360" height="270" loading="eager" decoding="async" alt="${esc(c.fullTitle)} - Mario Zhao Fan" />
                 </button>
-                <div class="zff-cert-info">
-                  <div class="zff-cert-vendor" style="color:${esc(c.vendorColor)};">${esc(c.vendor)}</div>
-                  <div class="zff-cert-name" title="${esc(c.fullTitle)}">${esc(c.shortTitle)}</div>
-                  <div class="zff-cert-role" title="${esc(c.zhRole)}">${esc(c.zhRole)}</div>
+                <div class="zff-flagship-body">
+                  <div class="zff-flagship-kicker-row">
+                    <span class="zff-cert-vendor" style="color:${esc(c.vendorColor)};">${esc(c.vendor)}</span>
+                    <span class="zff-rank-pill">${esc(c.rankTag)}</span>
+                  </div>
+                  <div class="zff-flagship-title" title="${esc(c.fullTitle)}">${esc(c.shortTitle)}</div>
+                  <div class="zff-flagship-desc">${esc(c.zhRole)}</div>
                   <div class="zff-cert-actions">
                     <button type="button" class="zff-cert-preview-btn" data-cert-idx="${idx}">查看原件</button>
-                    ${c.copyId
-                      ? `<button type="button" class="zff-cert-preview-btn" data-copy-cred="${esc(c.copyId)}" style="color:#047857;border-color:rgba(5,150,105,0.24);background:#ECFDF5;" title="点击复制 OpenAI Credential ID: ${esc(c.copyId)}">${esc(c.verifyLabel)}</button>`
-                      : `<a class="zff-cert-verify-link" href="${esc(c.verifyUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.verifyLabel)}</a>`
-                    }
+                    <a class="zff-cert-verify-link" href="${esc(c.verifyUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.verifyLabel)}</a>
                   </div>
                 </div>
               </div>
             `).join('')}
+
+            <!-- Right 3rd Column: Tactile 3-Card Layered Stack for Secondary Badges -->
+            <div class="zff-cert-stack-box">
+              <div class="zff-stack-visual" data-cycle-stack="1" title="点击切换层叠的其余 3 项专项认证">
+                ${stackedCerts.map((c, sIdx) => `
+                  <div class="zff-stack-layer" data-stack-card="${sIdx}" data-depth="${sIdx}">
+                    <img src="${esc(c.img)}" width="280" height="205" loading="eager" decoding="async" alt="${esc(c.fullTitle)}" />
+                  </div>
+                `).join('')}
+              </div>
+              <div class="zff-stack-info">
+                <div class="zff-stack-head">
+                  <span class="zff-stack-tag">+3 专项认证层叠</span>
+                  <div class="zff-stack-pills" role="tablist" aria-label="切换其余三项 Claude 官方认证">
+                    ${stackedCerts.map((c, sIdx) => `
+                      <button type="button" role="tab" class="zff-stack-pill" data-stack-pick="${sIdx}" aria-selected="${sIdx === 0 ? 'true' : 'false'}">${esc(c.pillLabel)}</button>
+                    `).join('')}
+                  </div>
+                </div>
+                <div class="zff-cert-name" data-ref="stackTitle"></div>
+                <div class="zff-cert-role" data-ref="stackRole"></div>
+                <div class="zff-cert-actions">
+                  <button type="button" class="zff-cert-preview-btn" data-ref="stackPreviewBtn" data-cert-idx="2">查看原件</button>
+                  <a class="zff-cert-verify-link" data-ref="stackVerifyLink" href="#" target="_blank" rel="noopener noreferrer">官网验真 ↗</a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1306,12 +1544,17 @@
           </div>
         </div>
 
-        <!-- Lightbox Modal for Full-Resolution Claude Academy Certificate Inspection -->
-        <div class="zff-cert-modal" data-ref="certModal" role="dialog" aria-modal="true" aria-label="Claude Academy 官方认证证书原件预览">
+        <!-- Lightbox Modal for Full-Resolution Official Certificate Inspection (All 5 Badges) -->
+        <div class="zff-cert-modal" data-ref="certModal" role="dialog" aria-modal="true" aria-label="官方认证证书原件预览">
           <div class="zff-cert-dialog">
             <div class="zff-cert-dialog-top">
-              <h4 class="zff-cert-dialog-title" data-ref="certModalTitle">Claude Academy Official Credential</h4>
-              <button type="button" class="zff-cert-close-btn" data-close-cert="1">关闭 ESC</button>
+              <h4 class="zff-cert-dialog-title" data-ref="certModalTitle">Official Credential</h4>
+              <div class="zff-modal-nav">
+                <button type="button" class="zff-cert-close-btn" data-modal-step="-1" aria-label="上一张证书">←</button>
+                <span class="zff-modal-idx" data-ref="certModalIdx">01 / 05</span>
+                <button type="button" class="zff-cert-close-btn" data-modal-step="1" aria-label="下一张证书">→</button>
+                <button type="button" class="zff-cert-close-btn" data-close-cert="1">关闭 ESC</button>
+              </div>
             </div>
             <div class="zff-cert-dialog-frame">
               <img data-ref="certModalImg" src="" alt="Claude Academy Official Certificate" />
@@ -1337,15 +1580,52 @@
       specPane: root.querySelector('[data-ref="specPane"]'),
       certModal: root.querySelector('[data-ref="certModal"]'),
       certModalTitle: root.querySelector('[data-ref="certModalTitle"]'),
+      certModalIdx: root.querySelector('[data-ref="certModalIdx"]'),
       certModalImg: root.querySelector('[data-ref="certModalImg"]'),
       certModalMeta: root.querySelector('[data-ref="certModalMeta"]'),
-      certModalVerify: root.querySelector('[data-ref="certModalVerify"]')
+      certModalVerify: root.querySelector('[data-ref="certModalVerify"]'),
+      stackTitle: root.querySelector('[data-ref="stackTitle"]'),
+      stackRole: root.querySelector('[data-ref="stackRole"]'),
+      stackPreviewBtn: root.querySelector('[data-ref="stackPreviewBtn"]'),
+      stackVerifyLink: root.querySelector('[data-ref="stackVerifyLink"]')
     };
 
+    function renderStackedDeck() {
+      const n = stackedCerts.length;
+      const curPos = ((activeStackPos % n) + n) % n;
+      activeStackPos = curPos;
+      const cur = stackedCerts[curPos];
+      const globalIdx = 2 + curPos;
+
+      root.querySelectorAll('[data-stack-card]').forEach((el) => {
+        const sIdx = Number(el.getAttribute('data-stack-card'));
+        const depth = ((sIdx - curPos) % n + n) % n;
+        el.setAttribute('data-depth', String(depth));
+      });
+      root.querySelectorAll('[data-stack-pick]').forEach((btn) => {
+        const sIdx = Number(btn.getAttribute('data-stack-pick'));
+        btn.setAttribute('aria-selected', sIdx === curPos ? 'true' : 'false');
+      });
+
+      if (refs.stackTitle) {
+        refs.stackTitle.textContent = cur.shortTitle;
+        refs.stackTitle.title = cur.fullTitle;
+      }
+      if (refs.stackRole) refs.stackRole.textContent = cur.zhRole;
+      if (refs.stackPreviewBtn) refs.stackPreviewBtn.setAttribute('data-cert-idx', String(globalIdx));
+      if (refs.stackVerifyLink) refs.stackVerifyLink.href = cur.verifyUrl;
+    }
+
     function openCertModal(idx) {
-      const c = OFFICIAL_CERTS[clamp(idx, 0, OFFICIAL_CERTS.length - 1)];
+      const total = OFFICIAL_CERTS.length;
+      const norm = ((idx % total) + total) % total;
+      activeModalCertIdx = norm;
+      const c = OFFICIAL_CERTS[norm];
       if (!c || !refs.certModal) return;
       refs.certModalTitle.textContent = `${c.fullTitle}`;
+      if (refs.certModalIdx) {
+        refs.certModalIdx.textContent = `${String(norm + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      }
       refs.certModalImg.src = c.img;
       refs.certModalImg.alt = `${c.fullTitle} — MARIO ZHAO FAN`;
       refs.certModalMeta.textContent = c.metaLine;
@@ -1421,6 +1701,13 @@
         return;
       }
 
+      const cycleEl = e.target.closest('[data-cycle-stack]');
+      if (cycleEl && root.contains(cycleEl)) {
+        activeStackPos = (activeStackPos + 1) % stackedCerts.length;
+        renderStackedDeck();
+        return;
+      }
+
       const btn = e.target.closest('button');
       if (!btn || !root.contains(btn)) return;
 
@@ -1429,21 +1716,19 @@
         return;
       }
 
-      if (btn.dataset.certIdx !== undefined) {
-        openCertModal(Number(btn.dataset.certIdx));
+      if (btn.dataset.modalStep) {
+        openCertModal(activeModalCertIdx + Number(btn.dataset.modalStep));
         return;
       }
 
-      if (btn.dataset.copyCred) {
-        const cid = btn.dataset.copyCred;
-        if (typeof window.zfCopyText === 'function') {
-          window.zfCopyText(cid, btn);
-        } else if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(cid).catch(() => {});
-        }
-        const orig = btn.textContent;
-        btn.textContent = '已复制 ✓';
-        setTimeout(() => { btn.textContent = orig; }, 1400);
+      if (btn.dataset.stackPick !== undefined) {
+        activeStackPos = Number(btn.dataset.stackPick);
+        renderStackedDeck();
+        return;
+      }
+
+      if (btn.dataset.certIdx !== undefined) {
+        openCertModal(Number(btn.dataset.certIdx));
         return;
       }
 
@@ -1478,16 +1763,33 @@
       if (domBtn && root.contains(domBtn) && domBtn.dataset.domainKey !== activeDomainKey) {
         activeDomainKey = domBtn.dataset.domainKey;
         renderDomains();
+        return;
+      }
+      const stackBtn = e.target.closest('[data-stack-pick]');
+      if (stackBtn && root.contains(stackBtn)) {
+        const nextPos = Number(stackBtn.dataset.stackPick);
+        if (nextPos !== activeStackPos) {
+          activeStackPos = nextPos;
+          renderStackedDeck();
+        }
       }
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && refs.certModal && refs.certModal.classList.contains('is-open')) {
+      if (!refs.certModal || !refs.certModal.classList.contains('is-open')) return;
+      if (e.key === 'Escape') {
         closeCertModal();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        openCertModal(activeModalCertIdx + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        openCertModal(activeModalCertIdx - 1);
       }
     });
 
     renderDomains();
+    renderStackedDeck();
     renderSandboxStage();
     return { root };
   }
