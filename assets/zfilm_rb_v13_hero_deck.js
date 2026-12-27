@@ -57,21 +57,20 @@
     {
       index: 0,
       kind: 'pass',
-      shortLabel: '双认证通行证',
+      shortLabel: '主理人形象',
       code: '01 / 04',
-      topBadge: 'ZFILM PASS · CODEX & CLAUDE CERTIFIED FDE',
-      statusPill: '2018 – 2026',
+      topBadge: '01 · DIRECTOR & FDE',
+      portraitSrc: '/assets/mario_director_portrait.webp?v=14.1',
+      sheetSrc: '/assets/mario_character_sheet.webp?v=14.1',
+      avatarSrc: '/assets/mario_avatar_sm.webp?v=14.1',
       cnName: '赵立豪',
       enName: 'Mario Zhao Fan',
       handle: '@晚上睡不赵',
-      specTag: 'OPENAI CODEX · CLAUDE CERTIFIED · FDE',
-      credentials: [
-        { key: 'ROLE & ARCHITECT', val: 'AIGC 导演 · FDE · 项目架构师' },
-        { key: 'DUAL CERTIFIED', val: 'OpenAI Codex & Claude API 认证' },
-        { key: 'EDUCATION & ENG', val: '福师大数媒 · 软件与网络工程' },
-        { key: 'VENTURE & BASE', val: '<span style="white-space:nowrap">首张外籍创业签</span> · <span style="white-space:nowrap">蚍蜉联合创始人</span> · <span style="white-space:nowrap">闽/杭/泰/日</span>' }
-      ],
-      microHint: 'DRAG OR FLING CARD TO CYCLE DECK'
+      roleCaption: 'AIGC 导演 · Codex & Claude 双认证 FDE',
+      sheetCaption: 'ZFilm 三视图角色设定板 · 1:1 骨相与服装锁定',
+      subMeta: '闽 · 杭 · 泰 · 日',
+      ctaHref: '#contact',
+      ctaLabel: '合作直联 ↓'
     },
     {
       index: 1,
@@ -402,16 +401,17 @@
   pointer-events: none;
 }
 
-/* ==================== Card 0: ReflectiveCard-Inspired Anodized Silver-Porcelain Pass ==================== */
+/* ==================== Card 0: ReactBits ProfileCard × ReflectiveCard Director Portrait ==================== */
 .zf-card-swap__card--pass {
   --pass-gx: 30%;
   --pass-gy: 22%;
   --pass-glare: 0.55;
+  --pc-shift-x: 0px;
+  --pc-shift-y: 0px;
   background:
-    linear-gradient(146deg, #FFFFFF 0%, #F2F6FD 34%, #E6EDF8 62%, #F9FBFF 85%, #EDF2FB 100%);
+    linear-gradient(155deg, #FFFFFF 0%, #F4F7FE 42%, #EAF0FA 76%, #F9FBFF 100%);
 }
 
-/* Fine horizontal brushed anodized silver micro-grain */
 .zf-pass__brush {
   position: absolute;
   inset: 0;
@@ -421,29 +421,21 @@
       0deg,
       rgba(255, 255, 255, 0.42) 0px,
       rgba(255, 255, 255, 0.42) 1px,
-      rgba(15, 23, 42, 0.014) 1px,
-      rgba(15, 23, 42, 0.014) 2px
-    ),
-    linear-gradient(
-      118deg,
-      rgba(255, 255, 255, 0) 14%,
-      rgba(255, 255, 255, 0.76) 36%,
-      rgba(219, 234, 254, 0.34) 45%,
-      rgba(255, 255, 255, 0) 64%
+      rgba(15, 23, 42, 0.012) 1px,
+      rgba(15, 23, 42, 0.012) 2px
     );
   pointer-events: none;
 }
 
-/* Pointer-reactive studio softbox specular glare */
 .zf-pass__glare {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
     radial-gradient(
-      270px 185px at var(--pass-gx, 30%) var(--pass-gy, 22%),
-      rgba(255, 255, 255, 0.92) 0%,
-      rgba(219, 234, 254, 0.38) 38%,
+      280px 195px at var(--pass-gx, 30%) var(--pass-gy, 22%),
+      rgba(255, 255, 255, 0.90) 0%,
+      rgba(219, 234, 254, 0.34) 40%,
       rgba(255, 255, 255, 0) 74%
     );
   opacity: var(--pass-glare, 0.55);
@@ -456,7 +448,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 15px 17px 13px;
+  padding: 11px 14px 11px;
   box-sizing: border-box;
 }
 
@@ -465,18 +457,19 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 24px;
+  height: 26px;
+  flex-shrink: 0;
 }
 
 .zf-pass__serial {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5.5px;
   font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
   font-size: 9.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  color: #334155;
+  letter-spacing: 0.055em;
+  color: #475569;
   white-space: nowrap;
 }
 
@@ -487,213 +480,460 @@
   flex-shrink: 0;
 }
 
-.zf-pass__live-pill {
+/* Segmented Micro-Pill: 肖像 | 设定板 */
+.zf-profile__mode-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.055);
+  box-shadow:
+    inset 0 1px 1.5px rgba(15, 23, 42, 0.05),
+    inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+  pointer-events: none;
+}
+
+.zf-card-swap__slot[data-front] .zf-profile__mode-seg {
+  pointer-events: auto;
+}
+
+.zf-profile__mode-btn {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: transparent;
+  color: #64748B;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', 'PingFang SC', sans-serif);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.zf-profile__mode-btn[aria-selected='true'] {
+  background: #FFFFFF;
+  color: #141821;
+  box-shadow:
+    0 1.5px 4px rgba(15, 23, 42, 0.11),
+    inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+.zf-profile__mode-btn:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 1px;
+}
+
+/* ReactBits ProfileCard Optical Portrait Stage */
+.zf-profile__tile {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 7px;
+  border-radius: 13px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(180deg, #E8EEF8 0%, #DDE6F4 100%);
+  box-shadow:
+    0 8px 20px -10px rgba(15, 23, 42, 0.22),
+    inset 0 0 0 1px rgba(15, 23, 42, 0.075);
+}
+
+.zf-profile__photo {
+  position: absolute;
+  inset: -7px;
+  width: calc(100% + 14px);
+  height: calc(100% + 14px);
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform: translate3d(var(--pc-shift-x, 0px), var(--pc-shift-y, 0px), 0);
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.zf-profile__photo--portrait {
+  object-position: 50% 18%;
+  opacity: 1;
+  z-index: 1;
+}
+
+.zf-profile__photo--sheet {
+  object-position: 50% 12%;
+  opacity: 0;
+  z-index: 2;
+}
+
+.zf-card-swap__card--pass[data-persona-mode='sheet'] .zf-profile__photo--sheet {
+  opacity: 1;
+}
+
+/* Subtle ReactBits ProfileCard Holographic Foil & Softbox Specular Glare */
+.zf-profile__foil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    radial-gradient(
+      240px 180px at var(--pass-gx, 30%) var(--pass-gy, 22%),
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(191, 219, 254, 0.16) 38%,
+      rgba(199, 210, 254, 0.08) 58%,
+      rgba(255, 255, 255, 0) 78%
+    );
+  mix-blend-mode: soft-light;
+  opacity: calc(var(--pass-glare, 0.55) * 0.72);
+  pointer-events: none;
+}
+
+.zf-profile__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0) 54%,
+    rgba(15, 23, 42, 0.24) 76%,
+    rgba(15, 23, 42, 0.62) 100%
+  );
+  pointer-events: none;
+}
+
+.zf-profile__tile-bar {
+  position: absolute;
+  left: 11px;
+  right: 10px;
+  bottom: 9px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.zf-profile__role-tag {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 8.5px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow:
-    inset 0 0 0 1px rgba(15, 23, 42, 0.075),
-    0 1px 2px rgba(15, 23, 42, 0.04);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: #141821;
+  min-width: 0;
+  font-size: 11.2px;
+  font-weight: 590;
+  letter-spacing: -0.005em;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 1px 3px rgba(15, 23, 42, 0.36);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.zf-pass__emerald-dot {
+.zf-profile__role-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #10B981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+  background: #34D399;
+  box-shadow: 0 0 0 2.5px rgba(52, 211, 153, 0.24);
   flex-shrink: 0;
 }
 
-.zf-pass__identity {
+.zf-profile__zoom-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3.5px 8.5px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.90);
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.20),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.95);
+  color: #141821;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', 'PingFang SC', sans-serif);
+  font-size: 10.4px;
+  font-weight: 630;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+  pointer-events: none;
+  transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.zf-card-swap__slot[data-front] .zf-profile__zoom-btn {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.zf-profile__zoom-btn svg {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .zf-card-swap__slot[data-front] .zf-profile__zoom-btn:hover {
+    background: #FFFFFF;
+    color: #2563EB;
+    transform: translateY(-1px);
+  }
+}
+
+.zf-profile__tile-rim {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(15, 23, 42, 0.085),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  pointer-events: none;
+}
+
+/* ReactBits ProfileCard Porcelain Identity Footer */
+.zf-profile__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(15, 23, 42, 0.068);
+  flex-shrink: 0;
+}
+
+.zf-profile__user {
+  display: flex;
+  align-items: center;
+  gap: 9.5px;
+  min-width: 0;
+  flex: 1;
+}
+
+.zf-profile__avatar-wrap {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.zf-profile__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #E2E8F0;
+  box-shadow:
+    0 3px 8px rgba(15, 23, 42, 0.12),
+    inset 0 0 0 1.5px #FFFFFF,
+    0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+.zf-profile__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  pointer-events: none;
+}
+
+.zf-profile__online-dot {
+  position: absolute;
+  right: -0.5px;
+  bottom: -0.5px;
+  width: 9.5px;
+  height: 9.5px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 0 2px #FFFFFF;
+}
+
+.zf-profile__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.zf-profile__name-line {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.zf-profile__cn {
+  font-family: var(--font-serif, 'Newsreader', 'Songti SC', Georgia, serif);
+  font-size: 15px;
+  font-weight: 650;
+  color: #141821;
+}
+
+.zf-profile__en {
+  font-family: var(--font-serif, 'Newsreader', Georgia, serif);
+  font-size: 13px;
+  font-weight: 500;
+  font-style: italic;
+  color: #334155;
+}
+
+.zf-profile__sub-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #64748B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.22;
+}
+
+.zf-profile__handle {
+  font-weight: 620;
+  color: #1E3A8A;
+}
+
+/* Full-Resolution Daylight-Porcelain Persona Lightbox */
+.zf-persona-lb {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms ease, visibility 200ms ease;
+}
+
+.zf-persona-lb.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.zf-persona-lb__dialog {
+  position: relative;
+  width: min(920px, 100%);
+  max-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 15px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FE 100%);
+  box-shadow:
+    0 32px 72px -16px rgba(15, 23, 42, 0.36),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.96);
+  transform: translateY(10px) scale(0.98);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-sizing: border-box;
+}
+
+.zf-persona-lb.is-open .zf-persona-lb__dialog {
+  transform: translateY(0) scale(1);
+}
+
+.zf-persona-lb__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 11px;
+}
+
+.zf-persona-lb__tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.055);
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+.zf-persona-lb__tab {
+  appearance: none;
+  border: 0;
+  padding: 5.5px 13px;
+  border-radius: 999px;
+  background: transparent;
+  color: #475569;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', 'PingFang SC', sans-serif);
+  font-size: 12.2px;
+  font-weight: 620;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.zf-persona-lb__tab[aria-selected='true'] {
+  background: #FFFFFF;
+  color: #141821;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.10), inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+.zf-persona-lb__close {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.06);
+  color: #1E293B;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.zf-persona-lb__close:hover {
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563EB;
+}
+
+.zf-persona-lb__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  max-height: calc(100vh - 160px);
+  border-radius: 15px;
+  overflow: hidden;
+  background: #E8EEF8;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+.zf-persona-lb__stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+}
+
+.zf-persona-lb__foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 15px;
-  padding-bottom: 13px;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.072);
-}
-
-.zf-pass__id-main {
-  min-width: 0;
-}
-
-.zf-pass__name-row {
-  display: flex;
-  align-items: baseline;
   flex-wrap: wrap;
-  gap: 5px 8px;
-  margin: 0;
-  line-height: 1.18;
-}
-
-.zf-pass__cn {
-  font-family: var(--font-serif, 'Newsreader', 'Songti SC', Georgia, serif);
-  font-size: 22px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  color: #141821;
-}
-
-.zf-pass__sep {
-  color: rgba(15, 23, 42, 0.28);
-  font-size: 15px;
-}
-
-.zf-pass__en {
-  font-family: var(--font-serif, 'Newsreader', Georgia, serif);
-  font-size: 18.5px;
-  font-weight: 500;
-  font-style: italic;
-  color: #1E293B;
-}
-
-.zf-pass__sub-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 7px;
-  flex-wrap: wrap;
-}
-
-.zf-pass__handle {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: rgba(37, 99, 235, 0.088);
-  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.16);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #1E3A8A;
-  line-height: 1.35;
-}
-
-.zf-pass__spec {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: #64748B;
-}
-
-.zf-pass__chip {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  border-radius: 12px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #EFF4FC 100%);
-  box-shadow:
-    0 6px 14px -6px rgba(15, 23, 42, 0.18),
-    inset 0 0 0 1px rgba(15, 23, 42, 0.085),
-    inset 0 1px 0 #FFFFFF;
-  color: #1E3A8A;
-}
-
-.zf-pass__chip svg {
-  width: 22px;
-  height: 22px;
-}
-
-/* 2x2 Architectural Credential Grid */
-.zf-pass__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px;
-  margin-top: 13px;
-  padding: 7px;
-  border-radius: 13px;
-  background: rgba(15, 23, 42, 0.036);
-  box-shadow:
-    inset 0 1px 2px rgba(15, 23, 42, 0.045),
-    inset 0 0 0 1px rgba(15, 23, 42, 0.058);
-}
-
-.zf-pass__cell {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-  min-height: 62px;
-  padding: 8.5px 10px;
-  border-radius: 9px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(247, 250, 255, 0.94) 100%);
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    inset 0 0 0 1px rgba(15, 23, 42, 0.055),
-    inset 0 1px 0 #FFFFFF;
-  min-width: 0;
-}
-
-.zf-pass__cell-k {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 9.2px;
-  font-weight: 600;
-  letter-spacing: 0.055em;
-  color: #64748B;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
-.zf-pass__cell-v {
-  font-size: 11.8px;
-  font-weight: 620;
-  color: #141821;
-  line-height: 1.34;
-  letter-spacing: -0.01em;
-}
-
-.zf-pass__optical-rule {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px solid rgba(15, 23, 42, 0.072);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 9.5px;
-  font-weight: 550;
-  letter-spacing: 0.05em;
-  color: #64748B;
-}
-
-.zf-pass__hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.zf-pass__hint svg {
-  width: 12px;
-  height: 12px;
-  color: #2563EB;
-  flex-shrink: 0;
-}
-
-.zf-pass__idx {
-  font-weight: 650;
-  color: #141821;
-  font-variant-numeric: tabular-nums;
-  flex-shrink: 0;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #475569;
 }
 
 /* ==================== Cards 1-3: Framed 16:10 Media Architectural Cards ==================== */
@@ -1555,19 +1795,83 @@
     };
   }
 
-  function buildPassCardHTML(card) {
-    const cellsHtml = card.credentials
-      .map(
-        cell => `
-        <div class="zf-pass__cell">
-          <span class="zf-pass__cell-k">${cell.key}</span>
-          <span class="zf-pass__cell-v">${cell.val}</span>
-        </div>`
-      )
-      .join('');
+  let personaLbEl = null;
 
+  function openPersonaLightbox(card, initialMode = 'portrait') {
+    if (typeof document === 'undefined' || !card) return;
+    if (!personaLbEl) {
+      personaLbEl = document.createElement('div');
+      personaLbEl.className = 'zf-persona-lb';
+      personaLbEl.setAttribute('role', 'dialog');
+      personaLbEl.setAttribute('aria-modal', 'true');
+      personaLbEl.setAttribute('aria-label', '赵立豪主理人形象与角色设定板高清预览');
+      personaLbEl.innerHTML = `
+        <div class="zf-persona-lb__dialog">
+          <div class="zf-persona-lb__head">
+            <div class="zf-persona-lb__tabs" role="tablist" aria-label="形象视图切换">
+              <button type="button" class="zf-persona-lb__tab" role="tab" data-lb-mode="portrait" aria-selected="true">主理人肖像 · Studio</button>
+              <button type="button" class="zf-persona-lb__tab" role="tab" data-lb-mode="sheet" aria-selected="false">三视图设定板 · ZFilm 资产流</button>
+            </div>
+            <button type="button" class="zf-persona-lb__close" data-lb-close="1" aria-label="关闭预览">✕</button>
+          </div>
+          <div class="zf-persona-lb__stage">
+            <img data-lb-img="1" src="" alt="赵立豪 Mario Zhao Fan 主理人形象" decoding="async" />
+          </div>
+          <div class="zf-persona-lb__foot">
+            <span data-lb-caption="1"></span>
+            <span style="font-family:var(--font-mono, monospace);font-size:11px;color:#64748B;">ESC 或点击空白处关闭</span>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(personaLbEl);
+
+      personaLbEl.addEventListener('click', e => {
+        if (e.target === personaLbEl || (e.target.closest && e.target.closest('[data-lb-close]'))) {
+          personaLbEl.classList.remove('is-open');
+          return;
+        }
+        const tab = e.target.closest && e.target.closest('[data-lb-mode]');
+        if (tab && personaLbEl.__applyMode) {
+          personaLbEl.__applyMode(tab.getAttribute('data-lb-mode') || 'portrait');
+        }
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && personaLbEl && personaLbEl.classList.contains('is-open')) {
+          personaLbEl.classList.remove('is-open');
+        }
+      });
+    }
+
+    const imgEl = personaLbEl.querySelector('[data-lb-img]');
+    const capEl = personaLbEl.querySelector('[data-lb-caption]');
+    const tabs = personaLbEl.querySelectorAll('[data-lb-mode]');
+
+    personaLbEl.__applyMode = mode => {
+      const isSheet = mode === 'sheet';
+      tabs.forEach(btn => {
+        btn.setAttribute('aria-selected', btn.getAttribute('data-lb-mode') === (isSheet ? 'sheet' : 'portrait') ? 'true' : 'false');
+      });
+      if (imgEl) {
+        imgEl.src = isSheet ? card.sheetSrc : card.portraitSrc;
+        imgEl.style.objectPosition = isSheet ? 'center 12%' : 'center 18%';
+      }
+      if (capEl) {
+        capEl.textContent = isSheet
+          ? '赵立豪 · Mario Zhao Fan — Daylight-Porcelain 三视图角色设定板（1:1 骨相、黑框双铆钉眼镜、右耳银饰与全黑廓形一致性锁定）'
+          : '赵立豪 · Mario Zhao Fan（@晚上睡不赵）— AIGC 导演 · OpenAI Codex & Anthropic Claude 双认证工程师 · FDE 前沿部署架构师';
+      }
+    };
+
+    personaLbEl.__applyMode(initialMode);
+    requestAnimationFrame(() => {
+      if (personaLbEl) personaLbEl.classList.add('is-open');
+    });
+  }
+
+  function buildPassCardHTML(card) {
     return `
-      <div class="zf-card-swap__card zf-card-swap__card--pass">
+      <div class="zf-card-swap__card zf-card-swap__card--pass" data-persona-mode="portrait">
         <div class="zf-pass__brush" aria-hidden="true"></div>
         <div class="zf-pass__glare" aria-hidden="true"></div>
         <div class="zf-pass__body">
@@ -1579,45 +1883,67 @@
               </svg>
               <span>${card.topBadge}</span>
             </span>
-            <span class="zf-pass__live-pill">
-              <span class="zf-pass__emerald-dot" aria-hidden="true"></span>
-              <span>${card.statusPill}</span>
-            </span>
-          </div>
-
-          <div class="zf-pass__identity">
-            <div class="zf-pass__id-main">
-              <div class="zf-pass__name-row">
-                <span class="zf-pass__cn">${card.cnName}</span>
-                <span class="zf-pass__sep" aria-hidden="true">·</span>
-                <span class="zf-pass__en">${card.enName}</span>
-              </div>
-              <div class="zf-pass__sub-row">
-                <span class="zf-pass__handle">${card.handle}</span>
-                <span class="zf-pass__spec">${card.specTag}</span>
-              </div>
-            </div>
-            <div class="zf-pass__chip" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <rect x="3.5" y="5" width="17" height="14" rx="3" stroke="currentColor" stroke-width="1.5"/>
-                <circle cx="12" cy="12" r="3.8" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M3.5 9.5H7.2M16.8 9.5H20.5M3.5 14.5H7.2M16.8 14.5H20.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-              </svg>
+            <div class="zf-profile__mode-seg" role="tablist" aria-label="主理人肖像与设定板切换">
+              <button type="button" class="zf-profile__mode-btn" role="tab" data-persona-view="portrait" aria-selected="true">肖像</button>
+              <button type="button" class="zf-profile__mode-btn" role="tab" data-persona-view="sheet" aria-selected="false">设定板</button>
             </div>
           </div>
 
-          <div class="zf-pass__grid" role="list" aria-label="核心履历与技术底座">
-            ${cellsHtml}
+          <div class="zf-profile__tile">
+            <img
+              class="zf-profile__photo zf-profile__photo--portrait"
+              src="${card.portraitSrc}"
+              alt="${card.cnName} ${card.enName} 主理人肖像"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              draggable="false"
+            />
+            <img
+              class="zf-profile__photo zf-profile__photo--sheet"
+              src="${card.sheetSrc}"
+              alt="${card.cnName} ${card.enName} 三视图角色设定板"
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+            />
+            <span class="zf-profile__foil" aria-hidden="true"></span>
+            <span class="zf-profile__scrim" aria-hidden="true"></span>
+            <div class="zf-profile__tile-bar">
+              <span class="zf-profile__role-tag">
+                <span class="zf-profile__role-dot" aria-hidden="true"></span>
+                <span data-persona-role-lbl="1">${card.roleCaption}</span>
+              </span>
+              <button type="button" class="zf-profile__zoom-btn" data-persona-zoom="1" title="高清检视主理人肖像与三视图设定板" aria-label="高清检视主理人形象">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M9.8 2.5H13.5V6.2M6.2 13.5H2.5V9.8M13.5 2.5L9.2 6.8M2.5 13.5L6.8 9.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>高清</span>
+              </button>
+            </div>
+            <span class="zf-profile__tile-rim" aria-hidden="true"></span>
           </div>
 
-          <div class="zf-pass__optical-rule">
-            <span class="zf-pass__hint">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3.5 8H12.5M12.5 8L9.5 5M12.5 8L9.5 11" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span>${card.microHint}</span>
-            </span>
-            <span class="zf-pass__idx">${card.code}</span>
+          <div class="zf-profile__footer">
+            <div class="zf-profile__user">
+              <div class="zf-profile__avatar-wrap">
+                <div class="zf-profile__avatar">
+                  <img src="${card.avatarSrc}" alt="" loading="eager" decoding="async" draggable="false" />
+                </div>
+                <span class="zf-profile__online-dot" aria-hidden="true"></span>
+              </div>
+              <div class="zf-profile__meta">
+                <div class="zf-profile__name-line">
+                  <span class="zf-profile__cn">${card.cnName}</span>
+                  <span class="zf-profile__en">${card.enName}</span>
+                </div>
+                <div class="zf-profile__sub-line">
+                  <span class="zf-profile__handle">${card.handle}</span>
+                  <span>· ${card.subMeta}</span>
+                </div>
+              </div>
+            </div>
+            <a class="zf-media-card__cta" href="${card.ctaHref}">${card.ctaLabel}</a>
           </div>
         </div>
         <span class="zf-card-swap__rim" aria-hidden="true"></span>
@@ -1729,6 +2055,41 @@
         passCardEl = slotEl.querySelector('.zf-card-swap__card--pass');
       }
     });
+
+    if (passCardEl && cards[0]) {
+      const modeBtns = passCardEl.querySelectorAll('[data-persona-view]');
+      const roleLbl = passCardEl.querySelector('[data-persona-role-lbl]');
+      const zoomBtn = passCardEl.querySelector('[data-persona-zoom]');
+      const setPersonaMode = nextMode => {
+        const isSheet = nextMode === 'sheet';
+        passCardEl.setAttribute('data-persona-mode', isSheet ? 'sheet' : 'portrait');
+        modeBtns.forEach(btn => {
+          btn.setAttribute(
+            'aria-selected',
+            btn.getAttribute('data-persona-view') === (isSheet ? 'sheet' : 'portrait') ? 'true' : 'false'
+          );
+        });
+        if (roleLbl) {
+          roleLbl.textContent = isSheet ? (cards[0].sheetCaption || cards[0].roleCaption) : cards[0].roleCaption;
+        }
+      };
+      modeBtns.forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          state.manualHoldUntil = performance.now() + 14000;
+          scheduleAuto();
+          setPersonaMode(btn.getAttribute('data-persona-view') || 'portrait');
+        });
+      });
+      if (zoomBtn) {
+        zoomBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          state.manualHoldUntil = performance.now() + 16000;
+          scheduleAuto();
+          openPersonaLightbox(cards[0], passCardEl.getAttribute('data-persona-mode') || 'portrait');
+        });
+      }
+    }
 
     /* Bottom Deck Pager & Prev/Next Bar */
     const controls = document.createElement('div');
@@ -1902,6 +2263,10 @@
         passCardEl.style.setProperty('--pass-gx', `${state.glareX.toFixed(1)}%`);
         passCardEl.style.setProperty('--pass-gy', `${state.glareY.toFixed(1)}%`);
         passCardEl.style.setProperty('--pass-glare', state.glareAmt.toFixed(3));
+        const shiftX = prefersReducedMotion() ? 0 : ((state.glareX - 50) / 50) * -5.2;
+        const shiftY = prefersReducedMotion() ? 0 : ((state.glareY - 50) / 50) * -4.2;
+        passCardEl.style.setProperty('--pc-shift-x', `${shiftX.toFixed(2)}px`);
+        passCardEl.style.setProperty('--pc-shift-y', `${shiftY.toFixed(2)}px`);
       }
     };
 
