@@ -53,74 +53,30 @@
     }
   ];
 
-  const DECK_CARDS = [
-    {
-      index: 0,
-      kind: 'pass',
-      shortLabel: '主理人形象',
-      code: '01 / 04',
-      topBadge: '01 · DIRECTOR & FDE',
-      portraitSrc: '/assets/mario_director_portrait.webp?v=14.1',
-      sheetSrc: '/assets/mario_character_sheet.webp?v=14.1',
-      avatarSrc: '/assets/mario_avatar_sm.webp?v=14.1',
-      cnName: '赵立豪',
-      enName: 'Mario Zhao Fan',
-      handle: '@晚上睡不赵',
-      roleCaption: 'AIGC 导演 · Codex & Claude 双认证 FDE',
-      sheetCaption: 'ZFilm 三视图角色设定板 · 1:1 骨相与服装锁定',
-      subMeta: '闽 · 杭 · 泰 · 日',
-      ctaHref: '#contact',
-      ctaLabel: '合作直联 ↓'
+  const LENS_AURAS = {
+    director: {
+      c1: 'rgba(165, 204, 255, 0.46)',
+      c2: 'rgba(199, 210, 254, 0.22)'
     },
-    {
-      index: 1,
-      kind: 'media',
-      shortLabel: '阿辉·哑月',
-      code: '02 / 04',
-      eyebrow: '02 · AI ORIGINAL SERIES',
-      title: '千万播放 AI 原创剧集 · 《阿辉·哑月》',
-      image: '/assets/dy_top1_ahui_ep1.webp',
-      alt: '千万播放 AI 原创剧集《阿辉·哑月》海报',
-      badge: '1,026.0万单集播放',
-      caption: '贯通世界观剧作、四视图定妆锁定与高动态动作分镜',
-      metaTag: 'DOUYIN ORIGINAL · EP.01',
-      href: 'https://www.douyin.com/video/7695029896212483368',
-      external: true,
-      ctaLabel: '观看抖音原片 ↗'
+    fde: {
+      c1: 'rgba(147, 197, 253, 0.48)',
+      c2: 'rgba(165, 180, 252, 0.26)'
     },
-    {
-      index: 2,
-      kind: 'media',
-      shortLabel: '19仓开源',
-      code: '03 / 04',
-      eyebrow: '03 · OPEN-SOURCE AI FILM ECOSYSTEM',
-      title: '19 个公开仓库 · 18 套工业级影视 Skill',
-      image: '/assets/zfilm_optical_still.webp',
-      alt: 'ZFilm 19 个公开开源仓库与 18 套工业级 AI 影视 Skill 生态',
-      badge: '19 Public Repos',
-      caption: '贯通导演试戏、爆款编剧、翻唱拆段、声音导演 MAPLE、3D LUT 与网络防漏',
-      metaTag: 'GITHUB · MARIOZHAOFAN-PIXEL',
-      href: '#skills',
-      external: false,
-      ctaLabel: '浏览 18 套开源 Skill ↓'
+    systems: {
+      c1: 'rgba(182, 178, 255, 0.44)',
+      c2: 'rgba(186, 230, 253, 0.24)'
     },
-    {
-      index: 3,
-      kind: 'media',
-      shortLabel: 'FDE与架构',
-      code: '04 / 04',
-      eyebrow: '04 · FDE & ENTERPRISE AI ARCHITECTURE',
-      title: 'FDE 企业 AI 实训赋能 & ZFilm 架构',
-      image: '/assets/zfilm_bento_optics_v12.webp',
-      alt: 'FDE 企业 AI 视频工业化赋能与 ZFilm 多模工作台架构图',
-      badge: '120m SOP · 19 Repos',
-      caption: '网络工程 TUN 基建 · 双 Skill 两段式控质 · 飞书 1-Base 四表协同量产',
-      metaTag: 'FDE · PROJECT ARCHITECT',
-      href: '#fde-resume',
-      external: false,
-      ctaLabel: '查看 FDE 赋能沙盘 ↓'
+    opensource: {
+      c1: 'rgba(153, 216, 255, 0.46)',
+      c2: 'rgba(191, 219, 254, 0.22)'
     }
-  ];
+  };
+
+  const PERSONA_ASSETS = {
+    cutoutSrc: '/assets/mario_hero_cutout.webp?v=14.2',
+    portraitSrc: '/assets/mario_director_portrait.webp?v=14.1',
+    sheetSrc: '/assets/mario_character_sheet.webp?v=14.1'
+  };
 
   /* ==================== Scoped Daylight Porcelain Styles ==================== */
 
@@ -283,523 +239,174 @@
   transition: opacity 170ms ease, transform 170ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ==================== Part B: Hero 3D Perspective CardSwap Studio Deck ==================== */
+/* ==================== Part B: Frameless Environmental Hero Persona Stage ==================== */
 #zfHeroDeckRoot {
   position: relative;
   width: 100%;
   max-width: 100%;
   min-width: 0;
+  overflow: visible;
   box-sizing: border-box;
 }
 
-.zf-deck-shell {
+.zf-hero-persona {
+  --aura-c1: rgba(165, 204, 255, 0.46);
+  --aura-c2: rgba(199, 210, 254, 0.22);
+  --bg-px: 0px;
+  --bg-py: 0px;
+  --fg-px: 0px;
+  --fg-py: 0px;
+
   position: relative;
   width: 100%;
-  max-width: 100%;
+  height: clamp(410px, 38.5vw, 492px);
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  box-sizing: border-box;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
   user-select: none;
   -webkit-user-select: none;
-}
-
-.zf-card-swap {
-  --swap-tile: linear-gradient(180deg, #FFFFFF 0%, #F7F9FE 100%);
-  --swap-tile-edge: rgba(15, 23, 42, 0.085);
-  --swap-tile-highlight: #FFFFFF;
-  --swap-shadow:
-    0 24px 50px -24px rgba(15, 23, 42, 0.22),
-    0 8px 20px -12px rgba(15, 23, 42, 0.10);
-  --swap-media-edge: rgba(15, 23, 42, 0.075);
-  --swap-ink: #141821;
-  --swap-shade: linear-gradient(180deg, rgba(244, 247, 253, 0.78) 0%, rgba(232, 239, 250, 0.88) 100%);
-
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-  overflow: hidden;
-  outline: none;
-  -webkit-tap-highlight-color: transparent;
-  box-sizing: border-box;
-}
-
-.zf-card-swap__sizer {
-  width: 100%;
   pointer-events: none;
 }
 
-.zf-card-swap__stage {
+/* Soft Ambient Backlight Cloud Merged Directly Into Daylight-Porcelain Iridescence */
+.zf-persona-aura {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: var(--swap-stage-w);
-  height: var(--swap-stage-h);
-  perspective: 900px;
-  transform: translate(-50%, -50%);
-  transform-origin: 50% 50%;
+  left: -24%;
+  right: -20%;
+  top: -12%;
+  bottom: -6%;
+  z-index: 0;
+  background:
+    radial-gradient(
+      ellipse 50% 48% at 54% 44%,
+      var(--aura-c1) 0%,
+      var(--aura-c2) 45%,
+      rgba(243, 246, 252, 0) 76%
+    );
+  transform: translate3d(var(--bg-px), var(--bg-py), 0);
+  transition: background 700ms ease;
   pointer-events: none;
-}
-
-.zf-card-swap__slot {
-  position: absolute;
-  top: var(--swap-oy);
-  left: var(--swap-ox);
-  width: var(--swap-w);
-  height: var(--swap-h);
-  margin: calc(var(--swap-h) / -2) 0 0 calc(var(--swap-w) / -2);
-  border-radius: var(--swap-radius);
-  overflow: hidden;
-  isolation: isolate;
-  box-shadow: var(--swap-shadow);
-  pointer-events: auto;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: pan-y;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
   will-change: transform;
 }
 
-.zf-card-swap:focus-visible .zf-card-swap__slot[data-front] {
-  outline: 2px solid #2563EB;
-  outline-offset: 3px;
-}
-
-.zf-card-swap__shade {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  border-radius: inherit;
-  background: var(--swap-shade);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.zf-card-swap__card {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  box-sizing: border-box;
-  border-radius: inherit;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--swap-tile);
-  color: var(--swap-ink);
-  font-family: var(--font-sans, 'Plus Jakarta Sans', 'PingFang SC', system-ui, sans-serif);
-}
-
-.zf-card-swap__rim {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  border-radius: inherit;
-  box-shadow:
-    inset 0 0 0 1px var(--swap-tile-edge),
-    inset 0 1.5px 0 var(--swap-tile-highlight);
-  pointer-events: none;
-}
-
-/* ==================== Card 0: ReactBits ProfileCard × ReflectiveCard Director Portrait ==================== */
-.zf-card-swap__card--pass {
-  --pass-gx: 30%;
-  --pass-gy: 22%;
-  --pass-glare: 0.55;
-  --pc-shift-x: 0px;
-  --pc-shift-y: 0px;
-  background:
-    linear-gradient(155deg, #FFFFFF 0%, #F4F7FE 42%, #EAF0FA 76%, #F9FBFF 100%);
-}
-
-.zf-pass__brush {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.42) 0px,
-      rgba(255, 255, 255, 0.42) 1px,
-      rgba(15, 23, 42, 0.012) 1px,
-      rgba(15, 23, 42, 0.012) 2px
-    );
-  pointer-events: none;
-}
-
-.zf-pass__glare {
+/* Whisper-Thin Architectural Optical Aperture Rings & Editorial Background Watermark */
+.zf-persona-backdrop-art {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background:
-    radial-gradient(
-      280px 195px at var(--pass-gx, 30%) var(--pass-gy, 22%),
-      rgba(255, 255, 255, 0.90) 0%,
-      rgba(219, 234, 254, 0.34) 40%,
-      rgba(255, 255, 255, 0) 74%
-    );
-  opacity: var(--pass-glare, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate3d(var(--bg-px), var(--bg-py), 0);
   pointer-events: none;
+  will-change: transform;
 }
 
-.zf-pass__body {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 11px 14px 11px;
-  box-sizing: border-box;
+.zf-persona-rings {
+  width: min(440px, 96%);
+  height: min(440px, 96%);
+  opacity: 0.72;
+  overflow: visible;
 }
 
-.zf-pass__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  height: 26px;
-  flex-shrink: 0;
-}
-
-.zf-pass__serial {
-  display: inline-flex;
-  align-items: center;
-  gap: 5.5px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 9.5px;
+.zf-persona-watermark {
+  position: absolute;
+  top: 19%;
+  right: -2%;
+  font-family: var(--font-serif, 'Newsreader', Georgia, serif);
+  font-style: italic;
   font-weight: 600;
-  letter-spacing: 0.055em;
-  color: #475569;
+  font-size: clamp(44px, 4.6vw, 64px);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: rgba(15, 23, 42, 0.034);
+  text-align: right;
   white-space: nowrap;
-}
-
-.zf-pass__badge-ico {
-  width: 13px;
-  height: 13px;
-  color: #2563EB;
-  flex-shrink: 0;
-}
-
-/* Segmented Micro-Pill: 肖像 | 设定板 */
-.zf-profile__mode-seg {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 2px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.055);
-  box-shadow:
-    inset 0 1px 1.5px rgba(15, 23, 42, 0.05),
-    inset 0 0 0 1px rgba(15, 23, 42, 0.06);
   pointer-events: none;
 }
 
-.zf-card-swap__slot[data-front] .zf-profile__mode-seg {
-  pointer-events: auto;
-}
-
-.zf-profile__mode-btn {
-  appearance: none;
-  border: 0;
-  margin: 0;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: transparent;
-  color: #64748B;
-  font-family: var(--font-sans, 'Plus Jakarta Sans', 'PingFang SC', sans-serif);
-  font-size: 10.5px;
-  font-weight: 600;
-  line-height: 1.25;
-  cursor: pointer;
-  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
-}
-
-.zf-profile__mode-btn[aria-selected='true'] {
-  background: #FFFFFF;
-  color: #141821;
-  box-shadow:
-    0 1.5px 4px rgba(15, 23, 42, 0.11),
-    inset 0 0 0 1px rgba(15, 23, 42, 0.06);
-}
-
-.zf-profile__mode-btn:focus-visible {
-  outline: 2px solid #2563EB;
-  outline-offset: 1px;
-}
-
-/* ReactBits ProfileCard Optical Portrait Stage */
-.zf-profile__tile {
+/* Frameless RGBA Cutout Figure Emerging Organically From Hero Background */
+.zf-persona-figure-wrap {
   position: relative;
-  flex: 1;
-  min-height: 0;
-  margin-top: 7px;
-  border-radius: 13px;
-  overflow: hidden;
-  isolation: isolate;
-  background: linear-gradient(180deg, #E8EEF8 0%, #DDE6F4 100%);
-  box-shadow:
-    0 8px 20px -10px rgba(15, 23, 42, 0.22),
-    inset 0 0 0 1px rgba(15, 23, 42, 0.075);
-}
-
-.zf-profile__photo {
-  position: absolute;
-  inset: -7px;
-  width: calc(100% + 14px);
-  height: calc(100% + 14px);
-  display: block;
-  object-fit: cover;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
-  transform: translate3d(var(--pc-shift-x, 0px), var(--pc-shift-y, 0px), 0);
-  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, opacity;
-}
-
-.zf-profile__photo--portrait {
-  object-position: 50% 18%;
-  opacity: 1;
-  z-index: 1;
-}
-
-.zf-profile__photo--sheet {
-  object-position: 50% 12%;
-  opacity: 0;
   z-index: 2;
-}
-
-.zf-card-swap__card--pass[data-persona-mode='sheet'] .zf-profile__photo--sheet {
-  opacity: 1;
-}
-
-/* Subtle ReactBits ProfileCard Holographic Foil & Softbox Specular Glare */
-.zf-profile__foil {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background:
-    radial-gradient(
-      240px 180px at var(--pass-gx, 30%) var(--pass-gy, 22%),
-      rgba(255, 255, 255, 0.42) 0%,
-      rgba(191, 219, 254, 0.16) 38%,
-      rgba(199, 210, 254, 0.08) 58%,
-      rgba(255, 255, 255, 0) 78%
-    );
-  mix-blend-mode: soft-light;
-  opacity: calc(var(--pass-glare, 0.55) * 0.72);
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform: translate3d(var(--fg-px), var(--fg-py), 0);
   pointer-events: none;
+  will-change: transform;
 }
 
-.zf-profile__scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  background: linear-gradient(
+.zf-persona-figure {
+  display: block;
+  height: 103%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: center bottom;
+  margin-bottom: -12px;
+  filter: drop-shadow(0 20px 38px rgba(30, 58, 138, 0.072));
+  -webkit-mask-image: linear-gradient(
     180deg,
-    rgba(15, 23, 42, 0) 54%,
-    rgba(15, 23, 42, 0.24) 76%,
-    rgba(15, 23, 42, 0.62) 100%
+    #000000 0%,
+    #000000 72%,
+    rgba(0, 0, 0, 0.68) 84%,
+    rgba(0, 0, 0, 0.20) 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000000 0%,
+    #000000 72%,
+    rgba(0, 0, 0, 0.68) 84%,
+    rgba(0, 0, 0, 0.20) 94%,
+    transparent 100%
   );
   pointer-events: none;
+  -webkit-user-drag: none;
 }
 
-.zf-profile__tile-bar {
+/* Bare Architectural Contact-Sheet Margin Link (Zero Card Chrome) */
+.zf-persona-sig {
   position: absolute;
-  left: 11px;
-  right: 10px;
-  bottom: 9px;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  pointer-events: none;
-}
-
-.zf-profile__role-tag {
+  right: 6px;
+  bottom: 6px;
+  z-index: 4;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-width: 0;
-  font-size: 11.2px;
-  font-weight: 590;
-  letter-spacing: -0.005em;
-  color: rgba(255, 255, 255, 0.96);
-  text-shadow: 0 1px 3px rgba(15, 23, 42, 0.36);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.zf-profile__role-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #34D399;
-  box-shadow: 0 0 0 2.5px rgba(52, 211, 153, 0.24);
-  flex-shrink: 0;
-}
-
-.zf-profile__zoom-btn {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3.5px 8.5px;
+  padding: 3px 0;
   border: 0;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.90);
-  box-shadow:
-    0 4px 12px rgba(15, 23, 42, 0.20),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.95);
-  color: #141821;
-  font-family: var(--font-sans, 'Plus Jakarta Sans', 'PingFang SC', sans-serif);
-  font-size: 10.4px;
-  font-weight: 630;
-  line-height: 1.2;
-  white-space: nowrap;
-  flex-shrink: 0;
-  pointer-events: none;
-  transition: transform 160ms ease, background 160ms ease, color 160ms ease;
-}
-
-.zf-card-swap__slot[data-front] .zf-profile__zoom-btn {
-  pointer-events: auto;
+  background: none;
+  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 560;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(71, 85, 105, 0.72);
   cursor: pointer;
+  pointer-events: auto;
+  transition: color 180ms ease, opacity 180ms ease;
 }
 
-.zf-profile__zoom-btn svg {
-  width: 11px;
-  height: 11px;
-  flex-shrink: 0;
+.zf-persona-sig:hover {
+  color: #2563EB;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .zf-card-swap__slot[data-front] .zf-profile__zoom-btn:hover {
-    background: #FFFFFF;
-    color: #2563EB;
-    transform: translateY(-1px);
-  }
+.zf-persona-sig:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-.zf-profile__tile-rim {
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  border-radius: inherit;
-  box-shadow:
-    inset 0 0 0 1px rgba(15, 23, 42, 0.085),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72);
-  pointer-events: none;
-}
-
-/* ReactBits ProfileCard Porcelain Identity Footer */
-.zf-profile__footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 9px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(15, 23, 42, 0.068);
-  flex-shrink: 0;
-}
-
-.zf-profile__user {
-  display: flex;
-  align-items: center;
-  gap: 9.5px;
-  min-width: 0;
-  flex: 1;
-}
-
-.zf-profile__avatar-wrap {
-  position: relative;
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-}
-
-.zf-profile__avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  overflow: hidden;
-  background: #E2E8F0;
-  box-shadow:
-    0 3px 8px rgba(15, 23, 42, 0.12),
-    inset 0 0 0 1.5px #FFFFFF,
-    0 0 0 1px rgba(15, 23, 42, 0.08);
-}
-
-.zf-profile__avatar img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  pointer-events: none;
-}
-
-.zf-profile__online-dot {
-  position: absolute;
-  right: -0.5px;
-  bottom: -0.5px;
-  width: 9.5px;
-  height: 9.5px;
+.zf-persona-sig__dot {
+  width: 4.5px;
+  height: 4.5px;
   border-radius: 50%;
   background: #10B981;
-  box-shadow: 0 0 0 2px #FFFFFF;
-}
-
-.zf-profile__meta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.zf-profile__name-line {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  line-height: 1.2;
-}
-
-.zf-profile__cn {
-  font-family: var(--font-serif, 'Newsreader', 'Songti SC', Georgia, serif);
-  font-size: 15px;
-  font-weight: 650;
-  color: #141821;
-}
-
-.zf-profile__en {
-  font-family: var(--font-serif, 'Newsreader', Georgia, serif);
-  font-size: 13px;
-  font-weight: 500;
-  font-style: italic;
-  color: #334155;
-}
-
-.zf-profile__sub-line {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  color: #64748B;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  line-height: 1.22;
-}
-
-.zf-profile__handle {
-  font-weight: 620;
-  color: #1E3A8A;
+  opacity: 0.85;
 }
 
 /* Full-Resolution Daylight-Porcelain Persona Lightbox */
@@ -936,296 +543,35 @@
   color: #475569;
 }
 
-/* ==================== Cards 1-3: Framed 16:10 Media Architectural Cards ==================== */
-.zf-media-card__body {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 11px 14px 12px;
-  box-sizing: border-box;
-}
-
-.zf-media-card__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  height: 26px;
-  flex-shrink: 0;
-}
-
-.zf-media-card__eyebrow {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.055em;
-  color: #64748B;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.zf-media-card__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 8.5px;
-  border-radius: 999px;
-  background: rgba(37, 99, 235, 0.088);
-  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.17);
-  font-size: 10.5px;
-  font-weight: 640;
-  color: #1E3A8A;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.zf-media-card__badge::before {
-  content: '';
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #2563EB;
-}
-
-.zf-media-card__frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  margin-top: 7px;
-  border-radius: 11px;
-  overflow: hidden;
-  background: #E9EFFA;
-  flex-shrink: 0;
-}
-
-.zf-media-card__frame img {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
-.zf-media-card__frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px var(--swap-media-edge);
-  pointer-events: none;
-}
-
-.zf-media-card__title {
-  margin: 10px 0 0;
-  font-size: 14.5px;
-  font-weight: 650;
-  line-height: 1.28;
-  letter-spacing: -0.015em;
-  color: #141821;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.zf-media-card__caption {
-  margin: 4px 0 0;
-  font-size: 12px;
-  line-height: 1.44;
-  color: #475569;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.zf-media-card__footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 7px;
-  border-top: 1px solid rgba(15, 23, 42, 0.068);
-}
-
-.zf-media-card__meta {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 9.5px;
-  font-weight: 550;
-  letter-spacing: 0.045em;
-  color: #717A8C;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.zf-media-card__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4.5px 10.5px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FE 100%);
-  box-shadow:
-    0 2px 6px rgba(30, 58, 138, 0.08),
-    inset 0 0 0 1px rgba(37, 99, 235, 0.22),
-    inset 0 1px 0 #FFFFFF;
-  font-size: 11.5px;
-  font-weight: 620;
-  color: #1E3A8A;
-  text-decoration: none;
-  white-space: nowrap;
-  flex-shrink: 0;
-  pointer-events: none;
-  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
-}
-
-.zf-card-swap__slot[data-front] .zf-media-card__cta {
-  pointer-events: auto;
-  cursor: pointer;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .zf-card-swap__slot[data-front] .zf-media-card__cta:hover {
-    background: #2563EB;
-    color: #FFFFFF;
-    box-shadow:
-      0 4px 12px rgba(37, 99, 235, 0.26),
-      inset 0 0 0 1px #2563EB;
-    transform: translateY(-1px);
+/* ==================== Responsive Ergonomics (1080 / 768 / 390 — Zero Overflow) ==================== */
+@media (max-width: 1080px) {
+  .zf-hero-persona {
+    height: 355px;
+    margin-top: -6px;
+  }
+  .zf-persona-watermark {
+    right: 6%;
+    top: 16%;
   }
 }
 
-/* ==================== Bottom Deck Pager & Prev/Next Bar ==================== */
-.zf-deck-controls {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  max-width: 100%;
-  padding: 4px 5px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.84);
-  box-shadow:
-    0 8px 20px -12px rgba(15, 23, 42, 0.14),
-    inset 0 0 0 1px rgba(15, 23, 42, 0.075),
-    inset 0 1px 0 #FFFFFF;
-  box-sizing: border-box;
-}
-
-.zf-deck-nav-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: #475569;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background 150ms ease, color 150ms ease, transform 150ms ease;
-}
-
-.zf-deck-nav-btn svg {
-  width: 14px;
-  height: 14px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .zf-deck-nav-btn:hover {
-    background: rgba(15, 23, 42, 0.055);
-    color: #141821;
+@media (max-width: 768px) {
+  .zf-hero-persona {
+    height: 295px;
+    margin-top: -4px;
+  }
+  .zf-persona-watermark {
+    font-size: 38px;
+    right: 4%;
+  }
+  .zf-persona-sig {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 2px;
+    white-space: nowrap;
   }
 }
 
-.zf-deck-nav-btn:active {
-  transform: scale(0.93);
-}
-
-.zf-deck-nav-btn:focus-visible,
-.zf-deck-pill:focus-visible {
-  outline: 2px solid #2563EB;
-  outline-offset: 2px;
-}
-
-.zf-deck-pills {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-}
-
-.zf-deck-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  height: 28px;
-  padding: 0 9px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: #64748B;
-  font-family: var(--font-sans, 'Plus Jakarta Sans', 'PingFang SC', system-ui, sans-serif);
-  font-size: 11.5px;
-  font-weight: 560;
-  line-height: 1;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background 180ms ease,
-    color 180ms ease,
-    box-shadow 180ms ease,
-    padding 180ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.zf-deck-pill__num {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  font-size: 10.5px;
-  font-weight: 640;
-  font-variant-numeric: tabular-nums;
-}
-
-.zf-deck-pill__lbl {
-  display: none;
-}
-
-.zf-deck-pill[aria-current='true'] {
-  padding: 0 11px;
-  background: #FFFFFF;
-  color: #141821;
-  font-weight: 640;
-  box-shadow:
-    0 2px 6px rgba(15, 23, 42, 0.09),
-    inset 0 0 0 1px rgba(37, 99, 235, 0.18);
-}
-
-.zf-deck-pill[aria-current='true'] .zf-deck-pill__num {
-  color: #2563EB;
-}
-
-.zf-deck-pill[aria-current='true'] .zf-deck-pill__lbl {
-  display: inline;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .zf-deck-pill[aria-current='false']:hover {
-    background: rgba(15, 23, 42, 0.045);
-    color: #1E293B;
-  }
-}
-
-/* ==================== Responsive Ergonomics (768 / 390 / 360 — Zero Overflow) ==================== */
 @media (max-width: 560px) {
   .zf-hero-rs {
     --rs-h: 36px;
@@ -1243,25 +589,12 @@
   .zf-hero-rs__item {
     gap: 3.5px;
   }
-  .zf-deck-controls {
-    gap: 3px;
-    padding: 3.5px 4px;
-  }
-  .zf-deck-pill {
-    padding: 0 7.5px;
-    font-size: 11px;
-  }
-  .zf-deck-pill[aria-current='true'] {
-    padding: 0 9.5px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .zf-hero-rs__item,
   #heroLensNote,
-  .zf-deck-pill,
-  .zf-deck-nav-btn,
-  .zf-media-card__cta {
+  .zf-persona-aura {
     transition: none !important;
   }
 }
@@ -1760,45 +1093,12 @@
     };
   }
 
-  /* ==================== Part B: Vanilla ES6 Port of ReactBits CardSwap 3D Studio Deck ==================== */
-
-  const PERSPECTIVE = 900;
-  const PAD = 20;
-  const AXES = ['x', 'y', 'z', 'r', 'p'];
-  const DOWN = { x: 0, y: 1 };
-
-  function computeStackBounds({ width, height, cardDistance, verticalDistance, depth, skewAmount, visible, hoverSpread }) {
-    const slope = Math.tan((skewAmount * Math.PI) / 180);
-    const spread = 1 + Math.max(0, hoverSpread);
-    let minX = Infinity;
-    let maxX = -Infinity;
-    let minY = Infinity;
-    let maxY = -Infinity;
-    for (let i = 0; i < visible; i++) {
-      const scale = PERSPECTIVE / (PERSPECTIVE + i * depth);
-      for (const u of [-width / 2, width / 2]) {
-        for (const v of [-height / 2, height / 2]) {
-          const x = (i * cardDistance * spread + u) * scale;
-          const y = (-i * verticalDistance * spread + v + u * slope) * scale;
-          minX = Math.min(minX, x);
-          maxX = Math.max(maxX, x);
-          minY = Math.min(minY, y);
-          maxY = Math.max(maxY, y);
-        }
-      }
-    }
-    return {
-      width: Math.ceil(maxX - minX + PAD * 2),
-      height: Math.ceil(maxY - minY + PAD * 2),
-      originX: PAD - minX,
-      originY: PAD - minY
-    };
-  }
+  /* ==================== Part B: Frameless Environmental Hero Persona Stage ==================== */
 
   let personaLbEl = null;
 
-  function openPersonaLightbox(card, initialMode = 'portrait') {
-    if (typeof document === 'undefined' || !card) return;
+  function openPersonaLightbox(initialMode = 'sheet') {
+    if (typeof document === 'undefined') return;
     if (!personaLbEl) {
       personaLbEl = document.createElement('div');
       personaLbEl.className = 'zf-persona-lb';
@@ -1809,8 +1109,8 @@
         <div class="zf-persona-lb__dialog">
           <div class="zf-persona-lb__head">
             <div class="zf-persona-lb__tabs" role="tablist" aria-label="形象视图切换">
-              <button type="button" class="zf-persona-lb__tab" role="tab" data-lb-mode="portrait" aria-selected="true">主理人肖像 · Studio</button>
-              <button type="button" class="zf-persona-lb__tab" role="tab" data-lb-mode="sheet" aria-selected="false">三视图设定板 · ZFilm 资产流</button>
+              <button type="button" class="zf-persona-lb__tab" role="tab" data-lb-mode="sheet" aria-selected="true">三视图设定板 · ZFilm 资产流</button>
+              <button type="button" class="zf-persona-lb__tab" role="tab" data-lb-mode="portrait" aria-selected="false">影棚肖像 · Studio</button>
             </div>
             <button type="button" class="zf-persona-lb__close" data-lb-close="1" aria-label="关闭预览">✕</button>
           </div>
@@ -1832,7 +1132,7 @@
         }
         const tab = e.target.closest && e.target.closest('[data-lb-mode]');
         if (tab && personaLbEl.__applyMode) {
-          personaLbEl.__applyMode(tab.getAttribute('data-lb-mode') || 'portrait');
+          personaLbEl.__applyMode(tab.getAttribute('data-lb-mode') || 'sheet');
         }
       });
 
@@ -1853,12 +1153,12 @@
         btn.setAttribute('aria-selected', btn.getAttribute('data-lb-mode') === (isSheet ? 'sheet' : 'portrait') ? 'true' : 'false');
       });
       if (imgEl) {
-        imgEl.src = isSheet ? card.sheetSrc : card.portraitSrc;
+        imgEl.src = isSheet ? PERSONA_ASSETS.sheetSrc : PERSONA_ASSETS.portraitSrc;
         imgEl.style.objectPosition = isSheet ? 'center 12%' : 'center 18%';
       }
       if (capEl) {
         capEl.textContent = isSheet
-          ? '赵立豪 · Mario Zhao Fan — Daylight-Porcelain 三视图角色设定板（1:1 骨相、黑框双铆钉眼镜、右耳银饰与全黑廓形一致性锁定）'
+          ? '赵立豪 · Mario Zhao Fan — Daylight-Porcelain 三视图角色设定板（1:1 骨相、双铆钉黑框眼镜、右耳银饰与全黑廓形一致性锁定）'
           : '赵立豪 · Mario Zhao Fan（@晚上睡不赵）— AIGC 导演 · OpenAI Codex & Anthropic Claude 双认证工程师 · FDE 前沿部署架构师';
       }
     };
@@ -1869,951 +1169,150 @@
     });
   }
 
-  function buildPassCardHTML(card) {
-    return `
-      <div class="zf-card-swap__card zf-card-swap__card--pass" data-persona-mode="portrait">
-        <div class="zf-pass__brush" aria-hidden="true"></div>
-        <div class="zf-pass__glare" aria-hidden="true"></div>
-        <div class="zf-pass__body">
-          <div class="zf-pass__top">
-            <span class="zf-pass__serial">
-              <svg class="zf-pass__badge-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M8 1.5L10.1 2.9L12.6 2.8L13.2 5.2L15 7L13.9 9.3L14.5 11.7L12.2 12.7L10.8 14.8L8.4 14.1L6 14.8L4.6 12.7L2.3 11.7L2.9 9.3L1.8 7L3.6 5.2L4.2 2.8L6.7 2.9L8 1.5Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-                <path d="M5.7 8.1L7.3 9.7L10.6 6.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span>${card.topBadge}</span>
-            </span>
-            <div class="zf-profile__mode-seg" role="tablist" aria-label="主理人肖像与设定板切换">
-              <button type="button" class="zf-profile__mode-btn" role="tab" data-persona-view="portrait" aria-selected="true">肖像</button>
-              <button type="button" class="zf-profile__mode-btn" role="tab" data-persona-view="sheet" aria-selected="false">设定板</button>
-            </div>
-          </div>
-
-          <div class="zf-profile__tile">
-            <img
-              class="zf-profile__photo zf-profile__photo--portrait"
-              src="${card.portraitSrc}"
-              alt="${card.cnName} ${card.enName} 主理人肖像"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-              draggable="false"
-            />
-            <img
-              class="zf-profile__photo zf-profile__photo--sheet"
-              src="${card.sheetSrc}"
-              alt="${card.cnName} ${card.enName} 三视图角色设定板"
-              loading="lazy"
-              decoding="async"
-              draggable="false"
-            />
-            <span class="zf-profile__foil" aria-hidden="true"></span>
-            <span class="zf-profile__scrim" aria-hidden="true"></span>
-            <div class="zf-profile__tile-bar">
-              <span class="zf-profile__role-tag">
-                <span class="zf-profile__role-dot" aria-hidden="true"></span>
-                <span data-persona-role-lbl="1">${card.roleCaption}</span>
-              </span>
-              <button type="button" class="zf-profile__zoom-btn" data-persona-zoom="1" title="高清检视主理人肖像与三视图设定板" aria-label="高清检视主理人形象">
-                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M9.8 2.5H13.5V6.2M6.2 13.5H2.5V9.8M13.5 2.5L9.2 6.8M2.5 13.5L6.8 9.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span>高清</span>
-              </button>
-            </div>
-            <span class="zf-profile__tile-rim" aria-hidden="true"></span>
-          </div>
-
-          <div class="zf-profile__footer">
-            <div class="zf-profile__user">
-              <div class="zf-profile__avatar-wrap">
-                <div class="zf-profile__avatar">
-                  <img src="${card.avatarSrc}" alt="" loading="eager" decoding="async" draggable="false" />
-                </div>
-                <span class="zf-profile__online-dot" aria-hidden="true"></span>
-              </div>
-              <div class="zf-profile__meta">
-                <div class="zf-profile__name-line">
-                  <span class="zf-profile__cn">${card.cnName}</span>
-                  <span class="zf-profile__en">${card.enName}</span>
-                </div>
-                <div class="zf-profile__sub-line">
-                  <span class="zf-profile__handle">${card.handle}</span>
-                  <span>· ${card.subMeta}</span>
-                </div>
-              </div>
-            </div>
-            <a class="zf-media-card__cta" href="${card.ctaHref}">${card.ctaLabel}</a>
-          </div>
-        </div>
-        <span class="zf-card-swap__rim" aria-hidden="true"></span>
-      </div>
-    `;
-  }
-
-  function buildMediaCardHTML(card) {
-    const extAttrs = card.external ? ' target="_blank" rel="noopener noreferrer"' : '';
-    return `
-      <div class="zf-card-swap__card zf-card-swap__card--media">
-        <div class="zf-media-card__body">
-          <div class="zf-media-card__top">
-            <span class="zf-media-card__eyebrow">${card.eyebrow}</span>
-            <span class="zf-media-card__badge">${card.badge}</span>
-          </div>
-          <div class="zf-media-card__frame">
-            <img src="${card.image}" alt="${card.alt}" loading="eager" decoding="async" draggable="false" />
-          </div>
-          <h3 class="zf-media-card__title">${card.title}</h3>
-          <p class="zf-media-card__caption">${card.caption}</p>
-          <div class="zf-media-card__footer">
-            <span class="zf-media-card__meta">${card.metaTag} · ${card.code}</span>
-            <a class="zf-media-card__cta" href="${card.href}"${extAttrs}>${card.ctaLabel}</a>
-          </div>
-        </div>
-        <span class="zf-card-swap__rim" aria-hidden="true"></span>
-      </div>
-    `;
-  }
-
-  function mountCardSwapDeck(rootEl, { cards = DECK_CARDS, onFrontChange } = {}) {
+  function mountHeroPersonaBackdrop(rootEl) {
     if (!rootEl) return null;
-    rootEl.innerHTML = '';
+    rootEl.innerHTML = `
+      <div class="zf-hero-persona">
+        <div class="zf-persona-aura" aria-hidden="true"></div>
+        <div class="zf-persona-backdrop-art" aria-hidden="true">
+          <svg class="zf-persona-rings" viewBox="0 0 440 440" fill="none">
+            <circle cx="232" cy="212" r="186" stroke="rgba(30, 58, 138, 0.058)" stroke-width="1" />
+            <circle cx="232" cy="212" r="134" stroke="rgba(37, 99, 235, 0.055)" stroke-width="1" stroke-dasharray="3 6" />
+            <line x1="232" y1="14" x2="232" y2="34" stroke="rgba(30, 58, 138, 0.08)" stroke-width="1" />
+            <line x1="410" y1="212" x2="430" y2="212" stroke="rgba(30, 58, 138, 0.08)" stroke-width="1" />
+          </svg>
+          <div class="zf-persona-watermark">Mario<br/>Zhao Fan</div>
+        </div>
+        <div class="zf-persona-figure-wrap">
+          <img
+            class="zf-persona-figure"
+            src="${PERSONA_ASSETS.cutoutSrc}"
+            alt="赵立豪 Mario Zhao Fan"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            draggable="false"
+          />
+        </div>
+        <button
+          type="button"
+          class="zf-persona-sig"
+          data-open-persona-sheet="1"
+          title="查看主理人三视图角色设定板与影棚原片"
+        >
+          <span class="zf-persona-sig__dot" aria-hidden="true"></span>
+          <span>角色设定板 ↗</span>
+        </button>
+      </div>
+    `;
 
-    const settings = {
-      width: 396,
-      height: 390,
-      dx: 34,
-      dy: 32,
-      dz: 80,
-      skew: 3.5,
-      visible: 4,
-      delay: 6800,
-      autoplay: true,
-      pauseOnHover: true,
-      draggable: true,
-      speed: 1,
-      bounce: 0.30,
-      parallax: 0.45,
-      hoverSpread: 0.14,
-      dim: 0.40,
-      cardRadius: 20
-    };
-
-    settings.bounds = computeStackBounds({
-      width: settings.width,
-      height: settings.height,
-      cardDistance: settings.dx,
-      verticalDistance: settings.dy,
-      depth: settings.dz,
-      skewAmount: settings.skew,
-      visible: settings.visible,
-      hoverSpread: settings.hoverSpread
-    });
-
-    const shell = document.createElement('div');
-    shell.className = 'zf-deck-shell';
-
-    const swapRoot = document.createElement('div');
-    swapRoot.className = 'zf-card-swap';
-    swapRoot.tabIndex = 0;
-    swapRoot.setAttribute('role', 'region');
-    swapRoot.setAttribute('aria-roledescription', 'carousel');
-    swapRoot.setAttribute('aria-label', '赵立豪 Studio 3D 资质与代表作卡组');
-    swapRoot.style.setProperty('--swap-w', `${settings.width}px`);
-    swapRoot.style.setProperty('--swap-h', `${settings.height}px`);
-    swapRoot.style.setProperty('--swap-ox', `${settings.bounds.originX}px`);
-    swapRoot.style.setProperty('--swap-oy', `${settings.bounds.originY}px`);
-    swapRoot.style.setProperty('--swap-stage-w', `${settings.bounds.width}px`);
-    swapRoot.style.setProperty('--swap-stage-h', `${settings.bounds.height}px`);
-    swapRoot.style.setProperty('--swap-radius', `${settings.cardRadius}px`);
-
-    const sizer = document.createElement('div');
-    sizer.className = 'zf-card-swap__sizer';
-    sizer.setAttribute('aria-hidden', 'true');
-    swapRoot.appendChild(sizer);
-
-    const stage = document.createElement('div');
-    stage.className = 'zf-card-swap__stage';
-    swapRoot.appendChild(stage);
-
-    const count = cards.length;
-    const slotEls = [];
-    const shadeEls = [];
-    let passCardEl = null;
-
-    cards.forEach((card, index) => {
-      const slotEl = document.createElement('div');
-      slotEl.className = 'zf-card-swap__slot';
-      slotEl.setAttribute('data-swap-index', String(index));
-      slotEl.innerHTML =
-        (card.kind === 'pass' ? buildPassCardHTML(card) : buildMediaCardHTML(card)) +
-        '<span class="zf-card-swap__shade" aria-hidden="true"></span>';
-      stage.appendChild(slotEl);
-      slotEls.push(slotEl);
-      shadeEls.push(slotEl.querySelector('.zf-card-swap__shade'));
-      if (index === 0) {
-        passCardEl = slotEl.querySelector('.zf-card-swap__card--pass');
-      }
-    });
-
-    if (passCardEl && cards[0]) {
-      const modeBtns = passCardEl.querySelectorAll('[data-persona-view]');
-      const roleLbl = passCardEl.querySelector('[data-persona-role-lbl]');
-      const zoomBtn = passCardEl.querySelector('[data-persona-zoom]');
-      const setPersonaMode = nextMode => {
-        const isSheet = nextMode === 'sheet';
-        passCardEl.setAttribute('data-persona-mode', isSheet ? 'sheet' : 'portrait');
-        modeBtns.forEach(btn => {
-          btn.setAttribute(
-            'aria-selected',
-            btn.getAttribute('data-persona-view') === (isSheet ? 'sheet' : 'portrait') ? 'true' : 'false'
-          );
-        });
-        if (roleLbl) {
-          roleLbl.textContent = isSheet ? (cards[0].sheetCaption || cards[0].roleCaption) : cards[0].roleCaption;
-        }
-      };
-      modeBtns.forEach(btn => {
-        btn.addEventListener('click', e => {
-          e.stopPropagation();
-          state.manualHoldUntil = performance.now() + 14000;
-          scheduleAuto();
-          setPersonaMode(btn.getAttribute('data-persona-view') || 'portrait');
-        });
-      });
-      if (zoomBtn) {
-        zoomBtn.addEventListener('click', e => {
-          e.stopPropagation();
-          state.manualHoldUntil = performance.now() + 16000;
-          scheduleAuto();
-          openPersonaLightbox(cards[0], passCardEl.getAttribute('data-persona-mode') || 'portrait');
-        });
-      }
+    const stageEl = rootEl.querySelector('.zf-hero-persona');
+    const sigBtn = rootEl.querySelector('[data-open-persona-sheet]');
+    if (sigBtn) {
+      sigBtn.addEventListener('click', () => openPersonaLightbox('sheet'));
     }
 
-    /* Bottom Deck Pager & Prev/Next Bar */
-    const controls = document.createElement('div');
-    controls.className = 'zf-deck-controls';
-    controls.setAttribute('aria-label', '3D 卡组切换控制栏');
+    const heroSection = rootEl.closest('.hero') || document.querySelector('.hero') || rootEl;
+    let px = 0;
+    let py = 0;
+    let vx = 0;
+    let vy = 0;
+    let tx = 0;
+    let ty = 0;
+    let raf = 0;
+    let lastTs = 0;
 
-    const prevBtn = document.createElement('button');
-    prevBtn.type = 'button';
-    prevBtn.className = 'zf-deck-nav-btn';
-    prevBtn.setAttribute('aria-label', '上一张卡片');
-    prevBtn.innerHTML = `
-      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>`;
-    controls.appendChild(prevBtn);
-
-    const pillsWrap = document.createElement('div');
-    pillsWrap.className = 'zf-deck-pills';
-
-    const pillBtns = cards.map((card, index) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'zf-deck-pill';
-      btn.setAttribute('data-deck-target', String(index));
-      btn.setAttribute('aria-current', index === 0 ? 'true' : 'false');
-      btn.setAttribute('aria-label', `切换至卡片 0${index + 1}：${card.shortLabel}`);
-      btn.innerHTML = `<span class="zf-deck-pill__num">0${index + 1}</span><span class="zf-deck-pill__lbl">· ${card.shortLabel}</span>`;
-      pillsWrap.appendChild(btn);
-      return btn;
-    });
-    controls.appendChild(pillsWrap);
-
-    const nextBtn = document.createElement('button');
-    nextBtn.type = 'button';
-    nextBtn.className = 'zf-deck-nav-btn';
-    nextBtn.setAttribute('aria-label', '下一张卡片');
-    nextBtn.innerHTML = `
-      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>`;
-    controls.appendChild(nextBtn);
-
-    shell.appendChild(swapRoot);
-    shell.appendChild(controls);
-    rootEl.appendChild(shell);
-
-    /* 240Hz 5-Axis Spring Physics Engine */
-    const reduce = prefersReducedMotion();
-    const now0 = performance.now();
-
-    const deck = cards.map((_, index) => ({
-      el: slotEls[index],
-      shade: shadeEls[index],
-      index,
-      pos: index,
-      from: index,
-      hold: 0,
-      nudge: 0,
-      phase: 'rest',
-      dir: { x: 0, y: 1 },
-      tilt: 0,
-      top: 0,
-      under: false,
-      x: 0,
-      y: 0,
-      z: 0,
-      r: 0,
-      p: index,
-      v: { x: 0, y: 0, z: 0, r: 0, p: 0 }
-    }));
-
-    const state = {
-      order: deck.map(c => c.index),
-      raf: 0,
-      last: 0,
-      timer: 0,
-      queue: [],
-      layers: 0,
-      scale: 1,
-      hovered: false,
-      overCard: false,
-      inView: true,
-      drag: null,
-      spread: 0,
-      spreadV: 0,
-      px: 0,
-      py: 0,
-      pvx: 0,
-      pvy: 0,
-      tx: 0,
-      ty: 0,
-      glareX: 30,
-      glareY: 22,
-      glareTargetX: 30,
-      glareTargetY: 22,
-      glareAmt: 0.55,
-      glareTargetAmt: 0.55,
-      dragged: false,
-      manualHoldUntil: 0
+    const writeParallax = () => {
+      if (!stageEl) return;
+      stageEl.style.setProperty('--bg-px', `${(px * 10.5).toFixed(2)}px`);
+      stageEl.style.setProperty('--bg-py', `${(py * 7.5).toFixed(2)}px`);
+      stageEl.style.setProperty('--fg-px', `${(px * -4.2).toFixed(2)}px`);
+      stageEl.style.setProperty('--fg-py', `${(py * -2.6).toFixed(2)}px`);
     };
 
-    const slotCoord = position => {
-      const q = Math.min(position, settings.visible);
-      const spread = 1 + state.spread;
-      return {
-        x: q * settings.dx * spread,
-        y: -q * settings.dy * spread,
-        z: -q * settings.dz,
-        r: 0,
-        p: q
-      };
-    };
-
-    const clearance = dir => Math.abs(dir.x) * settings.width + Math.abs(dir.y) * settings.height + 12;
-
-    const targetOf = (card, time) => {
-      if (card.phase === 'exit') {
-        const base = slotCoord(0);
-        const reach = clearance(card.dir) * 1.28;
-        return {
-          x: base.x + card.dir.x * reach,
-          y: base.y + card.dir.y * reach,
-          z: base.z,
-          r: card.tilt,
-          p: 0
-        };
+    const stepFrame = now => {
+      raf = 0;
+      if (prefersReducedMotion()) {
+        px = 0;
+        py = 0;
+        vx = 0;
+        vy = 0;
+        writeParallax();
+        return;
       }
-      if (card.phase === 'enter') {
-        const base = slotCoord(0);
-        return {
-          x: base.x,
-          y: base.y + clearance(DOWN) * 1.28,
-          z: base.z,
-          r: 0,
-          p: card.p
-        };
-      }
-      const position = (time < card.hold ? card.from : card.pos) + card.nudge;
-      return slotCoord(Math.max(0, position));
-    };
-
-    const layerOf = card => {
-      if (card.top) return 1000 + card.top;
-      if (card.under) return 1;
-      return 10 + (count - card.pos) * 2;
-    };
-
-    const writeCard = card => {
-      const el = card.el;
-      if (!el) return;
-      el.style.transform = `translate3d(${card.x.toFixed(2)}px, ${card.y.toFixed(2)}px, ${card.z.toFixed(2)}px) rotate(${card.r.toFixed(3)}deg) skewY(${settings.skew}deg)`;
-      el.style.zIndex = String(layerOf(card));
-      const fade = clamp(settings.visible - card.p, 0, 1);
-      el.style.opacity = fade < 1 ? fade.toFixed(3) : '';
-      el.style.visibility = fade <= 0.001 ? 'hidden' : '';
-      if (card.shade) {
-        const depthT = clamp(card.p / Math.max(1, settings.visible - 1), 0, 1);
-        card.shade.style.opacity = (settings.dim * 0.65 * depthT).toFixed(3);
-      }
-      el.style.cursor =
-        card.phase === 'drag' ? 'grabbing' : card.pos > 0 ? 'pointer' : settings.draggable ? 'grab' : '';
-      if (card.pos === 0) el.setAttribute('data-front', '');
-      else el.removeAttribute('data-front');
-    };
-
-    const writeStage = () => {
-      const ox = settings.bounds.originX + state.px;
-      const oy = settings.bounds.originY + state.py;
-      stage.style.perspectiveOrigin = `${ox.toFixed(2)}px ${oy.toFixed(2)}px`;
-      if (passCardEl) {
-        passCardEl.style.setProperty('--pass-gx', `${state.glareX.toFixed(1)}%`);
-        passCardEl.style.setProperty('--pass-gy', `${state.glareY.toFixed(1)}%`);
-        passCardEl.style.setProperty('--pass-glare', state.glareAmt.toFixed(3));
-        const shiftX = prefersReducedMotion() ? 0 : ((state.glareX - 50) / 50) * -5.2;
-        const shiftY = prefersReducedMotion() ? 0 : ((state.glareY - 50) / 50) * -4.2;
-        passCardEl.style.setProperty('--pc-shift-x', `${shiftX.toFixed(2)}px`);
-        passCardEl.style.setProperty('--pc-shift-y', `${shiftY.toFixed(2)}px`);
-      }
-    };
-
-    const syncPills = () => {
-      const frontIdx = state.order[0];
-      pillBtns.forEach((btn, idx) => {
-        btn.setAttribute('aria-current', idx === frontIdx ? 'true' : 'false');
-      });
-      if (typeof onFrontChange === 'function') {
-        onFrontChange(frontIdx);
-      }
-    };
-
-    const integrateCard = (card, target, omega, zeta, dt) => {
+      const dt = lastTs ? Math.min(0.05, (now - lastTs) / 1000) : 1 / 60;
+      lastTs = now;
+      const omega = TAU * 1.15;
       const k = omega * omega;
-      const d = 2 * zeta * omega;
+      const d = 2 * 0.92 * omega;
       const steps = Math.max(1, Math.ceil(dt / STEP));
       const h = dt / steps;
       for (let i = 0; i < steps; i++) {
-        for (const axis of AXES) {
-          const velocity = card.v[axis] + (k * (target[axis] - card[axis]) - d * card.v[axis]) * h;
-          card.v[axis] = velocity;
-          card[axis] += velocity * h;
-        }
+        vx += (k * (tx - px) - d * vx) * h;
+        px += vx * h;
+        vy += (k * (ty - py) - d * vy) * h;
+        py += vy * h;
       }
-    };
-
-    const stepScalar = (value, velocity, target, omega, zeta, dt) => {
-      const k = omega * omega;
-      const d = 2 * zeta * omega;
-      const steps = Math.max(1, Math.ceil(dt / STEP));
-      const h = dt / steps;
-      let x = value;
-      let v = velocity;
-      for (let i = 0; i < steps; i++) {
-        v += (k * (target - x) - d * v) * h;
-        x += v * h;
-      }
-      return [x, v];
-    };
-
-    const frame = time => {
-      state.raf = 0;
-      const reducedNow = prefersReducedMotion();
-      const dt = state.last ? Math.min(0.05, (time - state.last) / 1000) : 1 / 60;
-      state.last = time;
-      const restOmega = TAU * 1.7 * settings.speed;
-      const restZeta = reducedNow ? 1 : 1 - 0.72 * settings.bounce;
-      const exitOmega = TAU * 1.9 * settings.speed;
-      let busy = false;
-
-      const spreadTarget = state.hovered && !reducedNow ? settings.hoverSpread : 0;
-      [state.spread, state.spreadV] = stepScalar(state.spread, state.spreadV, spreadTarget, TAU * 1.4, 0.9, dt);
-      [state.px, state.pvx] = stepScalar(state.px, state.pvx, reducedNow ? 0 : state.tx, TAU * 1.1, 1, dt);
-      [state.py, state.pvy] = stepScalar(state.py, state.pvy, reducedNow ? 0 : state.ty, TAU * 1.1, 1, dt);
-
-      const glareLerp = 1 - Math.exp(-dt * 12);
-      state.glareX += (state.glareTargetX - state.glareX) * glareLerp;
-      state.glareY += (state.glareTargetY - state.glareY) * glareLerp;
-      state.glareAmt += (state.glareTargetAmt - state.glareAmt) * glareLerp;
-
+      writeParallax();
       if (
-        Math.abs(state.spread - spreadTarget) > 0.0005 ||
-        Math.abs(state.spreadV) > 0.0005 ||
-        Math.abs(state.px - (reducedNow ? 0 : state.tx)) > 0.05 ||
-        Math.abs(state.py - (reducedNow ? 0 : state.ty)) > 0.05 ||
-        Math.abs(state.pvx) + Math.abs(state.pvy) > 0.05 ||
-        Math.abs(state.glareTargetX - state.glareX) > 0.08 ||
-        Math.abs(state.glareTargetY - state.glareY) > 0.08 ||
-        Math.abs(state.glareTargetAmt - state.glareAmt) > 0.004
+        Math.abs(tx - px) > 0.001 ||
+        Math.abs(ty - py) > 0.001 ||
+        Math.abs(vx) > 0.002 ||
+        Math.abs(vy) > 0.002
       ) {
-        busy = true;
-      }
-
-      writeStage();
-
-      for (const card of deck) {
-        if (card.phase === 'drag') {
-          busy = true;
-          writeCard(card);
-          continue;
-        }
-        const target = targetOf(card, time);
-        const moving = card.phase === 'exit' || card.phase === 'enter';
-        integrateCard(card, target, moving ? exitOmega : restOmega, moving ? 1 : restZeta, dt);
-        if (card.phase === 'exit') {
-          const base = slotCoord(0);
-          const travelled = (card.x - base.x) * card.dir.x + (card.y - base.y) * card.dir.y;
-          if (travelled >= clearance(card.dir)) {
-            card.phase = 'rest';
-            card.top = 0;
-            card.hold = 0;
-          }
-        } else if (card.phase === 'enter') {
-          const base = slotCoord(0);
-          if (card.y - base.y >= clearance(DOWN)) {
-            card.phase = 'rest';
-            card.under = false;
-            card.hold = 0;
-          }
-        }
-        if (card.hold > time || card.phase !== 'rest') busy = true;
-        for (const axis of AXES) {
-          const posLimit = axis === 'p' ? 0.002 : axis === 'r' ? 0.02 : 0.08;
-          const velLimit = axis === 'p' ? 0.015 : axis === 'r' ? 0.15 : 0.6;
-          if (Math.abs(target[axis] - card[axis]) > posLimit || Math.abs(card.v[axis]) > velLimit) {
-            busy = true;
-          }
-        }
-        writeCard(card);
-      }
-
-      if (busy) {
-        state.raf = requestAnimationFrame(frame);
+        raf = requestAnimationFrame(stepFrame);
       } else {
-        state.last = 0;
-        state.glareX = state.glareTargetX;
-        state.glareY = state.glareTargetY;
-        state.glareAmt = state.glareTargetAmt;
-        writeStage();
-        for (const card of deck) {
-          if (card.top && card.phase === 'rest') card.top = 0;
-          const target = targetOf(card, time);
-          for (const axis of AXES) {
-            card[axis] = target[axis];
-            card.v[axis] = 0;
-          }
-          writeCard(card);
-        }
+        lastTs = 0;
+        px = tx;
+        py = ty;
+        vx = 0;
+        vy = 0;
+        writeParallax();
       }
     };
 
     const wake = () => {
-      if (!state.raf) state.raf = requestAnimationFrame(frame);
-    };
-
-    const isPaused = () =>
-      prefersReducedMotion() ||
-      !settings.autoplay ||
-      count < 2 ||
-      (settings.pauseOnHover && (state.overCard || state.hovered)) ||
-      Boolean(state.drag) ||
-      !state.inView ||
-      document.visibilityState === 'hidden' ||
-      performance.now() < state.manualHoldUntil;
-
-    const scheduleAuto = () => {
-      clearTimeout(state.timer);
-      state.timer = 0;
-      if (isPaused()) return;
-      state.timer = window.setTimeout(() => {
-        state.timer = 0;
-        if (!isPaused()) shift(1);
-      }, settings.delay);
-    };
-
-    const clearQueue = () => {
-      state.queue.forEach(clearTimeout);
-      state.queue = [];
-    };
-
-    const settleOrder = (time, staggerMs) => {
-      state.order.forEach((index, position) => {
-        const card = deck[index];
-        if (card.pos === position) return;
-        card.from = card.pos;
-        card.pos = position;
-        card.hold = time + Math.max(0, position) * staggerMs;
-      });
-    };
-
-    const snapOrderImmediate = newOrder => {
-      clearQueue();
-      state.order = newOrder;
-      state.spread = 0;
-      state.spreadV = 0;
-      state.order.forEach((index, position) => {
-        const card = deck[index];
-        card.pos = position;
-        card.from = position;
-        card.hold = 0;
-        card.nudge = 0;
-        card.phase = 'rest';
-        card.top = 0;
-        card.under = false;
-        const coord = slotCoord(position);
-        for (const axis of AXES) {
-          card[axis] = coord[axis];
-          card.v[axis] = 0;
-        }
-        writeCard(card);
-      });
-      syncPills();
-    };
-
-    const shift = (direction, options = {}) => {
-      if (count < 2) return;
-      if (prefersReducedMotion()) {
-        const nextOrder =
-          direction > 0
-            ? [...state.order.slice(1), state.order[0]]
-            : [state.order[count - 1], ...state.order.slice(0, count - 1)];
-        snapOrderImmediate(nextOrder);
-        return;
-      }
-
-      const time = performance.now();
-      const staggerMs = (0.048 / settings.speed) * 1000;
-      if (direction > 0) {
-        const front = deck[state.order[0]];
-        state.order = [...state.order.slice(1), front.index];
-        settleOrder(time, staggerMs);
-        front.phase = 'exit';
-        front.dir = options.dir || DOWN;
-        front.tilt = options.tilt || 0;
-        front.top = ++state.layers;
-        front.under = false;
-        front.nudge = 0;
-        front.hold = 0;
-        if (options.velocity) {
-          front.v.x = options.velocity.x;
-          front.v.y = options.velocity.y;
-        }
-      } else {
-        const back = deck[state.order[count - 1]];
-        state.order = [back.index, ...state.order.slice(0, count - 1)];
-        settleOrder(time, staggerMs);
-        back.phase = 'enter';
-        back.top = 0;
-        back.under = true;
-        back.nudge = 0;
-        back.hold = 0;
-      }
-      deck.forEach(card => {
-        if (card.phase === 'rest') card.nudge = 0;
-      });
-      syncPills();
-      wake();
-      scheduleAuto();
-    };
-
-    const bringToFront = (targetIndex, holdMs = 11000) => {
-      if (targetIndex < 0 || targetIndex >= count) return;
-      clearQueue();
-      state.manualHoldUntil = performance.now() + holdMs;
-      const pos = state.order.indexOf(targetIndex);
-      if (pos <= 0) {
-        scheduleAuto();
-        return;
-      }
-      if (prefersReducedMotion()) {
-        const rotated = [...state.order.slice(pos), ...state.order.slice(0, pos)];
-        snapOrderImmediate(rotated);
-        return;
-      }
-      if (pos === count - 1) {
-        shift(-1);
-        return;
-      }
-      const gap = 96 / settings.speed;
-      for (let i = 0; i < pos; i++) {
-        state.queue.push(
-          window.setTimeout(() => {
-            if (state.order[0] !== targetIndex) shift(1);
-          }, i * gap)
-        );
+      if (!raf && !prefersReducedMotion()) {
+        raf = requestAnimationFrame(stepFrame);
       }
     };
 
-    /* Responsive Fit (Width-driven so height never deadlocks) */
-    const fit = () => {
-      const availW = swapRoot.clientWidth || rootEl.clientWidth || settings.bounds.width;
-      const scale = clamp(Math.min(1, availW / settings.bounds.width), 0.32, 1);
-      state.scale = scale;
-      sizer.style.height = `${Math.ceil(settings.bounds.height * scale)}px`;
-      stage.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(4)})`;
-    };
-
-    /* Pointer Parallax, Specular Glare & Drag-and-Fling */
-    const onPointerMove = event => {
-      if (event.pointerType !== 'touch') {
-        const box = swapRoot.getBoundingClientRect();
-        const lx = event.clientX - box.left;
-        const ly = event.clientY - box.top;
-        const nx = clamp((lx / Math.max(1, box.width)) * 2 - 1, -1, 1);
-        const ny = clamp((ly / Math.max(1, box.height)) * 2 - 1, -1, 1);
-        state.tx = nx * settings.parallax * 0.32 * settings.bounds.width;
-        state.ty = ny * settings.parallax * 0.32 * settings.bounds.height;
-        state.hovered = true;
-
-        if (passCardEl && state.order[0] === 0) {
-          const pBox = passCardEl.getBoundingClientRect();
-          if (pBox.width > 0 && pBox.height > 0) {
-            state.glareTargetX = clamp(((event.clientX - pBox.left) / pBox.width) * 100, 0, 100);
-            state.glareTargetY = clamp(((event.clientY - pBox.top) / pBox.height) * 100, 0, 100);
-            state.glareTargetAmt = 0.88;
-          }
-        }
-
-        const overCard = Boolean(event.target.closest && event.target.closest('[data-swap-index]'));
-        if (overCard !== state.overCard) {
-          state.overCard = overCard;
-          scheduleAuto();
-        }
-        wake();
-      }
-
-      const drag = state.drag;
-      if (!drag || drag.id !== event.pointerId) return;
-      const dx = (event.clientX - drag.startX) / state.scale;
-      const dy = (event.clientY - drag.startY) / state.scale;
-      if (!drag.active) {
-        if (event.pointerType === 'touch') {
-          if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 7) {
-            state.drag = null;
-            return;
-          }
-          if (Math.abs(dx) < 7) return;
-        } else if (Math.hypot(dx, dy) < 5) {
-          return;
-        }
-        drag.active = true;
-        state.dragged = true;
-        clearQueue();
-        const card = deck[drag.index];
-        card.phase = 'drag';
-        card.v = { x: 0, y: 0, z: 0, r: 0, p: 0 };
-        try {
-          swapRoot.setPointerCapture(event.pointerId);
-        } catch (_) {}
-        swapRoot.style.cursor = 'grabbing';
-      }
-      const card = deck[drag.index];
-      const base = slotCoord(0);
-      card.x = base.x + dx;
-      card.y = base.y + dy;
-      card.z = base.z;
-      card.r = clamp(dx * 0.035, -9, 9);
-      card.p = 0;
-      const time = performance.now();
-      drag.samples.push({ x: card.x, y: card.y, t: time });
-      while (drag.samples.length > 2 && time - drag.samples[0].t > 90) {
-        drag.samples.shift();
-      }
-      const progress = clamp(Math.hypot(dx, dy) / (Math.min(settings.width, settings.height) * 0.3), 0, 1);
-      const next = deck[state.order[1]];
-      if (next && next.phase === 'rest') {
-        next.nudge = -0.22 * progress;
-      }
+    const onMove = e => {
+      if (e.pointerType === 'touch' || prefersReducedMotion()) return;
+      const rect = heroSection.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      tx = clamp(((e.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
+      ty = clamp(((e.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
       wake();
     };
 
-    const onPointerLeave = event => {
-      if (event.pointerType === 'touch') return;
-      if (state.drag && state.drag.active) return;
-      state.hovered = false;
-      state.overCard = false;
-      state.tx = 0;
-      state.ty = 0;
-      state.glareTargetX = 30;
-      state.glareTargetY = 22;
-      state.glareTargetAmt = 0.55;
-      scheduleAuto();
+    const onLeave = e => {
+      if (e.pointerType === 'touch') return;
+      tx = 0;
+      ty = 0;
       wake();
     };
 
-    const onPointerDown = event => {
-      state.dragged = false;
-      if (!settings.draggable || event.button > 0 || count < 2) return;
-      if (event.target.closest && event.target.closest('a, button')) return;
-      const target = event.target.closest && event.target.closest('[data-swap-index]');
-      if (!target || !swapRoot.contains(target)) return;
-      const index = Number(target.getAttribute('data-swap-index'));
-      if (index !== state.order[0] || deck[index].phase !== 'rest') return;
-      state.drag = {
-        id: event.pointerId,
-        index,
-        startX: event.clientX,
-        startY: event.clientY,
-        active: false,
-        samples: []
-      };
-      scheduleAuto();
+    heroSection.addEventListener('pointermove', onMove, { passive: true });
+    heroSection.addEventListener('pointerleave', onLeave, { passive: true });
+
+    const setLensMood = lensKey => {
+      if (!stageEl) return;
+      const aura = LENS_AURAS[lensKey] || LENS_AURAS.director;
+      stageEl.style.setProperty('--aura-c1', aura.c1);
+      stageEl.style.setProperty('--aura-c2', aura.c2);
     };
-
-    const onPointerUp = event => {
-      const drag = state.drag;
-      if (!drag || drag.id !== event.pointerId) return;
-      state.drag = null;
-      swapRoot.style.cursor = '';
-      if (!drag.active) {
-        scheduleAuto();
-        return;
-      }
-      try {
-        swapRoot.releasePointerCapture(event.pointerId);
-      } catch (_) {}
-      const card = deck[drag.index];
-      const base = slotCoord(0);
-      const first = drag.samples[0];
-      const lastSample = drag.samples[drag.samples.length - 1];
-      const span = first && lastSample ? Math.max(0.016, (lastSample.t - first.t) / 1000) : 1;
-      const velocity =
-        first && lastSample && lastSample !== first
-          ? { x: (lastSample.x - first.x) / span, y: (lastSample.y - first.y) / span }
-          : { x: 0, y: 0 };
-      const offset = { x: card.x - base.x, y: card.y - base.y };
-      const distance = Math.hypot(offset.x, offset.y);
-      const fling = Math.hypot(velocity.x, velocity.y);
-      const next = deck[state.order[1]];
-      if (next) next.nudge = 0;
-
-      if (
-        event.type !== 'pointercancel' &&
-        (distance > Math.min(settings.width, settings.height) * 0.27 || fling > 660)
-      ) {
-        const aim = { x: offset.x + velocity.x * 0.12, y: offset.y + velocity.y * 0.12 };
-        const length = Math.hypot(aim.x, aim.y) || 1;
-        card.phase = 'rest';
-        state.manualHoldUntil = performance.now() + 9000;
-        shift(1, {
-          dir: { x: aim.x / length, y: aim.y / length },
-          tilt: card.r,
-          velocity
-        });
-      } else {
-        card.phase = 'rest';
-        card.v.x = velocity.x;
-        card.v.y = velocity.y;
-        wake();
-        scheduleAuto();
-      }
-    };
-
-    const onClick = event => {
-      if (state.dragged) {
-        state.dragged = false;
-        event.preventDefault();
-        return;
-      }
-      if (event.target.closest && event.target.closest('a, button')) return;
-      const target = event.target.closest && event.target.closest('[data-swap-index]');
-      if (!target || !swapRoot.contains(target)) return;
-      const index = Number(target.getAttribute('data-swap-index'));
-      const position = state.order.indexOf(index);
-      if (position > 0) {
-        bringToFront(index);
-      }
-    };
-
-    const onKeyDown = event => {
-      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-        event.preventDefault();
-        clearQueue();
-        state.manualHoldUntil = performance.now() + 9000;
-        shift(1);
-      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-        event.preventDefault();
-        clearQueue();
-        state.manualHoldUntil = performance.now() + 9000;
-        shift(-1);
-      }
-    };
-
-    prevBtn.addEventListener('click', () => {
-      clearQueue();
-      state.manualHoldUntil = performance.now() + 9000;
-      shift(-1);
-    });
-
-    nextBtn.addEventListener('click', () => {
-      clearQueue();
-      state.manualHoldUntil = performance.now() + 9000;
-      shift(1);
-    });
-
-    pillBtns.forEach((btn, idx) => {
-      btn.addEventListener('click', () => {
-        bringToFront(idx);
-      });
-    });
-
-    /* Initial Card Placement */
-    if (!reduce) {
-      deck.forEach(card => {
-        const c0 = slotCoord(0);
-        Object.assign(card, c0);
-        card.from = 0;
-        card.hold = now0 + (card.pos * 64) / settings.speed;
-      });
-    } else {
-      deck.forEach(card => {
-        Object.assign(card, slotCoord(card.pos));
-      });
-    }
-
-    fit();
-    writeStage();
-    deck.forEach(writeCard);
-    if (!reduce) wake();
-
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null;
-    if (ro) ro.observe(swapRoot);
-
-    const io =
-      typeof IntersectionObserver !== 'undefined'
-        ? new IntersectionObserver(entries => {
-            const latest = entries[entries.length - 1];
-            state.inView = latest ? latest.isIntersecting : true;
-            scheduleAuto();
-          })
-        : null;
-    if (io) io.observe(swapRoot);
-
-    const onVisibility = () => scheduleAuto();
-
-    swapRoot.addEventListener('pointermove', onPointerMove);
-    swapRoot.addEventListener('pointerleave', onPointerLeave);
-    swapRoot.addEventListener('pointerdown', onPointerDown);
-    swapRoot.addEventListener('pointerup', onPointerUp);
-    swapRoot.addEventListener('pointercancel', onPointerUp);
-    swapRoot.addEventListener('click', onClick);
-    swapRoot.addEventListener('keydown', onKeyDown);
-    document.addEventListener('visibilitychange', onVisibility);
-    scheduleAuto();
 
     return {
-      next: () => {
-        clearQueue();
-        state.manualHoldUntil = performance.now() + 9000;
-        shift(1);
-      },
-      prev: () => {
-        clearQueue();
-        state.manualHoldUntil = performance.now() + 9000;
-        shift(-1);
-      },
-      bringToFront,
-      getActiveCard: () => state.order[0],
-      fit,
+      setLensMood,
+      bringToFront: () => {},
+      next: () => {},
+      prev: () => {},
+      getActiveCard: () => 0,
       destroy: () => {
-        cancelAnimationFrame(state.raf);
-        clearTimeout(state.timer);
-        clearQueue();
-        if (ro) ro.disconnect();
-        if (io) io.disconnect();
-        document.removeEventListener('visibilitychange', onVisibility);
+        cancelAnimationFrame(raf);
+        heroSection.removeEventListener('pointermove', onMove);
+        heroSection.removeEventListener('pointerleave', onLeave);
       }
     };
   }
@@ -2863,9 +1362,7 @@
     let deckApi = deckRoot && deckRoot.__zfDeckApi ? deckRoot.__zfDeckApi : null;
     if (deckRoot && (!deckApi || options.force)) {
       if (deckApi && typeof deckApi.destroy === 'function') deckApi.destroy();
-      deckApi = mountCardSwapDeck(deckRoot, {
-        cards: DECK_CARDS
-      });
+      deckApi = mountHeroPersonaBackdrop(deckRoot);
       deckRoot.__zfDeckApi = deckApi;
     }
 
@@ -2875,6 +1372,9 @@
       const initialLensValue = lensRoot.getAttribute('data-default-lens') || HERO_LENSES[0].value;
       const initialLens = HERO_LENSES.find(l => l.value === initialLensValue) || HERO_LENSES[0];
       updateLensNote(noteEl, initialLens.note, false);
+      if (deckApi && typeof deckApi.setLensMood === 'function') {
+        deckApi.setLensMood(initialLens.value);
+      }
 
       lensApi = mountRubberSegment(lensRoot, {
         items: HERO_LENSES,
@@ -2893,8 +1393,8 @@
             (typeof options.deckRoot === 'string' ? document.querySelector(options.deckRoot) : options.deckRoot) ||
             document.getElementById('zfHeroDeckRoot');
           const activeDeck = deckApi || (currentDeckRoot && currentDeckRoot.__zfDeckApi);
-          if (activeDeck && typeof activeDeck.bringToFront === 'function') {
-            activeDeck.bringToFront(selected.cardIndex);
+          if (activeDeck && typeof activeDeck.setLensMood === 'function') {
+            activeDeck.setLensMood(selected.value);
           }
         }
       });
